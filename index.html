@@ -2351,6 +2351,8 @@ function starsTotal(){return (S.stars||0)+(S.spent||0);}
 function starTitle(){var t=null;STAR_GOALS.forEach(function(g){if(starsTotal()>=g.n)t=g;});return t;}
 function spendStars(n){ if((S.stars||0)<n)return false; S.stars-=n; S.spent=(S.spent||0)+n; return true; }
 function priceTxt(a){return a.st?a.st+' ⭐':a.p+' 💎';}
+/* 💸 precios en gemas de la tienda bajados 1/3 (pedido del dueño 28/11): se aplica sobre la lista de arriba */
+ACC.forEach(function(a){ if(a.p)a.p=Math.max(10,Math.round(a.p*2/3/10)*10); });
 function canPay(a){return a.st?(S.stars||0)>=a.st:S.gems>=a.p;}
 function missTxt(a){return a.st?'Te faltan '+(a.st-(S.stars||0))+' ⭐. ¡Estudiá para ganar más!':'Te faltan '+(a.p-S.gems)+' 💎. ¡Jugá para juntar más!';}
 /* dónde va cada cosa en cada dibujo: [centro x, arriba de la cabeza, ojos, cuello, ancho de la cabeza] en proporción de la imagen */
@@ -2473,8 +2475,11 @@ function starTabHTML(){ var T=starsTotal(), cur=starTitle(), nx=STAR_GOALS.find(
  h+='<div class="sh-slot">🔮 Cambiar por cristal <small>1 por día</small></div><div class="st-swap"><div><b>'+STAR_CRYS+' ⭐ → 1 🔮</b><br><small>Los cristales sirven para la 🕹️ Sala de Juegos. Tenés '+(S.crys||0)+'/'+crysMax()+'.</small></div>'
   +'<button class="btn sun" onclick="starCrys()"'+(today||full||(S.stars||0)<STAR_CRYS?' disabled':'')+'>'+(today?'Mañana otro':full?'Lleno':'Cambiar')+'</button></div>';
  // ropa mágica
- var bw=wearOf(buddyId()), its=ACC.filter(function(a){return a.st;});
- h+='<div class="sh-slot">✨ Ropa mágica <small>solo con estrellas</small></div><div class="sh-grid">';
+ var bw=wearOf(buddyId()), its=ACC.filter(function(a){return a.st;}), bf=friendById(buddyId()), many=ownedFriends().length>1;
+ h+='<div class="sh-slot" id="stMagic">✨ Ropa mágica <small>solo con estrellas</small></div>';
+ /* 👀 vista previa: el amigo con la ropa mágica que está probando */
+ h+='<div class="sh-stage st-stage">'+foxHTML('sh-fox',SHOP_SEL&&accById(SHOP_SEL)&&accById(SHOP_SEL).st?SHOP_SEL:null)+(many?'<button class="sh-arr l" onclick="shopMate(-1)" aria-label="Amigo anterior">‹</button><button class="sh-arr r" onclick="shopMate(1)" aria-label="Amigo siguiente">›</button>':'')+'</div><div class="sh-cap">Tocá una prenda para ver cómo le queda a '+(bf?bf.n:'tu amigo')+' ✨</div>';
+ h+='<div class="sh-grid">';
  its.forEach(function(a){var own=(S.owned||[]).indexOf(a.id)>=0, on=bw[a.pos]===a.id;
   h+='<button class="sh-item'+(on?' on':'')+(SHOP_SEL===a.id?' sel':'')+'" onclick="shopPick(\''+a.id+'\')"><b>'+accIcon(a)+'</b><small>'+cap1(a.es)+'</small><em>'+a.en+'</em><span>'+(on?'Puesto ✓':own?'Usar':priceTxt2(a))+'</span></button>';});
  h+='</div><div class="sh-hint" style="margin-top:10px">🍓 En la 🏡 Casa de Amigos también podés usar estrellas para darles comidas ricas a tus amigos.</div>';
@@ -2493,7 +2498,7 @@ function shopPick(id){var a=accById(id); say(a.en); if(!S.owned)S.owned=[];
  if(SHOP_SEL!==id){SHOP_SEL=id;renderShop();
    var bar=document.createElement('div');bar.className='sh-buy';
    bar.innerHTML=foxHTML('sh-mini',id)+(canPay(a)?'<b>'+accIcon(a)+' '+a.en+'</b> = '+a.es+'<button class="btn '+(a.st?'sun':'teal')+'" onclick="shopBuy(\''+id+'\')">Comprar · '+priceTxt(a)+'</button>':'<b>'+a.e+' '+a.en+'</b> = '+a.es+'<div class="sh-need">'+missTxt(a)+'</div>');
-   document.getElementById('shBody').appendChild(bar);bar.scrollIntoView({block:'nearest'});return;}
+   document.getElementById('shBody').appendChild(bar); var stg=SHOP_TAB==='star'&&document.querySelector('.st-stage'); if(stg)stg.scrollIntoView({block:'start',behavior:'smooth'}); else bar.scrollIntoView({block:'nearest'});return;}
 }
 function shopBuy(id){var a=accById(id); if(!canPay(a))return; if(a.st)spendStars(a.st); else S.gems-=a.p; S.owned.push(id); wearOf(buddyId())[a.pos]=id; SHOP_SEL=null; save(); sWin(); burst(80); renderShop();}
 function openPack(){ var pp=packPrice(); if(S.gems<pp)return; S.gems-=pp; if(!S.stk)S.stk={};
@@ -2633,7 +2638,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v76';
+var APP_VER='28/11 · v77';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}

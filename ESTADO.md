@@ -446,3 +446,5 @@ le acepte la voz a la nena.
   Corren solo los amigos de la Casa; se devolvieron los anillos gastados en corredores. Los anillos son para gorros, estelas y paisajes nuevos.
 - ✅ HECHO (28/11, pedido del dueño): tienda de anillos de la Carrera con VISTA PREVIA: al tocar un gorro o una estela que no tiene, se lo
   prueba en el corredor elegido (arriba de la tienda) y recién ahí aparece "Comprar · N anillos" o "Sacar".
+- ✅ HECHO (28/11, pedido del dueño): Tienda → pestaña ⭐ Estrellas con VISTA PREVIA (el amigo se prueba la ropa mágica antes de comprarla,
+  con flechas para cambiar de amigo). Precios en GEMAS de la tienda bajados 1/3 (ACC.forEach en index.html: p*2/3; los disfraces bajan solos).
