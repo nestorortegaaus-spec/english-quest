@@ -417,3 +417,7 @@ le acepte la voz a la nena.
   (openRingShop en run.js): PAISAJES (4 gratis: Pradera, Playa, Nieve, Golosinas; el resto se desbloquea de 150 a 500 anillos; se puede
   elegir uno o "Sorpresa" que rota entre los desbloqueados), ESTELAS (brillitos, corazones, flores, burbujas, arcoíris, fuego) y GORROS
   para el corredor (moño, gorra, flor, galera, corona). S.run = {rings, scnOwn, sel, items, trail, hat}.
+- ✅ HECHO (28/11, pedido del dueño): Brick Breaker con NIVELES DIBUJO (ART en bricks.js): en los niveles impares desde el 3 los ladrillos
+  forman un dibujo de pixel art: corazón, marcianito, hongo, estrella, carita, casita, árbol, pez, gatito, cohete, corona, mariposa,
+  muñeco de nieve, helado, fantasmita, sandía, arcoíris y dinosaurio (18; después se repiten con más dificultad). En los pares siguen las
+  12 formas. En la pantalla previa hay un SELECTOR DE NIVELES para volver a jugar cualquiera ya ganado.

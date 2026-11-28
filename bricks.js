@@ -27,6 +27,31 @@ var THEMES=[
 ];
 window.BRK_POW=POW; window.BRK_THEMES=THEMES;
 function st(){ if(!S.brk)S.brk={lv:1,best:1}; if(!S.brk.inv)S.brk.inv={}; return S.brk; }
+/* 🎨 NIVELES DIBUJO: ladrillos que forman un dibujo (12 de ancho). Letras = color: R rojo, O naranja, Y amarillo, G verde, B azul,
+   C celeste, P violeta, K rosa, W blanco. Salen en los niveles impares desde el 3. PARA SUMAR: agregar en ART. */
+var ART=[
+ {n:'Corazón',e:'❤️',m:['..RR....RR..','.RRRR..RRRR.','RRRRRRRRRRRR','RRRRRRRRRRRR','.RRRRRRRRRR.','..RRRRRRRR..','...RRRRRR...','....RRRR....','.....RR.....']},
+ {n:'Marcianito',e:'👾',m:['..G......G..','...G....G...','..GGGGGGGG..','.GG.GGGG.GG.','GGGGGGGGGGGG','G.GGGGGGGG.G','G.G......G.G','...GG..GG...']},
+ {n:'Hongo',e:'🍄',m:['....RRRR....','..RRWWRRRR..','.RRWWWRRWWR.','RRRRRRRWWWRR','RWWRRRRRRRRR','RWWWRRRRWWRR','.RRRRRRRRRR.','...YYYYYY...','...YYYYYY...','....YYYY....']},
+ {n:'Estrella',e:'⭐',m:['.....YY.....','.....YY.....','....YYYY....','YYYYYYYYYYYY','.YYYYYYYYYY.','..YYYYYYYY..','..YYYYYYYY..','.YYYY..YYYY.','.YY......YY.']},
+ {n:'Carita feliz',e:'😊',m:['...YYYYYY...','..YYYYYYYY..','.YYBYYYYBYY.','.YYBYYYYBYY.','.YYYYYYYYYY.','.YRYYYYYYRY.','..YRRRRRRY..','...YYYYYY...']},
+ {n:'Casita',e:'🏠',m:['.....RR.....','....RRRR....','...RRRRRR...','..RRRRRRRR..','.RRRRRRRRRR.','..WWWWWWWW..','..WCCWWCCW..','..WCCWWCCW..','..WWWOOWWW..','..WWWOOWWW..']},
+ {n:'Árbol',e:'🌳',m:['.....GG.....','...GGGGGG...','..GGGKGGGG..','.GGGGGGGKGG.','.GKGGGGGGGG.','..GGGGGKGG..','....OOOO....','.....OO.....','.....OO.....']},
+ {n:'Pez',e:'🐟',m:['....CCCC....','..CCCCCCC..C','.CWCCCCCCCCC','CCCCCCCCCCC.','CCCCCCCCCCC.','.CCCCCCCCCCC','..CCCCCCC..C','....CCCC....']},
+ {n:'Gatito',e:'🐱',m:['.P........P.','.PP......PP.','.PPPPPPPPPP.','PPWPPPPPPWPP','PPPPPKKPPPPP','PPPPPPPPPPPP','.PPPWPPWPPP.','..PPPPPPPP..']},
+ {n:'Cohete',e:'🚀',m:['.....RR.....','....WWWW....','....WCCW....','....WCCW....','....WWWW....','...RWWWWR...','..RRWWWWRR..','..R.OOOO.R..','.....YY.....','.....YY.....']},
+ {n:'Corona',e:'👑',m:['Y....Y....Y.','YY..YYY..YY.','YYYYYYYYYYY.','YRYYCYYGYYY.','YYYYYYYYYYY.','YYYYYYYYYYY.']},
+ {n:'Mariposa',e:'🦋',m:['PP........PP','PPP.B..B.PPP','PPPP.BB.PPPP','PKPPPBBPPPKP','.PPPPBBPPPP.','..PPPBBPPP..','.PPP.BB.PPP.','PP...BB...PP']},
+ {n:'Muñeco de nieve',e:'⛄',m:['....WWWW....','...WBWWBW...','...WWOOWW...','....WWWW....','..WWWWWWWW..','.WWWWBWWWWW.','.WWWWBWWWWW.','..WWWWWWWW..']},
+ {n:'Helado',e:'🍦',m:['....KKKK....','...KKWKKK...','..KKKKKKWK..','..KWKKKKKK..','...OOOOOO...','....OOOO....','.....OO.....']},
+ {n:'Fantasmita',e:'👻',m:['....WWWW....','..WWWWWWWW..','.WWWWWWWWWW.','.WWBBWWBBWW.','.WWBBWWBBWW.','.WWWWWWWWWW.','.WWWWKKWWWW.','.WWWWWWWWWW.','.WW.WW.WW.W.']},
+ {n:'Sandía',e:'🍉',m:['GGGGGGGGGGGG','.GRRRRRRRRG.','.GRRBRRBRRG.','..GRRRRRRG..','..GRRBRRRG..','...GRRRRG...','....GGGG....']},
+ {n:'Arcoíris',e:'🌈',m:['...RRRRRR...','..RROOOORR..','.ROOYYYYOOR.','ROYYGGGGYYOR','OYGGCCCCGGYO','YGCC....CCGY','GC........CG']},
+ {n:'Dinosaurio',e:'🦖',m:['......GGGG..','.....GGWGGG.','.....GGGGGG.','.....GGG....','G...GGGGGG..','GG.GGGGGG...','.GGGGGGGG...','..GGGGGG....','...G...G....','...GG..GG...']}
+];
+var ACOL={R:['#FF4A6E','#D61E48'],O:['#FFB21E','#F07A0A'],Y:['#FFD43B','#E0A800'],G:['#7DDA2A','#4FA80F'],B:['#3D6BFF','#2343C8'],C:['#29B8F7','#0E86D6'],P:['#B04DF5','#7E24D6'],K:['#FF7AD0','#D43FA0'],W:['#F4F6FF','#BCC6E0']};
+function artOf(lv){ return lv>=3&&lv%2===1?ART[((lv-3)/2)%ART.length]:null; }
+window.BRK_ART=ART;
 function theme(lv){ return THEMES[(lv-1)%THEMES.length]; }
 function powById(id){ return POW.find(function(p){return p.id===id;}); }
 
@@ -34,11 +59,14 @@ function powById(id){ return POW.find(function(p){return p.id===id;}); }
 window.startBricksArcade=function(){ var B=st(); ARCADE_RET=true; GAME.stop(); show('s-game'); var lv=B.lv, T=theme(lv);
  try{ mgSetup('🧱 Brick Breaker'); }catch(e){} document.getElementById('s-game').classList.add('bk'); document.body.classList.add('bk-narr-top'); document.getElementById('gTitle').textContent='🧱 Brick Breaker'; gScore('🔮'+(S.crys||0));
  var host=document.getElementById('gameHost');
- function draw(){ host.innerHTML='<div class="bk-lobby" style="--t1:'+T.top+';--t2:'+T.bot+'"><div class="bk-lv"><small>Nivel</small><b>'+lv+'</b><span>'+T.n+'</span></div>'
+ function draw(){ host.innerHTML='<div class="bk-lobby" style="--t1:'+T.top+';--t2:'+T.bot+'"><div class="bk-lv"><small>Nivel</small><b>'+lv+'</b><span>'+T.n+(artOf(lv)?' · '+artOf(lv).e+' '+artOf(lv).n:'')+'</span></div>'
+   +(B.best>1?'<div class="bk-sel"><small>Elegí el nivel (podés volver a jugar los que ya ganaste)</small><div>'+Array.apply(null,Array(B.best)).map(function(_,i){ var n=i+1, a=artOf(n); return '<button class="'+(n===lv?'on':'')+'" data-lv="'+n+'"><b>'+n+'</b><i>'+(a?a.e:'🧱')+'</i></button>'; }).join('')+'</div></div>':'')
    +'<div class="bk-sh"><div class="bk-sh-h">⚡ Poderes <small>Tenés 💎 '+(S.gems||0)+' · tocá para comprar</small></div><div class="bk-sh-g">'
    +POW.map(function(p){ var n=B.inv[p.id]||0; return '<button class="bk-pw'+((S.gems||0)<p.p?' poor':'')+'" data-id="'+p.id+'" style="--c:'+p.c+'"><b>'+p.e+'</b><span>'+p.n+'</span><small>'+p.d+'</small><em>💎 '+p.p+'</em>'+(n?'<i>'+n+'</i>':'')+'</button>'; }).join('')
    +'</div><div class="bk-tip">🔤 Rompé los <b>ladrillos dorados</b>: sueltan letras. ¡Atrapalas para armar la palabra del dibujo y ganá un poder! ✨</div></div>'
    +'<button class="btn teal" id="bkGo">¡Jugar el nivel '+lv+'! · 1 🔮</button>'+(B.best>1?'<div class="bk-best">🏆 Tu mejor nivel: '+B.best+'</div>':'')+'</div>';
+  host.querySelectorAll('.bk-sel button').forEach(function(b){ b.onclick=function(){ lv=+b.dataset.lv; T=theme(lv); try{sTap();}catch(e){} draw(); var on=host.querySelector('.bk-sel .on'); if(on)on.scrollIntoView({inline:'center',block:'nearest'}); }; });
+  setTimeout(function(){ var on=host.querySelector('.bk-sel .on'); if(on)on.scrollIntoView({inline:'center',block:'nearest'}); },30);
   host.querySelectorAll('.bk-pw').forEach(function(b){ b.onclick=function(){ var p=powById(b.dataset.id);
    if((S.gems||0)<p.p){ try{sBad();}catch(e){} toast('Te faltan '+(p.p-(S.gems||0))+' 💎 para '+p.n+'. ¡Estudiá para ganar más!'); return; }
    S.gems-=p.p; B.inv[p.id]=(B.inv[p.id]||0)+1; save(); try{sGood();burst(16);}catch(e){} toast(p.e+' ¡Compraste '+p.n+'!'); draw(); }; });
@@ -63,8 +91,11 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
  var L=level, cols=Math.min(15,12+Math.floor((L-1)/3)), rows=Math.min(14,5+Math.floor((L-1)*0.7)), gap=3;
  var bw=(W-gap*(cols+1))/cols, bh=rows>10?14:16, topY=96;
  var PATS=['full','pyramid','checker','gaps','diamond','zigzag','frame','stairs','heart','columns','cross','waves'];
- var pat=L<=2?'full':PATS[(L-2)%PATS.length], mc=(cols-1)/2, mr=(rows-1)/2;
+ var pat=L<=2?'full':PATS[(L-2)%PATS.length], AR=artOf(L), aoff=0;
+ if(AR){ cols=Math.max(12,cols); rows=AR.m.length; aoff=Math.floor((cols-12)/2); bw=(W-gap*(cols+1))/cols; bh=16; pat='art'; }
+ var mc=(cols-1)/2, mr=(rows-1)/2;
  function keep(r,cc){
+  if(pat==='art'){ var ch=AR.m[r][cc-aoff]; return !!ch&&ch!=='.'; }
   if(pat==='pyramid')return Math.abs(cc-mc)<=r*0.6+0.5;
   if(pat==='checker')return (r+cc)%2===0||r===rows-1;
   if(pat==='gaps')return !(cc===Math.floor(cols/2)&&r%2===0);
@@ -83,7 +114,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
  var bricks=[], k=0, moveRow=L>=5&&L%5===0?Math.floor(rows/2):-1;
  for(var r=0;r<rows;r++)for(var cc=0;cc<cols;cc++){ if(!keep(r,cc))continue; var rnd=Math.random();
   var steel=rnd<steelP&&r!==rows-1, hp=steel?99:(Math.random()<triP?3:Math.random()<toughP?2:1);
-  bricks.push({x:gap+cc*(bw+gap),y:topY+r*(bh+gap),w:bw,h:bh,word:words[k%words.length],col:PAL[r%PAL.length][0],col2:PAL[r%PAL.length][1],alive:true,hp:hp,max:hp,steel:steel,pow:!steel&&Math.random()<powP?pickR(POW).id:null,row:r,ox:0}); k++; }
+  bricks.push({x:gap+cc*(bw+gap),y:topY+r*(bh+gap),w:bw,h:bh,word:words[k%words.length],col:AR?ACOL[AR.m[r][cc-aoff]][0]:PAL[r%PAL.length][0],col2:AR?ACOL[AR.m[r][cc-aoff]][1]:PAL[r%PAL.length][1],alive:true,hp:hp,max:hp,steel:steel,pow:!steel&&Math.random()<powP?pickR(POW).id:null,row:r,ox:0}); k++; }
  if(bricks.filter(function(b){return !b.steel;}).length<4)bricks.forEach(function(b){b.steel=false;b.hp=1;b.max=1;});
  var total=bricks.filter(function(b){return !b.steel;}).length, cleared=0, combo=0;
  var padY=H-70, baseW=Math.max(64,W*Math.max(0.2,0.3-0.008*(L-1)));
@@ -214,7 +245,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
   if(balls.some(function(b){return b.stuck;})){ c.fillStyle='rgba(255,255,255,.75)'; c.font='800 13px Nunito,sans-serif'; c.textAlign='center'; c.fillText('Tocá para lanzar 🚀 · mové la paleta con el dedo',W/2,H-18); }
   if(msgT>0){ msgT--; c.globalAlpha=Math.min(1,msgT/20); c.fillStyle='#FFFFFF'; c.font='900 18px Nunito,sans-serif'; c.textAlign='center'; c.shadowColor='#000'; c.shadowBlur=6; c.fillText(msg,W/2,H*0.62); c.shadowBlur=0; c.globalAlpha=1; }
   GAME.raf=requestAnimationFrame(loop); }
- function end(win){ var B2=st(); if(win){ B2.lv=level+1; B2.best=Math.max(B2.best||1,B2.lv); } save();
+ function end(win){ var B2=st(); if(win){ B2.lv=level+1; B2.best=Math.max(B2.best||1,level+1); } save();
   var nx=theme(level+1), b=document.getElementById('rewBody');
   b.innerHTML='<div class="chest">'+(win?'🏆':'🧱')+'</div><h2>'+(win?'¡Nivel '+level+' superado!':'¡Casi!')+'</h2><p>'+(win?'Se abrió el <b>nivel '+(level+1)+'</b> de Brick Breaker: '+nx.n+' 🎉':'Rompiste '+cleared+' de '+total+' ladrillos. ¡Probá otra vez! 💪')+'</p>'
    +(wDone.length?'<div class="bk-words"><small>Palabras que armaste</small>'+wDone.map(function(w){ return '<button onclick="sayBoth(\''+w.en.replace(/\'/g,'')+'\',\''+w.es.replace(/\'/g,'')+'\')"><b>'+w.e+'</b><span>'+w.en+'</span><i>'+w.es+'</i></button>'; }).join('')+'</div>':'')
