@@ -399,3 +399,8 @@ le acepte la voz a la nena.
   Fondo OSCURO animado que cambia con cada nivel (8 temáticas: espacio, océano, bosque de noche, volcán, ciudad neón, aurora, golosinas
   de noche, castillo encantado). 8 PODERES (más pelotas, paleta larga, bola de fuego, rayos, cámara lenta, escudo, imán, bomba): caen de
   algunos ladrillos (atraparlos) o se compran con 💎 en la pantalla previa y se usan con los botones de abajo (S.brk.inv).
+- ✅ HECHO (28/11, pedido del dueño): 🧱 Ladrillos Mágicos con el estilo de las referencias (design/ref_ladrillos_1|2.webp): ladrillos
+  "gomita" LARGOS (4 por fila, 5 desde el nivel 8) con un color por fila y la palabra en blanco, pelota blanca con estela azul, paleta
+  cápsula (puntas amarillas + vidrio), corazones y 3 estrellas de progreso arriba, barra de poderes con botones redondos.
+  Fondos: si existe img/bricks/bg_<tema>.webp (de ChatGPT) se usa esa imagen; si no, el fondo dibujado.
+  ⏳ EN CURSO (ChatGPT): 8 fondos limpios (space, ocean, forest, volcano, neon, aurora, candy, castle).
