@@ -6,9 +6,9 @@
 var FREE=[['🍎','apple','manzana'],['🍌','banana','banana'],['🥕','carrot','zanahoria'],['🥛','milk','leche']];
 var FOODS=[
  /* [id, emoji, inglés, castellano, ⭐ por paquete de 3, favoritos] */
- ['fish','🐟','fish','pescado',6,['penguin','kitty']],['shrimp','🦐','shrimp','camarón',7,['penguin']],['squid','🦑','squid','calamar',7,['penguin']],
+ ['fish','🐟','fish','pescado',6,['penguin','kitty','tiger']],['shrimp','🦐','shrimp','camarón',7,['penguin']],['squid','🦑','squid','calamar',7,['penguin']],
  ['tuna','🥫','tuna','atún',6,['kitty']],['chicken','🍗','chicken','pollo',6,['kitty','puppy','fox','lion']],['bone','🦴','bone','hueso',5,['puppy']],
- ['meat','🥩','meat','carne',7,['puppy','dragon','lion']],['berries','🫐','berries','arándanos',4,['fox','owl']],['egg','🥚','egg','huevo',4,['fox']],
+ ['meat','🥩','meat','carne',7,['puppy','dragon','lion','tiger']],['berries','🫐','berries','arándanos',4,['fox','owl']],['egg','🥚','egg','huevo',4,['fox']],
  ['grapes','🍇','grapes','uvas',4,['fox','monkey']],['coconut','🥥','coconut','coco',4,['monkey']],['lettuce','🥬','lettuce','lechuga',3,['bunny','turtle']],['clover','🍀','clover','trébol',3,['bunny']],
  ['hay','🌾','hay','pasto seco',3,['bunny','unicorn']],['bamboo','🎋','bamboo','bambú',4,['panda']],['honey','🍯','honey','miel',5,['panda']],
  ['sweet potato','🍠','sweet potato','batata',4,['panda']],['flowers','🌸','flowers','flores',4,['unicorn']],['cupcake','🧁','cupcake','cupcake',6,['unicorn']],

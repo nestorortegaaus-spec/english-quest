@@ -427,5 +427,6 @@ le acepte la voz a la nena.
   Llega un bebé EXCLUSIVO (ex:1, no se compra: 🐨 Koala, 🦁 Leoncito, 🐢 Tortuguita, 🐦 Buhito); si ya los tiene todos, llega el hijito
   de la misma especie. Amigos nuevos PARA COMPRAR: 🐹 Hámster 2000, 🐸 Ranita 2000, 🐵 Monito 2500, 🐯 Tigrecito 3000 (NEW_FRIENDS en
   index.html). Cada uno aparece en la app recién cuando tiene sus 3 etapas dibujadas (POSE_SETS).
-  ⏳ EN CURSO (ChatGPT): hojas de 4 poses (2x2) por etapa: 8 especies x 3 etapas = 24 imágenes. Orden: koala, lion, turtle, owl,
-  hamster, frog, monkey, tiger. Hechos: koala (comida favorita: eucalipto y pera), lion (pollo y carne), turtle (lechuga y frutilla), owl (arándanos y choclo). Los 4 exclusivos completos. hamster (semillas de girasol y brócoli), frog (moscas ricas y gusanito), monkey (uvas y coco; hecho con UNA imagen de 3 etapas, recortada con sheetN.py). Archivos: img/pet/<id>_<etapa>_{idle,closed,open,happy}.webp.
+  ✅ (28/11) LOS 8 AMIGOS NUEVOS COMPLETOS. Formato recomendado para próximos: UNA imagen vertical 3x4 (filas = etapas) pidiendo
+  diferencias de tamaño muy marcadas entre etapas (ver prompt del tigre); se recorta con scratchpad sheetN.py (filas, columnas, nohole). Orden: koala, lion, turtle, owl,
+  hamster, frog, monkey, tiger. Hechos: koala (comida favorita: eucalipto y pera), lion (pollo y carne), turtle (lechuga y frutilla), owl (arándanos y choclo). Los 4 exclusivos completos. hamster (semillas de girasol y brócoli), frog (moscas ricas y gusanito), tiger (pescado y carne), monkey (uvas y coco; hecho con UNA imagen de 3 etapas, recortada con sheetN.py). Archivos: img/pet/<id>_<etapa>_{idle,closed,open,happy}.webp.
