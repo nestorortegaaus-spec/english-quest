@@ -60,24 +60,31 @@ function runSt(){ if(!S.run)S.run={best:0}; var r=S.run; if(r.rings==null)r.ring
  if(r.scnOwn&&!r.scnRef){ var OLD={jungle:150,desert:200,space:250,dino:300,sea:350,autumn:400,castle:450,night:500}; r.scnOwn.forEach(function(k){ if(OLD[k])r.rings+=OLD[k]; }); } r.scnRef=1; /* devuelve los anillos de los paisajes que había pagado */
  if(!r.scnOwn)r.scnOwn=[]; Object.keys(RING_SCN).forEach(function(k){ if(!RING_SCN[k]&&r.scnOwn.indexOf(k)<0)r.scnOwn.push(k); }); /* los gratis siempre abiertos */ if(!r.items)r.items=[]; if(!r.sel)r.sel='mix'; return r; }
 function ringImg(cls){ return '<img class="'+(cls||'rn-ri')+'" src="'+IMG+'ring.webp" alt="anillos">'; }
-window.openRingShop=function(onClose){ var r=runSt(), tab='scn'; try{sTap();}catch(e){}
+window.openRingShop=function(onClose){ var r=runSt(), tab='scn', pv=null; try{sTap();}catch(e){} /* pv = accesorio que se está probando (vista previa antes de comprar) */
  var ov=document.createElement('div'); ov.className='pk-ov rs-ov';
  function draw(){ var h='<div class="pk-box rs-box"><h2>'+ringImg('rs-hi')+' Tienda de anillos</h2><div class="rs-bal">Tenés '+ringImg()+' <b>'+r.rings+'</b> anillos</div>'
-   +'<div class="rs-tabs"><button data-t="scn" class="'+(tab==='scn'?'on':'')+'">🏞️ Paisajes</button><button data-t="trail" class="'+(tab==='trail'?'on':'')+'">✨ Estelas</button><button data-t="hat" class="'+(tab==='hat'?'on':'')+'">👑 Gorros</button></div><div class="rs-grid">';
+   +'<div class="rs-tabs"><button data-t="scn" class="'+(tab==='scn'?'on':'')+'">🏞️ Paisajes</button><button data-t="trail" class="'+(tab==='trail'?'on':'')+'">✨ Estelas</button><button data-t="hat" class="'+(tab==='hat'?'on':'')+'">👑 Gorros</button></div>';
+  if(tab!=='scn'){ /* 👀 vista previa: el corredor con el gorro y la estela (puestos o probándose) */
+   var hat=RUN_ITEMS.find(function(q){return q.id===(pv&&pv.k==='hat'?pv.id:r.hat);}), trl=RUN_ITEMS.find(function(q){return q.id===(pv&&pv.k==='trail'?pv.id:r.trail);});
+   h+='<div class="rs-pv"><div class="rs-pvst">'+(trl?'<i class="rs-tr t1">'+trl.e+'</i><i class="rs-tr t2">'+trl.e+'</i><i class="rs-tr t3">'+trl.e+'</i>':'')+'<img src="'+IMG+runner()+'_run1.webp" alt="">'+(hat?'<b class="rs-hat">'+hat.e+'</b>':'')+'</div>'
+    +(pv?'<div class="rs-pvb"><span>Probándote: <b>'+pv.e+' '+pv.n+'</b></span><button class="btn teal" id="rsBuy">Comprar · '+pv.p+' anillos</button><button class="btn ghost" id="rsNo">Sacar</button></div>':'<div class="rs-pvb"><span>Tocá un '+(tab==='hat'?'gorro':'efecto')+' para probártelo 👀</span></div>')+'</div>'; }
+  h+='<div class="rs-grid">';
   if(tab==='scn'){ h+='<button class="rs-it'+(r.sel==='mix'?' on':'')+'" data-scn="mix"><b>🔀</b><span>Sorpresa</span><em>'+(r.sel==='mix'?'✓ Elegido':'Elegir')+'</em></button>';
    RSCN.forEach(function(sc){ var own=r.scnOwn.indexOf(sc.id)>=0, pr=RING_SCN[sc.id]||0; h+='<button class="rs-it rs-scn'+(own?'':' lock')+(r.sel===sc.id?' on':'')+'" data-scn="'+sc.id+'" style="background-image:url('+IMG+sc.bg+')"><span>'+sc.n+'</span><em>'+(own?(r.sel===sc.id?'✓ Elegido':'Elegir'):'🔒 '+pr+' anillos')+'</em></button>'; }); }
-  else RUN_ITEMS.filter(function(x){return x.k===tab;}).forEach(function(x){ var own=r.items.indexOf(x.id)>=0, on=r[x.k]===x.id; h+='<button class="rs-it'+(own?'':' lock')+(on?' on':'')+'" data-it="'+x.id+'"><b>'+x.e+'</b><span>'+x.n+'</span><em>'+(own?(on?'✓ Puesto':'Poner'):'🔒 '+x.p+' anillos')+'</em></button>'; });
+  else RUN_ITEMS.filter(function(x){return x.k===tab;}).forEach(function(x){ var own=r.items.indexOf(x.id)>=0, on=r[x.k]===x.id; h+='<button class="rs-it'+(own?'':' lock')+(on?' on':'')+(pv&&pv.id===x.id?' try':'')+'" data-it="'+x.id+'"><b>'+x.e+'</b><span>'+x.n+'</span><em>'+(own?(on?'✓ Puesto':'Poner'):'🔒 '+x.p+' anillos')+'</em></button>'; });
   h+='</div><div class="rs-note">Juntá anillos corriendo: cada anillo vale 1 y cada puerta de palabra correcta, 10.</div><button class="btn teal" id="rsX">Listo</button></div>';
   ov.innerHTML=h;
-  ov.querySelectorAll('.rs-tabs button').forEach(function(b){ b.onclick=function(){ tab=b.dataset.t; try{sTap();}catch(e){} draw(); }; });
+  ov.querySelectorAll('.rs-tabs button').forEach(function(b){ b.onclick=function(){ tab=b.dataset.t; pv=null; try{sTap();}catch(e){} draw(); }; });
+  var bb=ov.querySelector('#rsBuy'); if(bb)bb.onclick=function(){ var x=pv; if(r.rings<x.p){ try{sBad();}catch(e){} toast('Te faltan '+(x.p-r.rings)+' anillos. ¡Seguí corriendo!'); return; }
+   r.rings-=x.p; r.items.push(x.id); r[x.k]=x.id; pv=null; save(); try{sWin();burst(60);}catch(e){} toast(x.e+' ¡'+x.n+' es tuyo!'); draw(); };
+  var bn=ov.querySelector('#rsNo'); if(bn)bn.onclick=function(){ pv=null; try{sTap();}catch(e){} draw(); };
   ov.querySelectorAll('[data-scn]').forEach(function(b){ b.onclick=function(){ var id=b.dataset.scn;
    if(id==='mix'||r.scnOwn.indexOf(id)>=0){ r.sel=id; save(); try{sTap();}catch(e){} draw(); return; }
    var pr=RING_SCN[id]; if(r.rings<pr){ try{sBad();}catch(e){} toast('Te faltan '+(pr-r.rings)+' anillos. ¡Seguí corriendo!'); return; }
    r.rings-=pr; r.scnOwn.push(id); r.sel=id; save(); try{sWin();burst(80);}catch(e){} toast('🏞️ ¡Paisaje nuevo desbloqueado!'); draw(); }; });
   ov.querySelectorAll('[data-it]').forEach(function(b){ b.onclick=function(){ var x=RUN_ITEMS.find(function(q){return q.id===b.dataset.it;});
-   if(r.items.indexOf(x.id)>=0){ r[x.k]=r[x.k]===x.id?null:x.id; save(); try{sTap();}catch(e){} draw(); return; }
-   if(r.rings<x.p){ try{sBad();}catch(e){} toast('Te faltan '+(x.p-r.rings)+' anillos. ¡Seguí corriendo!'); return; }
-   r.rings-=x.p; r.items.push(x.id); r[x.k]=x.id; save(); try{sWin();burst(60);}catch(e){} toast(x.e+' ¡'+x.n+' es tuyo!'); draw(); }; });
+   if(r.items.indexOf(x.id)>=0){ pv=null; r[x.k]=r[x.k]===x.id?null:x.id; save(); try{sTap();}catch(e){} draw(); return; }
+   pv=(pv&&pv.id===x.id)?null:x; try{sTap();}catch(e){} draw(); }; }); /* los que no tiene: primero se los prueba */
   ov.querySelector('#rsX').onclick=function(){ ov.remove(); if(onClose)onClose(); }; }
  draw(); document.body.appendChild(ov); };
 window.startRun=function(){
