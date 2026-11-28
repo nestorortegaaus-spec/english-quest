@@ -1,4 +1,4 @@
-/* 🧱 LADRILLOS MÁGICOS (Sala de Juegos): rompé los ladrillos con la pelota; cada ladrillo esconde una palabra en inglés.
+/* 🧱 BRICK BREAKER (antes "Ladrillos Mágicos", Sala de Juegos): rompé los ladrillos con la pelota; cada ladrillo esconde una palabra en inglés.
    - Niveles sin fin: empieza fácil y sube de a poco (más filas y columnas, ladrillos duros, de metal, filas que se mueven).
    - Fondo siempre OSCURO que cambia de temática con cada nivel (THEMES, dibujados en código y animados).
    - PODERES: caen al azar de algunos ladrillos (hay que atraparlos) o se usan desde los botones de abajo.
@@ -32,7 +32,7 @@ function powById(id){ return POW.find(function(p){return p.id===id;}); }
 
 /* 🏠 pantalla previa: nivel, temática y tienda de poderes */
 window.startBricksArcade=function(){ var B=st(); ARCADE_RET=true; GAME.stop(); show('s-game'); var lv=B.lv, T=theme(lv);
- try{ mgSetup('🧱 Ladrillos Mágicos'); }catch(e){} document.getElementById('s-game').classList.add('bk'); document.body.classList.add('bk-narr-top'); document.getElementById('gTitle').textContent='🧱 Ladrillos Mágicos'; gScore('🔮'+(S.crys||0));
+ try{ mgSetup('🧱 Brick Breaker'); }catch(e){} document.getElementById('s-game').classList.add('bk'); document.body.classList.add('bk-narr-top'); document.getElementById('gTitle').textContent='🧱 Brick Breaker'; gScore('🔮'+(S.crys||0));
  var host=document.getElementById('gameHost');
  function draw(){ host.innerHTML='<div class="bk-lobby" style="--t1:'+T.top+';--t2:'+T.bot+'"><div class="bk-lv"><small>Nivel</small><b>'+lv+'</b><span>'+T.n+'</span></div>'
    +'<div class="bk-sh"><div class="bk-sh-h">⚡ Poderes <small>Tenés 💎 '+(S.gems||0)+' · tocá para comprar</small></div><div class="bk-sh-g">'
@@ -47,7 +47,7 @@ window.startBricksArcade=function(){ var B=st(); ARCADE_RET=true; GAME.stop(); s
 
 /* 🎮 el juego */
 function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARCADE_RET=true;
- document.getElementById('gTitle').textContent='🧱 Nivel '+level+' · '+T.n; gScore('🔮'+(S.crys||0)); document.getElementById('s-game').classList.add('bk'); document.body.classList.add('bk-narr-top');
+ document.getElementById('gTitle').textContent='🧱 Nivel '+level+' · '+T.n.split(' ')[0]; gScore('🔮'+(S.crys||0)); document.getElementById('s-game').classList.add('bk'); document.body.classList.add('bk-narr-top');
  var host=document.getElementById('gameHost');
  host.innerHTML='<div class="bk-wrap"><canvas id="bkC"></canvas><div class="bk-bar" id="bkBar"></div></div>';
  var cvs=document.getElementById('bkC'), bar=document.getElementById('bkBar');
@@ -204,7 +204,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
   GAME.raf=requestAnimationFrame(loop); }
  function end(win){ var B2=st(); if(win){ B2.lv=level+1; B2.best=Math.max(B2.best||1,B2.lv); } save();
   var nx=theme(level+1), b=document.getElementById('rewBody');
-  b.innerHTML='<div class="chest">'+(win?'🏆':'🧱')+'</div><h2>'+(win?'¡Nivel '+level+' superado!':'¡Casi!')+'</h2><p>'+(win?'Se abrió el <b>nivel '+(level+1)+'</b>: '+nx.n+' 🎉':'Rompiste '+cleared+' de '+total+' ladrillos. ¡Probá otra vez! 💪')+'</p>'
+  b.innerHTML='<div class="chest">'+(win?'🏆':'🧱')+'</div><h2>'+(win?'¡Nivel '+level+' superado!':'¡Casi!')+'</h2><p>'+(win?'Se abrió el <b>nivel '+(level+1)+'</b> de Brick Breaker: '+nx.n+' 🎉':'Rompiste '+cleared+' de '+total+' ladrillos. ¡Probá otra vez! 💪')+'</p>'
    +'<div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div><button class="btn teal" onclick="startBricksArcade()">'+(win?'Seguir al nivel '+(level+1):'Reintentar')+'</button><div style="height:8px"></div>'
    +'<button class="btn ghost" onclick="openArcade()">Volver a la Sala de Juegos</button>';
   show('s-reward'); if(win){ try{sWin();burst(160);}catch(e){} } }

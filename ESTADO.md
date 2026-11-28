@@ -404,3 +404,6 @@ le acepte la voz a la nena.
   cápsula (puntas amarillas + vidrio), corazones y 3 estrellas de progreso arriba, barra de poderes con botones redondos.
   Fondos: si existe img/bricks/bg_<tema>.webp (de ChatGPT) se usa esa imagen; si no, el fondo dibujado.
   ⏳ EN CURSO (ChatGPT): 8 fondos limpios (space, ocean, forest, volcano, neon, aurora, candy, castle).
+- ✅ HECHO (28/11, pedido del dueño): "Ladrillos Mágicos" se llama ahora 🧱 BRICK BREAKER (el nombre anterior se leía cortado), cuesta
+  3500 💎 y tiene portada nueva (img/ui/cover_bricks.webp, dibujada en código con el estilo de la referencia: ladrillos gomita con
+  palabras, pelota con estela rompiendo uno, paleta cápsula, planeta y luna).
