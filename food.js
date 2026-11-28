@@ -13,7 +13,8 @@ var FOODS=[
  ['hay','🌾','hay','pasto seco',3,['bunny','unicorn']],['bamboo','🎋','bamboo','bambú',4,['panda']],['honey','🍯','honey','miel',5,['panda']],
  ['sweet potato','🍠','sweet potato','batata',4,['panda']],['flowers','🌸','flowers','flores',4,['unicorn']],['cupcake','🧁','cupcake','cupcake',6,['unicorn']],
  ['sugar cube','🧊','sugar cube','terrón de azúcar',4,['unicorn']],['hot pepper','🌶️','hot pepper','ají picante',5,['dragon']],['marshmallow','🍡','marshmallow','malvavisco',5,['dragon']],
- ['strawberry','🍓','strawberry','frutilla',3,[]],['watermelon','🍉','watermelon','sandía',4,[]],['pear','🍐','pear','pera',3,[]],['corn','🌽','corn','choclo',3,[]],
+ ['eucalyptus','🌿','eucalyptus leaves','hojas de eucalipto',4,['koala']],['pear','🍐','pear','pera',3,['koala']],
+ ['strawberry','🍓','strawberry','frutilla',3,[]],['watermelon','🍉','watermelon','sandía',4,[]],['corn','🌽','corn','choclo',3,[]],
  ['broccoli','🥦','broccoli','brócoli',3,[]],['cheese','🧀','cheese','queso',5,[]],['cookie','🍪','cookie','galletita',5,[]],['pancakes','🥞','pancakes','panqueques',6,[]],
  ['popcorn','🍿','popcorn','pochoclo',5,[]],['ice cream','🍦','ice cream','helado',6,[]],['pizza','🍕','pizza','pizza',8,[]]
 ];
