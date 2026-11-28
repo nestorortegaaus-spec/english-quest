@@ -463,3 +463,6 @@ le acepte la voz a la nena.
 - ✅ HECHO (28/11, pedido del dueño): +27 accesorios en la tienda de anillos de la Carrera (RUN_ITEMS en run.js): 9 estelas nuevas,
   9 gorros nuevos y la pestaña nueva 🎒 ESPALDA (mochila, globo, barrilete, escudo, mariposa, cohete, banderita, osito, guitarra), que se
   ve en la espalda del corredor mientras corre. Todos con vista previa antes de comprar.
+- ✅ HECHO (28/11, pedido del dueño, opción A): RESFRÍO ASEGURADO una vez en la vida de cada mascota (petTick en index.html: p.coldAt,
+  p.cold). Aunque esté bien cuidada, en la etapa chiquita o grande se resfría una vez (entre 1 y 4 días después de llegar a esa etapa).
+  Si se iba a graduar sin haberse resfriado, se resfría antes de poder graduarse. Se cura con un remedio 💊. Después solo se enferma si la descuidan.

@@ -2658,7 +2658,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v85';
+var APP_VER='28/11 · v86';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -2950,6 +2950,10 @@ function petTick(p){ var now=Date.now(), hrs=Math.min(48,Math.max(0,(now-(p.t||n
  NEEDS.forEach(function(n){ p.nd[n.k]=Math.max(0,Math.round(p.nd[n.k]-DECAY[n.k]*hrs*(p.sick?1.5:1))); });
  p.pa=(p.pa||0)+hrs; while(p.pa>=4&&p.poop<3){p.pa-=4;p.poop++;} if(p.pa>=4)p.pa=0;
  if(!p.sick&&hrs>0.05){ var bad=(p.nd.food<20?1:0)+(p.nd.clean<20?1:0)+(p.poop>=3?1:0); var r=0.001+0.035*bad; if(Math.random()<1-Math.pow(1-r,hrs)){p.sick=1;p.sickT=now;} }
+ /* 🤧 RESFRÍO ASEGURADO una vez en la vida (pedido del dueño): aunque esté bien cuidada, se resfría una vez en la etapa chiquita o
+    grande, así aprende a darle remedio. Pasa en un momento al azar después de 1 día en esa etapa (p.coldAt = cuándo; p.cold = ya pasó) */
+ if(!p.sick&&!p.cold&&p.stage>=2){ if(!p.coldAt)p.coldAt=now+(24+Math.random()*72)*3600000; if(now>=p.coldAt){ p.sick=1; p.sickT=now; p.cold=1; p.coldNow=1; } }
+ if(p.cold&&!p.coldAt)p.coldAt=1;
  p.t=now; }
 function petMood(p){ if(p.stage===0)return 'egg'; if(p.sick)return 'sick'; var low=NEEDS.filter(function(n){return p.nd[n.k]<35;}); if(p.poop>=2)low.unshift({k:'poop'});
  if(!low.length)return 'happy'; return low[0].k; }
@@ -3018,7 +3022,7 @@ function renderHome(){
   html+='<div class="hm-acts">'+Object.keys(HACTS).map(function(k){var A=HACTS[k], v=A.need==='health'?(p.sick?15:100):p.nd[A.need];return '<button class="hm-act'+(done[k]?' done':'')+((A.need==='health'?p.sick:p.nd[A.need]<35)?' need':'')+'" onclick="homeAct(\''+k+'\')"><b>'+A.b+'</b><span>'+A.n+'</span><small>'+(HEN[k]||'')+'</small><u><i class="'+(v<35?'low':v<65?'mid':'')+'" style="width:'+v+'%"></i></u>'+(done[k]?'<i class="ok">✔</i>':'')+'</button>';}).join('')+'</div>';
   if(petReady(p))html+='<div class="gr-ready"><b>🎓 '+f.n+' ya es grande y está lista para irse a jugar con otros amigos.</b><span>Podés despedirla cuando quieras: te deja un premio, te manda postales y llega un bebé nuevo.</span><button class="btn sun" onclick="graduate()">🎓 Despedir a '+f.n+'</button></div>';
   else if(p.stage===3&&p.bigAt)html+='<div class="hm-tip">🎓 En '+Math.max(1,Math.ceil((GRAD_DAYS*86400000-(Date.now()-p.bigAt))/86400000))+' días '+f.n+' va a estar lista para graduarse</div>';
-  if(p.sick||p.poop)html+='<div class="hm-tip'+(p.sick?' sick':'')+'">'+(p.sick?'🤒 '+f.n+' está enferma: dale un remedio 💊':'💩 ¡Limpiá la caca! Tocala para limpiarla')+'</div>';
+  if(p.sick||p.poop)html+='<div class="hm-tip'+(p.sick?' sick':'')+'">'+(p.sick?(p.coldNow?'🤧 '+f.n+' se resfrió. ¡Dale un remedio 💊 para que se cure!':'🤒 '+f.n+' está enferma: dale un remedio 💊'):'💩 ¡Limpiá la caca! Tocala para limpiarla')+'</div>';
   html+='<button class="hm-chat2" onclick="if(buddyId()!==hData().cur){toast(\'🎒 Primero llevalo de aventura para charlar\');return;} startChat(0,Math.min(3,(S.world||1)))"><i>💬</i>Charlar en inglés con '+(friendById(buddyId())||{n:''}).n+'</button>';
   if(buddyId()!==f.id)html+='<button class="hm-buddy2" onclick="setBuddy()">🎒 Llevar a '+f.n+' de aventura</button>';
  } else html+='<div class="hm-tip big">🥚 ¡Tocá el huevo para que nazca tu '+f.n+'!</div>';
@@ -3043,7 +3047,8 @@ var POSTCARDS=[
  ['It is snowing! I made a snowman!','¡Está nevando! ¡Hice un muñeco de nieve!','⛄'],
  ['I miss you! Thank you for taking care of me!','¡Te extraño! ¡Gracias por cuidarme!','💌']
 ];
-function petReady(p){ return p&&p.stage===3&&p.bigAt&&Date.now()-p.bigAt>=GRAD_DAYS*86400000; }
+function petReady(p){ if(p&&p.stage===3&&!p.cold&&!p.sick){ p.coldAt=Math.min(p.coldAt||Infinity,Date.now()); } /* si se iba a graduar sin resfriarse nunca, se resfría ahora */
+ return p&&p.stage===3&&p.bigAt&&Date.now()-p.bigAt>=GRAD_DAYS*86400000&&p.cold&&!p.sick; }
 function petDays(p){ return Math.max(1,Math.round((Date.now()-(p.born||p.bigAt||Date.now()))/86400000)); }
 function gradImg(id){ return POSE_SETS[id]&&POSE_SETS[id][3]?'img/pet/'+id+'_3_happy.webp':'img/friend_'+id+'.png'; }
 function graduate(){ var h=hData(), f=friendById(h.cur), p=pet(); if(!petReady(p)||HOME_BUSY)return;
@@ -3207,7 +3212,7 @@ function homeGive(i){ if(HOME_BUSY)return; var h=hData(), f=friendById(h.cur), p
  if(cg&&S.gems<cg){ sBad(); toast('Te faltan '+(cg-S.gems)+' 💎. ¡Jugá para juntar más!'); return; }
  if(cs&&S.stars<cs){ sBad(); toast('Te faltan '+(cs-S.stars)+' ⭐.'+(k==='eat'?' ¡Probá con una comida gratis!':' ¡Estudiá para ganar más!')); return; }
  if(cg)S.gems-=cg; if(cs){S.stars-=cs;S.spent=(S.spent||0)+cs;}
- if(k==='med'){ if(!h.done[f.id])h.done[f.id]={}; HOME_SEL=null; HOME_BUSY=true; p.sick=0; p.nd.love=Math.min(100,p.nd.love+15); careUp(p,'med'); save(); renderHome();
+ if(k==='med'){ if(!h.done[f.id])h.done[f.id]={}; HOME_SEL=null; HOME_BUSY=true; p.sick=0; p.coldNow=0; p.nd.love=Math.min(100,p.nd.love+15); careUp(p,'med'); save(); renderHome();
    petScene('med',it,function(){ sGood(); burst(60); HOME_BUSY=false; renderHome(); }); return; }
  if(!h.done[f.id])h.done[f.id]={}; var first=!h.done[f.id][k]; h.done[f.id][k]=1; HOME_SEL=null; HOME_BUSY=true;
  p.nd[A.need]=Math.min(100,p.nd[A.need]+(k==='bath'?55:k==='sleep'?60:40)); if(k==='play'){p.nd.energy=Math.max(0,p.nd.energy-10);p.nd.love=Math.min(100,p.nd.love+10);} if(k==='eat'){ p.nd.love=Math.min(100,p.nd.love+5); if(window.eatUse)eatUse(it,p); }
