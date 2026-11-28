@@ -38,7 +38,10 @@ function runWords(){ var out=[], seen={}, maxU=UNITS.length;
 
 /* 🏃 corredores: amigos de la Casa con su hoja de espaldas (img/run/<id>_run1, _run2, _jump, _slide.webp) */
 var RUNNERS=['fox','kitty','puppy','bunny','penguin','panda','unicorn','dragon','koala','lion','turtle','owl','hamster','frog'], RUNW={fox:0.9,kitty:0.8,puppy:0.8,bunny:0.86,penguin:0.8,panda:0.8,unicorn:0.82,dragon:0.84,koala:0.82,lion:0.8,turtle:0.78,owl:0.8,hamster:0.78,frog:0.78}; /* RUNW: ancho del sprite para que todos midan parecido */
-function runOwned(id){ try{ return ownedFriends().indexOf(id)>=0; }catch(e){ return id==='fox'; } } /* solo amigos desbloqueados y ya nacidos */
+/* 🏃 corredores: los amigos que tiene en la Casa son gratis; los demás se COMPRAN CON ANILLOS (S.run.chars) */
+var RUN_PRICE={fox:0,kitty:300,puppy:300,bunny:300,penguin:350,panda:350,unicorn:400,dragon:400,koala:400,lion:400,turtle:400,owl:400,hamster:300,frog:300,monkey:350,tiger:450,elephant:400,giraffe:450,seal:500};
+function runPrice(id){ return RUN_PRICE[id]!=null?RUN_PRICE[id]:400; }
+function runOwned(id){ if(id==='fox')return true; try{ if(S.run&&S.run.chars&&S.run.chars.indexOf(id)>=0)return true; return ownedFriends().indexOf(id)>=0; }catch(e){ return false; } }
 function runner(){ var c=S.run&&S.run.ch; return c&&RUNNERS.indexOf(c)>=0&&runOwned(c)?c:'fox'; }
 
 /* 💍 ANILLOS DE LA CARRERA (antes eran ⭐ y se confundían con las estrellas de la app). Se juntan corriendo y se canjean en la
@@ -81,15 +84,18 @@ window.startRun=function(){
  if(CLEAN){ try{CLEAN();}catch(e){} CLEAN=null; }
  var host=gSetup('🦊 Carrera Mágica'); GAME.quiet=true; ARCADE_RET=true;
  runSt(); gScore('🔮'+(S.crys||0));
- var ch=runner(), mates=FRIENDS.filter(function(f){return RUNNERS.indexOf(f.id)>=0&&runOwned(f.id);}); if(mates.length<2)mates=[];
+ var ch=runner(), mates=FRIENDS.filter(function(f){return RUNNERS.indexOf(f.id)>=0;}).sort(function(a,b){ return runOwned(b.id)-runOwned(a.id); });
  host.innerHTML='<div class="rn-start"><div class="gs-cover" style="background-image:url(img/ui/cover_run.webp)"><h2>Carrera Mágica</h2></div><img id="rnHero" src="'+IMG+ch+'_run1.webp" alt="">'
-  +(mates.length?'<div class="rn-mates">'+mates.map(function(f){ var own=runOwned(f.id); return '<button class="rn-mate'+(own?'':' lock')+(f.id===ch?' on':'')+'" data-id="'+f.id+'"><img src="'+IMG+f.id+'_run1.webp" alt=""><span>'+(own?f.n:'🔒 '+f.n)+'</span></button>'; }).join('')+'</div>':'')
+  +(mates.length?'<div class="rn-mates">'+mates.map(function(f){ var own=runOwned(f.id); return '<button class="rn-mate'+(own?'':' lock')+(f.id===ch?' on':'')+'" data-id="'+f.id+'"><img src="'+IMG+f.id+'_run1.webp" alt=""><span>'+(own?f.n:'🔒 '+runPrice(f.id)+' '+ringImg('rn-ri rn-ris'))+'</span></button>'; }).join('')+'</div>':'')
   +'<div class="rn-howto"><span><b>👈 👉</b>deslizá para cambiar de carril</span><span><b>👆</b>deslizá hacia arriba para saltar</span><span><b>👇</b>deslizá hacia abajo para agacharte</span><span><b>🌸</b>pasá por la puerta de la palabra que escuchás</span></div>'
   +(S.run.best?'<div class="rn-best">🏆 Tu récord: '+S.run.best+' m</div>':'')
   +'<button class="rs-open" id="rsOpen">'+ringImg()+'<span><b>'+S.run.rings+' anillos</b><small>Tienda: paisajes, estelas y gorros · '+(S.run.sel==='mix'?'🔀 Paisaje sorpresa':'🏞️ '+((RSCN.find(function(s){return s.id===S.run.sel;})||{}).n||''))+'</small></span><i>›</i></button>'
   +'<button class="btn teal" id="rnGo">¡A correr! · 1 🔮</button><button class="btn ghost" onclick="openArcade()">← Volver</button></div>';
  musicStart();
- host.querySelectorAll('.rn-mate').forEach(function(b){ b.onclick=function(){ var id=b.dataset.id; if(!runOwned(id)){ sBad(); toast('🔒 Primero adoptalo en la Casa de Amigos'); return; } S.run.ch=id; save(); sTap(); document.getElementById('rnHero').src=IMG+id+'_run1.webp'; host.querySelectorAll('.rn-mate').forEach(function(x){x.classList.toggle('on',x===b);}); var f=friendById(id); if(f)sayBoth(f.en,f.n); }; });
+ host.querySelectorAll('.rn-mate').forEach(function(b){ b.onclick=function(){ var id=b.dataset.id; if(!runOwned(id)){ var f0=friendById(id), pr=runPrice(id); runSt(); try{say(f0.en);}catch(e){}
+   if(S.run.rings<pr){ sBad(); toast('🔒 '+f0.n+' cuesta '+pr+' anillos. Te faltan '+(pr-S.run.rings)+'. ¡Seguí corriendo!'); return; }
+   if(!confirm('¿Comprar a '+f0.n+' como corredor por '+pr+' anillos?'))return;
+   S.run.rings-=pr; if(!S.run.chars)S.run.chars=[]; S.run.chars.push(id); S.run.ch=id; save(); try{sWin();burst(80);}catch(e){} toast('🏃 ¡'+f0.n+' ya puede correr!'); startRun(); return; } S.run.ch=id; save(); sTap(); document.getElementById('rnHero').src=IMG+id+'_run1.webp'; host.querySelectorAll('.rn-mate').forEach(function(x){x.classList.toggle('on',x===b);}); var f=friendById(id); if(f)sayBoth(f.en,f.n); }; });
  document.getElementById('rsOpen').onclick=function(){ openRingShop(function(){ startRun(); }); };
  document.getElementById('rnGo').onclick=function(){
   if((S.crys||0)<1){ sBad(); toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!'); return; }
