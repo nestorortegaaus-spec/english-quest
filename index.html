@@ -2592,6 +2592,7 @@ function paSeg(label,opts,cur,fn){ return '<div class="pa-set"><div class="pa-se
 function shareWeek(){ var t=window.__weekTxt||''; try{ if(navigator.share){ navigator.share({text:t}); return; } }catch(e){} try{ navigator.clipboard.writeText(t); toast('📋 Resumen copiado'); }catch(e){ alert(t); } }
 function paSetGoal(n){S.goal=n;DAILY_GOAL=n;save();renderParents();}
 function paSetLimit(n){S.limit=n;save();renderParents();}
+function paSetHm(v){ S.hmOff=v==='off'; save(); try{homeMusic.sync();}catch(e){} renderParents(); }
 function paSetSess(n){S.sessMin=n; if(n===0){REST_PENDING=false; try{playD().breakUntil=0;}catch(e){}} save();renderParents();}
 function paSetCrys(n){ if(n==='off'){S.arcadeOff=true;} else {S.crysMax=n;S.arcadeOff=false;S.crys=Math.min(S.crys||0,n);} save();renderParents(); }
 function renderParents(){
@@ -2665,6 +2666,7 @@ function renderParents(){
   +paSeg('🎯 Meta diaria (paradas)',[[3,'3'],[5,'5'],[8,'8'],[10,'10']],DAILY_GOAL,'paSetGoal')
   +paSeg('⏱️ Límite de tiempo por día',[[30,'30 min'],[45,'45'],[60,'60'],[90,'90'],[0,'Sin límite']],L,'paSetLimit')
   +paSeg('☕ Descanso de 5 min cada',[[10,'10 min'],[15,'15'],[20,'20'],[25,'25'],[30,'30'],[40,'40'],[45,'45'],[60,'60'],[0,'Sin descanso']],sessMin(),'paSetSess')
+  +paSeg('🎵 Música del inicio (una canción por mundo)',[['on','Prendida'],['off','Apagada']],S.hmOff?'off':'on','paSetHm')
   +paSeg('🕹️ Sala de Juegos (cristales 🔮 máximos)',[[3,'3'],[5,'5'],[8,'8'],['off','Apagada']],S.arcadeOff?'off':crysMax(),'paSetCrys')
   +'<div class="pa-note">'+(sessMin()>0?'El descanso también aparece antes si nota que está cansada (muchos errores seguidos).':'Descansos apagados: no aparece el descanso de 5 min (ni siquiera si nota cansancio).')+' La Sala de Juegos se abre después de 2 paradas del día. Hoy tiene '+(S.crys||0)+' 🔮.</div></div>';
  out+='<div class="pa-card"><div class="pa-h">Clave de padres</div><div class="pa-note" style="margin:0 0 10px">Se pide para entrar a este panel y para dar más tiempo de juego.</div><button class="pa-pin" onclick="changePin()">🔒 Cambiar clave</button></div>';
@@ -2673,7 +2675,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v91';
+var APP_VER='28/11 · v92';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4450,6 +4452,7 @@ if('serviceWorker' in navigator){
  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();});} });
 }
 </script>
+<script src="homemusic.js?v=1"></script>
 <script src="food.js?v=12"></script>
 <script src="bricks.js?v=7"></script>
 </body>

@@ -476,3 +476,7 @@ le acepte la voz a la nena.
 
 - ✅ HECHO (28/11, pedido del dueño): las mascotas rotan más las frases cortas: +~90 frases cortas en comer, jugar, bañar, dormir, mimos y
   necesidades (pets.js morePetLines) y el mazo casi no repite (repetir una ya dicha bajó de 18% a 5%, y solo después de 8 frases distintas).
+- ✅ HECHO (28/11, pedido del dueño): 🎵 música instrumental infantil en el inicio/camino (homemusic.js, Web Audio, sin archivos):
+  una canción DISTINTA por mundo (progresión, escala, tono, tempo, instrumentos, estilo vals/marcha/canción de cuna/saltarina/arpegio y
+  melodía AABA generada con la semilla del mundo). Suena bajita solo en el camino, arranca al primer toque. Panel de padres: "🎵 Música
+  del inicio" Prendida/Apagada (S.hmOff).
