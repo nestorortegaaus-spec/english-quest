@@ -797,7 +797,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:50;}
 .ls-spk.slow{width:62px;height:62px;font-size:28px;background:var(--lav);box-shadow:0 5px 0 #8C7BD6;}
 .ls-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;}
 .ls-card{aspect-ratio:1/1;border:none;border-radius:22px;background:#fff;font-size:64px;cursor:pointer;box-shadow:0 6px 0 rgba(120,140,170,.22);display:flex;align-items:center;justify-content:center;transition:transform .1s;font-family:inherit;}
-.ls-grid.six{grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.ls-grid.six{grid-template-columns:1fr 1fr 1fr;gap:10px;} .ls-grid>*{min-width:0;} .ls-card{min-width:0;overflow:hidden;}
 .ls-grid.six .ls-card{font-size:46px;border-radius:18px;}
 .ls-card:active{transform:scale(.95);}
 .ls-card.ok{background:#D9F6EC;box-shadow:0 6px 0 var(--teal);animation:lspop .4s;}
@@ -1585,6 +1585,14 @@ function byLv(a){return a.slice().sort(function(x,y){return (UNITS[x].lv-UNITS[y
  NEWU=fix(NEWU,6); NEWP=fix(NEWP,0); })();
 /* 🖼️ dibujo = palabra (picfix.js): corrige emojis y marca con np=1 las palabras que no se pueden dibujar bien */
 (function(){ var P=window.PICFIX; if(!P)return; var NP={}; P.nopic.forEach(function(x){NP[x]=1;}); UNITS.forEach(function(U){ U.w.forEach(function(w){ var k=String(w.en).toLowerCase(); if(P.fix[k])w.e=P.fix[k]; if(NP[k])w.np=1; }); }); })();
+/* 🔢 números largos (1.000.000) en tarjetas de dibujo: se achica la letra para que entre completo (cualquier juego) */
+(function(){ var SEL='.bigemoji,.ls-card,.mem-emo,.bl span,.tf-card b,.mo-card,.op-card b,.qa-o,.ms-o,.rv-big,.dc-big,.lc-o b,.oo-o b,.bn-c b';
+ function fit(el){ if(!el||el.nodeType!==1)return; var t=(el.textContent||'').trim(); if(!/^[0-9][0-9.,]*$/.test(t)||t.length<4){ if(el.dataset.fitN){ el.style.fontSize=''; delete el.dataset.fitN; } return; }
+  el.dataset.fitN=1; el.style.whiteSpace='nowrap'; el.style.fontSize=''; var base=parseFloat(getComputedStyle(el).fontSize)||48, w=el.clientWidth||el.parentNode.clientWidth||100;
+  var fs=Math.min(base,Math.floor((w*0.86)/(t.length*0.6))); el.style.fontSize=Math.max(12,fs)+'px'; el.style.fontFamily="'EQ Baloo',Nunito,sans-serif"; el.style.fontWeight='800'; }
+ function scan(root){ try{ if(root.matches&&root.matches(SEL))fit(root); (root.querySelectorAll?root.querySelectorAll(SEL):[]).forEach(fit); }catch(e){} }
+ new MutationObserver(function(ms){ ms.forEach(function(m){ if(m.type==='characterData'){ var e=m.target.parentNode; if(e&&e.closest){ var c=e.closest(SEL); if(c)fit(c); } return; } m.addedNodes.forEach(function(n){ if(n.nodeType===1)scan(n); else if(n.parentNode&&n.parentNode.closest){ var c=n.parentNode.closest(SEL); if(c)fit(c); } }); }); }).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();
 function picW(ws,min){ var f=ws.filter(function(w){return !w.np;}); return f.length>=(min||4)?f:ws; } /* para juegos de solo dibujo; si quedan muy pocas, usa todas */
 /* palabras nuevas o difíciles primero (para rotar) */
 function prioW(ws){ var h=(S&&S.hist)||{}; return shuffle(ws).map(function(w,i){var x=h[w.en],k=!x?0:(x[1]>=x[0]?1:2);return {w:w,k:k,i:i};}).sort(function(a,b){return a.k-b.k||a.i-b.i;}).map(function(o){return o.w;}); }
@@ -2658,7 +2666,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v86';
+var APP_VER='28/11 · v88';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}

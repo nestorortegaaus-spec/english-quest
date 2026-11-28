@@ -466,3 +466,5 @@ le acepte la voz a la nena.
 - ✅ HECHO (28/11, pedido del dueño, opción A): RESFRÍO ASEGURADO una vez en la vida de cada mascota (petTick en index.html: p.coldAt,
   p.cold). Aunque esté bien cuidada, en la etapa chiquita o grande se resfría una vez (entre 1 y 4 días después de llegar a esa etapa).
   Si se iba a graduar sin haberse resfriado, se resfría antes de poder graduarse. Se cura con un remedio 💊. Después solo se enferma si la descuidan.
+- ✅ HECHO (28/11, pedido del dueño): números largos (1.000.000) en tarjetas de dibujo: la letra se achica sola para que entren completos
+  (MutationObserver en index.html, sirve para todos los juegos) y la grilla de 3 columnas ya no se sale de la pantalla.
