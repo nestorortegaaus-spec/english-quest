@@ -2675,7 +2675,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v92';
+var APP_VER='28/11 · v93';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4454,6 +4454,6 @@ if('serviceWorker' in navigator){
 </script>
 <script src="homemusic.js?v=1"></script>
 <script src="food.js?v=12"></script>
-<script src="bricks.js?v=7"></script>
+<script src="bricks.js?v=8"></script>
 </body>
 </html>
