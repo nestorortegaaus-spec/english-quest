@@ -457,3 +457,6 @@ le acepte la voz a la nena.
   look-alikes como mole/eel/stingray, emojis nuevos que no se ven en celulares viejos). Esas palabras no se usan en juegos de solo dibujo
   (Escuchá, Globos, Memoria, Monstruo, ¿Sí o no?, Bingo, Letra que falta, Repaso, lecciones tipo dibujo/escuchá); si un tema no tiene
   dibujos suficientes, se muestra el dibujo CON la palabra escrita. "Escuchá y elegí" usa una lista propia de 40 objetos contables.
+- ✅ HECHO (28/11, pedido del dueño): Memotest: dibujos más grandes (46/38 px), palabras más legibles (Baloo 26/22 px, color oscuro),
+  cartas abiertas blancas y las ACERTADAS quedan verde muy clarito (antes seguían lilas). El guía de los minijuegos se puede ARRASTRAR
+  con el dedo (se recuerda la posición en localStorage eqGuideOff; si queda a la derecha, el globito sale a la izquierda).

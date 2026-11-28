@@ -870,6 +870,15 @@ body.mgon .mute{top:62px;right:12px;width:44px;height:44px;border-radius:50%;}
 #s-game.mg .sto-it b{font-size:30px;} #s-game.mg .sto-shelf.big .sto-it b{font-size:24px;}
 #s-game.mg .sto-counter{background:linear-gradient(180deg,#F2B55C,#D98B2E);box-shadow:0 5px 0 #A9631C;border-radius:18px;}
 #s-game.mg .mem-card{border-radius:16px;background:linear-gradient(160deg,#B48CFF,#8A5CF0);box-shadow:0 5px 0 #6A3FCC;}
+/* memotest: cartas abiertas blancas y legibles; las acertadas quedan MUY claritas para que solo queden lilas las que faltan */
+#s-game.mg .mem-card.open{background:#fff;color:#1F2A4D;border:3px solid #8A5CF0;box-shadow:0 5px 0 #C9B6F5;}
+#s-game.mg .mem-card.done{background:#F4FFF8;color:#1E7A4C;border:3px solid #9FE3BF;box-shadow:none;opacity:1;}
+#s-game.mg .mem-card.done .mem-emo{opacity:.75;} #s-game.mg .mem-card.done .mem-word{color:#2E8B57;}
+#s-game.mg .mem-emo{font-size:46px;line-height:1;} #s-game.mg .mem-grid.big .mem-emo{font-size:38px;}
+#s-game.mg .mem-word{font-family:'EQ Baloo',sans-serif;font-weight:800;font-size:26px;line-height:1.05;color:#1F2A4D;letter-spacing:.2px;} #s-game.mg .mem-grid.big .mem-word{font-size:22px;}
+#s-game.mg-g .mg-guide.flip .mg-gb{left:auto;right:calc(100% + 4px);width:max-content;max-width:220px;transform-origin:100% 100%;} #s-game.mg-g .mg-guide.flip .mg-gb:before{left:auto;right:-10px;border-right-color:transparent;border-left:10px solid #fff;border-right:0;}
+/* 🐾 el guía se puede arrastrar con el dedo para que no tape */
+#s-game.mg-g .mg-guide img{pointer-events:auto;touch-action:none;cursor:grab;}
 
 
 /* ===================== 📘 LECCIÓN con el estilo de los minijuegos ===================== */
@@ -2648,7 +2657,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v81';
+var APP_VER='28/11 · v83';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3254,6 +3263,13 @@ function mgSetup(title){ var sc=document.getElementById('s-game'); if(!sc)return
  S.mgBg=((S.mgBg||0)+1)%MG_BGS.length; sc.style.backgroundImage='url(img/ui/'+MG_BGS[S.mgBg]+'.webp)'; var key=MG_GUIDE.find(function(k){return title.indexOf(k)>=0;});
  MG_ON=!!key; sc.classList.toggle('mg-g',MG_ON); var w=document.getElementById('gProgW'); if(w)w.classList.remove('on');
  if(MG_ON){ var hi=MG_HELLO[key]||['Let\'s go!','¡Vamos!']; mgGuide('wave',hi[0],hi[1],3200); } }
+/* 🐾 arrastrar al guía: se guarda el corrimiento para los próximos juegos */
+(function(){ var g=null, sx=0, sy=0, ox=0, oy=0, drag=false; var off=(function(){ try{ return JSON.parse(localStorage.getItem('eqGuideOff'))||{x:0,y:0}; }catch(e){ return {x:0,y:0}; } })();
+ function apply(){ var el=document.getElementById('mgG'); if(el){ el.style.transform='translate('+off.x+'px,'+off.y+'px)'; el.classList.toggle('flip',off.x>window.innerWidth*0.45); } } /* si el guía está a la derecha, el globito sale para la izquierda */
+ document.addEventListener('pointerdown',function(e){ if(!e.target||e.target.id!=='mgGi')return; drag=true; sx=e.clientX; sy=e.clientY; ox=off.x; oy=off.y; try{e.target.setPointerCapture(e.pointerId);}catch(_){} e.preventDefault(); });
+ document.addEventListener('pointermove',function(e){ if(!drag)return; var W=window.innerWidth, H=window.innerHeight; off.x=Math.max(-10,Math.min(W-120,ox+e.clientX-sx)); off.y=Math.max(-(H-160),Math.min(10,oy+e.clientY-sy)); apply(); });
+ document.addEventListener('pointerup',function(){ if(!drag)return; drag=false; try{localStorage.setItem('eqGuideOff',JSON.stringify(off));}catch(e){} });
+ window.addEventListener('load',apply); setTimeout(apply,500); })();
 function mgGuide(pose,en,es,ms){ if(!MG_ON)return; var im=document.getElementById('mgGi'), b=document.getElementById('mgGb'), g=document.getElementById('mgG'); if(!im||!b)return;
  im.src=guideImg(pose||'wave'); g.classList.remove('hop'); void g.offsetWidth; g.classList.add('hop');
  if(en){ b.innerHTML='<b>'+en+'</b>'+(es?'<small>'+es+'</small>':''); b.classList.add('on'); }
