@@ -373,6 +373,7 @@ le acepte la voz a la nena.
   empiezan igual, p. ej. "I am…", tiene que empezar así y agregar algo; si no, frase de 2+ palabras con palabras básicas del inglés).
   El micrófono también la acepta sin tocar el botón. La mascota le contesta con una reacción. En el panel de padres: "respuestas propias".
   (chat.js: chatMic, chatFreeBtn, freeOK; micListen acepta target=null para escucha libre).
+  Probado por el dueño con el micrófono real del celular (28/11): anda bien.
 - ✅ HECHO (28/11, pedido del dueño): panel de padres → "☕ Descanso de 5 min cada": 10, 15, 20, 25, 30, 40, 45, 60 min o "Sin descanso"
   (S.sessMin=0: no aparece el descanso, ni por tiempo ni por cansancio).
 - ✅ HECHO (28/11, pedido del dueño): 🛒 comida de las mascotas (food.js). En "Comer": 4 comidas gratis (manzana, banana, zanahoria, leche)
