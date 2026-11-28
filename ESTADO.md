@@ -474,3 +474,5 @@ le acepte la voz a la nena.
   (196 en total). Frases de mascotas y descanso: tanda 4 (+8 datos curiosos). 2 juegos nuevos en games6.js (GROT 'animq','bag'):
   🐾 ¿De quién es? (sonidos y características de animales; AVOID evita dos respuestas válidas) y 🎒 La mochila (escuchar una lista y tocar esas cosas).
 
+- ✅ HECHO (28/11, pedido del dueño): las mascotas rotan más las frases cortas: +~90 frases cortas en comer, jugar, bañar, dormir, mimos y
+  necesidades (pets.js morePetLines) y el mazo casi no repite (repetir una ya dicha bajó de 18% a 5%, y solo después de 8 frases distintas).

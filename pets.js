@@ -116,6 +116,28 @@ Object.keys(N).forEach(function(k){ PET_CHAT[k]=(PET_CHAT[k]||[]).concat(N[k]); 
  add(CHAT_LV[3],[['If I could go anywhere, I would visit the moon with you.','Si pudiera ir a cualquier lado, visitaría la luna con vos.'],['Learning a new language is like opening a magic door.','Aprender otro idioma es como abrir una puerta mágica.'],['What makes you laugh the most?','¿Qué es lo que más te hace reír?'],['I am proud of how much you practice every day.','Estoy orgulloso de cuánto practicás todos los días.']]);
  Object.keys(PET_CHAT).forEach(function(k){ add(PET_CHAT[k],[['Can you teach me a new word?','¿Me enseñás una palabra nueva?'],['I love when you visit me!','¡Me encanta cuando me visitás!']]); });
 })();
+/* ➕ MÁS FRASES CORTAS (28/11, pedido del dueño: que roten más). Se suman a las listas de acciones y necesidades. */
+(function(){ var M={
+ eat:{start:[['Food time!','¡Hora de comer!'],['Yummy, is it for me?','¡Rico! ¿Es para mí?'],['I am ready to eat!','¡Estoy listo para comer!'],['Let me see… yum!','A ver… ¡rico!'],['Thank you for the food!','¡Gracias por la comida!'],['My tummy is happy!','¡Mi pancita está feliz!']],
+  mid:[['Chomp, chomp!','¡Ñam, ñam!'],['Crunchy!','¡Crocante!'],['So tasty!','¡Qué sabroso!'],['More, please!','¡Más, por favor!'],['Delicious!','¡Delicioso!'],['Mmm, I love it!','¡Mmm, me encanta!'],['Munch, munch!','¡Ñam, ñam, ñam!'],['Best food ever!','¡La mejor comida del mundo!']],
+  end:[['I am full!','¡Estoy lleno!'],['That was yummy!','¡Estuvo rico!'],['Thank you, chef!','¡Gracias, chef!'],['My tummy says thank you!','¡Mi pancita dice gracias!'],['No more, I am full!','¡No más, estoy lleno!'],['Burp! Oops, sorry!','¡Eructo! ¡Uy, perdón!']]},
+ play:{start:[['Yay, let\'s play!','¡Bien, juguemos!'],['Game time!','¡Hora de jugar!'],['I love playing with you!','¡Me encanta jugar con vos!'],['Ready, set, go!','¡Preparados, listos, ya!'],['This is so fun!','¡Esto es re divertido!']],
+  mid:[['Wheee!','¡Uiii!'],['Catch it!','¡Atrapala!'],['Again, again!','¡Otra vez, otra vez!'],['Look at me!','¡Mirame!'],['I am so fast!','¡Soy re rápido!'],['Ha ha ha!','¡Ja ja ja!'],['One more time!','¡Una vez más!']],
+  end:[['That was fun!','¡Fue divertido!'],['I am tired but happy!','¡Estoy cansado pero feliz!'],['Let\'s play again later!','¡Juguemos de nuevo más tarde!'],['You are a great friend!','¡Sos una gran amiga!'],['Thank you for playing!','¡Gracias por jugar!']]},
+ bath:{start:[['Bath time!','¡Hora del baño!'],['Splash, splash!','¡Splash, splash!'],['Is the water warm?','¿El agua está calentita?'],['I want lots of bubbles!','¡Quiero muchas burbujas!']],
+  mid:[['So many bubbles!','¡Cuántas burbujas!'],['Scrub, scrub!','¡Frota, frota!'],['It tickles!','¡Me hace cosquillas!'],['La la la, bath song!','¡La la la, la canción del baño!'],['Wash my ears, please!','¡Lavame las orejas, por favor!'],['Rub-a-dub-dub!','¡Fregui fregui!']],
+  end:[['I am so clean!','¡Estoy re limpio!'],['I smell like flowers!','¡Tengo olor a flores!'],['Shiny and clean!','¡Brillante y limpio!'],['Now I need a towel!','¡Ahora necesito una toalla!'],['Thank you! I feel fresh!','¡Gracias! ¡Me siento fresquito!']]},
+ sleep:{start:[['Good night!','¡Buenas noches!'],['Sweet dreams!','¡Dulces sueños!'],['Can you turn off the light?','¿Apagás la luz?'],['Yawn… sleep time.','Bostezo… hora de dormir.'],['I am so cozy!','¡Estoy re cómodo!'],['Read me a story?','¿Me leés un cuento?']],
+  end:[['Good morning!','¡Buen día!'],['I slept so well!','¡Dormí re bien!'],['I am full of energy!','¡Tengo un montón de energía!'],['I had a nice dream!','¡Tuve un lindo sueño!'],['Ready for a new day!','¡Listo para un nuevo día!']]},
+ love:{start:[['I love you!','¡Te quiero!'],['Hugs!','¡Abrazos!'],['That tickles!','¡Me hace cosquillas!'],['More pets, please!','¡Más mimos, por favor!'],['You are the best!','¡Sos la mejor!'],['I am so happy!','¡Estoy re feliz!'],['Aww, thank you!','¡Ay, gracias!'],['My heart is happy!','¡Mi corazón está contento!']]},
+ nd_food:{vlo:[['Food, please!','¡Comida, por favor!'],['I need to eat!','¡Necesito comer!'],['My tummy hurts, I am so hungry!','¡Me duele la panza, tengo mucha hambre!'],['Feed me, please!','¡Dame de comer, por favor!']]},
+ nd_fun:{lo:[['Play with me?','¿Jugás conmigo?'],['I am bored!','¡Estoy aburrido!'],['Let\'s have fun!','¡Divirtámonos!']],vlo:[['I am so bored!','¡Estoy re aburrido!'],['Let\'s play now!','¡Juguemos ya!'],['Play, play, play!','¡Jugar, jugar, jugar!']]},
+ nd_clean:{lo:[['I need a bath!','¡Necesito un baño!'],['I am a bit sticky!','¡Estoy un poco pegajoso!']],vlo:[['I am so dirty!','¡Estoy re sucio!'],['Bath, please!','¡Baño, por favor!'],['I need bubbles!','¡Necesito burbujas!']]},
+ nd_energy:{lo:[['I am sleepy!','¡Tengo sueño!'],['Nap time?','¿Hora de la siesta?']],vlo:[['Bed, please!','¡A la cama, por favor!'],['I can\'t stay awake!','¡No puedo quedarme despierto!'],['Zzz… so tired…','Zzz… re cansado…']]},
+ nd_love:{lo:[['Pet me, please!','¡Haceme mimos!'],['I miss you!','¡Te extraño!'],['Hug time?','¿Hora de un abrazo?']],vlo:[['Please hug me!','¡Abrazame, por favor!'],['I need love!','¡Necesito cariño!'],['Don\'t forget me!','¡No te olvides de mí!']]}
+};
+ function apply(){ if(!window.PET_LINES)return false; Object.keys(M).forEach(function(k){ if(!PET_LINES[k])return; Object.keys(M[k]).forEach(function(ph){ if(PET_LINES[k][ph]&&!PET_LINES[k][ph].__more){ PET_LINES[k][ph]=PET_LINES[k][ph].concat(M[k][ph]); PET_LINES[k][ph].__more=1; } }); }); return true; }
+ window.morePetLines=apply; })();
 var WORD_T={
  1:[['{E} {w}! I know this word!','¡{E} {es}! ¡Conozco esta palabra!'],['Look! {E} {w}!','¡Mirá! {E} ¡{es}!'],['{w}! {w}! {E}','¡{w}! ¡{w}! {E} ({es})']],
  2:[['Do you remember? {E} {w}!','¿Te acordás? {E} ¡{es}!'],['You taught me a word: {w}! {E}','Me enseñaste una palabra: ¡{w}! {E} ({es})'],['I am thinking about… {w}! {E}','Estoy pensando en… ¡{es}! {E}'],['Can you say {w}? I can! {E}','¿Sabés decir "{w}"? ¡Yo sí! {E} ({es})']],
@@ -147,7 +169,7 @@ function petInvite(){ if(!PET_LINES.invite)PET_LINES.invite={say:INVITE}; petTal
 /* ⏰ solo invita si pasaron 24 hs desde la última charla (o nunca charló) */
 function chatAgo(){ var c=S.chatSt; if(!c||!c.n)return 1e12; var t=c.lastT||(c.last?new Date(c.last.replace(/-/g,'/')).getTime():0); return Date.now()-t; }
 /* se llama cada 2,6 s desde petIdle; habla cuando toca */
-window.petProactive=function(){ try{ addLines();
+window.petProactive=function(){ try{ addLines(); if(window.morePetLines)morePetLines();
  if(HOME_BUSY||HOME_SEL)return; var scr=document.getElementById('s-home'); if(!scr||!scr.classList.contains('on'))return;
  if(document.querySelector('.pk-ov'))return; var now=Date.now(); if(now<NEXT)return;
  try{ if(speechSynthesis.speaking)return; }catch(e){}

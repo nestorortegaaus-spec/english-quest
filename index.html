@@ -1308,7 +1308,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 <script src="games4.js?v=3"></script>
 <script src="games5.js?v=2"></script>
 <script src="games6.js?v=1"></script>
-<script src="pets.js?v=11"></script>
+<script src="pets.js?v=12"></script>
 <script src="balance.js?v=2"></script>
 <script src="brk.js?v=4"></script>
 <script>
@@ -2673,7 +2673,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v90';
+var APP_VER='28/11 · v91';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3141,7 +3141,8 @@ function pline(k,ph,it){ var arr=((PET_LINES[k]||{})[ph]||[['Hi!','¡Hola!']]).s
  if(food)arr=arr.concat(food,food);
  var key=k+'.'+ph+(food?'.'+it[1]:''); if(!S.pdeck)S.pdeck={}; var d=S.pdeck[key]||(S.pdeck[key]={q:[],seen:[],last:-1});
  var i=null;
- if(d.seen.length>=3&&Math.random()<0.18){ var old=d.seen.filter(function(x){return x!==d.last&&x<arr.length;}); if(old.length)i=old[(Math.random()*old.length)|0]; }
+ try{ if(window.morePetLines)morePetLines(); }catch(e){}
+ if(d.seen.length>=8&&Math.random()<0.05){ /* rara vez repite una ya dicha (antes 18%) */ var old=d.seen.filter(function(x){return x!==d.last&&x<arr.length;}); if(old.length)i=old[(Math.random()*old.length)|0]; }
  if(i==null){ d.q=d.q.filter(function(x){return x<arr.length;}); if(!d.q.length){ d.q=shuffle(arr.map(function(_,j){return j;})); if(d.q.length>1&&d.q[0]===d.last)d.q.push(d.q.shift()); } i=d.q.shift(); }
  d.last=i; if(d.seen.indexOf(i)<0)d.seen.push(i); save();
  var en=arr[i][0], es=arr[i][1];
