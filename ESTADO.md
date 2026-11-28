@@ -154,7 +154,7 @@ le acepte la voz a la nena.
   Tanda 4 (28/11): +20 patrones (100 en total): "I hear a…", "Give me the…, please", "I am … now", "Is it a…?", "Don't…!", "Who wants…?",
   "I have to … today", "Have you ever seen a…?", "It smells like…", "I have been … for an hour", "I like … more than …", "You should…",
   "While I was…, it started to rain", "I can't wait to…!".
-- 🔄 EN CURSO (pedido 27/11, ya hechos: sopa, adivinanzas, contar, frases, crucigrama, karaoke, tienda, charla, Simón dice, dictado, opuestos, letra que falta, rimas, en orden, mi monstruo, preguntas, bingo, escuchá y elegí, el intruso): más juegos nuevos para aprender inglés, inspirados en mecánicas de otras apps
+- 🔄 EN CURSO (pedido 27/11, ya hechos: sopa, adivinanzas, contar, frases, crucigrama, karaoke, tienda, charla, Simón dice, dictado, opuestos, letra que falta, rimas, en orden, mi monstruo, preguntas, bingo, escuchá y elegí, el intruso, de quién es, la mochila): más juegos nuevos para aprender inglés, inspirados en mecánicas de otras apps
   (Lingokids, Duolingo, Studycat, Monkey Junior, etc.), originales, con niveles y rotando en el camino.
   Ideas posibles: sopa de letras, completar la frase, armar oraciones con fichas, crucigrama con dibujos,
   "Simon dice" (seguir órdenes en inglés), adivinanzas con pistas, karaoke de canciones cortas, contar objetos (numbers).
@@ -469,3 +469,8 @@ le acepte la voz a la nena.
 - ✅ HECHO (28/11, pedido del dueño): números largos (1.000.000) en tarjetas de dibujo: la letra se achica sola para que entren completos
   (MutationObserver en index.html, sirve para todos los juegos) y la grilla de 3 columnas ya no se sale de la pantalla.
 - ✅ HECHO (28/11, pedido del dueño): Memotest: cartas cerradas en lila CLARITO con borde blanco y huellitas violeta oscuro (buen contraste).
+- ✅ HECHO (28/11): Vocabulario Tanda 10 (b:10): 12 temas, ~85 palabras/frases (animales del bosque, cocina, ropa de invierno, cuidado de
+  mascotas, museo, inventos divertidos, disculparse, universo, pedir ayuda, personalidad, pasado 11, futuro 2). Frases Kumon Tanda 8: +20
+  (196 en total). Frases de mascotas y descanso: tanda 4 (+8 datos curiosos). 2 juegos nuevos en games6.js (GROT 'animq','bag'):
+  🐾 ¿De quién es? (sonidos y características de animales; AVOID evita dos respuestas válidas) y 🎒 La mochila (escuchar una lista y tocar esas cosas).
+

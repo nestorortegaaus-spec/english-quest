@@ -1021,9 +1021,13 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .ar-prof{cursor:pointer;}
 
 
+/* 🐾 ¿De quién es? · 🎒 Prepará la mochila */
+.bp-top{display:flex;align-items:center;gap:16px;} .bp-bag{position:relative;width:74px;height:74px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;box-shadow:0 5px 12px rgba(40,90,150,.18);} .bp-bag i{position:absolute;bottom:-8px;right:-8px;background:#3CC47C;color:#fff;font-style:normal;font-weight:900;font-size:13px;border-radius:999px;padding:2px 8px;border:2px solid #fff;} .bp-bag.pop{animation:lspop .35s;}
+.bp-hint{background:rgba(255,255,255,.92);border-radius:14px;padding:5px 12px;font-weight:900;font-size:14px;color:#5A6A8A;text-align:center;}
+.bp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;} .bp-o{aspect-ratio:1!important;flex-direction:column;gap:0;padding:4px;} .bp-o b{font-size:36px;line-height:1.1;} .bp-o small{font-size:11px;font-weight:900;color:#5A6A8A;} .bp-o.ok{opacity:.55;}
 /* 👂 Escuchá y elegí · 🕵️ El intruso */
 .lc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;} .lc-opts>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 5px);} .lc-o{aspect-ratio:auto!important;min-height:92px;flex-wrap:wrap;align-content:center;justify-content:center;gap:0 2px;padding:8px;} .lc-o b{font-size:34px;line-height:1.15;}
-.oo-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:340px;} .oo-o{aspect-ratio:1!important;} .oo-o b{font-size:64px;} #s-game.mg .oo-o.grp{background:#E6FAEE!important;}
+.oo-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:340px;} .oo-opts>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px);} .oo-o{aspect-ratio:1!important;} .oo-o b{font-size:64px;} #s-game.mg .oo-o.grp{background:#E6FAEE!important;}
 /* 👾 Monstruo · 💬 Pregunta y respuesta · 🎱 Bingo */
 .mo-stage{background:#fff;border-radius:28px;padding:6px 18px;box-shadow:0 6px 0 rgba(120,150,190,.25),0 8px 16px rgba(40,90,150,.15);} .mo-svg{width:190px;height:200px;display:block;}
 .mo-ins{display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:8px 14px;box-shadow:0 4px 10px rgba(40,90,150,.15);} .mo-ins b{display:block;font-family:'EQ Baloo',sans-serif;font-weight:800;font-size:22px;color:#1F3E86;line-height:1.1;} .mo-ins small{font-weight:900;color:#7C8AA5;font-size:14px;}
@@ -1290,8 +1294,8 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
   <div class="wtip" id="wtip"></div>
 </div>
 
-<script src="vocab.js?v=10"></script>
-<script src="picfix.js?v=1"></script>
+<script src="vocab.js?v=11"></script>
+<script src="picfix.js?v=2"></script>
 <script src="run.js?v=33" defer></script>
 <script src="buggy.js?v=15" defer></script>
 <script src="chat.js?v=8"></script>
@@ -1303,9 +1307,10 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 <script src="games3.js?v=2"></script>
 <script src="games4.js?v=3"></script>
 <script src="games5.js?v=2"></script>
-<script src="pets.js?v=10"></script>
+<script src="games6.js?v=1"></script>
+<script src="pets.js?v=11"></script>
 <script src="balance.js?v=2"></script>
-<script src="brk.js?v=3"></script>
+<script src="brk.js?v=4"></script>
 <script>
 /* ===== FOX ===== */
 function foxSVG(mood){
@@ -1696,8 +1701,8 @@ function buildWorld(w){
  out.push({t:'chest'});
  return out;
 }
-var GROT=['spell','riddle','balloons','search','monster','sort','count','tf','island','memory','listen','cross','sing','store','chat','simon','dict','opp','miss','rhyme','seq','mon','qa','bingo','lcount','odd'];
-var GINFO={lcount:{i:'👂',n:'Escuchá y elegí'},odd:{i:'🕵️',n:'El intruso'},mon:{i:'👾',n:'Armá el monstruo'},qa:{i:'💬',n:'Pregunta y respuesta'},bingo:{i:'🎱',n:'Bingo'},miss:{i:'🔡',n:'Letra que falta'},rhyme:{i:'🎵',n:'Rimas'},seq:{i:'🕐',n:'¿Qué va primero?'},rev:{i:'🔁',n:'Repaso'},dict:{i:'✍️',n:'Dictado'},opp:{i:'↔️',n:'Opuestos'},simon:{i:'🙋',n:'Simón dice'},chat:{i:'🗣️',n:'Charla'},store:{i:'🏪',n:'La Tienda'},sing:{i:'🎤',n:'Karaoke'},cross:{i:'✏️',n:'Crucigrama'},blaster:{i:'🧱',n:'Ladrillos'},memory:{i:'🧠',n:'Memoria'},island:{i:'🏝️',n:'Isla'},listen:{i:'👂',n:'Escuchá'},spell:{i:'🔤',n:'Deletreá'},speak:{i:'🚀',n:'¡Hablá!'},paint:{i:'🎨',n:'Pintá'},safari:{i:'📸',n:'Safari'},phrase:{i:'🧩',n:'Frases'},search:{i:'🔠',n:'Sopa de letras'},riddle:{i:'❓',n:'Adivinanzas'},count:{i:'🔢',n:'¿Cuántos?'},balloons:{i:'🎈',n:'Globos'},monster:{i:'👾',n:'Monstruo'},sort:{i:'🗂️',n:'Ordená'},tf:{i:'✅',n:'¿Sí o no?'}};
+var GROT=['spell','riddle','balloons','search','monster','sort','count','tf','island','memory','listen','cross','sing','store','chat','simon','dict','opp','miss','rhyme','seq','mon','qa','bingo','lcount','odd','animq','bag'];
+var GINFO={animq:{i:'🐾',n:'¿De quién es?'},bag:{i:'🎒',n:'Prepará la mochila'},lcount:{i:'👂',n:'Escuchá y elegí'},odd:{i:'🕵️',n:'El intruso'},mon:{i:'👾',n:'Armá el monstruo'},qa:{i:'💬',n:'Pregunta y respuesta'},bingo:{i:'🎱',n:'Bingo'},miss:{i:'🔡',n:'Letra que falta'},rhyme:{i:'🎵',n:'Rimas'},seq:{i:'🕐',n:'¿Qué va primero?'},rev:{i:'🔁',n:'Repaso'},dict:{i:'✍️',n:'Dictado'},opp:{i:'↔️',n:'Opuestos'},simon:{i:'🙋',n:'Simón dice'},chat:{i:'🗣️',n:'Charla'},store:{i:'🏪',n:'La Tienda'},sing:{i:'🎤',n:'Karaoke'},cross:{i:'✏️',n:'Crucigrama'},blaster:{i:'🧱',n:'Ladrillos'},memory:{i:'🧠',n:'Memoria'},island:{i:'🏝️',n:'Isla'},listen:{i:'👂',n:'Escuchá'},spell:{i:'🔤',n:'Deletreá'},speak:{i:'🚀',n:'¡Hablá!'},paint:{i:'🎨',n:'Pintá'},safari:{i:'📸',n:'Safari'},phrase:{i:'🧩',n:'Frases'},search:{i:'🔠',n:'Sopa de letras'},riddle:{i:'❓',n:'Adivinanzas'},count:{i:'🔢',n:'¿Cuántos?'},balloons:{i:'🎈',n:'Globos'},monster:{i:'👾',n:'Monstruo'},sort:{i:'🗂️',n:'Ordená'},tf:{i:'✅',n:'¿Sí o no?'}};
 function wordsOf(u){var us=Array.isArray(u)?u:[u],out=[];us.forEach(function(i){out=out.concat(UNITS[i].w);});return out;}
 
 /* ===== STATE ===== */
@@ -1787,7 +1792,7 @@ function openNode(i){
  if(nd.t==='lesson')startLesson(nd.u);
  else if(nd.t==='story')openStory(nd.s);
  else if(nd.t==='chest')openChest();
- else if(nd.t==='game'){ var lv=nd.lv||1; var F={lcount:function(u,lv){startListenCount(u,lv);},odd:function(u,lv){startOddOne(u,lv);},mon:function(u,lv){startBuildMonster(u,lv);},qa:function(u,lv){startQA(u,lv);},bingo:function(u,lv){startBingo(u,lv);},miss:function(u,lv){startMissing(u,lv);},rhyme:function(u,lv){startRhymes(u,lv);},seq:function(u,lv){startSequence(u,lv);},rev:function(u,lv){openReview(u,true);},dict:function(u,lv){startDictation(u,lv);},opp:function(u,lv){startOpposites(u,lv);},simon:function(u,lv){startSimon(u,lv);},chat:function(u,lv){startChat(u,lv);},store:startStore,sing:startSing,cross:startCross,search:startSearch,riddle:startRiddle,count:startCount,phrase:startPhrase,safari:startSafari,paint:startPaint,speak:startSpeak,memory:startMemory,island:startIsland,spell:startSpell,balloons:startBalloons,monster:startMonster,sort:startSort,tf:startTF}; if(nd.g==='listen')startListen(nd.us,lv); else if(F[nd.g])F[nd.g](nd.u,lv); else startBlaster(nd.u, lv, nd.boss); }
+ else if(nd.t==='game'){ var lv=nd.lv||1; var F={animq:function(u,lv){startAnimalQ(u,lv);},bag:function(u,lv){startBackpack(u,lv);},lcount:function(u,lv){startListenCount(u,lv);},odd:function(u,lv){startOddOne(u,lv);},mon:function(u,lv){startBuildMonster(u,lv);},qa:function(u,lv){startQA(u,lv);},bingo:function(u,lv){startBingo(u,lv);},miss:function(u,lv){startMissing(u,lv);},rhyme:function(u,lv){startRhymes(u,lv);},seq:function(u,lv){startSequence(u,lv);},rev:function(u,lv){openReview(u,true);},dict:function(u,lv){startDictation(u,lv);},opp:function(u,lv){startOpposites(u,lv);},simon:function(u,lv){startSimon(u,lv);},chat:function(u,lv){startChat(u,lv);},store:startStore,sing:startSing,cross:startCross,search:startSearch,riddle:startRiddle,count:startCount,phrase:startPhrase,safari:startSafari,paint:startPaint,speak:startSpeak,memory:startMemory,island:startIsland,spell:startSpell,balloons:startBalloons,monster:startMonster,sort:startSort,tf:startTF}; if(nd.g==='listen')startListen(nd.us,lv); else if(F[nd.g])F[nd.g](nd.u,lv); else startBlaster(nd.u, lv, nd.boss); }
  else if(nd.t==='dance')startDance();
 }
 function advance(){ countActivity(); S.prog=Math.max(S.prog, activeIdx+1); if(S.prog>=NODES.length){S.world++;S.prog=0;NODES=buildWorld(S.world);NEW_WORLD=true;} save(); }
@@ -2668,7 +2673,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v89';
+var APP_VER='28/11 · v90';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3267,8 +3272,8 @@ function gSetup(title){ if(title.indexOf('Kart')<0)ARCADE_RET=false;sTap();unloc
 function gScore(t){document.getElementById('gScore').textContent=t; var m=/(\d+)\s*\/\s*(\d+)/.exec(String(t)), w=document.getElementById('gProgW');
  if(w){ if(m&&+m[2]>0){ w.classList.add('on'); document.getElementById('gProg').style.width=Math.min(100,Math.round(+m[1]/+m[2]*100))+'%'; } else w.classList.remove('on'); } }
 /* 🦊 sistema de minijuegos (referencia design/ref_rediseno_minijuegos.webp): fondo, barra de progreso y zorrito guía */
-var MG_GUIDE=['Adivinanzas','¿Cuántos','Memotest','Deletreá','Frases','Sopa','¿Sí o no?','Escuchá','Monstruo','Karaoke','Desafío del','Repaso','Dictado','Opuestos','Qué letra','Rimas','En orden','Mi monstruo','Bingo','Escuchá y elegí','El intruso'];
-var MG_HELLO={'Escuchá y elegí':['Listen carefully!','¡Escuchá bien!'],'El intruso':['Find the different one!','¡Buscá el que no va!'],'Mi monstruo':['Let\'s make a monster!','¡Armemos un monstruo!'],'Bingo':['Let\'s play bingo!','¡Juguemos al bingo!'],'Qué letra':['Find the missing letter!','¡Buscá la letra que falta!'],'Rimas':['Find the rhyme!','¡Buscá la rima!'],'En orden':['What comes first?','¿Qué va primero?'],'Adivinanzas':['Guess what it is!','¡Adiviná qué es!'],'¿Cuántos':['Count with me!','¡Contá conmigo!'],'Memotest':['Find the pairs!','¡Buscá los pares!'],'Deletreá':['Spell the word!','¡Armá la palabra!'],
+var MG_GUIDE=['Adivinanzas','¿Cuántos','Memotest','Deletreá','Frases','Sopa','¿Sí o no?','Escuchá','Monstruo','Karaoke','Desafío del','Repaso','Dictado','Opuestos','Qué letra','Rimas','En orden','Mi monstruo','Bingo','Escuchá y elegí','El intruso','De quién es','La mochila'];
+var MG_HELLO={'De quién es':['Which animal is it?','¿Qué animal es?'],'La mochila':['Let\'s pack the backpack!','¡Preparemos la mochila!'],'Escuchá y elegí':['Listen carefully!','¡Escuchá bien!'],'El intruso':['Find the different one!','¡Buscá el que no va!'],'Mi monstruo':['Let\'s make a monster!','¡Armemos un monstruo!'],'Bingo':['Let\'s play bingo!','¡Juguemos al bingo!'],'Qué letra':['Find the missing letter!','¡Buscá la letra que falta!'],'Rimas':['Find the rhyme!','¡Buscá la rima!'],'En orden':['What comes first?','¿Qué va primero?'],'Adivinanzas':['Guess what it is!','¡Adiviná qué es!'],'¿Cuántos':['Count with me!','¡Contá conmigo!'],'Memotest':['Find the pairs!','¡Buscá los pares!'],'Deletreá':['Spell the word!','¡Armá la palabra!'],
  'Frases':['Let\'s make sentences!','¡Armemos frases!'],'Sopa':['Find the words!','¡Buscá las palabras!'],'Crucigrama':['Complete the crossword!','¡Completá el crucigrama!'],'¿Sí o no?':['Yes or no?','¿Sí o no?'],
  'Ordená':['Put them in order!','¡Ordenalas!'],'Escuchá':['Listen carefully!','¡Escuchá bien!'],'Monstruo':['Feed the monster!','¡Dale de comer al monstruo!'],'Hablá':['Say it out loud!','¡Decilo en voz alta!'],
  'Karaoke':['Let\'s sing!','¡A cantar!'],'Dictado':['Listen and write!','¡Escuchá y escribí!'],'Opuestos':['Find the opposite!','¡Buscá el contrario!'],'Desafío del':['Three new words!','¡Tres palabras nuevas!'],'Repaso':['Let\'s practice!','¡A repasar!'],'Globos':['Pop the balloons!','¡Reventá los globos!']};
@@ -3842,6 +3847,26 @@ var PHR=[
  {lv:5,en:'I have never {} before.',s:[['seen snow','Nunca vi la nieve antes.','❄️'],['flown in a plane','Nunca volé en avión antes.','✈️'],['eaten sushi','Nunca comí sushi antes.','🍣'],['ridden a camel','Nunca anduve en camello antes.','🐫']]},
  {lv:5,en:'My {} is taller than my {}.',two:1,s:[['dad','Mi papá es más alto que mi mamá.','👨👩','mom'],['brother','Mi hermano es más alto que mi primo.','👦🧒','cousin'],['giraffe','Mi jirafa es más alta que mi perro.','🦒🐶','dog'],['tree','Mi árbol es más alto que mi casa.','🌳🏠','house']]},
  {lv:5,en:'I think that {} is the best season.',s:[['summer','Creo que el verano es la mejor estación.','☀️'],['winter','Creo que el invierno es la mejor estación.','❄️'],['spring','Creo que la primavera es la mejor estación.','🌸'],['autumn','Creo que el otoño es la mejor estación.','🍂']]},
+ {lv:1,en:'I like my {}.',s:[['school','Me gusta mi escuela.','🏫'],['room','Me gusta mi cuarto.','🛏️'],['bike','Me gusta mi bici.','🚲'],['dress','Me gusta mi vestido.','👗'],['pet','Me gusta mi mascota.','🐶']]},
+ {lv:1,en:'Look at the big {}!',s:[['elephant','¡Mirá el elefante grande!','🐘'],['whale','¡Mirá la ballena grande!','🐳'],['tree','¡Mirá el árbol grande!','🌳'],['truck','¡Mirá el camión grande!','🚚'],['cake','¡Mirá la torta grande!','🎂']]},
+ {lv:1,en:'I am eating {}.',s:[['an apple','Estoy comiendo una manzana.','🍎'],['a banana','Estoy comiendo una banana.','🍌'],['pizza','Estoy comiendo pizza.','🍕'],['soup','Estoy comiendo sopa.','🍲'],['ice cream','Estoy comiendo helado.','🍦']]},
+ {lv:2,en:'My {} is in the garden.',s:[['dog','Mi perro está en el jardín.','🐶'],['ball','Mi pelota está en el jardín.','⚽'],['grandpa','Mi abuelo está en el jardín.','👴'],['bike','Mi bici está en el jardín.','🚲'],['kite','Mi barrilete está en el jardín.','🪁']]},
+ {lv:2,en:'Can you pass me the {}?',s:[['salt','¿Me pasás la sal?','🧂'],['water','¿Me pasás el agua?','💧'],['bread','¿Me pasás el pan?','🍞'],['ketchup','¿Me pasás el kétchup?','🥫'],['napkin','¿Me pasás la servilleta?','🧻']]},
+ {lv:2,en:'I want to be a {}.',s:[['doctor','Quiero ser doctora.','🩺'],['singer','Quiero ser cantante.','🎤'],['pilot','Quiero ser piloto.','✈️'],['chef','Quiero ser cocinera.','🧑‍🍳'],['scientist','Quiero ser científica.','🔬']]},
+ {lv:3,en:'There is a {} on my plate.',s:[['carrot','Hay una zanahoria en mi plato.','🥕'],['cookie','Hay una galletita en mi plato.','🍪'],['fly','¡Hay una mosca en mi plato!','🪰'],['tomato','Hay un tomate en mi plato.','🍅'],['strawberry','Hay una frutilla en mi plato.','🍓']]},
+ {lv:3,en:'We are going to {} on Sunday.',s:[['visit grandma','Vamos a visitar a la abuela el domingo.','👵'],['go to the zoo','Vamos a ir al zoológico el domingo.','🦁'],['have a picnic','Vamos a hacer un picnic el domingo.','🧺'],['watch a movie','Vamos a ver una película el domingo.','🎬']]},
+ {lv:3,en:'My brother likes to {}.',s:[['play video games','A mi hermano le gusta jugar a los videojuegos.','🎮'],['ride his bike','A mi hermano le gusta andar en bici.','🚲'],['eat pizza','A mi hermano le gusta comer pizza.','🍕'],['sleep late','A mi hermano le gusta dormir hasta tarde.','😴']]},
+ {lv:3,en:'It is too {} to go outside.',s:[['cold','Hace demasiado frío para salir.','🥶'],['hot','Hace demasiado calor para salir.','🥵'],['rainy','Llueve demasiado para salir.','🌧️'],['windy','Hay demasiado viento para salir.','🌬️'],['late','Es demasiado tarde para salir.','🌙']]},
+ {lv:3,en:'I share my {} with my friend.',s:[['snack','Comparto mi merienda con mi amiga.','🍪'],['toys','Comparto mis juguetes con mi amiga.','🧸'],['crayons','Comparto mis crayones con mi amiga.','🖍️'],['umbrella','Comparto mi paraguas con mi amiga.','☂️']]},
+ {lv:4,en:'When I was a baby, I {}.',s:[['cried a lot','Cuando era bebé, lloraba mucho.','😭'],['slept all day','Cuando era bebé, dormía todo el día.','😴'],['drank milk','Cuando era bebé, tomaba leche.','🍼'],['could not walk','Cuando era bebé, no podía caminar.','👶']]},
+ {lv:4,en:'Do you want to {} with me?',s:[['play a game','¿Querés jugar un juego conmigo?','🎲'],['draw a picture','¿Querés hacer un dibujo conmigo?','🖍️'],['read a story','¿Querés leer un cuento conmigo?','📖'],['build a castle','¿Querés construir un castillo conmigo?','🏰']]},
+ {lv:4,en:'I feel better when I {}.',s:[['hug my mom','Me siento mejor cuando abrazo a mi mamá.','🤗'],['listen to music','Me siento mejor cuando escucho música.','🎵'],['play with my pet','Me siento mejor cuando juego con mi mascota.','🐶'],['take a deep breath','Me siento mejor cuando respiro hondo.','😮‍💨']]},
+ {lv:4,en:'The {} was so funny!',s:[['movie','¡La película fue re divertida!','🎬'],['clown','¡El payaso fue re gracioso!','🤡'],['joke','¡El chiste fue re gracioso!','😂'],['game','¡El juego fue re divertido!','🎲']]},
+ {lv:5,en:'If it is sunny tomorrow, we will {}.',s:[['go to the beach','Si mañana hay sol, vamos a ir a la playa.','🏖️'],['ride our bikes','Si mañana hay sol, vamos a andar en bici.','🚲'],['have a picnic','Si mañana hay sol, vamos a hacer un picnic.','🧺'],['play in the park','Si mañana hay sol, vamos a jugar en la plaza.','🌳']]},
+ {lv:5,en:'I have been {} since this morning.',s:[['reading','Estoy leyendo desde esta mañana.','📖'],['drawing','Estoy dibujando desde esta mañana.','🎨'],['playing outside','Estoy jugando afuera desde esta mañana.','🌳'],['studying English','Estoy estudiando inglés desde esta mañana.','📚']]},
+ {lv:5,en:'The {} is the most beautiful {}.',two:1,s:[['butterfly','La mariposa es el insecto más lindo.','🦋🐞','insect'],['rose','La rosa es la flor más linda.','🌹🌸','flower'],['peacock','El pavo real es el pájaro más lindo.','🦚🐦','bird'],['rainbow','El arcoíris es la cosa más linda del cielo.','🌈☁️','thing in the sky']]},
+ {lv:5,en:'My mom told me to {}.',s:[['be careful','Mi mamá me dijo que tenga cuidado.','⚠️'],['eat my vegetables','Mi mamá me dijo que coma mis verduras.','🥦'],['go to bed early','Mi mamá me dijo que me acueste temprano.','🛏️'],['wear a jacket','Mi mamá me dijo que me ponga una campera.','🧥']]},
+ {lv:5,en:'Although it was {}, we {}.',two:1,s:[['raining','Aunque llovía, jugamos afuera.','🌧️⚽','played outside'],['late','Aunque era tarde, vimos una película.','🌙🎬','watched a movie'],['cold','Aunque hacía frío, fuimos a la plaza.','🥶🌳','went to the park'],['difficult','Aunque era difícil, terminamos el rompecabezas.','🧩💪','finished the puzzle']]},
  {lv:5,en:'Before I go to bed, I {}.',s:[['brush my teeth','Antes de acostarme, me lavo los dientes.','🪥'],['put on my pajamas','Antes de acostarme, me pongo el pijama.','👚'],['read a story','Antes de acostarme, leo un cuento.','📖'],['say good night','Antes de acostarme, digo buenas noches.','🌙']]}
 ];
 function startPhrase(u,lv){

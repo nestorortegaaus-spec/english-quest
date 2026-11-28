@@ -107,6 +107,15 @@ var N2={
 };
 Object.keys(N).forEach(function(k){ PET_CHAT[k]=(PET_CHAT[k]||[]).concat(N[k]); PET_CHAT2[k]=(PET_CHAT2[k]||[]).concat(N2[k]||[]); });
 })();
+/* ➕ TANDA 4 de frases (28/11) */
+(function(){ function add(arr,more){ if(arr)more.forEach(function(x){arr.push(x);}); }
+ var G=[['Did you drink water today?','¿Tomaste agua hoy?'],['Let\'s say a word in English together!','¡Digamos una palabra en inglés juntos!'],['I like spending time with you!','¡Me gusta pasar tiempo con vos!'],['You are the best friend ever!','¡Sos la mejor amiga del mundo!'],['What is your favorite game?','¿Cuál es tu juego favorito?'],['Let\'s count the stars tonight!','¡Contemos las estrellas esta noche!'],['I learned a new word: butterfly!','¡Aprendí una palabra nueva: butterfly!'],['High five!','¡Chocá los cinco!']];
+ add(CHAT_ALL,G);
+ add(CHAT_LV[1],[['Yummy, yummy!','¡Rico, rico!'],['Let\'s jump!','¡Saltemos!'],['I am happy!','¡Estoy feliz!'],['Good night!','¡Buenas noches!']]);
+ add(CHAT_LV[2],[['What did you have for lunch today?','¿Qué almorzaste hoy?'],['I like the color of your shirt!','¡Me gusta el color de tu remera!'],['Can you sing a song in English?','¿Sabés cantar una canción en inglés?'],['Tomorrow is a new day to learn.','Mañana es un nuevo día para aprender.']]);
+ add(CHAT_LV[3],[['If I could go anywhere, I would visit the moon with you.','Si pudiera ir a cualquier lado, visitaría la luna con vos.'],['Learning a new language is like opening a magic door.','Aprender otro idioma es como abrir una puerta mágica.'],['What makes you laugh the most?','¿Qué es lo que más te hace reír?'],['I am proud of how much you practice every day.','Estoy orgulloso de cuánto practicás todos los días.']]);
+ Object.keys(PET_CHAT).forEach(function(k){ add(PET_CHAT[k],[['Can you teach me a new word?','¿Me enseñás una palabra nueva?'],['I love when you visit me!','¡Me encanta cuando me visitás!']]); });
+})();
 var WORD_T={
  1:[['{E} {w}! I know this word!','¡{E} {es}! ¡Conozco esta palabra!'],['Look! {E} {w}!','¡Mirá! {E} ¡{es}!'],['{w}! {w}! {E}','¡{w}! ¡{w}! {E} ({es})']],
  2:[['Do you remember? {E} {w}!','¿Te acordás? {E} ¡{es}!'],['You taught me a word: {w}! {E}','Me enseñaste una palabra: ¡{w}! {E} ({es})'],['I am thinking about… {w}! {E}','Estoy pensando en… ¡{es}! {E}'],['Can you say {w}? I can! {E}','¿Sabés decir "{w}"? ¡Yo sí! {E} ({es})']],

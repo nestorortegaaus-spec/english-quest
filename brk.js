@@ -44,6 +44,20 @@ var BRL={
  add('facts',[['A blue whale is bigger than a dinosaur!','¡La ballena azul es más grande que un dinosaurio!','🐋'],['Owls cannot move their eyes, so they turn their heads!','¡Los búhos no pueden mover los ojos, por eso giran la cabeza!','🦉'],['Chameleons change color!','¡Los camaleones cambian de color!','🦎'],['A cheetah is the fastest animal on land!','¡El guepardo es el animal más rápido de la tierra!','🐆'],['The Earth goes around the Sun once a year!','¡La Tierra da una vuelta al Sol cada año!','🌍'],['Bats sleep upside down!','¡Los murciélagos duermen cabeza abajo!','🦇'],['Snails have thousands of tiny teeth!','¡Los caracoles tienen miles de dientitos!','🐌'],['There are more stars in the sky than grains of sand on a beach!','¡Hay más estrellas en el cielo que granitos de arena en una playa!','✨']]);
  add('bye',[['Great break! Now, back to English!','¡Gran descanso! ¡Ahora, de vuelta al inglés!'],['You are ready! Let\'s go!','¡Estás lista! ¡Vamos!']]);
 })();
+/* ➕ TANDA 4 (28/11) */
+(function(){ function add(k,more){ more.forEach(function(x){BRL[k].push(x);}); }
+ add('hello',[['{n}, you are learning so fast! Break time!','¡{n}, estás aprendiendo re rápido! ¡Hora del descanso!'],['Hi {n}! Let\'s give our brain a little gift: a break!','¡Hola {n}! Démosle un regalito al cerebro: ¡un descanso!']]);
+ add('hello2',[['Let\'s dance like nobody is watching!','¡Bailemos como si nadie nos mirara!'],['Wiggle your fingers and your toes!','¡Mové los dedos de las manos y de los pies!']]);
+ add('praise',[['Wow, you are on fire!','¡Guau, estás imparable!'],['That was super cool!','¡Eso estuvo súper genial!'],['You did it like a pro!','¡Lo hiciste como una profesional!'],['Ten out of ten!','¡Diez de diez!']]);
+ add('breathe',[['Breathe in like you smell a cookie, breathe out like you cool your soup.','Tomá aire como si olieras una galletita y soltalo como si enfriaras la sopa.'],['Let\'s breathe like a dragon, but very softly.','Respiremos como un dragón, pero muy suavecito.']]);
+ add('calm',[['You are calm like a sleeping kitten.','Estás tranquila como un gatito dormido.'],['Your body says thank you!','¡Tu cuerpo te dice gracias!']]);
+ add('eyes',[['Close your eyes and think of your favorite place.','Cerrá los ojos y pensá en tu lugar favorito.']]);
+ add('open',[['Ta-da! Welcome back!','¡Tachán! ¡Bienvenida de vuelta!']]);
+ add('ask',[['Say {w} like a happy bird!','¡Decí {w} como un pájaro contento!'],['Say {w} very, very slowly!','¡Decí {w} muy, muy despacio!']]);
+ add('wow',[['That is amazing!','¡Eso es increíble!'],['I want to learn more!','¡Quiero aprender más!']]);
+ add('facts',[['A group of kittens is called a kindle!','¡A un grupo de gatitos en inglés le dicen kindle!','🐱'],['Honeybees can recognize faces!','¡Las abejas pueden reconocer caras!','🐝'],['The moon moves a little farther from Earth every year!','¡La luna se aleja un poquito de la Tierra cada año!','🌙'],['Penguins give pebbles as gifts!','¡Los pingüinos regalan piedritas!','🐧'],['Your bones are stronger than steel for their size!','¡Tus huesos son más fuertes que el acero para su tamaño!','🦴'],['Some frogs can freeze and wake up again in spring!','¡Algunas ranas se congelan y se despiertan en primavera!','🐸'],['Rainbows are really full circles!','¡Los arcoíris en realidad son círculos completos!','🌈'],['A hummingbird\'s heart beats very, very fast!','¡El corazón del colibrí late muy, muy rápido!','🐦']]);
+ add('bye',[['Now you are ready to shine!','¡Ahora estás lista para brillar!'],['Back to the adventure, champion!','¡De vuelta a la aventura, campeona!']]);
+})();
 window.BRL=BRL;
 window.brL=function(k,vars){ var arr=BRL[k]||[['Great!','¡Genial!']]; if(!S.brdeck)S.brdeck={}; var d=S.brdeck[k]||(S.brdeck[k]={q:[],last:-1});
  d.q=d.q.filter(function(x){return x<arr.length;}); if(!d.q.length){ d.q=shuffle(arr.map(function(_,j){return j;})); if(d.q.length>1&&d.q[0]===d.last)d.q.push(d.q.shift()); }
