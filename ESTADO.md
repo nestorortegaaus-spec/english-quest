@@ -382,3 +382,5 @@ le acepte la voz a la nena.
   cupcake, terrón de azúcar, pasto; dragoncito: ají picante, malvavisco, carne). Las favoritas llenan más (+25) y dan más cariño (+10).
 - ✅ HECHO (28/11): panel de padres → tarjeta "Versión de la app" (APP_VER en index.html, subirla en cada publicación importante) con botón
   "🔄 Buscar actualización": borra la caché y el service worker y recarga (no toca el avance guardado).
+- ✅ HECHO (28/11, pedido del dueño): 🎈 Globos más fácil (6-12 globos para ganar, 5 vidas, más lentos, el globo buscado sale más
+  seguido). Arriba se ve el dibujo + la palabra en inglés (y en castellano en nivel 1-2), así no depende de la voz. Si pierde, igual gana 💎 5.

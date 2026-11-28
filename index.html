@@ -839,6 +839,7 @@ body.mgon .mute{top:62px;right:12px;width:44px;height:44px;border-radius:50%;}
 #s-dance .dance-wrap{background:none;} #s-dance .dance-stage{margin:20px 16px 120px;background:rgba(255,255,255,.92);border-radius:30px;box-shadow:0 8px 20px rgba(40,90,150,.18);} #s-dance .dance-prog{height:18px;} #s-dance .lx{width:44px;height:44px;border-radius:50%;}
 #s-dance .dance-en{font-family:'EQ Baloo',sans-serif;font-weight:800;color:#7C5CF0;} #s-dance .dancehost{display:flex;flex-direction:column;flex:1;}
 #s-game.mg .bl-area{background:none;} #s-game.mg .bl-ask{border-radius:20px;padding:8px 18px;box-shadow:0 4px 10px rgba(40,90,150,.18);}
+#s-game.mg .bl-ask{display:flex;align-items:center;gap:10px;background:#fff!important;color:#1F3E86!important;border-radius:22px!important;padding:6px 18px 6px 10px!important;} .bl-te{font-size:46px;line-height:1;} .bl-tw{display:flex;flex-direction:column;line-height:1.05;} .bl-tw b{font-family:'EQ Baloo',sans-serif;font-weight:800;font-size:28px;color:#1F3E86;} .bl-tw small{font-weight:900;font-size:14px;color:#7C8AA5;} .bl-ask.new{animation:lspop .35s;}
 .rv-prize{font-size:20px!important;padding:10px 18px!important;background:linear-gradient(180deg,#FFE38A,#FFC23D)!important;color:#5A3300!important;box-shadow:0 4px 0 #D9890A;} .rv-prize small{display:block;font-size:12px;font-weight:800;}
 /* 🏪 Tienda del camino: puesto con toldo (arte ChatGPT img/ui/stall.webp); los productos van en los estantes */
 #s-game.mg .sto-shelf{background:url(img/ui/stall.webp) center top/100% 100% no-repeat;box-shadow:none;border-radius:0;aspect-ratio:600/650;padding:21% 11% 33%;gap:6px 8px;align-content:space-between;max-width:400px;margin:0 auto;}
@@ -2600,7 +2601,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v39';
+var APP_VER='28/11 · v40';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3233,15 +3234,17 @@ function startSpell(u,lv){
 /* 🎈 GLOBOS: reventá el globo que dice la voz antes de que se escape */
 function startBalloons(u,lv){
  lv=lv||1; var host=gSetup('🎈 Globos · Nivel '+lv);
- var pool=uniqEmo(wordsOf(u)), showWord=lv>=3, GOAL=Math.min(16,8+2*(lv-1)), got=0, lives=3, target=null;
+ var pool=uniqEmo(wordsOf(u)), showWord=lv>=3, GOAL=Math.min(12,6+2*(lv-1)), got=0, lives=5, target=null; /* más fácil: menos globos para ganar, 5 vidas y más lentos */
  host.innerHTML='<div class="bl-area" id="blArea"><div class="bl-top"><button class="ls-spk slow" id="blSay">🔊</button><div class="bl-ask" id="blAsk"></div></div></div>';
- var area=document.getElementById('blArea'), balloons=[], spawnT=0, speed=Math.min(2.6,0.9+0.25*(lv-1));
+ var area=document.getElementById('blArea'), balloons=[], spawnT=0, speed=Math.min(1.7,0.6+0.18*(lv-1));
  var COLS=['#FF6B6B','#FFD36B','#57C4A6','#7FC4F2','#B6A8EE','#FF9FC6','#FFA657'];
  function hud(){gScore('❤️'+lives+'  🎈'+got+'/'+GOAL);}
- function newTarget(){target=pickR(pool);document.getElementById('blAsk').textContent=showWord?'Buscá: 🔊':'Buscá: '+target.es;say(target.en);}
+ function newTarget(){target=pickR(pool); /* arriba: dibujo + nombre en inglés (no depende de que llegue la voz) */
+  document.getElementById('blAsk').innerHTML='<span class="bl-te">'+(target.e||'🎈')+'</span><span class="bl-tw"><b>'+target.en+'</b>'+(lv<3?'<small>'+target.es+'</small>':'')+'</span>';
+  var a=document.getElementById('blAsk'); a.classList.remove('new'); void a.offsetWidth; a.classList.add('new'); say(target.en);}
  document.getElementById('blSay').onclick=function(){if(target)say(target.en);};
  function spawn(){var hasT=balloons.some(function(b){return b.w===target;});
-  var w=(!hasT&&Math.random()<0.55)?target:pickR(pool);
+  var w=(!hasT&&Math.random()<0.7)?target:pickR(pool);
   var el=document.createElement('button');el.className='bl';el.style.background=pickR(COLS);
   el.innerHTML='<span'+(showWord?' class="bw"':'')+'>'+(showWord?w.en:w.e)+'</span><i></i>';
   var W=area.clientWidth, x=10+Math.random()*Math.max(10,W-100);
@@ -3254,11 +3257,11 @@ function startBalloons(u,lv){
   };
   balloons.push(b);}
  function loop(){ if(!GAME.on)return;
-  if(--spawnT<=0){spawn();spawnT=Math.max(28,70-lv*7);}
+  if(--spawnT<=0){spawn();spawnT=Math.max(42,88-lv*6);}
   for(var i=balloons.length-1;i>=0;i--){var b=balloons[i];if(b.dead){balloons.splice(i,1);continue;}
    b.y-=b.sp;b.el.style.top=b.y+'px';
    if(b.y<-110){b.el.remove();balloons.splice(i,1);
-     if(b.w===target){lives--;hud();sBad();if(lives<=0){GAME.stop();gameLose('balloons',function(){startBalloons(u,lv);},'¡Se escaparon los globos! Probá de nuevo 🎈');return;}say(target.en);}}}
+     if(b.w===target){lives--;hud();sBad();if(lives<=0){GAME.stop(); S.gems=(S.gems||0)+5; save(); /* aunque pierda, el esfuerzo vale 5 gemas */ gameLose('balloons',function(){startBalloons(u,lv);},'¡Se escaparon los globos! Igual ganaste <b>💎 5</b> por intentarlo. ¡Probá de nuevo! 🎈');return;}say(target.en);}}}
   GAME.raf=requestAnimationFrame(loop);}
  hud(); setTimeout(function(){newTarget();loop();},400);
 }
