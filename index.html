@@ -2134,8 +2134,11 @@ function limitMin(){ return S.limit==null?60:S.limit; }
 function sessMin(){ return S.sessMin==null?20:S.sessMin; } /* 0 = sin descansos */
 function isOver(){ var p=playD(), L=limitMin(); return L>0&&p.sec>=(L+(p.extra||0))*60; }
 var REST_PENDING=false;
+/* ⏱️ solo cuenta el tiempo de juego ACTIVO: si nadie toca la pantalla por 2 minutos (app abierta y olvidada), deja de contar */
+var LAST_ACT=Date.now(); ['pointerdown','keydown','touchstart'].forEach(function(ev){ document.addEventListener(ev,function(){ LAST_ACT=Date.now(); },{passive:true,capture:true}); });
 setInterval(function(){ try{ if(document.visibilityState!=='visible'||!S.name)return; var on=document.querySelector('.screen.on'); if(!on)return;
   var id=on.id; if(['s-start','s-break','s-sleep','s-parents'].indexOf(id)>=0)return;
+  if(Date.now()-LAST_ACT>120000)return;
   var p=playD(); p.sec+=5; p.sess+=5; dlog().sec+=5;
   var L=limitMin(); if(L>0&&!p.warned&&p.sec>=(L+(p.extra||0)-5)*60){ p.warned=1; toast('⏰ ¡Ya casi es hora de descansar! Almost time to rest!'); }
   if(sessMin()>0&&p.sess>=sessMin()*60)REST_PENDING=true;
@@ -2641,7 +2644,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v79';
+var APP_VER='28/11 · v80';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}

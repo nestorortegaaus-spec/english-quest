@@ -450,3 +450,5 @@ le acepte la voz a la nena.
   con flechas para cambiar de amigo). Precios en GEMAS de la tienda bajados 1/3 (ACC.forEach en index.html: p*2/3; los disfraces bajan solos).
 - ✅ HECHO (28/11, pedido del dueño): en celulares bajitos el cartel de fin de juego (s-reward) tapaba el botón "Volver": ahora se achica
   (@media max-height 760/620) y los botones siempre se ven.
+- ✅ HECHO (28/11): el límite de tiempo por día solo cuenta tiempo ACTIVO: si nadie toca la pantalla por 2 minutos, deja de contar
+  (LAST_ACT en index.html). Antes contaba todo el tiempo con la app abierta y visible (salvo inicio, descanso, dormir y padres).
