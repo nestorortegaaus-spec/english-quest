@@ -3,7 +3,7 @@
    Cada palabra se pregunta de 2 formas distintas; si se equivoca, la palabra vuelve más adelante.
    Una palabra deja de ser "difícil" cuando ya la acertó bastante más veces de las que la erró. */
 (function(){
-function findW(en){ for(var i=0;i<UNITS.length;i++){ var U=UNITS[i], w=U.w.find(function(x){return x.en===en;}); if(w)return {en:w.en,es:w.es,e:w.e,ui:i,isP:!!U.isP}; } return null; }
+function findW(en){ for(var i=0;i<UNITS.length;i++){ var U=UNITS[i], w=U.w.find(function(x){return x.en===en;}); if(w)return {en:w.en,es:w.es,e:w.e,np:w.np,ui:i,isP:!!U.isP}; } return null; }
 function isHard(x){ return x&&x[1]>0&&x[0]<x[1]+2; }
 function hardList(){ var h=S.hist||{}, out=[];
  Object.keys(h).forEach(function(k){ var x=h[k]; if(!isHard(x))return; var w=findW(k); if(!w||!w.es)return; w.score=x[1]*1.2-x[0]*0.5; out.push(w); });
@@ -26,7 +26,7 @@ window.openReview=function(u,node){
  if(list.length<3){ host.innerHTML='<div class="dc-done"><div class="dc-big">💚</div><h2>¡No tenés palabras difíciles!</h2><p>Cuando alguna te cueste, aparece acá para repasarla.</p><button class="btn ghost" onclick="exitGame()">Volver</button></div>'; return; }
  var before=hardCount(), firstOk={}, miss={};
  /* tipos de pregunta: escuchar→dibujo, dibujo→palabra, inglés→castellano, castellano→inglés (frases sin dibujo: solo texto) */
- var Q=[]; list.forEach(function(w){ var types=w.isP||!w.e?['meaning','toEn','listenTxt']:['listen','read','meaning','toEn']; shuffle(types).slice(0,2).forEach(function(t){ Q.push({w:w,t:t}); }); });
+ var Q=[]; list.forEach(function(w){ var types=w.isP||!w.e||w.np?['meaning','toEn','listenTxt']:['listen','read','meaning','toEn']; shuffle(types).slice(0,2).forEach(function(t){ Q.push({w:w,t:t}); }); });
  var A=Q.filter(function(_,i){return i%2===0;}), B=Q.filter(function(_,i){return i%2===1;}); Q=shuffle(A).concat(shuffle(B)); /* primero una vuelta por todas, después la segunda */
  var qi=0, total=Q.length;
  function intro(){ host.innerHTML='<div class="dc rv"><div class="dc-step">🔁 '+(hardCount()>=3?'Estas palabras te costaron. ¡Vamos a repasarlas!':'¡Vamos a repasar estas palabras!')+'</div><div class="dc-ws rv-ws">'

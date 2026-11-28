@@ -1279,16 +1279,17 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 </div>
 
 <script src="vocab.js?v=10"></script>
+<script src="picfix.js?v=1"></script>
 <script src="run.js?v=32" defer></script>
 <script src="buggy.js?v=15" defer></script>
 <script src="chat.js?v=8"></script>
 <script src="simon.js?v=1"></script>
 <script src="dino.js?v=9"></script>
-<script src="review.js?v=9"></script>
+<script src="review.js?v=10"></script>
 <script src="ach.js?v=6"></script>
 <script src="games2.js?v=1"></script>
-<script src="games3.js?v=1"></script>
-<script src="games4.js?v=2"></script>
+<script src="games3.js?v=2"></script>
+<script src="games4.js?v=3"></script>
 <script src="games5.js?v=2"></script>
 <script src="pets.js?v=10"></script>
 <script src="balance.js?v=2"></script>
@@ -1572,6 +1573,9 @@ function byLv(a){return a.slice().sort(function(x,y){return (UNITS[x].lv-UNITS[y
 /* los mundos 2-4 usan NEWU[0..5]: quedan fijos; las tandas nuevas (b:2…) se mezclan por dificultad desde las Galaxias */
 (function(){ function fix(a,keep){ var old=byLv(a.filter(function(i){return UNITS[i].b===1;})), nw=a.filter(function(i){return UNITS[i].b!==1;}); return old.slice(0,keep).concat(byLv(old.slice(keep).concat(nw))); }
  NEWU=fix(NEWU,6); NEWP=fix(NEWP,0); })();
+/* 🖼️ dibujo = palabra (picfix.js): corrige emojis y marca con np=1 las palabras que no se pueden dibujar bien */
+(function(){ var P=window.PICFIX; if(!P)return; var NP={}; P.nopic.forEach(function(x){NP[x]=1;}); UNITS.forEach(function(U){ U.w.forEach(function(w){ var k=String(w.en).toLowerCase(); if(P.fix[k])w.e=P.fix[k]; if(NP[k])w.np=1; }); }); })();
+function picW(ws,min){ var f=ws.filter(function(w){return !w.np;}); return f.length>=(min||4)?f:ws; } /* para juegos de solo dibujo; si quedan muy pocas, usa todas */
 /* palabras nuevas o difíciles primero (para rotar) */
 function prioW(ws){ var h=(S&&S.hist)||{}; return shuffle(ws).map(function(w,i){var x=h[w.en],k=!x?0:(x[1]>=x[0]?1:2);return {w:w,k:k,i:i};}).sort(function(a,b){return a.k-b.k||a.i-b.i;}).map(function(o){return o.w;}); }
 
@@ -1775,7 +1779,7 @@ function others(unit,en,n){return shuffle(unit.w.filter(function(w){return w.en!
 function buildQ(ui){
  var u=UNITS[ui],ws=shuffle(u.w),out=[];
  var types=u.isP?['translate','listen','build','say']:['pic','listen','translate','say'];
- ws.forEach(function(w,idx){out.push({w:w,u:u,type:types[idx%types.length]});});
+ ws.forEach(function(w,idx){ var t=types[idx%types.length]; if(w.np&&(t==='pic'||t==='listen'))t=idx%2?'translate':'say'; out.push({w:w,u:u,type:t});}); /* sin buen dibujo: no se pregunta por el dibujo */
  return out;
 }
 function startLesson(ui){sTap();unlockSpeech();L={ui:ui,qs:buildQ(ui),i:0,ok:0,hearts:5};show('s-lesson'); var sl=document.getElementById('s-lesson'); S.mgBg=((S.mgBg||0)+1)%MG_BGS.length; sl.style.backgroundImage='url(img/ui/'+MG_BGS[S.mgBg]+'.webp)'; renderQ();}
@@ -2071,7 +2075,7 @@ function startListen(us,lv){
  sTap();unlockSpeech();GAME.stop();show('s-game');
  document.getElementById('gTitle').textContent='👂 Escuchá'+(lv>1?' · Nivel '+lv:' y tocá'); mgSetup(document.getElementById('gTitle').textContent);
  var pool=[],seen={};
- us.forEach(function(u){UNITS[u].w.forEach(function(w){if(!seen[w.e]){seen[w.e]=1;pool.push(w);}});});
+ us.forEach(function(u){picW(UNITS[u].w).forEach(function(w){if(!seen[w.e]){seen[w.e]=1;pool.push(w);}});});
  var NOPT=lv>=2?6:4, ROUNDS=Math.min(8+2*(lv-1),12,pool.length), order=prioW(pool).slice(0,ROUNDS), r=0, okCount=0;
  var host=document.getElementById('gameHost');
  GAME.on=true;
@@ -2090,7 +2094,7 @@ function startListen(us,lv){
    document.getElementById('lsSlow').onclick=function(){say(w.en,0.5);};
    var grid=document.getElementById('lsGrid');
    opts.forEach(function(o){
-     var b=document.createElement('button');b.className='ls-card';b.textContent=o.e;
+     var b=document.createElement('button');b.className='ls-card';b.textContent=o.e; if(o.np){ b.innerHTML='<span style="display:flex;flex-direction:column;align-items:center;line-height:1.1"><span>'+o.e+'</span><small style="font-size:14px;font-weight:900">'+o.en+'</small></span>'; } /* sin buen dibujo: se muestra también la palabra */
      b.onclick=function(){
        if(solved||!GAME.on||b.classList.contains('no'))return;
        if(o===w){ solved=true;markWord(w,firstTry);b.classList.add('ok');sGood();burst(10);if(firstTry)okCount++;score();
@@ -2644,7 +2648,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v80';
+var APP_VER='28/11 · v81';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3255,7 +3259,7 @@ function mgGuide(pose,en,es,ms){ if(!MG_ON)return; var im=document.getElementByI
  if(en){ b.innerHTML='<b>'+en+'</b>'+(es?'<small>'+es+'</small>':''); b.classList.add('on'); }
  clearTimeout(MG_T); MG_T=setTimeout(function(){ b.classList.remove('on'); im.src=guideImg('point'); },ms||2400); }
 function singleWords(u){return wordsOf(u).filter(function(w){return /^[a-z]+$/i.test(w.en);});}
-function uniqEmo(ws){var seen={},out=[];ws.forEach(function(w){if(!seen[w.e]){seen[w.e]=1;out.push(w);}});return out;}
+function uniqEmo(ws){var seen={},out=[];picW(ws).forEach(function(w){if(!seen[w.e]){seen[w.e]=1;out.push(w);}});return out;}
 function pickR(a){return a[(Math.random()*a.length)|0];}
 
 /* 🔤 DELETREÁ: armar la palabra letra por letra */

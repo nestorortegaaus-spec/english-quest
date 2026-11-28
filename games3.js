@@ -7,7 +7,7 @@ var ABC='abcdefghijklmnopqrstuvwxyz';
 window.startMissing=function(u,lv){
  lv=lv||1; var host=gSetup('🔡 ¿Qué letra? · Nivel '+lv);
  var maxL=lv<=1?5:lv===2?6:lv===3?7:9, gaps=lv>=4?2:1;
- var pool=prioW(singleWords(u).filter(function(w){return /^[a-z]+$/i.test(w.en)&&w.en.length>=3&&w.en.length<=maxL&&w.e;}));
+ var pool=prioW(singleWords(u).filter(function(w){return /^[a-z]+$/i.test(w.en)&&w.en.length>=3&&w.en.length<=maxL&&w.e&&!w.np;}));
  if(pool.length<4)pool=shuffle(singleWords([0,1,2]).filter(function(w){return /^[a-z]+$/i.test(w.en)&&w.en.length>=3&&w.en.length<=maxL&&w.e;}));
  var R=Math.min(pool.length,5+Math.min(lv,3)), r=0, first=0;
  function round(){ if(!GAME.on)return;

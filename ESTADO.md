@@ -452,3 +452,8 @@ le acepte la voz a la nena.
   (@media max-height 760/620) y los botones siempre se ven.
 - ✅ HECHO (28/11): el límite de tiempo por día solo cuenta tiempo ACTIVO: si nadie toca la pantalla por 2 minutos, deja de contar
   (LAST_ACT en index.html). Antes contaba todo el tiempo con la app abierta y visible (salvo inicio, descanso, dormir y padres).
+- ✅ HECHO (28/11, pedido del dueño): revisión DIBUJO = PALABRA de las ~2000 palabras (picfix.js). 6 emojis corregidos (open 🔓, closed 🔒,
+  stars ⭐, electricity ⚡, hero 🦸, bubble bath 🛁) y ~780 palabras marcadas sin buen dibujo (abstractas, verbos, tiempo, preguntas,
+  look-alikes como mole/eel/stingray, emojis nuevos que no se ven en celulares viejos). Esas palabras no se usan en juegos de solo dibujo
+  (Escuchá, Globos, Memoria, Monstruo, ¿Sí o no?, Bingo, Letra que falta, Repaso, lecciones tipo dibujo/escuchá); si un tema no tiene
+  dibujos suficientes, se muestra el dibujo CON la palabra escrita. "Escuchá y elegí" usa una lista propia de 40 objetos contables.

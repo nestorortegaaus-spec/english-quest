@@ -104,8 +104,8 @@ window.startQA=function(u,lv){
 
 window.startBingo=function(u,lv){
  lv=lv||1; var host=gSetup('🎱 Bingo · Nivel '+lv);
- var N=lv>=3?4:3, pool=prioW(singleWords(u).filter(function(w){return w.e;})), seen={}, card=[];
- pool.concat(shuffle(singleWords([0,1,2,3,4]).filter(function(w){return w.e;}))).forEach(function(w){ if(card.length<N*N&&!seen[w.en]&&!seen['e'+w.e]){ seen[w.en]=1; seen['e'+w.e]=1; card.push(w); } });
+ var N=lv>=3?4:3, pool=prioW(picW(singleWords(u).filter(function(w){return w.e;}),9)), seen={}, card=[];
+ pool.concat(shuffle(singleWords([0,1,2,3,4]).filter(function(w){return w.e&&!w.np;}))).forEach(function(w){ if(card.length<N*N&&!seen[w.en]&&!seen['e'+w.e]){ seen[w.en]=1; seen['e'+w.e]=1; card.push(w); } });
  var calls=shuffle(card.map(function(_,i){return i;})), ci=0, marked={}, lines=0, errs=0, done=false;
  function linesNow(){ var L=[],i,j; for(i=0;i<N;i++){ var row=[],cl=[]; for(j=0;j<N;j++){row.push(i*N+j);cl.push(j*N+i);} L.push(row,cl); } var d1=[],d2=[]; for(i=0;i<N;i++){d1.push(i*N+i);d2.push(i*N+N-1-i);} L.push(d1,d2);
   return L.filter(function(l){return l.every(function(x){return marked[x];});}).length; }
