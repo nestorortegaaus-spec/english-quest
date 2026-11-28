@@ -407,3 +407,8 @@ le acepte la voz a la nena.
 - ✅ HECHO (28/11, pedido del dueño): "Ladrillos Mágicos" se llama ahora 🧱 BRICK BREAKER (el nombre anterior se leía cortado), cuesta
   3500 💎 y tiene portada nueva (img/ui/cover_bricks.webp, dibujada en código con el estilo de la referencia: ladrillos gomita con
   palabras, pelota con estela rompiendo uno, paleta cápsula, planeta y luna).
+- ✅ HECHO (28/11, pedido del dueño): Brick Breaker con MUCHOS ladrillos chiquitos (12 por fila y suben hasta 15; 5 filas y suben hasta 14),
+  SIN palabras escritas. El inglés entra con LETRAS DORADAS: arriba aparece un dibujo con casilleros (🏃 _ _ _), algunos ladrillos dorados
+  tienen una letra; al romperlos cae la letra y hay que atraparla con la paleta. Al completar la palabra la voz la dice (inglés + castellano),
+  gana un poder de regalo y aparece la siguiente (1 a 4 palabras por nivel). Si una letra se cae, aparece en otro ladrillo. Al final del
+  nivel se muestran las palabras armadas (se pueden tocar para escucharlas).
