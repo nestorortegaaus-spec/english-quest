@@ -439,3 +439,6 @@ le acepte la voz a la nena.
   historias). Frases Kumon Tanda 7: +20 patrones (176 en total). 2 juegos nuevos en games5.js (GROT 'lcount','odd'): 👂 Escuchá y elegí
   ("three apples": elegir la tarjeta con la cantidad y el objeto correctos) y 🕵️ El intruso (14 grupos en GRP; dice el grupo en inglés).
 
+- ✅ HECHO (28/11): corredores de la Carrera Mágica para los amigos nuevos (hoja 6x4 de ChatGPT, recortada con scratchpad sheetRun.py):
+  koala, lion, turtle, owl, hamster, frog (img/run/<id>_{run1,run2,jump,slide}.webp; RUNNERS/RUNW en run.js).
+  ⏳ Falta la 2ª hoja: monkey, tiger, elephant, giraffe, seal.
