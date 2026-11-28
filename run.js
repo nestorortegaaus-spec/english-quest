@@ -37,7 +37,7 @@ function runWords(){ var out=[], seen={}, maxU=UNITS.length;
  return prioW(out); }
 
 /* 🏃 corredores: amigos de la Casa con su hoja de espaldas (img/run/<id>_run1, _run2, _jump, _slide.webp) */
-var RUNNERS=['fox','kitty','puppy','bunny','penguin','panda','unicorn','dragon','koala','lion','turtle','owl','hamster','frog'], RUNW={fox:0.9,kitty:0.8,puppy:0.8,bunny:0.86,penguin:0.8,panda:0.8,unicorn:0.82,dragon:0.84,koala:0.82,lion:0.8,turtle:0.78,owl:0.8,hamster:0.78,frog:0.78}; /* RUNW: ancho del sprite para que todos midan parecido */
+var RUNNERS=['fox','kitty','puppy','bunny','penguin','panda','unicorn','dragon','koala','lion','turtle','owl','hamster','frog','monkey','tiger','elephant','giraffe','seal'], RUNW={monkey:0.8,tiger:0.8,elephant:0.84,giraffe:0.74,seal:0.82,fox:0.9,kitty:0.8,puppy:0.8,bunny:0.86,penguin:0.8,panda:0.8,unicorn:0.82,dragon:0.84,koala:0.82,lion:0.8,turtle:0.78,owl:0.8,hamster:0.78,frog:0.78}; /* RUNW: ancho del sprite para que todos midan parecido */
 /* 🏃 corredores: SOLO los amigos que ya tiene en la Casa (desbloqueados y nacidos). Regla del dueño: los bloqueados no aparecen. */
 var RUN_PRICE={fox:0,kitty:300,puppy:300,bunny:300,penguin:350,panda:350,unicorn:400,dragon:400,koala:400,lion:400,turtle:400,owl:400,hamster:300,frog:300,monkey:350,tiger:450,elephant:400,giraffe:450,seal:500}; /* solo para devolver anillos de compras viejas */
 function runOwned(id){ try{ return ownedFriends().indexOf(id)>=0; }catch(e){ return id==='fox'; } }
