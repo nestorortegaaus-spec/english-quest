@@ -932,6 +932,9 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 #s-reward .rewpill{font-size:19px;background:linear-gradient(180deg,#FFE38A,#FFC23D);color:#5A3300;box-shadow:0 4px 0 #D9890A;border-radius:20px;}
 #s-reward .rew .btn{width:100%;max-width:340px;height:58px;border-radius:22px;font-size:21px;font-family:'EQ Baloo',sans-serif;font-weight:800;}
 #s-reward .rew-buddy{width:170px;height:190px;margin-left:-85px;bottom:2%;z-index:2;}
+/* pantallas bajitas: el cartel de premio se achica para que SIEMPRE se vean los botones (Volver) */
+@media (max-height:760px){ #s-reward .rew{margin-top:16px;gap:8px;padding:14px 14px 18px;max-height:calc(100% - 140px);} #s-reward .chest{font-size:52px;} #s-reward .rew h2{font-size:25px;} #s-reward .rew p{font-size:15px;} #s-reward .rew .btn{height:48px;font-size:18px;} #s-reward .rewpill{font-size:16px;} #s-reward .rew-buddy{width:110px;height:122px;margin-left:-55px;bottom:1%;} #s-reward .rs-tot{font-size:13px;padding:4px 10px;margin:2px 0;} #s-reward .rn-res b{font-size:18px;} }
+@media (max-height:620px){ #s-reward .rew-buddy{display:none;} #s-reward .rew{max-height:calc(100% - 40px);} }
 #s-parents,#s-voice{background:linear-gradient(180deg,#BFE6FF 0%,#DFF2FF 45%,#F4FAFF 100%);font-family:'EQ Nunito','Nunito',system-ui,sans-serif;}
 #s-parents .hud .pill,#s-voice .hud .pill{height:44px;border-radius:22px;padding:0 16px;font-family:'EQ Baloo',sans-serif;font-weight:800;font-size:19px!important;color:#24345C!important;box-shadow:0 3px 8px rgba(40,90,150,.2);}
 #s-parents .lx,#s-voice .lx{width:44px;height:44px;border-radius:50%;font-size:20px;color:#2E5AA8;box-shadow:0 3px 8px rgba(40,90,150,.22);}
@@ -2638,7 +2641,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v77';
+var APP_VER='28/11 · v78';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
