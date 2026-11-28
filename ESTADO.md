@@ -468,3 +468,4 @@ le acepte la voz a la nena.
   Si se iba a graduar sin haberse resfriado, se resfría antes de poder graduarse. Se cura con un remedio 💊. Después solo se enferma si la descuidan.
 - ✅ HECHO (28/11, pedido del dueño): números largos (1.000.000) en tarjetas de dibujo: la letra se achica sola para que entren completos
   (MutationObserver en index.html, sirve para todos los juegos) y la grilla de 3 columnas ya no se sale de la pantalla.
+- ✅ HECHO (28/11, pedido del dueño): Memotest: cartas cerradas en lila CLARITO con borde blanco y huellitas violeta oscuro (buen contraste).

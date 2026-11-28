@@ -870,7 +870,9 @@ body.mgon .mute{top:62px;right:12px;width:44px;height:44px;border-radius:50%;}
 #s-game.mg .sto-it{background:rgba(255,255,255,.92);border-radius:14px;padding:4px 2px;box-shadow:0 3px 0 rgba(120,70,20,.25);}
 #s-game.mg .sto-it b{font-size:30px;} #s-game.mg .sto-shelf.big .sto-it b{font-size:24px;}
 #s-game.mg .sto-counter{background:linear-gradient(180deg,#F2B55C,#D98B2E);box-shadow:0 5px 0 #A9631C;border-radius:18px;}
-#s-game.mg .mem-card{border-radius:16px;background:linear-gradient(160deg,#B48CFF,#8A5CF0);box-shadow:0 5px 0 #6A3FCC;}
+#s-game.mg .mem-card{border-radius:16px;background:linear-gradient(160deg,#E4D6FF,#C9B2FF);box-shadow:0 5px 0 #9C7FE0;border:3px solid #fff;color:#3B1F8C;}
+#s-game.mg .mem-card .mem-q{font-size:34px;opacity:1;filter:grayscale(1) brightness(.35) sepia(1) hue-rotate(220deg) saturate(4);} /* huellitas violeta oscuro: buen contraste sobre el lila clarito */
+#s-game.mg .mem-card:not(.open):not(.done) .mem-word,#s-game.mg .mem-card:not(.open):not(.done) .mem-emo{color:#2A1466;}
 /* memotest: cartas abiertas blancas y legibles; las acertadas quedan MUY claritas para que solo queden lilas las que faltan */
 #s-game.mg .mem-card.open{background:#fff;color:#1F2A4D;border:3px solid #8A5CF0;box-shadow:0 5px 0 #C9B6F5;}
 #s-game.mg .mem-card.done{background:#F4FFF8;color:#1E7A4C;border:3px solid #9FE3BF;box-shadow:none;opacity:1;}
@@ -2666,7 +2668,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v88';
+var APP_VER='28/11 · v89';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
