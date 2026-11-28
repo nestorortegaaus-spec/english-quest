@@ -460,3 +460,6 @@ le acepte la voz a la nena.
 - ✅ HECHO (28/11, pedido del dueño): Memotest: dibujos más grandes (46/38 px), palabras más legibles (Baloo 26/22 px, color oscuro),
   cartas abiertas blancas y las ACERTADAS quedan verde muy clarito (antes seguían lilas). El guía de los minijuegos se puede ARRASTRAR
   con el dedo (se recuerda la posición en localStorage eqGuideOff; si queda a la derecha, el globito sale a la izquierda).
+- ✅ HECHO (28/11, pedido del dueño): +27 accesorios en la tienda de anillos de la Carrera (RUN_ITEMS en run.js): 9 estelas nuevas,
+  9 gorros nuevos y la pestaña nueva 🎒 ESPALDA (mochila, globo, barrilete, escudo, mariposa, cohete, banderita, osito, guitarra), que se
+  ve en la espalda del corredor mientras corre. Todos con vista previa antes de comprar.

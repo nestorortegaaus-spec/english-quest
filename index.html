@@ -314,6 +314,7 @@ body.mic-on .screen.on{box-shadow:inset 0 0 0 7px #2FBF5B;transition:box-shadow 
 .rs-scn{background-size:cover;background-position:center;justify-content:flex-end;} .rs-scn span,.rs-scn em{background:rgba(255,255,255,.92);border-radius:8px;padding:1px 6px;} .rs-scn.lock{filter:grayscale(.5);}
 .rs-pv{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#D8F0FF,#BFE3FF);border-radius:18px;padding:8px 10px;margin-bottom:10px;}
 .rs-pvst{position:relative;width:110px;height:120px;flex:none;display:flex;align-items:flex-end;justify-content:center;} .rs-pvst img{width:96px;height:auto;max-height:110px;object-fit:contain;position:relative;z-index:1;}
+.rs-bk{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);font-size:34px;line-height:1;z-index:2;animation:lspop .35s;} .rs-tabs button{font-size:12px!important;}
 .rs-hat{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:40px;line-height:1;z-index:2;animation:lspop .35s;} .rs-tr{position:absolute;font-style:normal;font-size:20px;opacity:.85;animation:rsTr 1.4s ease-in-out infinite;} .rs-tr.t1{left:4px;bottom:20px;} .rs-tr.t2{left:18px;bottom:52px;animation-delay:.4s;} .rs-tr.t3{right:6px;bottom:30px;animation-delay:.8s;} @keyframes rsTr{50%{transform:translateY(-8px) scale(1.15);opacity:1}}
 .rs-pvb{flex:1;display:flex;flex-direction:column;gap:6px;} .rs-pvb span{font-weight:800;font-size:13px;color:#24345C;} .rs-pvb .btn{height:40px;font-size:15px;padding:0 10px;} .rs-it.try{border-color:#FFB717;background:#FFF1C9;}
 .rs-note{font-size:12px;font-weight:800;color:#7C8AA5;text-align:center;margin:8px 0;} .rs-tot{font-weight:900;color:#8A5A00;background:#FFF6D6;border-radius:14px;padding:6px 12px;margin:6px 0;}
@@ -1289,7 +1290,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 
 <script src="vocab.js?v=10"></script>
 <script src="picfix.js?v=1"></script>
-<script src="run.js?v=32" defer></script>
+<script src="run.js?v=33" defer></script>
 <script src="buggy.js?v=15" defer></script>
 <script src="chat.js?v=8"></script>
 <script src="simon.js?v=1"></script>
@@ -2657,7 +2658,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v84';
+var APP_VER='28/11 · v85';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}

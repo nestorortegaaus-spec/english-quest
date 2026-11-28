@@ -52,7 +52,17 @@ var RUN_ITEMS=[
  {id:'tr_spark',k:'trail',e:'✨',n:'Brillitos',p:120},{id:'tr_heart',k:'trail',e:'💖',n:'Corazones',p:150},{id:'tr_flower',k:'trail',e:'🌸',n:'Flores',p:150},
  {id:'tr_bubble',k:'trail',e:'🫧',n:'Burbujas',p:150},{id:'tr_rainbow',k:'trail',e:'🌈',n:'Arcoíris',p:220},{id:'tr_fire',k:'trail',e:'🔥',n:'Fuego',p:250},
  {id:'hat_bow',k:'hat',e:'🎀',n:'Moño',p:150},{id:'hat_cap',k:'hat',e:'🧢',n:'Gorra',p:180},{id:'hat_flower',k:'hat',e:'🌼',n:'Flor',p:120},
- {id:'hat_top',k:'hat',e:'🎩',n:'Galera',p:220},{id:'hat_crown',k:'hat',e:'👑',n:'Corona',p:300}
+ {id:'hat_top',k:'hat',e:'🎩',n:'Galera',p:220},{id:'hat_crown',k:'hat',e:'👑',n:'Corona',p:300},
+ /* ➕ más (28/11): estelas, gorros y ESPALDA (se ven desde atrás mientras corre) */
+ {id:'tr_star',k:'trail',e:'⭐',n:'Estrellitas',p:150},{id:'tr_note',k:'trail',e:'🎵',n:'Notas musicales',p:160},{id:'tr_leaf',k:'trail',e:'🍃',n:'Hojitas',p:130},
+ {id:'tr_snow',k:'trail',e:'❄️',n:'Copos de nieve',p:170},{id:'tr_candy',k:'trail',e:'🍬',n:'Caramelos',p:170},{id:'tr_butterfly',k:'trail',e:'🦋',n:'Mariposas',p:200},
+ {id:'tr_lightning',k:'trail',e:'⚡',n:'Rayos',p:230},{id:'tr_gem',k:'trail',e:'💎',n:'Diamantes',p:280},{id:'tr_sparkles',k:'trail',e:'🌟',n:'Superestrellas',p:300},
+ {id:'hat_party',k:'hat',e:'🎉',n:'Fiesta',p:160},{id:'hat_grad',k:'hat',e:'🎓',n:'Birrete',p:200},{id:'hat_helmet',k:'hat',e:'⛑️',n:'Casco',p:180},
+ {id:'hat_cowboy',k:'hat',e:'🪖',n:'Casco militar',p:220},{id:'hat_sun',k:'hat',e:'👒',n:'Sombrero de sol',p:180},{id:'hat_santa',k:'hat',e:'🎄',n:'Arbolito de Navidad',p:240},
+ {id:'hat_halo',k:'hat',e:'🌸',n:'Flor rosa',p:140},{id:'hat_unicorn',k:'hat',e:'🌈',n:'Arcoíris',p:320},{id:'hat_star',k:'hat',e:'⭐',n:'Estrella',p:200},
+ {id:'bk_backpack',k:'back',e:'🎒',n:'Mochila',p:150},{id:'bk_balloon',k:'back',e:'🎈',n:'Globo',p:160},{id:'bk_kite',k:'back',e:'🪁',n:'Barrilete',p:200},
+ {id:'bk_shield',k:'back',e:'🛡️',n:'Escudo',p:220},{id:'bk_butterfly',k:'back',e:'🦋',n:'Mariposa',p:280},{id:'bk_rocket',k:'back',e:'🚀',n:'Cohete',p:350},
+ {id:'bk_flag',k:'back',e:'🚩',n:'Banderita',p:140},{id:'bk_teddy',k:'back',e:'🧸',n:'Osito',p:200},{id:'bk_guitar',k:'back',e:'🎸',n:'Guitarra',p:260}
 ];
 window.RUN_ITEMS=RUN_ITEMS; window.RING_SCN=RING_SCN;
 function runSt(){ if(!S.run)S.run={best:0}; var r=S.run; if(r.rings==null)r.rings=r.stars||0; /* las ⭐ viejas pasan a anillos */
@@ -63,11 +73,11 @@ function ringImg(cls){ return '<img class="'+(cls||'rn-ri')+'" src="'+IMG+'ring.
 window.openRingShop=function(onClose){ var r=runSt(), tab='scn', pv=null; try{sTap();}catch(e){} /* pv = accesorio que se está probando (vista previa antes de comprar) */
  var ov=document.createElement('div'); ov.className='pk-ov rs-ov';
  function draw(){ var h='<div class="pk-box rs-box"><h2>'+ringImg('rs-hi')+' Tienda de anillos</h2><div class="rs-bal">Tenés '+ringImg()+' <b>'+r.rings+'</b> anillos</div>'
-   +'<div class="rs-tabs"><button data-t="scn" class="'+(tab==='scn'?'on':'')+'">🏞️ Paisajes</button><button data-t="trail" class="'+(tab==='trail'?'on':'')+'">✨ Estelas</button><button data-t="hat" class="'+(tab==='hat'?'on':'')+'">👑 Gorros</button></div>';
+   +'<div class="rs-tabs"><button data-t="scn" class="'+(tab==='scn'?'on':'')+'">🏞️ Paisajes</button><button data-t="trail" class="'+(tab==='trail'?'on':'')+'">✨ Estelas</button><button data-t="hat" class="'+(tab==='hat'?'on':'')+'">👑 Gorros</button><button data-t="back" class="'+(tab==='back'?'on':'')+'">🎒 Espalda</button></div>';
   if(tab!=='scn'){ /* 👀 vista previa: el corredor con el gorro y la estela (puestos o probándose) */
-   var hat=RUN_ITEMS.find(function(q){return q.id===(pv&&pv.k==='hat'?pv.id:r.hat);}), trl=RUN_ITEMS.find(function(q){return q.id===(pv&&pv.k==='trail'?pv.id:r.trail);});
-   h+='<div class="rs-pv"><div class="rs-pvst">'+(trl?'<i class="rs-tr t1">'+trl.e+'</i><i class="rs-tr t2">'+trl.e+'</i><i class="rs-tr t3">'+trl.e+'</i>':'')+'<img src="'+IMG+runner()+'_run1.webp" alt="">'+(hat?'<b class="rs-hat">'+hat.e+'</b>':'')+'</div>'
-    +(pv?'<div class="rs-pvb"><span>Probándote: <b>'+pv.e+' '+pv.n+'</b></span><button class="btn teal" id="rsBuy">Comprar · '+pv.p+' anillos</button><button class="btn ghost" id="rsNo">Sacar</button></div>':'<div class="rs-pvb"><span>Tocá un '+(tab==='hat'?'gorro':'efecto')+' para probártelo 👀</span></div>')+'</div>'; }
+   var hat=RUN_ITEMS.find(function(q){return q.id===(pv&&pv.k==='hat'?pv.id:r.hat);}), trl=RUN_ITEMS.find(function(q){return q.id===(pv&&pv.k==='trail'?pv.id:r.trail);}), bck=RUN_ITEMS.find(function(q){return q.id===(pv&&pv.k==='back'?pv.id:r.back);});
+   h+='<div class="rs-pv"><div class="rs-pvst">'+(trl?'<i class="rs-tr t1">'+trl.e+'</i><i class="rs-tr t2">'+trl.e+'</i><i class="rs-tr t3">'+trl.e+'</i>':'')+'<img src="'+IMG+runner()+'_run1.webp" alt="">'+(bck?'<b class="rs-bk">'+bck.e+'</b>':'')+(hat?'<b class="rs-hat">'+hat.e+'</b>':'')+'</div>'
+    +(pv?'<div class="rs-pvb"><span>Probándote: <b>'+pv.e+' '+pv.n+'</b></span><button class="btn teal" id="rsBuy">Comprar · '+pv.p+' anillos</button><button class="btn ghost" id="rsNo">Sacar</button></div>':'<div class="rs-pvb"><span>Tocá '+(tab==='hat'?'un gorro':tab==='back'?'algo para la espalda':'un efecto')+' para probártelo 👀</span></div>')+'</div>'; }
   h+='<div class="rs-grid">';
   if(tab==='scn'){ h+='<button class="rs-it'+(r.sel==='mix'?' on':'')+'" data-scn="mix"><b>🔀</b><span>Sorpresa</span><em>'+(r.sel==='mix'?'✓ Elegido':'Elegir')+'</em></button>';
    RSCN.forEach(function(sc){ var own=r.scnOwn.indexOf(sc.id)>=0, pr=RING_SCN[sc.id]||0; h+='<button class="rs-it rs-scn'+(own?'':' lock')+(r.sel===sc.id?' on':'')+'" data-scn="'+sc.id+'" style="background-image:url('+IMG+sc.bg+')"><span>'+sc.n+'</span><em>'+(own?(r.sel===sc.id?'✓ Elegido':'Elegir'):'🔒 '+pr+' anillos')+'</em></button>'; }); }
@@ -188,7 +198,8 @@ function play(host){
   /* --- sprites --- */
   function spr(name,w,h,anchorBottom){ var m=new T.SpriteMaterial({map:TX[name],transparent:true,alphaTest:0.04}); var s=new T.Sprite(m); s.scale.set(w,h||w*IM[name].height/IM[name].width,1); if(anchorBottom!==false)s.center.set(0.5,0); scene.add(s); return s; }
   function emoTex(e){ return canvasTex(128,128,function(c){ c.font='100px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(e,64,70); }); }
-  var hatIt=RUN_ITEMS.find(function(x){return x.id===S.run.hat;}), trIt=RUN_ITEMS.find(function(x){return x.id===S.run.trail;});
+  var hatIt=RUN_ITEMS.find(function(x){return x.id===S.run.hat;}), trIt=RUN_ITEMS.find(function(x){return x.id===S.run.trail;}), bkIt=RUN_ITEMS.find(function(x){return x.id===S.run.back;});
+  var BCK=null; if(bkIt){ BCK=new T.Sprite(new T.SpriteMaterial({map:emoTex(bkIt.e),transparent:true,depthTest:false})); BCK.center.set(0.5,0.5); BCK.scale.set(0.34,0.34,1); BCK.renderOrder=4; scene.add(BCK); }
   var HAT=null, TRL=trIt?emoTex(trIt.e):null, trlT=0; if(hatIt){ HAT=new T.Sprite(new T.SpriteMaterial({map:emoTex(hatIt.e),transparent:true,depthTest:false})); HAT.center.set(0.5,0.2); HAT.scale.set(0.38,0.38,1); HAT.renderOrder=5; scene.add(HAT); }
   var RW=RUNW[RN]||0.85, fox=spr(RN+'_run1',RW); var shadow=new T.Mesh(new T.CircleGeometry(0.3,24),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.22,depthWrite:false})); shadow.rotation.x=-Math.PI/2; shadow.position.y=0.01; scene.add(shadow);
   var dustTex=canvasTex(64,64,function(c){ var g=c.createRadialGradient(32,32,2,32,32,30); g.addColorStop(0,'rgba(240,225,200,.6)'); g.addColorStop(1,'rgba(250,240,220,0)'); c.fillStyle=g; c.fillRect(0,0,64,64); });
@@ -361,6 +372,7 @@ function play(host){
    fox.position.set(px,py+bob,0); fox.material.opacity=1; if(knock>0){ knock-=dt; var k=knock/0.9; fox.material.rotation=Math.sin(k*Math.PI*3)*0.9*k; fox.position.z=0.9*Math.sin(k*Math.PI)*0.9; var sq=1+Math.sin(k*Math.PI*4)*0.12*k; fox.scale.x*=sq; } else { fox.material.rotation=0; }
    /* 👑 gorro y ✨ estela comprados con anillos */
    if(HAT){ HAT.position.set(px,fox.position.y+fox.scale.y*0.9,fox.position.z+0.02); HAT.material.rotation=fox.material.rotation; }
+   if(BCK){ BCK.position.set(px,fox.position.y+fox.scale.y*0.45,fox.position.z+0.03); BCK.material.rotation=fox.material.rotation+Math.sin(t*8)*0.06; }
    if(TRL&&onG!==null){ trlT+=dt; if(trlT>0.07&&!ended){ trlT=0; var ts=new T.Sprite(new T.SpriteMaterial({map:TRL,transparent:true,depthWrite:false})); var tsc=0.16+Math.random()*0.1; ts.scale.set(tsc,tsc,1); ts.position.set(px+(Math.random()-.5)*0.3,py+0.15+Math.random()*0.35,0.25); scene.add(ts); fx.push({s:ts,vx:(Math.random()-.5)*0.4,vy:0.3+Math.random()*0.3,vz:speed*0.85,life:0.7,max:0.7,grow:0.4}); } }
    if(dizzy.visible){ dizzy.position.set(px,fox.position.y+fox.scale.y+0.12,fox.position.z); dizzy.material.rotation=t*6; if(inv<=0.4)dizzy.visible=false; }
    shadow.position.x=px; var sh=Math.max(0.35,1-py*0.35); shadow.scale.set(sh,sh,sh); shadowM(1-py*0.25);
