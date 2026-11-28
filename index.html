@@ -2332,7 +2332,7 @@ var COSTUMES=[{id:'pirate',n:'Pirata',en:'pirate',e:'🏴‍☠️',w:['pirateha
  {id:'dino',n:'Dinosaurio',en:'dinosaur',e:'🦕',w:['dinospikes','partyhat']},{id:'school',n:'A la escuela',en:'school',e:'🏫',w:['backpack','specs','tie']},
  {id:'chef',n:'Cocinera',en:'chef',e:'🧑‍🍳',w:['chefhat','bandana','icecream']},{id:'butterfly',n:'Mariposa',en:'butterfly',e:'🦋',w:['flowercrown','bflywings']}];
 function cosMissing(c){ var o=S.owned||[]; return c.w.filter(function(id){return o.indexOf(id)<0;}); }
-function cosPrice(c){ return Math.round(cosMissing(c).reduce(function(t,id){var a=accById(id);return t+(a.p||a.st*3||0);},0)*0.8/10)*10; }
+function cosPrice(c){ return Math.max(5,Math.round(cosMissing(c).reduce(function(t,id){var a=accById(id);return t+(a.p||a.st*3||0);},0)*0.8/5)*5); }
 function cosWear(c,who){ var w=wearOf(who||buddyId()); ACC_SLOTS.forEach(function(sl){delete w[sl.k];}); c.w.forEach(function(id){var a=accById(id); if(a)w[a.pos]=id;}); save(); }
 function cosOn(c,who){ var w=wearOf(who||buddyId()); return c.w.every(function(id){var a=accById(id);return a&&w[a.pos]===id;}); }
 function cosTry(c){ var w={}; c.w.forEach(function(id){var a=accById(id); if(a)w[a.pos]=id;}); return w; }
@@ -2370,8 +2370,8 @@ function starsTotal(){return (S.stars||0)+(S.spent||0);}
 function starTitle(){var t=null;STAR_GOALS.forEach(function(g){if(starsTotal()>=g.n)t=g;});return t;}
 function spendStars(n){ if((S.stars||0)<n)return false; S.stars-=n; S.spent=(S.spent||0)+n; return true; }
 function priceTxt(a){return a.st?a.st+' ⭐':a.p+' 💎';}
-/* 💸 precios en gemas de la tienda bajados 1/3 (pedido del dueño 28/11): se aplica sobre la lista de arriba */
-ACC.forEach(function(a){ if(a.p)a.p=Math.max(10,Math.round(a.p*2/3/10)*10); });
+/* 💸 precios en gemas de la tienda: valen la QUINTA PARTE del precio original (pedido del dueño 28/11). Los disfraces bajan solos */
+ACC.forEach(function(a){ if(a.p)a.p=Math.max(5,Math.round(a.p/5/5)*5); });
 function canPay(a){return a.st?(S.stars||0)>=a.st:S.gems>=a.p;}
 function missTxt(a){return a.st?'Te faltan '+(a.st-(S.stars||0))+' ⭐. ¡Estudiá para ganar más!':'Te faltan '+(a.p-S.gems)+' 💎. ¡Jugá para juntar más!';}
 /* dónde va cada cosa en cada dibujo: [centro x, arriba de la cabeza, ojos, cuello, ancho de la cabeza] en proporción de la imagen */
@@ -2657,7 +2657,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v83';
+var APP_VER='28/11 · v84';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}

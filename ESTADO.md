@@ -447,7 +447,7 @@ le acepte la voz a la nena.
 - ✅ HECHO (28/11, pedido del dueño): tienda de anillos de la Carrera con VISTA PREVIA: al tocar un gorro o una estela que no tiene, se lo
   prueba en el corredor elegido (arriba de la tienda) y recién ahí aparece "Comprar · N anillos" o "Sacar".
 - ✅ HECHO (28/11, pedido del dueño): Tienda → pestaña ⭐ Estrellas con VISTA PREVIA (el amigo se prueba la ropa mágica antes de comprarla,
-  con flechas para cambiar de amigo). Precios en GEMAS de la tienda bajados 1/3 (ACC.forEach en index.html: p*2/3; los disfraces bajan solos).
+  con flechas para cambiar de amigo). Precios en GEMAS de la tienda: la QUINTA PARTE del original (ACC.forEach en index.html: p/5; los disfraces bajan solos).
 - ✅ HECHO (28/11, pedido del dueño): en celulares bajitos el cartel de fin de juego (s-reward) tapaba el botón "Volver": ahora se achica
   (@media max-height 760/620) y los botones siempre se ven.
 - ✅ HECHO (28/11): el límite de tiempo por día solo cuenta tiempo ACTIVO: si nadie toca la pantalla por 2 minutos, deja de contar
