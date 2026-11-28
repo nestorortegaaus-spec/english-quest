@@ -7,9 +7,18 @@ var NUM=['zero','one','two','three','four','five','six'], NUMES=['cero','uno','d
 function plural(w){ if(/(s|sh|ch|x)$/.test(w))return w+'es'; if(/[^aeiou]y$/.test(w))return w.slice(0,-1)+'ies'; if(w==='mouse')return 'mice'; if(w==='fish'||w==='sheep')return w; return w+'s'; }
 window.startListenCount=function(u,lv){
  lv=lv||1; var host=gSetup('👂 Escuchá y elegí · Nivel '+lv);
- var pool=prioW(singleWords(u).filter(function(w){return w.e&&[...w.e].length<=2&&w.en.length<=9;})); if(pool.length<4)pool=shuffle(singleWords([0,1,2]).filter(function(w){return w.e;}));
+ /* solo OBJETOS CONTABLES con un dibujo claro (antes se colaban colores como "orange" y salía 🟠) */
+ var OBJ=[['apple','manzana','🍎','apples','manzanas'],['banana','banana','🍌','bananas','bananas'],['strawberry','frutilla','🍓','strawberries','frutillas'],['pear','pera','🍐','pears','peras'],['cherry','cereza','🍒','cherries','cerezas'],
+  ['carrot','zanahoria','🥕','carrots','zanahorias'],['egg','huevo','🥚','eggs','huevos'],['cookie','galletita','🍪','cookies','galletitas'],['cupcake','cupcake','🧁','cupcakes','cupcakes'],['lollipop','chupetín','🍭','lollipops','chupetines'],
+  ['ball','pelota','⚽','balls','pelotas'],['balloon','globo','🎈','balloons','globos'],['star','estrella','⭐','stars','estrellas'],['heart','corazón','❤️','hearts','corazones'],['flower','flor','🌸','flowers','flores'],
+  ['tree','árbol','🌳','trees','árboles'],['car','auto','🚗','cars','autos'],['bus','colectivo','🚌','buses','colectivos'],['boat','barco','⛵','boats','barcos'],['rocket','cohete','🚀','rockets','cohetes'],
+  ['book','libro','📖','books','libros'],['pencil','lápiz','✏️','pencils','lápices'],['hat','sombrero','🎩','hats','sombreros'],['sock','media','🧦','socks','medias'],['shoe','zapato','👟','shoes','zapatos'],
+  ['cat','gato','🐱','cats','gatos'],['dog','perro','🐶','dogs','perros'],['fish','pez','🐟','fish','peces'],['bird','pájaro','🐦','birds','pájaros'],['duck','pato','🦆','ducks','patos'],
+  ['frog','rana','🐸','frogs','ranas'],['bee','abeja','🐝','bees','abejas'],['butterfly','mariposa','🦋','butterflies','mariposas'],['snail','caracol','🐌','snails','caracoles'],['key','llave','🔑','keys','llaves'],
+  ['cake','torta','🎂','cakes','tortas'],['clock','reloj','⏰','clocks','relojes'],['gift','regalo','🎁','gifts','regalos'],['moon','luna','🌙','moons','lunas'],['bell','campana','🔔','bells','campanas']];
+ var pool=shuffle(OBJ.map(function(o){ return {en:o[0],es:o[1],e:o[2],pl:o[3],pes:o[4]}; }));
  var maxN=lv<=1?3:lv===2?4:5, R=Math.min(8,5+lv), r=0, first=0, NO=lv>=3?4:3;
- function card(w,n){ return {w:w,n:n,txt:(n===1?'one '+w.en:NUM[n]+' '+plural(w.en)),es:NUMES[n]+' '+w.es}; }
+ function card(w,n){ return {w:w,n:n,txt:(n===1?'one '+w.en:NUM[n]+' '+w.pl),es:(n===1?'un/una '+w.es:NUMES[n]+' '+w.pes)}; }
  function round(){ if(!GAME.on)return;
   if(r>=R){ finishGameNode('👂 ¡Qué buena oreja!','Elegiste bien '+R+' veces ('+first+' a la primera) 🎧'); return; }
   var w=pool[r%pool.length], n=1+((Math.random()*maxN)|0), ok=card(w,n), opts=[ok], tries=0, guard=0;
@@ -19,7 +28,7 @@ window.startListenCount=function(u,lv){
    +'<div class="lc-opts">'+opts.map(function(o,i){ return '<button class="ls-card lc-o" data-i="'+i+'">'+Array(o.n+1).join('<b>'+o.w.e+'</b>')+'</button>'; }).join('')+'</div><div class="rv-fb" id="lcF"></div></div>';
   document.getElementById('lcSay').onclick=function(){ say(ok.txt,0.75); }; GAME.timer=setTimeout(function(){ say(ok.txt,0.85); },350);
   host.querySelectorAll('.lc-o').forEach(function(b){ b.onclick=function(){ if(!GAME.on||b.disabled)return; var o=opts[+b.dataset.i];
-   if(o===ok){ b.classList.add('ok'); host.querySelectorAll('.lc-o').forEach(function(x){x.disabled=true;}); if(!tries)first++; markWord(w,!tries); sGood(); burst(14);
+   if(o===ok){ b.classList.add('ok'); host.querySelectorAll('.lc-o').forEach(function(x){x.disabled=true;}); if(!tries)first++; try{markWord({en:w.en,es:w.es,e:w.e},!tries);}catch(e){} sGood(); burst(14);
     document.getElementById('lcF').innerHTML='<b>'+ok.txt+'</b> = '+ok.es; sayBoth(ok.txt,ok.es); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2300); }
    else { tries++; b.disabled=true; b.classList.add('no'); sBad(); say(o.txt); } }; }); }
  gScore('0/'+R); round();
