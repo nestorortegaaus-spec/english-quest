@@ -335,7 +335,7 @@ le acepte la voz a la nena.
 - ✅ HECHO (28/11): panel de padres con tarjeta "🗣️ Charla con su mascota" (S.chatSt: charlas por día, total, respuestas en voz alta vs tocadas,
   última charla). Se cuenta desde el 28/11.
 - ✅ HECHO (28/11, pedido del dueño): en el descanso el amigo charla con ella (paso chat en PLAN, preguntas CHATQ de chat.js, tocar o
-  micrófono); cuenta en la tarjeta del panel de padres. Pendiente: seguir mirando en el panel si charla por voluntad propia.
+  micrófono); cuenta en la tarjeta del panel de padres. (El dueño decidió no hacer el seguimiento en el panel: queda solo como dato disponible.)
 - ✅ HECHO (28/11, pedido del dueño): medallas simplificadas a 13, solo de estudio (palabras, rachas, estrellas, mundos, repasos,
   desafíos); se quitaron las de juegos de la Sala (huevos, podios, Buggy, Carrera) y las de compras. Tarjetas: ícono + nombre + barrita.
 - ✅ HECHO (28/11, pedido del dueño): jerarquía visual única en minijuegos y lección (CSS "JERARQUÍA VISUAL"): instrucción = cinta violeta,
