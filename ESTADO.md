@@ -442,7 +442,7 @@ le acepte la voz a la nena.
 - ✅ HECHO (28/11): corredores de la Carrera Mágica para los amigos nuevos (hoja 6x4 de ChatGPT, recortada con scratchpad sheetRun.py):
   koala, lion, turtle, owl, hamster, frog (img/run/<id>_{run1,run2,jump,slide}.webp; RUNNERS/RUNW en run.js).
   ⏳ Falta la 2ª hoja: monkey, tiger, elephant, giraffe, seal.
-- ✅ HECHO (28/11, pedido del dueño): Carrera Mágica: los corredores se COMPRAN CON ANILLOS (RUN_PRICE en run.js, 300 a 500; S.run.chars).
-  Los amigos que tiene en la Casa siguen siendo gratis. En la pantalla de inicio aparecen todos los corredores (bloqueados con su precio).
+- ❌ DESHECHO (28/11): la compra de corredores con anillos rompía la regla del dueño (solo aparecen los amigos desbloqueados en la Casa).
+  Corren solo los amigos de la Casa; se devolvieron los anillos gastados en corredores. Los anillos son para gorros, estelas y paisajes nuevos.
 - ✅ HECHO (28/11, pedido del dueño): tienda de anillos de la Carrera con VISTA PREVIA: al tocar un gorro o una estela que no tiene, se lo
   prueba en el corredor elegido (arriba de la tienda) y recién ahí aparece "Comprar · N anillos" o "Sacar".
