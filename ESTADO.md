@@ -391,3 +391,6 @@ le acepte la voz a la nena.
   ya no está en GROT) y pasó a la SALA DE JUEGOS como "Ladrillos Mágicos" (CARTS id 'bricks', 800 💎). Cada partida usa 1 🔮, no da
   gemas y sube de nivel al ganar (S.brk={lv,best}; cada 5 niveles es un nivel "jefe"). Usa palabras de los temas ya vistos.
   ⏭️ PENDIENTE: mejorarlo desde ahí (portada propia de ChatGPT, fondo, poderes, etc.).
+- ✅ HECHO (28/11, pedido del dueño): 🦊 Carrera Mágica con más variedad de obstáculos (run.js): 🐦 bicho volando bajo (agacharse; cambia
+  según el paisaje: abeja, murciélago, loro, platillo, dragón…), 🪨 roca que viene rodando (saltar; bola de nieve en la nieve, chicle en
+  golosinas), 🕳️ charco/pozo (saltar), 🛒 carrito que se cambia de carril, combo saltar+agacharse y zigzag de tres filas.
