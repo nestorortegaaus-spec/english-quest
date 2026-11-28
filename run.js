@@ -43,7 +43,9 @@ function runner(){ var c=S.run&&S.run.ch; return c&&RUNNERS.indexOf(c)>=0&&runOw
 
 /* 💍 ANILLOS DE LA CARRERA (antes eran ⭐ y se confundían con las estrellas de la app). Se juntan corriendo y se canjean en la
    TIENDA DE ANILLOS por paisajes nuevos, estelas y gorros para el corredor. S.run = {rings, scnOwn:[ids], sel:'mix'|id, items:[ids], trail, hat} */
-var RING_SCN={meadow:0,beach:0,snow:0,candy:0,jungle:150,desert:200,space:250,dino:300,sea:350,autumn:400,castle:450,night:500};
+/* los 12 paisajes que ya conocía son GRATIS (pedido del dueño); solo los paisajes NUEVOS que se agreguen se cobran con anillos:
+   agregarlos acá con su precio, ej. volcano:300 */
+var RING_SCN={meadow:0,beach:0,snow:0,candy:0,jungle:0,desert:0,space:0,dino:0,sea:0,autumn:0,castle:0,night:0};
 var RUN_ITEMS=[
  {id:'tr_spark',k:'trail',e:'✨',n:'Brillitos',p:120},{id:'tr_heart',k:'trail',e:'💖',n:'Corazones',p:150},{id:'tr_flower',k:'trail',e:'🌸',n:'Flores',p:150},
  {id:'tr_bubble',k:'trail',e:'🫧',n:'Burbujas',p:150},{id:'tr_rainbow',k:'trail',e:'🌈',n:'Arcoíris',p:220},{id:'tr_fire',k:'trail',e:'🔥',n:'Fuego',p:250},
@@ -52,7 +54,8 @@ var RUN_ITEMS=[
 ];
 window.RUN_ITEMS=RUN_ITEMS; window.RING_SCN=RING_SCN;
 function runSt(){ if(!S.run)S.run={best:0}; var r=S.run; if(r.rings==null)r.rings=r.stars||0; /* las ⭐ viejas pasan a anillos */
- if(!r.scnOwn)r.scnOwn=Object.keys(RING_SCN).filter(function(k){return !RING_SCN[k];}); if(!r.items)r.items=[]; if(!r.sel)r.sel='mix'; return r; }
+ if(r.scnOwn&&!r.scnRef){ var OLD={jungle:150,desert:200,space:250,dino:300,sea:350,autumn:400,castle:450,night:500}; r.scnOwn.forEach(function(k){ if(OLD[k])r.rings+=OLD[k]; }); } r.scnRef=1; /* devuelve los anillos de los paisajes que había pagado */
+ if(!r.scnOwn)r.scnOwn=[]; Object.keys(RING_SCN).forEach(function(k){ if(!RING_SCN[k]&&r.scnOwn.indexOf(k)<0)r.scnOwn.push(k); }); /* los gratis siempre abiertos */ if(!r.items)r.items=[]; if(!r.sel)r.sel='mix'; return r; }
 function ringImg(cls){ return '<img class="'+(cls||'rn-ri')+'" src="'+IMG+'ring.webp" alt="anillos">'; }
 window.openRingShop=function(onClose){ var r=runSt(), tab='scn'; try{sTap();}catch(e){}
  var ov=document.createElement('div'); ov.className='pk-ov rs-ov';

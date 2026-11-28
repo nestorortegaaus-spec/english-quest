@@ -154,7 +154,7 @@ le acepte la voz a la nena.
   Tanda 4 (28/11): +20 patrones (100 en total): "I hear a…", "Give me the…, please", "I am … now", "Is it a…?", "Don't…!", "Who wants…?",
   "I have to … today", "Have you ever seen a…?", "It smells like…", "I have been … for an hour", "I like … more than …", "You should…",
   "While I was…, it started to rain", "I can't wait to…!".
-- 🔄 EN CURSO (pedido 27/11, ya hechos: sopa, adivinanzas, contar, frases, crucigrama, karaoke, tienda, charla, Simón dice, dictado, opuestos, letra que falta, rimas, en orden, mi monstruo, preguntas, bingo): más juegos nuevos para aprender inglés, inspirados en mecánicas de otras apps
+- 🔄 EN CURSO (pedido 27/11, ya hechos: sopa, adivinanzas, contar, frases, crucigrama, karaoke, tienda, charla, Simón dice, dictado, opuestos, letra que falta, rimas, en orden, mi monstruo, preguntas, bingo, escuchá y elegí, el intruso): más juegos nuevos para aprender inglés, inspirados en mecánicas de otras apps
   (Lingokids, Duolingo, Studycat, Monkey Junior, etc.), originales, con niveles y rotando en el camino.
   Ideas posibles: sopa de letras, completar la frase, armar oraciones con fichas, crucigrama con dibujos,
   "Simon dice" (seguir órdenes en inglés), adivinanzas con pistas, karaoke de canciones cortas, contar objetos (numbers).
@@ -431,3 +431,11 @@ le acepte la voz a la nena.
   ✅ (28/11) LOS 8 AMIGOS NUEVOS COMPLETOS. Formato recomendado para próximos: UNA imagen vertical 3x4 (filas = etapas) pidiendo
   diferencias de tamaño muy marcadas entre etapas (ver prompt del tigre); se recorta con scratchpad sheetN.py (filas, columnas, nohole). Orden: koala, lion, turtle, owl,
   hamster, frog, monkey, tiger. Hechos: koala (comida favorita: eucalipto y pera), lion (pollo y carne), turtle (lechuga y frutilla), owl (arándanos y choclo). Los 4 exclusivos completos. hamster (semillas de girasol y brócoli), frog (moscas ricas y gusanito), tiger (pescado y carne), elephant 2500 (sandía y maníes), giraffe 3000 (lechuga y hojitas de árbol), seal 3500 (pescado y calamar), monkey (uvas y coco; hecho con UNA imagen de 3 etapas, recortada con sheetN.py). Archivos: img/pet/<id>_<etapa>_{idle,closed,open,happy}.webp.
+- ✅ HECHO (28/11, pedido del dueño): Carrera Mágica: los 12 paisajes que ya conocía son GRATIS otra vez (solo se cobrarán con anillos
+  los paisajes nuevos que se agreguen, en RING_SCN); se devolvieron los anillos de los que había pagado.
+- ✅ HECHO (28/11): frases propias para los 11 amigos nuevos (pets.js: 8 por amigo + 2 largas de nivel 2+). Vocabulario Tanda 9 (b:9):
+  14 temas, ~126 palabras/frases (animales de Australia y la sabana, frutos secos, baño, parque acuático, emociones de mis amigos, partes
+  de las plantas, profesiones del futuro, clima, frases del viaje, verbos de la naturaleza, juegos de afuera, pasado 10, conectores para
+  historias). Frases Kumon Tanda 7: +20 patrones (176 en total). 2 juegos nuevos en games5.js (GROT 'lcount','odd'): 👂 Escuchá y elegí
+  ("three apples": elegir la tarjeta con la cantidad y el objeto correctos) y 🕵️ El intruso (14 grupos en GRP; dice el grupo en inglés).
+
