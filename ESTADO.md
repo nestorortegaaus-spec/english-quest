@@ -421,3 +421,5 @@ le acepte la voz a la nena.
   forman un dibujo de pixel art: corazón, marcianito, hongo, estrella, carita, casita, árbol, pez, gatito, cohete, corona, mariposa,
   muñeco de nieve, helado, fantasmita, sandía, arcoíris y dinosaurio (18; después se repiten con más dificultad). En los pares siguen las
   12 formas. En la pantalla previa hay un SELECTOR DE NIVELES para volver a jugar cualquiera ya ganado.
+- ✅ HECHO (28/11, pedido del dueño): en Brick Breaker el fondo ya no compite con el juego: se atenúa al cargar (menos saturación,
+  más oscuro y un velo más oscuro detrás de los ladrillos). Se ajusta con DIM en bricks.js (0,42 hoy; más alto = más oscuro).

@@ -127,8 +127,16 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
  var balls=[mkBall(true)];
  /* fondo animado */
  var P=[]; for(var i2=0;i2<46;i2++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+0.4,s:Math.random()*0.6+0.2,ph:Math.random()*6});
- var BGI=new Image(), bgOk=false; BGI.onload=function(){bgOk=true;}; BGI.src='img/bricks/bg_'+T.id+'.webp'; /* fondo de ChatGPT si ya está; si no, el dibujado */
- function bg(){ if(bgOk){ var sc=Math.max(W/BGI.width,H/BGI.height), iw=BGI.width*sc, ih=BGI.height*sc; c.drawImage(BGI,(W-iw)/2,H-ih,iw,ih); c.strokeStyle='rgba(255,255,255,.12)'; c.lineWidth=1; c.setLineDash([5,8]); c.beginPath(); c.moveTo(0,padY+pad.h+10); c.lineTo(W,padY+pad.h+10); c.stroke(); c.setLineDash([]); return; }
+ var BGI=new Image(), bgOk=false, BGC=null;
+ /* 🌫️ el fondo NO compite con el juego (pedido del dueño): se atenúa una sola vez al cargar: menos color, más oscuro y un velo
+    más oscuro detrás de la zona de los ladrillos y la pelota. DIM = cuánto se oscurece (0 a 1). */
+ var DIM=0.42;
+ BGI.onload=function(){ try{ BGC=document.createElement('canvas'); BGC.width=W*DPR; BGC.height=H*DPR; var x=BGC.getContext('2d'); x.scale(DPR,DPR);
+   var sc=Math.max(W/BGI.width,H/BGI.height), iw=BGI.width*sc, ih=BGI.height*sc; try{ x.filter='saturate(0.7) brightness(0.85)'; }catch(e){} x.drawImage(BGI,(W-iw)/2,H-ih,iw,ih); try{ x.filter='none'; }catch(e){}
+   x.fillStyle='rgba(8,8,36,'+DIM+')'; x.fillRect(0,0,W,H);
+   var rg=x.createRadialGradient(W/2,H*0.4,20,W/2,H*0.4,Math.max(W,H)*0.55); rg.addColorStop(0,'rgba(6,6,30,.45)'); rg.addColorStop(.6,'rgba(6,6,30,.18)'); rg.addColorStop(1,'rgba(6,6,30,0)'); x.fillStyle=rg; x.fillRect(0,0,W,H);
+  }catch(e){ BGC=null; } bgOk=true; }; BGI.src='img/bricks/bg_'+T.id+'.webp'; /* fondo de ChatGPT si ya está; si no, el dibujado */
+ function bg(){ if(bgOk){ if(BGC)c.drawImage(BGC,0,0,W,H); else { var sc=Math.max(W/BGI.width,H/BGI.height), iw=BGI.width*sc, ih=BGI.height*sc; c.drawImage(BGI,(W-iw)/2,H-ih,iw,ih); } c.strokeStyle='rgba(255,255,255,.12)'; c.lineWidth=1; c.setLineDash([5,8]); c.beginPath(); c.moveTo(0,padY+pad.h+10); c.lineTo(W,padY+pad.h+10); c.stroke(); c.setLineDash([]); return; }
   var g=c.createLinearGradient(0,0,0,H); g.addColorStop(0,T.top); g.addColorStop(1,T.bot); c.fillStyle=g; c.fillRect(0,0,W,H);
   var f=T.fx;
   if(f==='stars'||f==='castle'){ P.forEach(function(p){ c.fillStyle='rgba(255,255,255,'+(0.4+0.6*Math.abs(Math.sin(t*0.03+p.ph)))+')'; c.beginPath(); c.arc(p.x,p.y,p.r,0,7); c.fill(); });
