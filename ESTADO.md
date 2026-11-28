@@ -390,7 +390,12 @@ le acepte la voz a la nena.
 - ✅ HECHO (28/11, pedido del dueño): 🧱 Ladrillos salió del camino (Mundo 1 → Globos, Monstruo y Deletreá; Desafío final → Monstruo;
   ya no está en GROT) y pasó a la SALA DE JUEGOS como "Ladrillos Mágicos" (CARTS id 'bricks', 800 💎). Cada partida usa 1 🔮, no da
   gemas y sube de nivel al ganar (S.brk={lv,best}; cada 5 niveles es un nivel "jefe"). Usa palabras de los temas ya vistos.
-  ⏭️ PENDIENTE: mejorarlo desde ahí (portada propia de ChatGPT, fondo, poderes, etc.).
+  ✅ (28/11) Rehecho como juego propio en bricks.js, ver abajo. Falta: portada propia de ChatGPT para la tarjeta de la Sala.
 - ✅ HECHO (28/11, pedido del dueño): 🦊 Carrera Mágica con más variedad de obstáculos (run.js): 🐦 bicho volando bajo (agacharse; cambia
   según el paisaje: abeja, murciélago, loro, platillo, dragón…), 🪨 roca que viene rodando (saltar; bola de nieve en la nieve, chicle en
   golosinas), 🕳️ charco/pozo (saltar), 🛒 carrito que se cambia de carril, combo saltar+agacharse y zigzag de tres filas.
+- ✅ HECHO (28/11, pedido del dueño): 🧱 Ladrillos Mágicos nuevo (bricks.js). Niveles sin fin: empieza fácil y sube de a poco (más filas
+  y columnas, 12 formas de ladrillos, ladrillos duros x2 y x3, de metal desde el 10, fila que se mueve cada 5 niveles, pelota más rápida).
+  Fondo OSCURO animado que cambia con cada nivel (8 temáticas: espacio, océano, bosque de noche, volcán, ciudad neón, aurora, golosinas
+  de noche, castillo encantado). 8 PODERES (más pelotas, paleta larga, bola de fuego, rayos, cámara lenta, escudo, imán, bomba): caen de
+  algunos ladrillos (atraparlos) o se compran con 💎 en la pantalla previa y se usan con los botones de abajo (S.brk.inv).

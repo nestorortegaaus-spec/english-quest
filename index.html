@@ -476,6 +476,15 @@ body.mic-on .screen.on{box-shadow:inset 0 0 0 7px #2FBF5B;transition:box-shadow 
 .rew-buddy{position:absolute;left:50%;margin-left:-75px;bottom:4%;width:150px;height:170px;object-fit:contain;pointer-events:none;opacity:0;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18));}
 .rew-buddy.go{animation:rewbud 1.4s ease-out forwards;} @keyframes rewbud{0%{opacity:0;transform:translateY(60px) scale(.6)}40%{opacity:1;transform:translateY(-24px) scale(1.05)}60%{transform:translateY(0)}80%{transform:translateY(-10px)}100%{opacity:1;transform:translateY(0)}}
 .hm-it em{font-style:normal;font-weight:900;font-size:11px;color:#C98A1C;} .hm-it em.free{color:var(--teal-d);} .hm-it.poor{opacity:.5;}
+/* 🧱 Ladrillos Mágicos (bricks.js) */
+.bk-lobby{width:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding:10px 14px 20px;overflow-y:auto;align-self:stretch;}
+.bk-lv{background:linear-gradient(160deg,var(--t1),var(--t2));border-radius:24px;padding:14px;color:#fff;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.3);border:3px solid rgba(255,255,255,.6);} .bk-lv small{display:block;font-weight:900;opacity:.8;} .bk-lv b{display:block;font-family:'EQ Baloo',sans-serif;font-size:54px;line-height:1;} .bk-lv span{font-weight:900;font-size:17px;}
+.bk-sh{background:#fff;border-radius:22px;padding:12px;box-shadow:0 5px 14px rgba(40,90,150,.18);} .bk-sh-h{font-family:'EQ Baloo',sans-serif;font-weight:800;font-size:20px;color:#24345C;margin-bottom:8px;} .bk-sh-h small{display:block;font-family:'EQ Nunito',sans-serif;font-size:12px;color:#7C8AA5;font-weight:800;}
+.bk-sh-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;} .bk-pw{position:relative;border:3px solid var(--c);border-radius:16px;background:#fff;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-family:inherit;} .bk-pw b{font-size:26px;line-height:1.1;} .bk-pw span{font-weight:900;font-size:11px;color:#24345C;line-height:1.1;text-align:center;} .bk-pw small{font-size:9px;font-weight:800;color:#7C8AA5;text-align:center;line-height:1.1;} .bk-pw em{font-style:normal;font-weight:900;font-size:11px;color:#C98A1C;} .bk-pw i{position:absolute;top:-8px;right:-6px;background:#FF5A5A;color:#fff;font-style:normal;font-weight:900;font-size:12px;border-radius:999px;min-width:20px;padding:1px 5px;border:2px solid #fff;} .bk-pw.poor{opacity:.55;}
+.bk-tip{font-size:12px;font-weight:800;color:#7C8AA5;text-align:center;margin-top:8px;} .bk-best{text-align:center;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);}
+.bk .mg-guide{display:none!important;} body.bk-narr-top .narr-cap{top:70px!important;bottom:auto!important;}
+.bk-wrap{display:flex;flex-direction:column;align-items:center;width:100%;} #bkC{border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.35);touch-action:none;}
+.bk-bar{display:flex;gap:5px;justify-content:center;padding:7px 8px;margin-top:6px;flex-wrap:nowrap;background:rgba(15,12,35,.82);border-radius:18px;box-shadow:0 4px 12px rgba(0,0,0,.3);} .bk-b{position:relative;width:40px;height:44px;border-radius:12px;border:2px solid var(--c);background:rgba(20,20,40,.85);cursor:pointer;padding:0;} .bk-b b{font-size:20px;} .bk-b i{position:absolute;top:-7px;right:-6px;background:#FF5A5A;color:#fff;font-style:normal;font-weight:900;font-size:11px;border-radius:999px;min-width:17px;padding:0 4px;border:2px solid #fff;} .bk-b.off{opacity:.45;filter:grayscale(.6);} .bk-b.on{box-shadow:0 0 12px var(--c);animation:invPulse2 .8s ease-in-out infinite;}
 /* 🛒 comida: despensa, favoritas y almacén (food.js) */
 .hm-it{position:relative;} .hm-it em.qty{color:#7A4FD8;} .hm-it.fav{background:#FFE9F3;border-color:#FF8DC7;} .fd-heart{position:absolute;top:-6px;right:-4px;font-style:normal;font-size:16px;}
 .fd-favs{background:#FFF0F7;border-radius:14px;padding:6px 12px;font-weight:900;font-size:14px;color:#B23A7A;text-align:center;margin-bottom:8px;}
@@ -2606,7 +2615,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v43';
+var APP_VER='28/11 · v44';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -2649,18 +2658,7 @@ function buyCart(id){var c=CARTS.find(function(x){return x.id===id;}); if(!c)ret
  if(!confirm('¿Comprar '+c.n+' por '+c.p+' 💎?'))return; S.gems-=c.p; S.carts.push(id); if(!S.crys)addCrys(2); save(); sWin(); burst(160); renderArcade(); toast('¡'+c.n+' es tuyo! 🎉'); }
 var ARCADE_RET=false;
 function playCart(id){ if((S.crys||0)<1){sBad();toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!');return;} ARCADE_RET=true; if(id==='kart')startKart(); else if(id==='run'&&window.startRun)startRun(); else if(id==='buggy'&&window.startBuggy)startBuggy(); else if(id==='dino'&&window.startDino)startDino(); else if(id==='bricks')startBricksArcade(); }
-/* 🧱 LADRILLOS MÁGICOS en la Sala: cada partida usa 1 🔮, no da gemas (la Sala ya es el premio). Va subiendo de nivel al ganar
-   (S.brk = {lv: nivel actual, best: mejor nivel}). Usa palabras de los temas que ya vio. */
-function startBricksArcade(){ if((S.crys||0)<1){ sBad(); toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!'); return; }
- if(!S.brk)S.brk={lv:1,best:1}; S.crys--; save(); ARCADE_RET=true;
- var maxU=Math.min(UNITS.length,8+(S.world||1)*6), cand=[]; for(var i=0;i<maxU;i++)if(!UNITS[i].isP)cand.push(i); cand=shuffle(cand).slice(0,2);
- startBlaster(cand,Math.min(8,S.brk.lv),S.brk.lv%5===0,true); }
-function bricksEnd(win,level){ GAME.stop(); if(!S.brk)S.brk={lv:1,best:1}; if(win){ S.brk.lv=level+1; S.brk.best=Math.max(S.brk.best||1,S.brk.lv); } save();
- var b=document.getElementById('rewBody');
- b.innerHTML='<div class="chest">'+(win?'🏆':'🧱')+'</div><h2>'+(win?'¡Nivel '+level+' superado!':'¡Casi!')+'</h2><p>'+(win?'Se abrió el <b>nivel '+(level+1)+'</b> de Ladrillos Mágicos 🎉':'Seguí intentando el nivel '+level+' 💪')+'</p>'
-  +'<div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div>'+((S.crys||0)>0?'<button class="btn teal" onclick="startBricksArcade()">'+(win?'Jugar el nivel '+(level+1):'Reintentar')+' · 1 🔮</button><div style="height:8px"></div>':'<p style="font-size:13px">Estudiá para ganar más 🔮</p>')
-  +'<button class="btn ghost" onclick="openArcade()">Volver a la Sala de Juegos</button>';
- show('s-reward'); if(win){sWin();burst(160);} }
+/* 🧱 LADRILLOS MÁGICOS: ahora es un juego propio en bricks.js (startBricksArcade) */
 
 /* ===== 🏎️ KART QUEST (pseudo-3D) ===== */
 var KCHARS=[
@@ -3207,7 +3205,7 @@ var MG_HELLO={'Mi monstruo':['Let\'s make a monster!','¡Armemos un monstruo!'],
 var MG_ON=false, MG_T=0;
 /* fondos de los minijuegos: rotan en cada juego (arte ChatGPT en img/ui/) */
 var MG_BGS=['game_bg','game_bg_beach','game_bg_space','game_bg_autumn','game_bg_sea','game_bg_snow','game_bg_city','game_bg_candy'];
-function mgSetup(title){ var sc=document.getElementById('s-game'); if(!sc)return; sc.classList.add('mg');
+function mgSetup(title){ var sc=document.getElementById('s-game'); if(!sc)return; sc.classList.add('mg'); sc.classList.remove('bk'); document.body.classList.remove('bk-narr-top');
  S.mgBg=((S.mgBg||0)+1)%MG_BGS.length; sc.style.backgroundImage='url(img/ui/'+MG_BGS[S.mgBg]+'.webp)'; var key=MG_GUIDE.find(function(k){return title.indexOf(k)>=0;});
  MG_ON=!!key; sc.classList.toggle('mg-g',MG_ON); var w=document.getElementById('gProgW'); if(w)w.classList.remove('on');
  if(MG_ON){ var hi=MG_HELLO[key]||['Let\'s go!','¡Vamos!']; mgGuide('wave',hi[0],hi[1],3200); } }
@@ -4330,5 +4328,6 @@ if('serviceWorker' in navigator){
 }
 </script>
 <script src="food.js?v=1"></script>
+<script src="bricks.js?v=1"></script>
 </body>
 </html>
