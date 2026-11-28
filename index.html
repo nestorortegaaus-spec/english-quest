@@ -1056,7 +1056,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .ar-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .ar-card{border:none;padding:4px;border-radius:24px;background:var(--c);cursor:pointer;box-shadow:0 6px 12px rgba(60,60,120,.25);font-family:inherit;}
 .ar-card:active{transform:scale(.97);}
-.ar-in{position:relative;aspect-ratio:1/1.02;border-radius:20px;border:3px solid #fff;overflow:hidden;background-size:cover;background-position:center;}
+.ar-in{position:relative;aspect-ratio:1/1.02;border-radius:20px;border:3px solid #fff;overflow:hidden;background-size:cover;background-position:center;} .ar-emo{display:flex;align-items:center;justify-content:center;} .ar-big{font-size:84px;line-height:1;margin-bottom:26px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2));}
 .ar-nm{position:absolute;left:7px;right:7px;bottom:7px;background:rgba(255,255,255,.95);border-radius:14px;text-align:center;padding:2px 0;font-family:'EQ Baloo',sans-serif;font-weight:800;font-size:20px;white-space:nowrap;color:#1F2F55;box-shadow:0 3px 0 rgba(0,0,0,.1);}
 .ar-card.lock .ar-in:before{content:'';position:absolute;inset:0;background:rgba(40,50,90,.38);}
 .ar-buy{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(180deg,#FFD84D,#FFB21A);border-radius:16px;padding:5px 12px;font-weight:900;font-size:17px;color:#5A3300;text-align:center;white-space:nowrap;box-shadow:0 4px 0 #D9890A;}
@@ -1558,10 +1558,10 @@ var SCENES={'0_0':'img/scene1.jpg','0_1':'img/scene2.jpg','0_2':'img/scene3.jpg'
 /* NODES: mundos (el 1 es el camino original) */
 var NODES_W1=[
  {t:'lesson',u:0},{t:'lesson',u:1},{t:'game',g:'listen',us:[0,1]},{t:'story',s:0},{t:'chest'},{t:'game',g:'island',u:0},
- {t:'game',g:'blaster',u:0},{t:'lesson',u:2},{t:'lesson',u:3},{t:'game',g:'listen',us:[2,3]},{t:'game',g:'memory',u:2},{t:'dance'},{t:'chest'},
- {t:'lesson',u:4},{t:'lesson',u:5},{t:'game',g:'listen',us:[4,5]},{t:'game',g:'blaster',u:1,lv:2},{t:'chest'},
+ {t:'game',g:'balloons',u:0},{t:'lesson',u:2},{t:'lesson',u:3},{t:'game',g:'listen',us:[2,3]},{t:'game',g:'memory',u:2},{t:'dance'},{t:'chest'},
+ {t:'lesson',u:4},{t:'lesson',u:5},{t:'game',g:'listen',us:[4,5]},{t:'game',g:'monster',u:1,lv:2},{t:'chest'},
  {t:'lesson',u:6},{t:'lesson',u:7},{t:'game',g:'listen',us:[6,7]},{t:'game',g:'memory',u:6},{t:'dance'},{t:'chest'},
- {t:'lesson',u:8},{t:'lesson',u:9},{t:'game',g:'blaster',u:2,lv:2},{t:'chest'},
+ {t:'lesson',u:8},{t:'lesson',u:9},{t:'game',g:'spell',u:2,lv:2},{t:'chest'},
  {t:'lesson',u:10},{t:'lesson',u:11},{t:'game',g:'rev',u:[8,9,10,11]},{t:'chest'}
 ];
 
@@ -1638,11 +1638,11 @@ function buildWorld(w){
  out.push({t:'game',g:'tf',u:U.slice(),lv:lv+1});
  out.push({t:'game',g:'phrase',u:U.slice(),lv:Math.min(5,w-1)},{t:'game',g:'safari',u:U.slice(),lv:lv},{t:'game',g:'paint',u:U.slice(),lv:lv},{t:'game',g:'speak',u:U.slice(),lv:lv});
  out.push({t:'game',g:'rev',u:U.slice(),lv:lv},{t:'game',g:'memory',u:U.slice(),lv:lv+1});
- out.push({t:'game',g:'blaster',u:U.slice(),lv:lv+1,boss:true});
+ out.push({t:'game',g:'monster',u:U.slice(),lv:lv+1,boss:true}); /* 🧱 Ladrillos ahora está en la Sala de Juegos */
  out.push({t:'chest'});
  return out;
 }
-var GROT=['spell','riddle','balloons','blaster','search','monster','sort','count','tf','island','memory','listen','cross','sing','store','chat','simon','dict','opp','miss','rhyme','seq','mon','qa','bingo'];
+var GROT=['spell','riddle','balloons','search','monster','sort','count','tf','island','memory','listen','cross','sing','store','chat','simon','dict','opp','miss','rhyme','seq','mon','qa','bingo'];
 var GINFO={mon:{i:'👾',n:'Armá el monstruo'},qa:{i:'💬',n:'Pregunta y respuesta'},bingo:{i:'🎱',n:'Bingo'},miss:{i:'🔡',n:'Letra que falta'},rhyme:{i:'🎵',n:'Rimas'},seq:{i:'🕐',n:'¿Qué va primero?'},rev:{i:'🔁',n:'Repaso'},dict:{i:'✍️',n:'Dictado'},opp:{i:'↔️',n:'Opuestos'},simon:{i:'🙋',n:'Simón dice'},chat:{i:'🗣️',n:'Charla'},store:{i:'🏪',n:'La Tienda'},sing:{i:'🎤',n:'Karaoke'},cross:{i:'✏️',n:'Crucigrama'},blaster:{i:'🧱',n:'Ladrillos'},memory:{i:'🧠',n:'Memoria'},island:{i:'🏝️',n:'Isla'},listen:{i:'👂',n:'Escuchá'},spell:{i:'🔤',n:'Deletreá'},speak:{i:'🚀',n:'¡Hablá!'},paint:{i:'🎨',n:'Pintá'},safari:{i:'📸',n:'Safari'},phrase:{i:'🧩',n:'Frases'},search:{i:'🔠',n:'Sopa de letras'},riddle:{i:'❓',n:'Adivinanzas'},count:{i:'🔢',n:'¿Cuántos?'},balloons:{i:'🎈',n:'Globos'},monster:{i:'👾',n:'Monstruo'},sort:{i:'🗂️',n:'Ordená'},tf:{i:'✅',n:'¿Sí o no?'}};
 function wordsOf(u){var us=Array.isArray(u)?u:[u],out=[];us.forEach(function(i){out=out.concat(UNITS[i].w);});return out;}
 
@@ -1930,10 +1930,10 @@ function gameLose(name,retry,msg){ try{var l=ndeck('lose');setTimeout(function()
 function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function gameCanvas(){ var host=document.getElementById('gameHost');host.innerHTML=''; var W=Math.min((host.clientWidth||360)-4,460), H=Math.max(380,(host.clientHeight||520)-4); var cvs=document.createElement('canvas');cvs.width=W;cvs.height=H;host.appendChild(cvs); return {cvs:cvs,c:cvs.getContext('2d'),W:W,H:H}; }
 
-function startBlaster(unitIdx, level, boss){
+function startBlaster(unitIdx, level, boss, arc){
  level=level||1;
  sTap();unlockSpeech();GAME.stop();show('s-game');
- document.getElementById('gTitle').textContent=(boss?'👑 Desafío':'🧱 Ladrillos')+' · Nivel '+level; mgSetup(document.getElementById('gTitle').textContent);
+ document.getElementById('gTitle').textContent=(arc?'🧱 Ladrillos Mágicos':boss?'👑 Desafío':'🧱 Ladrillos')+' · Nivel '+level; mgSetup(document.getElementById('gTitle').textContent);
  var g=gameCanvas(),cvs=g.cvs,c=g.c,W=g.W,H=g.H;
  var words=shuffle(wordsOf(unitIdx).filter(function(w){return w.en.length<=12;}));
  var padY=Math.round(H*0.66);
@@ -1988,8 +1988,8 @@ function startBlaster(unitIdx, level, boss){
      }
      if(b.y-b.r>cz){balls.splice(bi,1);}
    }
-   if(cleared>=total){finishGameNode(boss?'👑 ¡Superaste el desafío!':'🧱 ¡Ganaste Ladrillos!','Nivel '+level+' completo: rompiste todas las palabras 🎉');return;}
-   if(balls.length===0){lives--;hud();tone(240,.16,'sine',.16,0);tone(180,.2,'sine',.16,.1);NSTREAK=0;if(lives>0)narr('miss');if(lives<=0){GAME.stop();gameLose('blaster',function(){startBlaster(unitIdx,level,boss);});return;}balls=[mkBall(true)];pows=[];}
+   if(cleared>=total){ if(arc){bricksEnd(true,level);return;} finishGameNode(boss?'👑 ¡Superaste el desafío!':'🧱 ¡Ganaste Ladrillos!','Nivel '+level+' completo: rompiste todas las palabras 🎉');return;}
+   if(balls.length===0){lives--;hud();tone(240,.16,'sine',.16,0);tone(180,.2,'sine',.16,.1);NSTREAK=0;if(lives>0)narr('miss');if(lives<=0){GAME.stop(); if(arc){bricksEnd(false,level);return;} gameLose('blaster',function(){startBlaster(unitIdx,level,boss);});return;}balls=[mkBall(true)];pows=[];}
    for(var pi=pows.length-1;pi>=0;pi--){var p=pows[pi];p.y+=2.3;if(p.y>=pad.y-2&&p.y<=pad.y+pad.h+12&&p.x>=pad.x&&p.x<=pad.x+pad.w){applyPow(p.t);pows.splice(pi,1);continue;}if(p.y>H)pows.splice(pi,1);}
    var bgg=c.createLinearGradient(0,0,0,H);bgg.addColorStop(0,'rgba(255,255,255,.82)');bgg.addColorStop(1,'rgba(232,244,255,.9)');c.fillStyle=bgg;c.fillRect(0,0,W,H);
    c.fillStyle='rgba(127,196,242,.35)';stars.forEach(function(s){c.beginPath();c.arc(s.x,s.y,s.r,0,7);c.fill();});
@@ -2606,7 +2606,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v41';
+var APP_VER='28/11 · v42';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -2620,14 +2620,15 @@ var CARTS=[
  {id:'run',n:'Carrera Mágica',e:'🦊',p:2000,d:'Corré, saltá y pasá por la puerta de la palabra en inglés'},
  {id:'snow',n:'Snow Rush',e:'🏂',p:900,d:'Próximamente',soon:true},
  {id:'space',n:'Star Pilot',e:'🚀',p:1600,d:'Próximamente',soon:true},
- {id:'dino',n:'Dino Aventura',e:'🦖',p:3000,d:'Explorá islas 3D: juntá gemas, encontrá huevos y aprendé palabras'}
+ {id:'dino',n:'Dino Aventura',e:'🦖',p:3000,d:'Explorá islas 3D: juntá gemas, encontrá huevos y aprendé palabras'},
+ {id:'bricks',n:'Ladrillos Mágicos',e:'🧱',p:800,d:'Rompé los ladrillos con la pelota y aprendé las palabras que esconden'}
 ];
 var CRYS_GAINED=0;
 function crysMax(){return S.crysMax||5;}
 function addCrys(n){var before=S.crys||0;S.crys=Math.min(crysMax(),before+n);CRYS_GAINED+=S.crys-before;}
 function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.classList.add('out');},1800);setTimeout(function(){t.remove();},2300);}
 function openArcade(){ sTap(); if(todayCount()<2){ toast('🧠 Primero aprendé un poquito: completá '+(2-todayCount())+' parada'+(2-todayCount()>1?'s':'')+' del camino hoy y se abre la Sala'); return; } if(S.arcadeOff){alert('La Sala de Juegos está apagada desde el panel para padres.');return;} renderArcade(); show('s-arcade'); }
-var CART_ART={kart:{img:'cover_kart',c:'linear-gradient(160deg,#FF6FB0,#9B5CF0)'},buggy:{img:'cover_buggy',c:'linear-gradient(160deg,#54C6FF,#2E86E8)'},run:{img:'cover_run',c:'linear-gradient(160deg,#B884FF,#7D52E6)'},dino:{img:'cover_dino',c:'linear-gradient(160deg,#5FE08A,#22B35E)'},
+var CART_ART={kart:{img:'cover_kart',c:'linear-gradient(160deg,#FF6FB0,#9B5CF0)'},buggy:{img:'cover_buggy',c:'linear-gradient(160deg,#54C6FF,#2E86E8)'},run:{img:'cover_run',c:'linear-gradient(160deg,#B884FF,#7D52E6)'},dino:{img:'cover_dino',c:'linear-gradient(160deg,#5FE08A,#22B35E)'},bricks:{emo:'🧱',c:'linear-gradient(160deg,#FFB347,#FF6B6B)'},
  snow:{bg:'kart_bg_snow.jpg',t:'rgba(80,150,230,.55)'},space:{bg:'kart_bg_space.jpg',t:'rgba(150,90,200,.55)'}};
 function renderArcade(){
  if(!S.carts)S.carts=[];
@@ -2636,7 +2637,7 @@ function renderArcade(){
  document.getElementById('arProf').onclick=function(){openAch();}; document.getElementById('arProf').innerHTML='<div class="ar-av"><img src="'+buddyImg('idle')+'" alt=""></div><div class="ar-pn"><b>'+(S.name||'Yo')+'</b><small>Nivel '+lv+'</small><div class="ar-lv"><i style="width:'+lp+'%"></i></div></div>';
  var h='<div class="ar-ttl"><div class="ar-pad">🎮</div><div class="ar-cloud"><h1>Juegos</h1></div><div class="ar-rib">¡Aprendé inglés jugando!</div></div><div class="ar-grid">';
  CARTS.filter(function(c){return !c.soon;}).forEach(function(c){ var own=S.carts.indexOf(c.id)>=0, A=CART_ART[c.id]||{};
-  h+='<button class="ar-card'+(own?'':' lock')+'" style="--c:'+(A.c||'#7FC4F2')+'" onclick="'+(own?'playCart(\''+c.id+'\')':'buyCart(\''+c.id+'\')')+'"><div class="ar-in" style="background-image:url(img/ui/'+(A.img||'cover_kart')+'.webp)">'
+  h+='<button class="ar-card'+(own?'':' lock')+'" style="--c:'+(A.c||'#7FC4F2')+'" onclick="'+(own?'playCart(\''+c.id+'\')':'buyCart(\''+c.id+'\')')+'"><div class="ar-in'+(A.emo?' ar-emo':'')+'" style="'+(A.emo?'background:'+A.c:'background-image:url(img/ui/'+(A.img||'cover_kart')+'.webp)')+'">'+(A.emo?'<b class="ar-big">'+A.emo+'</b>':'')
    +(own?'':'<div class="ar-buy">🔒 '+c.p+' 💎'+(S.gems<c.p?'<small>te faltan '+(c.p-S.gems)+'</small>':'<small>¡Comprar!</small>')+'</div>')
    +'<div class="ar-nm">'+c.n+'</div></div></button>'; });
  h+='</div><div class="ar-crysl"><span>'+Array.apply(null,Array(crysMax())).map(function(_,i){return '<i class="'+(i<(S.crys||0)?'on':'')+'">🔮</i>';}).join('')+'</span><b>'+(S.crys||0)+'/'+crysMax()+'</b> · cada partida usa 1 🔮<small>Los ganás estudiando · próximo: '+(S.crysAcc||0)+'/3 paradas</small></div>';
@@ -2647,7 +2648,19 @@ function renderArcade(){
 function buyCart(id){var c=CARTS.find(function(x){return x.id===id;}); if(!c)return; if(S.gems<c.p){ sBad(); toast('🔒 Te faltan '+(c.p-S.gems)+' 💎 para '+c.n+'. ¡Jugá y estudiá para juntar más!'); return; }
  if(!confirm('¿Comprar '+c.n+' por '+c.p+' 💎?'))return; S.gems-=c.p; S.carts.push(id); if(!S.crys)addCrys(2); save(); sWin(); burst(160); renderArcade(); toast('¡'+c.n+' es tuyo! 🎉'); }
 var ARCADE_RET=false;
-function playCart(id){ if((S.crys||0)<1){sBad();toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!');return;} ARCADE_RET=true; if(id==='kart')startKart(); else if(id==='run'&&window.startRun)startRun(); else if(id==='buggy'&&window.startBuggy)startBuggy(); else if(id==='dino'&&window.startDino)startDino(); }
+function playCart(id){ if((S.crys||0)<1){sBad();toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!');return;} ARCADE_RET=true; if(id==='kart')startKart(); else if(id==='run'&&window.startRun)startRun(); else if(id==='buggy'&&window.startBuggy)startBuggy(); else if(id==='dino'&&window.startDino)startDino(); else if(id==='bricks')startBricksArcade(); }
+/* 🧱 LADRILLOS MÁGICOS en la Sala: cada partida usa 1 🔮, no da gemas (la Sala ya es el premio). Va subiendo de nivel al ganar
+   (S.brk = {lv: nivel actual, best: mejor nivel}). Usa palabras de los temas que ya vio. */
+function startBricksArcade(){ if((S.crys||0)<1){ sBad(); toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!'); return; }
+ if(!S.brk)S.brk={lv:1,best:1}; S.crys--; save(); ARCADE_RET=true;
+ var maxU=Math.min(UNITS.length,8+(S.world||1)*6), cand=[]; for(var i=0;i<maxU;i++)if(!UNITS[i].isP)cand.push(i); cand=shuffle(cand).slice(0,2);
+ startBlaster(cand,Math.min(8,S.brk.lv),S.brk.lv%5===0,true); }
+function bricksEnd(win,level){ GAME.stop(); if(!S.brk)S.brk={lv:1,best:1}; if(win){ S.brk.lv=level+1; S.brk.best=Math.max(S.brk.best||1,S.brk.lv); } save();
+ var b=document.getElementById('rewBody');
+ b.innerHTML='<div class="chest">'+(win?'🏆':'🧱')+'</div><h2>'+(win?'¡Nivel '+level+' superado!':'¡Casi!')+'</h2><p>'+(win?'Se abrió el <b>nivel '+(level+1)+'</b> de Ladrillos Mágicos 🎉':'Seguí intentando el nivel '+level+' 💪')+'</p>'
+  +'<div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div>'+((S.crys||0)>0?'<button class="btn teal" onclick="startBricksArcade()">'+(win?'Jugar el nivel '+(level+1):'Reintentar')+' · 1 🔮</button><div style="height:8px"></div>':'<p style="font-size:13px">Estudiá para ganar más 🔮</p>')
+  +'<button class="btn ghost" onclick="openArcade()">Volver a la Sala de Juegos</button>';
+ show('s-reward'); if(win){sWin();burst(160);} }
 
 /* ===== 🏎️ KART QUEST (pseudo-3D) ===== */
 var KCHARS=[
