@@ -1259,7 +1259,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 <script src="ach.js?v=6"></script>
 <script src="games2.js?v=1"></script>
 <script src="games3.js?v=1"></script>
-<script src="games4.js?v=1"></script>
+<script src="games4.js?v=2"></script>
 <script src="pets.js?v=9"></script>
 <script src="balance.js?v=2"></script>
 <script src="brk.js?v=3"></script>
@@ -1750,7 +1750,7 @@ function buildQ(ui){
 }
 function startLesson(ui){sTap();unlockSpeech();L={ui:ui,qs:buildQ(ui),i:0,ok:0,hearts:5};show('s-lesson'); var sl=document.getElementById('s-lesson'); S.mgBg=((S.mgBg||0)+1)%MG_BGS.length; sl.style.backgroundImage='url(img/ui/'+MG_BGS[S.mgBg]+'.webp)'; renderQ();}
 function renderQ(){
- answered=false; var gi=document.getElementById('lsGi'); if(gi)gi.src='img/guide/fox_'+(L.i===0?'wave':'point')+'.webp';
+ answered=false; var gi=document.getElementById('lsGi'); if(gi)gi.src=guideImg(L.i===0?'wave':'point');
  var q=L.qs[L.i],w=q.w,u=q.u;
  document.getElementById('lpr').style.width=(L.i/L.qs.length*100)+'%';
  document.getElementById('lhp').textContent=L.hearts;
@@ -1839,7 +1839,7 @@ function sim(said,tgt){ var tw=tgt.split(' '),sw=said.split(/\s+/),hit=0;
  return hit/tw.length>=0.6; }
 function good(w,b){ if(answered)return; answered=true; markWord(w,true); if(b)b.classList.add('ok'); L.ok++; sGood(); say(w.en); setFox('foxStart','happy'); burst(14); fb(true,w); }
 function wrong(w,fromMic){ if(answered)return; answered=true; markWord(w,false); sBad(); L.hearts--; document.getElementById('lhp').textContent=L.hearts; setFox('foxStart','sad'); fb(false,w); if(L.hearts<=0)document.getElementById('fbbtn').textContent='↻ Reintentar'; }
-function fb(ok,w){ var el=document.getElementById('fb');el.className='fb on '+(ok?'ok':'no'); var pr=['¡Excelente!','¡Muy bien!','¡Genial!','¡Crack!','¡Perfecto!']; document.getElementById('fbmsg').textContent = ok?pr[Math.floor(Math.random()*pr.length)]:'¡Casi!'; document.getElementById('fbsub').innerHTML=(w.e?'<span class="fb-e">'+w.e+'</span>':'')+'<b>'+w.en+'</b> = '+w.es+' <button class="fb-spk" onclick="say(\''+String(w.en).replace(/'/g,'')+'\',0.8)">🔊</button>'; var fx=document.getElementById('fbFox'); if(fx)fx.src='img/guide/fox_'+(ok?'cheer':'sad')+'.webp'; var gi=document.getElementById('lsGi'); if(gi)gi.src='img/guide/fox_'+(ok?'cheer':'sad')+'.webp'; }
+function fb(ok,w){ var el=document.getElementById('fb');el.className='fb on '+(ok?'ok':'no'); var pr=['¡Excelente!','¡Muy bien!','¡Genial!','¡Crack!','¡Perfecto!']; document.getElementById('fbmsg').textContent = ok?pr[Math.floor(Math.random()*pr.length)]:'¡Casi!'; document.getElementById('fbsub').innerHTML=(w.e?'<span class="fb-e">'+w.e+'</span>':'')+'<b>'+w.en+'</b> = '+w.es+' <button class="fb-spk" onclick="say(\''+String(w.en).replace(/'/g,'')+'\',0.8)">🔊</button>'; var fx=document.getElementById('fbFox'); if(fx)fx.src=guideImg(ok?'cheer':'sad'); var gi=document.getElementById('lsGi'); if(gi)gi.src=guideImg(ok?'cheer':'sad'); }
 function nextQ(){ micStop(); var el=document.getElementById('fb');el.classList.remove('on'); if(L.hearts<=0){ startLesson(L.ui); return; } L.i++; if(L.i>=L.qs.length){ finishLesson(); return; } setTimeout(renderQ,160); }
 function quitLesson(){ if(confirm('¿Salir? Perdés el avance de esta parada.')){ sTap();renderPath();show('s-path'); } }
 function finishLesson(){
@@ -2387,6 +2387,11 @@ function packPrice(){var n=S.stk?Object.keys(S.stk).length:0;return Math.min(250
 function allStickers(){var o=[];ALBUM.forEach(function(pg,pi){pg.s.forEach(function(x,i){o.push({k:pi+'_'+i,e:x[0],en:x[1],es:x[2]});});});return o;}
 function accById(id){return ACC.find(function(a){return a.id===id;});}
 function buddyId(){ try{var h=S.home; if(h&&h.buddy&&h.own.indexOf(h.buddy)>=0&&h.pets&&h.pets[h.buddy]&&h.pets[h.buddy].stage>0)return h.buddy;}catch(e){} return 'fox'; }
+/* 🐾 GUÍA = SU COMPAÑERO DE VIAJE: si eligió al zorrito usa sus poses de guía (saluda, piensa, festeja…); si eligió otro amigo,
+   usa las poses de ese amigo (open = hablando, happy = festejando, closed = triste, idle = mirando). */
+function guideImg(pose){ pose=pose||'point'; var id=buddyId();
+ if(id==='fox')return 'img/guide/fox_'+pose+'.webp';
+ var map={wave:'open',think:'idle',cheer:'happy',point:'idle',apple:'happy',sad:'closed'}; return buddyImg(map[pose]||'idle'); }
 function buddyImg(pose){ var id=buddyId(), p=S.home&&S.home.pets&&S.home.pets[id]; var art=p&&window.petArt?petArt(id,p.stage):null;
  if(art)return art+'_'+(pose||'idle')+'.webp'; return id==='fox'?IMG.fox:'img/friend_'+id+'.png'; }
 function foxHTML(cls,tryOn,tryW){ var id=buddyId(), w=tryW?Object.assign({},tryW):Object.assign({},wearOf(id)); if(tryOn){var t=accById(tryOn); if(t)w[t.pos]=t.id;}
@@ -2601,7 +2606,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v40';
+var APP_VER='28/11 · v41';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3194,9 +3199,9 @@ function mgSetup(title){ var sc=document.getElementById('s-game'); if(!sc)return
  MG_ON=!!key; sc.classList.toggle('mg-g',MG_ON); var w=document.getElementById('gProgW'); if(w)w.classList.remove('on');
  if(MG_ON){ var hi=MG_HELLO[key]||['Let\'s go!','¡Vamos!']; mgGuide('wave',hi[0],hi[1],3200); } }
 function mgGuide(pose,en,es,ms){ if(!MG_ON)return; var im=document.getElementById('mgGi'), b=document.getElementById('mgGb'), g=document.getElementById('mgG'); if(!im||!b)return;
- im.src='img/guide/fox_'+(pose||'wave')+'.webp'; g.classList.remove('hop'); void g.offsetWidth; g.classList.add('hop');
+ im.src=guideImg(pose||'wave'); g.classList.remove('hop'); void g.offsetWidth; g.classList.add('hop');
  if(en){ b.innerHTML='<b>'+en+'</b>'+(es?'<small>'+es+'</small>':''); b.classList.add('on'); }
- clearTimeout(MG_T); MG_T=setTimeout(function(){ b.classList.remove('on'); im.src='img/guide/fox_point.webp'; },ms||2400); }
+ clearTimeout(MG_T); MG_T=setTimeout(function(){ b.classList.remove('on'); im.src=guideImg('point'); },ms||2400); }
 function singleWords(u){return wordsOf(u).filter(function(w){return /^[a-z]+$/i.test(w.en);});}
 function uniqEmo(ws){var seen={},out=[];ws.forEach(function(w){if(!seen[w.e]){seen[w.e]=1;out.push(w);}});return out;}
 function pickR(a){return a[(Math.random()*a.length)|0];}

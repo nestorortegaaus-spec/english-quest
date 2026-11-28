@@ -384,3 +384,6 @@ le acepte la voz a la nena.
   "🔄 Buscar actualización": borra la caché y el service worker y recarga (no toca el avance guardado).
 - ✅ HECHO (28/11, pedido del dueño): 🎈 Globos más fácil (6-12 globos para ganar, 5 vidas, más lentos, el globo buscado sale más
   seguido). Arriba se ve el dibujo + la palabra en inglés (y en castellano en nivel 1-2), así no depende de la voz. Si pierde, igual gana 💎 5.
+- ✅ HECHO (28/11, pedido del dueño): el guía de las lecciones y minijuegos es su COMPAÑERO DE VIAJE (buddyId), no siempre el zorrito.
+  guideImg(pose): si es el zorrito usa img/guide/fox_*; si es otro amigo usa sus poses (open = hablando, happy = festejando,
+  closed = "¡casi!", idle = mirando).

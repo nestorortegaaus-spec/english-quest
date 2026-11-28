@@ -91,12 +91,12 @@ window.startQA=function(u,lv){
   if(r>=R){ finishGameNode('💬 ¡Qué buena charla!','Respondiste '+R+' preguntas ('+first+' a la primera) 🗣️'); return; }
   var q=pool[r], ans=q[3].replace('{n}',nm), opts=shuffle([ans].concat(shuffle(q.slice(5)).slice(0,lv>=3?3:2))), tries=0;
   host.innerHTML='<div class="g2 qa"><div class="g2-sub">💬 Elegí la mejor respuesta</div>'
-   +'<div class="qa-q"><img src="img/guide/fox_think.webp" alt=""><div class="qa-bub"><b>'+q[1]+'</b>'+(lv<4?'<small>'+q[2]+'</small>':'')+'<button class="ls-spk sm" id="qaSay">🔊</button></div></div>'
+   +'<div class="qa-q"><img src="'+guideImg('think')+'" alt=""><div class="qa-bub"><b>'+q[1]+'</b>'+(lv<4?'<small>'+q[2]+'</small>':'')+'<button class="ls-spk sm" id="qaSay">🔊</button></div></div>'
    +'<div class="rv-opts qa-opts">'+opts.map(function(o,i){return '<button class="rv-opt qa-o" data-i="'+i+'">'+o+'</button>';}).join('')+'</div></div>';
   document.getElementById('qaSay').onclick=function(){ say(q[1],0.8); }; say(q[1],0.85);
   host.querySelectorAll('.qa-o').forEach(function(b){ b.onclick=function(){ if(!GAME.on||b.disabled)return; var o=opts[+b.dataset.i];
    if(o===ans){ b.classList.add('ok'); host.querySelectorAll('.qa-o').forEach(function(x){x.disabled=true;}); if(!tries)first++; sGood(); burst(14);
-    var im=host.querySelector('.qa-q img'); if(im)im.src='img/guide/fox_cheer.webp';
+    var im=host.querySelector('.qa-q img'); if(im)im.src=guideImg('cheer');
     sayBoth(ans,q[4].replace('{n}',nm)); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2600); }
    else { tries++; b.disabled=true; b.classList.add('no'); sBad(); } }; }); }
  gScore('0/'+R); round();
