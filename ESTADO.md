@@ -423,3 +423,9 @@ le acepte la voz a la nena.
   12 formas. En la pantalla previa hay un SELECTOR DE NIVELES para volver a jugar cualquiera ya ganado.
 - ✅ HECHO (28/11, pedido del dueño): en Brick Breaker el fondo ya no compite con el juego: se atenúa al cargar (menos saturación,
   más oscuro y un velo más oscuro detrás de los ladrillos). Se ajusta con DIM en bricks.js (0,42 hoy; más alto = más oscuro).
+- ✅ HECHO (28/11, pedido del dueño: opción C + amigos nuevos para comprar): al graduarse un amigo ya NO se regalan los de la tienda.
+  Llega un bebé EXCLUSIVO (ex:1, no se compra: 🐨 Koala, 🦁 Leoncito, 🐢 Tortuguita, 🐦 Buhito); si ya los tiene todos, llega el hijito
+  de la misma especie. Amigos nuevos PARA COMPRAR: 🐹 Hámster 2000, 🐸 Ranita 2000, 🐵 Monito 2500, 🐯 Tigrecito 3000 (NEW_FRIENDS en
+  index.html). Cada uno aparece en la app recién cuando tiene sus 3 etapas dibujadas (POSE_SETS).
+  ⏳ EN CURSO (ChatGPT): hojas de 4 poses (2x2) por etapa: 8 especies x 3 etapas = 24 imágenes. Orden: koala, lion, turtle, owl,
+  hamster, frog, monkey, tiger. Archivos: img/pet/<id>_<etapa>_{idle,closed,open,happy}.webp.
