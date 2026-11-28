@@ -428,4 +428,4 @@ le acepte la voz a la nena.
   de la misma especie. Amigos nuevos PARA COMPRAR: 🐹 Hámster 2000, 🐸 Ranita 2000, 🐵 Monito 2500, 🐯 Tigrecito 3000 (NEW_FRIENDS en
   index.html). Cada uno aparece en la app recién cuando tiene sus 3 etapas dibujadas (POSE_SETS).
   ⏳ EN CURSO (ChatGPT): hojas de 4 poses (2x2) por etapa: 8 especies x 3 etapas = 24 imágenes. Orden: koala, lion, turtle, owl,
-  hamster, frog, monkey, tiger. Hechos: koala (comida favorita: eucalipto y pera), lion (pollo y carne), turtle (lechuga y frutilla), owl (arándanos y choclo). Los 4 exclusivos completos. Archivos: img/pet/<id>_<etapa>_{idle,closed,open,happy}.webp.
+  hamster, frog, monkey, tiger. Hechos: koala (comida favorita: eucalipto y pera), lion (pollo y carne), turtle (lechuga y frutilla), owl (arándanos y choclo). Los 4 exclusivos completos. hamster (semillas de girasol y brócoli). Archivos: img/pet/<id>_<etapa>_{idle,closed,open,happy}.webp.
