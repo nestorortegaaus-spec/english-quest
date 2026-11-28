@@ -403,7 +403,7 @@ le acepte la voz a la nena.
   "gomita" LARGOS (4 por fila, 5 desde el nivel 8) con un color por fila y la palabra en blanco, pelota blanca con estela azul, paleta
   cápsula (puntas amarillas + vidrio), corazones y 3 estrellas de progreso arriba, barra de poderes con botones redondos.
   Fondos: si existe img/bricks/bg_<tema>.webp (de ChatGPT) se usa esa imagen; si no, el fondo dibujado.
-  ⏳ EN CURSO (ChatGPT): 8 fondos limpios (img/bricks/bg_<id>.webp, 720 px de ancho). Hechos: space, ocean, forest, volcano, neon, aurora. Faltan: candy, castle.
+  ⏳ EN CURSO (ChatGPT): 8 fondos limpios (img/bricks/bg_<id>.webp, 720 px de ancho). Hechos: space, ocean, forest, volcano, neon, aurora, candy. Faltan: castle.
 - ✅ HECHO (28/11, pedido del dueño): "Ladrillos Mágicos" se llama ahora 🧱 BRICK BREAKER (el nombre anterior se leía cortado), cuesta
   3500 💎 y tiene portada nueva (img/ui/cover_bricks.webp, dibujada en código con el estilo de la referencia: ladrillos gomita con
   palabras, pelota con estela rompiendo uno, paleta cápsula, planeta y luna).
