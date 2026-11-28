@@ -40,18 +40,54 @@ function runWords(){ var out=[], seen={}, maxU=UNITS.length;
 var RUNNERS=['fox','kitty','puppy','bunny','penguin','panda','unicorn','dragon'], RUNW={fox:0.9,kitty:0.8,puppy:0.8,bunny:0.86,penguin:0.8,panda:0.8,unicorn:0.82,dragon:0.84}; /* RUNW: ancho del sprite para que todos midan parecido */
 function runOwned(id){ try{ return ownedFriends().indexOf(id)>=0; }catch(e){ return id==='fox'; } } /* solo amigos desbloqueados y ya nacidos */
 function runner(){ var c=S.run&&S.run.ch; return c&&RUNNERS.indexOf(c)>=0&&runOwned(c)?c:'fox'; }
+
+/* 💍 ANILLOS DE LA CARRERA (antes eran ⭐ y se confundían con las estrellas de la app). Se juntan corriendo y se canjean en la
+   TIENDA DE ANILLOS por paisajes nuevos, estelas y gorros para el corredor. S.run = {rings, scnOwn:[ids], sel:'mix'|id, items:[ids], trail, hat} */
+var RING_SCN={meadow:0,beach:0,snow:0,candy:0,jungle:150,desert:200,space:250,dino:300,sea:350,autumn:400,castle:450,night:500};
+var RUN_ITEMS=[
+ {id:'tr_spark',k:'trail',e:'✨',n:'Brillitos',p:120},{id:'tr_heart',k:'trail',e:'💖',n:'Corazones',p:150},{id:'tr_flower',k:'trail',e:'🌸',n:'Flores',p:150},
+ {id:'tr_bubble',k:'trail',e:'🫧',n:'Burbujas',p:150},{id:'tr_rainbow',k:'trail',e:'🌈',n:'Arcoíris',p:220},{id:'tr_fire',k:'trail',e:'🔥',n:'Fuego',p:250},
+ {id:'hat_bow',k:'hat',e:'🎀',n:'Moño',p:150},{id:'hat_cap',k:'hat',e:'🧢',n:'Gorra',p:180},{id:'hat_flower',k:'hat',e:'🌼',n:'Flor',p:120},
+ {id:'hat_top',k:'hat',e:'🎩',n:'Galera',p:220},{id:'hat_crown',k:'hat',e:'👑',n:'Corona',p:300}
+];
+window.RUN_ITEMS=RUN_ITEMS; window.RING_SCN=RING_SCN;
+function runSt(){ if(!S.run)S.run={best:0}; var r=S.run; if(r.rings==null)r.rings=r.stars||0; /* las ⭐ viejas pasan a anillos */
+ if(!r.scnOwn)r.scnOwn=Object.keys(RING_SCN).filter(function(k){return !RING_SCN[k];}); if(!r.items)r.items=[]; if(!r.sel)r.sel='mix'; return r; }
+function ringImg(cls){ return '<img class="'+(cls||'rn-ri')+'" src="'+IMG+'ring.webp" alt="anillos">'; }
+window.openRingShop=function(onClose){ var r=runSt(), tab='scn'; try{sTap();}catch(e){}
+ var ov=document.createElement('div'); ov.className='pk-ov rs-ov';
+ function draw(){ var h='<div class="pk-box rs-box"><h2>'+ringImg('rs-hi')+' Tienda de anillos</h2><div class="rs-bal">Tenés '+ringImg()+' <b>'+r.rings+'</b> anillos</div>'
+   +'<div class="rs-tabs"><button data-t="scn" class="'+(tab==='scn'?'on':'')+'">🏞️ Paisajes</button><button data-t="trail" class="'+(tab==='trail'?'on':'')+'">✨ Estelas</button><button data-t="hat" class="'+(tab==='hat'?'on':'')+'">👑 Gorros</button></div><div class="rs-grid">';
+  if(tab==='scn'){ h+='<button class="rs-it'+(r.sel==='mix'?' on':'')+'" data-scn="mix"><b>🔀</b><span>Sorpresa</span><em>'+(r.sel==='mix'?'✓ Elegido':'Elegir')+'</em></button>';
+   RSCN.forEach(function(sc){ var own=r.scnOwn.indexOf(sc.id)>=0, pr=RING_SCN[sc.id]||0; h+='<button class="rs-it rs-scn'+(own?'':' lock')+(r.sel===sc.id?' on':'')+'" data-scn="'+sc.id+'" style="background-image:url('+IMG+sc.bg+')"><span>'+sc.n+'</span><em>'+(own?(r.sel===sc.id?'✓ Elegido':'Elegir'):'🔒 '+pr+' anillos')+'</em></button>'; }); }
+  else RUN_ITEMS.filter(function(x){return x.k===tab;}).forEach(function(x){ var own=r.items.indexOf(x.id)>=0, on=r[x.k]===x.id; h+='<button class="rs-it'+(own?'':' lock')+(on?' on':'')+'" data-it="'+x.id+'"><b>'+x.e+'</b><span>'+x.n+'</span><em>'+(own?(on?'✓ Puesto':'Poner'):'🔒 '+x.p+' anillos')+'</em></button>'; });
+  h+='</div><div class="rs-note">Juntá anillos corriendo: cada anillo vale 1 y cada puerta de palabra correcta, 10.</div><button class="btn teal" id="rsX">Listo</button></div>';
+  ov.innerHTML=h;
+  ov.querySelectorAll('.rs-tabs button').forEach(function(b){ b.onclick=function(){ tab=b.dataset.t; try{sTap();}catch(e){} draw(); }; });
+  ov.querySelectorAll('[data-scn]').forEach(function(b){ b.onclick=function(){ var id=b.dataset.scn;
+   if(id==='mix'||r.scnOwn.indexOf(id)>=0){ r.sel=id; save(); try{sTap();}catch(e){} draw(); return; }
+   var pr=RING_SCN[id]; if(r.rings<pr){ try{sBad();}catch(e){} toast('Te faltan '+(pr-r.rings)+' anillos. ¡Seguí corriendo!'); return; }
+   r.rings-=pr; r.scnOwn.push(id); r.sel=id; save(); try{sWin();burst(80);}catch(e){} toast('🏞️ ¡Paisaje nuevo desbloqueado!'); draw(); }; });
+  ov.querySelectorAll('[data-it]').forEach(function(b){ b.onclick=function(){ var x=RUN_ITEMS.find(function(q){return q.id===b.dataset.it;});
+   if(r.items.indexOf(x.id)>=0){ r[x.k]=r[x.k]===x.id?null:x.id; save(); try{sTap();}catch(e){} draw(); return; }
+   if(r.rings<x.p){ try{sBad();}catch(e){} toast('Te faltan '+(x.p-r.rings)+' anillos. ¡Seguí corriendo!'); return; }
+   r.rings-=x.p; r.items.push(x.id); r[x.k]=x.id; save(); try{sWin();burst(60);}catch(e){} toast(x.e+' ¡'+x.n+' es tuyo!'); draw(); }; });
+  ov.querySelector('#rsX').onclick=function(){ ov.remove(); if(onClose)onClose(); }; }
+ draw(); document.body.appendChild(ov); };
 window.startRun=function(){
  if(CLEAN){ try{CLEAN();}catch(e){} CLEAN=null; }
  var host=gSetup('🦊 Carrera Mágica'); GAME.quiet=true; ARCADE_RET=true;
- if(!S.run)S.run={best:0,stars:0}; gScore('🔮'+(S.crys||0));
+ runSt(); gScore('🔮'+(S.crys||0));
  var ch=runner(), mates=FRIENDS.filter(function(f){return RUNNERS.indexOf(f.id)>=0&&runOwned(f.id);}); if(mates.length<2)mates=[];
  host.innerHTML='<div class="rn-start"><div class="gs-cover" style="background-image:url(img/ui/cover_run.webp)"><h2>Carrera Mágica</h2></div><img id="rnHero" src="'+IMG+ch+'_run1.webp" alt="">'
   +(mates.length?'<div class="rn-mates">'+mates.map(function(f){ var own=runOwned(f.id); return '<button class="rn-mate'+(own?'':' lock')+(f.id===ch?' on':'')+'" data-id="'+f.id+'"><img src="'+IMG+f.id+'_run1.webp" alt=""><span>'+(own?f.n:'🔒 '+f.n)+'</span></button>'; }).join('')+'</div>':'')
   +'<div class="rn-howto"><span><b>👈 👉</b>deslizá para cambiar de carril</span><span><b>👆</b>deslizá hacia arriba para saltar</span><span><b>👇</b>deslizá hacia abajo para agacharte</span><span><b>🌸</b>pasá por la puerta de la palabra que escuchás</span></div>'
   +(S.run.best?'<div class="rn-best">🏆 Tu récord: '+S.run.best+' m</div>':'')
+  +'<button class="rs-open" id="rsOpen">'+ringImg()+'<span><b>'+S.run.rings+' anillos</b><small>Tienda: paisajes, estelas y gorros · '+(S.run.sel==='mix'?'🔀 Paisaje sorpresa':'🏞️ '+((RSCN.find(function(s){return s.id===S.run.sel;})||{}).n||''))+'</small></span><i>›</i></button>'
   +'<button class="btn teal" id="rnGo">¡A correr! · 1 🔮</button><button class="btn ghost" onclick="openArcade()">← Volver</button></div>';
  musicStart();
  host.querySelectorAll('.rn-mate').forEach(function(b){ b.onclick=function(){ var id=b.dataset.id; if(!runOwned(id)){ sBad(); toast('🔒 Primero adoptalo en la Casa de Amigos'); return; } S.run.ch=id; save(); sTap(); document.getElementById('rnHero').src=IMG+id+'_run1.webp'; host.querySelectorAll('.rn-mate').forEach(function(x){x.classList.toggle('on',x===b);}); var f=friendById(id); if(f)sayBoth(f.en,f.n); }; });
+ document.getElementById('rsOpen').onclick=function(){ openRingShop(function(){ startRun(); }); };
  document.getElementById('rnGo').onclick=function(){
   if((S.crys||0)<1){ sBad(); toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!'); return; }
   sTap(); musicStop(); host.innerHTML='<div class="rn-load">Cargando… 🦊</div>';
@@ -63,8 +99,9 @@ function canvasTex(w,h,draw){ var c=document.createElement('canvas'); c.width=w;
 
 function play(host){
  var T=THREE;
- if(S.run.scn==null)S.run.scn=0; var SC=RSCN[S.run.scn%RSCN.length]; S.run.scn++; save();
- var RN=runner(); var names=[RN+'_run1',RN+'_run2',RN+'_jump',RN+'_slide','hurdle','log','arch','cart','star','gate','pw_magnet','pw_shoes','pw_shield','pw_x2'].concat(SC.deco.map(function(d){return d[0];}));
+ runSt(); if(S.run.scn==null)S.run.scn=0; var OWN=RSCN.filter(function(s){return S.run.scnOwn.indexOf(s.id)>=0;}); if(!OWN.length)OWN=RSCN.slice(0,4);
+ var SC=S.run.sel!=='mix'&&OWN.find(function(s){return s.id===S.run.sel;})||OWN[S.run.scn%OWN.length]; S.run.scn++; save();
+ var RN=runner(); var names=[RN+'_run1',RN+'_run2',RN+'_jump',RN+'_slide','hurdle','log','arch','cart','star','gate','pw_magnet','pw_shoes','pw_shield','pw_x2','ring'].concat(SC.deco.map(function(d){return d[0];}));
  var TX={}, IM={}, left=names.length+1, ldr=new T.TextureLoader();
  function done(){ if(--left===0)start(); }
  names.forEach(function(n){ ldr.load(IMG+n+'.webp',function(t){ t.encoding=T.sRGBEncoding; t.anisotropy=4; TX[n]=t; IM[n]=t.image; done(); },undefined,function(){ done(); }); });
@@ -73,7 +110,7 @@ function play(host){
  function start(){
   if(!GAME.on)return;
   S.crys--; save(); gScore('🔮'+S.crys); document.getElementById('gTitle').textContent=((friendById(RN)||{}).e||'🦊')+' Carrera Mágica · '+SC.n;
-  host.innerHTML='<div class="rn-wrap" id="rnW"><div class="rn-hud"><span id="rnHp">❤️❤️❤️</span><span id="rnSt">⭐ 0</span><span id="rnM">0 m</span></div>'
+  host.innerHTML='<div class="rn-wrap" id="rnW"><div class="rn-hud"><span id="rnHp">❤️❤️❤️</span><span id="rnSt">'+ringImg()+' 0</span><span id="rnM">0 m</span></div>'
    +'<div class="rn-spd" id="rnSpd"></div><div class="rn-hitfx" id="rnHit"></div><div class="rn-pw" id="rnPw"></div><div class="rn-ask" id="rnAsk"></div><div class="rn-big" id="rnBig"></div><div class="rn-tip" id="rnTip">👈 👉 deslizá · 👆 saltá · 👇 agachate</div></div>';
   var wrap=document.getElementById('rnW'), W=wrap.clientWidth||360, H=wrap.clientHeight||600;
   var R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'}); R.setClearColor(0x000000,0); R.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); R.setSize(W,H); R.outputEncoding=T.sRGBEncoding;
@@ -137,6 +174,9 @@ function play(host){
 
   /* --- sprites --- */
   function spr(name,w,h,anchorBottom){ var m=new T.SpriteMaterial({map:TX[name],transparent:true,alphaTest:0.04}); var s=new T.Sprite(m); s.scale.set(w,h||w*IM[name].height/IM[name].width,1); if(anchorBottom!==false)s.center.set(0.5,0); scene.add(s); return s; }
+  function emoTex(e){ return canvasTex(128,128,function(c){ c.font='100px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(e,64,70); }); }
+  var hatIt=RUN_ITEMS.find(function(x){return x.id===S.run.hat;}), trIt=RUN_ITEMS.find(function(x){return x.id===S.run.trail;});
+  var HAT=null, TRL=trIt?emoTex(trIt.e):null, trlT=0; if(hatIt){ HAT=new T.Sprite(new T.SpriteMaterial({map:emoTex(hatIt.e),transparent:true,depthTest:false})); HAT.center.set(0.5,0.2); HAT.scale.set(0.38,0.38,1); HAT.renderOrder=5; scene.add(HAT); }
   var RW=RUNW[RN]||0.85, fox=spr(RN+'_run1',RW); var shadow=new T.Mesh(new T.CircleGeometry(0.3,24),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.22,depthWrite:false})); shadow.rotation.x=-Math.PI/2; shadow.position.y=0.01; scene.add(shadow);
   var dustTex=canvasTex(64,64,function(c){ var g=c.createRadialGradient(32,32,2,32,32,30); g.addColorStop(0,'rgba(240,225,200,.6)'); g.addColorStop(1,'rgba(250,240,220,0)'); c.fillStyle=g; c.fillRect(0,0,64,64); });
   var sparkTex=canvasTex(64,64,function(c){ c.fillStyle='#FFF7C2'; c.beginPath(); for(var i=0;i<8;i++){ var a=i*Math.PI/4, r=i%2?8:30; c.lineTo(32+Math.cos(a)*r,32+Math.sin(a)*r); } c.fill(); });
@@ -173,7 +213,7 @@ function play(host){
   var PW={magnet:0,shoes:0,x2:0,shield:false,turbo:0}, objs=[], fx=[], nextRow=-22, rowN=0, pool=runWords(), wi=0, gateOpen=null, tipT=6;
   var keyMap={ArrowLeft:-1,ArrowRight:1};
 
-  function hud(){ document.getElementById('rnHp').textContent='❤️'.repeat(Math.max(0,hp))+'🤍'.repeat(3-Math.max(0,hp)); document.getElementById('rnSt').textContent='⭐ '+stars; document.getElementById('rnM').textContent=Math.floor(dist)+' m';
+  function hud(){ document.getElementById('rnHp').textContent='❤️'.repeat(Math.max(0,hp))+'🤍'.repeat(3-Math.max(0,hp)); document.getElementById('rnSt').innerHTML=ringImg()+' '+stars; document.getElementById('rnM').textContent=Math.floor(dist)+' m';
    var p=[]; if(PW.magnet>0)p.push('<span><img src="'+IMG+'pw_magnet.webp">'+Math.ceil(PW.magnet)+'</span>'); if(PW.shoes>0)p.push('<span><img src="'+IMG+'pw_shoes.webp">'+Math.ceil(PW.shoes)+'</span>'); if(PW.x2>0)p.push('<span><img src="'+IMG+'pw_x2.webp">'+Math.ceil(PW.x2)+'</span>'); if(PW.shield)p.push('<span><img src="'+IMG+'pw_shield.webp"></span>'); if(PW.turbo>0)p.push('<span>⚡'+Math.ceil(PW.turbo)+'</span>');
    document.getElementById('rnPw').innerHTML=p.join(''); }
   function big(txt,ms){ var b=document.getElementById('rnBig'); if(!b)return; b.innerHTML=txt; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(b._t); b._t=setTimeout(function(){b.classList.remove('on');},ms||1400); }
@@ -194,7 +234,7 @@ function play(host){
   var OB={hurdle:{w:1.25,h:0.49},log:{w:1.32,h:0.48},arch:{w:1.55,h:1.06},cart:{w:1.32,h:0.75}};
   function addObj(type,ln,z,extra){ var o=extra||{}; o.type=type; o.lane=ln; o.z=z; var x=ln*LW;
    if(OB[type]){ o.s=spr(type,OB[type].w,OB[type].h); }
-   else if(type==='star'){ o.s=spr('star',0.36,0.35); o.y=o.y||0.28; o.ph=Math.random()*6; }
+   else if(type==='star'){ o.s=spr('ring',0.36,0.36); o.y=o.y||0.28; o.ph=Math.random()*6; }
    else if(type==='pw'){ o.s=spr('pw_'+o.k,0.55); o.y=0.35; }
    else if(type==='deco'){ var dd=SC.deco.filter(function(d){return d[0]===o.k;})[0]; o.s=spr(o.k,dd?dd[1]:1.5); x=o.x; }
    else if(type==='ramp'){ o.s=makeRamp(o.lo); o.rl=o.lo?2.6:3; o.rh=o.lo?0.74:1.15; o.mesh=1; scene.add(o.s); }
@@ -271,18 +311,18 @@ function play(host){
   function turbo(){ PW.turbo=4.5; inv=0; SFX.turbo(); big('⚡ ¡TURBO! ⚡',1000); say('Turbo!'); speedFx(true); hud(); }
   function getStar(o){ var v=PW.x2>0?2:1; stars+=v; remove(o); puff(o.s.position.x,o.s.position.y+0.1,o.z,4,sparkTex); SFX.star(stars); hud(); }
   function getPw(o){ remove(o); SFX.power(); puff(o.s.position.x,0.5,o.z,10,sparkTex);
-   var names={magnet:['¡Imán!','magnet'],shoes:['¡Súper salto!','super jump'],shield:['¡Escudo!','shield'],x2:['¡Estrellas x2!','double stars']}[o.k];
+   var names={magnet:['¡Imán!','magnet'],shoes:['¡Súper salto!','super jump'],shield:['¡Escudo!','shield'],x2:['¡Anillos x2!','double rings']}[o.k];
    if(o.k==='shield'){PW.shield=true;shieldS.visible=true;} else PW[o.k]=10; big('<img src="'+IMG+'pw_'+o.k+'.webp"> '+names[0],1200); say(names[1]); hud(); }
   function passGate(g){ g.passed=true; var mine=g.lanes.filter(function(o){return o.lane===lane;})[0], ok=mine&&mine.w===g.w;
    document.getElementById('rnAsk').classList.remove('on');
-   if(ok){ words++; var v=(PW.x2>0?2:1)*10; stars+=v; markWord(g.w,true); burst(40); SFX.gate(); sayBoth(g.w.en,g.w.es); big('✨ <b>'+g.w.en+'</b> = '+g.w.es+' · +'+v+' ⭐',1700); }
+   if(ok){ words++; var v=(PW.x2>0?2:1)*10; stars+=v; markWord(g.w,true); burst(40); SFX.gate(); sayBoth(g.w.en,g.w.es); big('✨ <b>'+g.w.en+'</b> = '+g.w.es+' · +'+v+' anillos',1700); }
    else { wrongs++; markWord(g.w,false); SFX.wrong(); say(g.w.en); big('🙈 Era <b>'+g.w.en+'</b> = '+g.w.es,1900); }
    g.lanes.forEach(function(o){ o.fade=true; }); hud(); }
 
-  function end(){ if(ended)return; ended=true; var m=Math.floor(dist), gems=Math.floor(stars/5)+words*3, rec=m>S.run.best; if(rec)S.run.best=m; S.run.stars=(S.run.stars||0)+stars; save(); /* los juegos de la Sala ya son el premio: no dan gemas */
+  function end(){ if(ended)return; ended=true; var m=Math.floor(dist), gems=Math.floor(stars/5)+words*3, rec=m>S.run.best; if(rec)S.run.best=m; runSt(); S.run.rings+=stars; S.run.ringsTot=(S.run.ringsTot||0)+stars; save(); /* los juegos de la Sala ya son el premio: no dan gemas */
    setTimeout(function(){ if(!GAME.on)return; GAME.stop(); var b=document.getElementById('rewBody');
-    b.innerHTML='<div class="chest">'+(rec?'🏆':'🦊')+'</div><h2>'+(rec?'¡Nuevo récord!':'¡Buena carrera!')+'</h2><div class="rn-res"><div><b>'+m+' m</b><span>recorridos</span></div><div><b>'+stars+' ⭐</b><span>estrellas</span></div><div><b>'+words+'</b><span>palabras</span></div></div>'
-     +'<div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div>'+((S.crys||0)>0?'<button class="btn teal" onclick="startRun()">Otra carrera · 1 🔮</button><div style="height:8px"></div>':'<p style="font-size:13px">Estudiá para ganar más 🔮</p>')
+    b.innerHTML='<div class="chest">'+(rec?'🏆':'🦊')+'</div><h2>'+(rec?'¡Nuevo récord!':'¡Buena carrera!')+'</h2><div class="rn-res"><div><b>'+m+' m</b><span>recorridos</span></div><div><b>'+ringImg()+' '+stars+'</b><span>anillos</span></div><div><b>'+words+'</b><span>palabras</span></div></div>'
+     +'<div class="rs-tot">Tenés '+ringImg()+' <b>'+S.run.rings+'</b> anillos para canjear en la tienda</div><div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div>'+((S.crys||0)>0?'<button class="btn teal" onclick="startRun()">Otra carrera · 1 🔮</button><div style="height:8px"></div>':'<p style="font-size:13px">Estudiá para ganar más 🔮</p>')
      +'<button class="btn ghost" onclick="openArcade()">Volver a la Sala de Juegos</button>';
     show('s-reward'); sWin(); },900); }
 
@@ -306,6 +346,9 @@ function play(host){
    if(fox.material.map!==TX[fr]){ fox.material.map=TX[fr]; var im=IM[fr]; fox.scale.set(RW,RW*im.height/im.width,1); }
    var bob=onG&&slide<=0?Math.abs(Math.sin(frameT*Math.PI*1.5))*0.05:0;
    fox.position.set(px,py+bob,0); fox.material.opacity=1; if(knock>0){ knock-=dt; var k=knock/0.9; fox.material.rotation=Math.sin(k*Math.PI*3)*0.9*k; fox.position.z=0.9*Math.sin(k*Math.PI)*0.9; var sq=1+Math.sin(k*Math.PI*4)*0.12*k; fox.scale.x*=sq; } else { fox.material.rotation=0; }
+   /* 👑 gorro y ✨ estela comprados con anillos */
+   if(HAT){ HAT.position.set(px,fox.position.y+fox.scale.y*0.9,fox.position.z+0.02); HAT.material.rotation=fox.material.rotation; }
+   if(TRL&&onG!==null){ trlT+=dt; if(trlT>0.07&&!ended){ trlT=0; var ts=new T.Sprite(new T.SpriteMaterial({map:TRL,transparent:true,depthWrite:false})); var tsc=0.16+Math.random()*0.1; ts.scale.set(tsc,tsc,1); ts.position.set(px+(Math.random()-.5)*0.3,py+0.15+Math.random()*0.35,0.25); scene.add(ts); fx.push({s:ts,vx:(Math.random()-.5)*0.4,vy:0.3+Math.random()*0.3,vz:speed*0.85,life:0.7,max:0.7,grow:0.4}); } }
    if(dizzy.visible){ dizzy.position.set(px,fox.position.y+fox.scale.y+0.12,fox.position.z); dizzy.material.rotation=t*6; if(inv<=0.4)dizzy.visible=false; }
    shadow.position.x=px; var sh=Math.max(0.35,1-py*0.35); shadow.scale.set(sh,sh,sh); shadowM(1-py*0.25);
    shieldS.position.set(px,py+0.5,0.05); if(shieldS.visible){ var ps=1.2+Math.sin(t*5)*0.05; shieldS.scale.set(ps,ps,1); }

@@ -305,6 +305,14 @@ body.mic-on .screen.on{box-shadow:inset 0 0 0 7px #2FBF5B;transition:box-shadow 
 .kq-tr.lock{filter:grayscale(.85);opacity:.7;}
 .rn-start{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;width:100%;max-width:420px;text-align:center;} .rn-start img{width:150px;animation:bob 1s ease-in-out infinite;} .rn-start h2{margin:0;font-size:28px;color:var(--ink);}
 .rn-howto{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;} .rn-howto span{background:#fff;border-radius:16px;padding:10px 8px;font-weight:800;font-size:14px;color:var(--ink);box-shadow:0 4px 0 rgba(120,140,170,.18);display:flex;flex-direction:column;align-items:center;gap:4px;} .rn-howto b{font-size:28px;}
+.rn-ri{width:20px;height:20px;vertical-align:-4px;} .rs-hi{width:30px;height:30px;vertical-align:-6px;}
+.rs-open{display:flex;align-items:center;gap:10px;width:100%;border:none;border-radius:20px;background:linear-gradient(180deg,#FFF6D6,#FFE7A3);padding:10px 14px;box-shadow:0 4px 10px rgba(200,140,0,.25);cursor:pointer;font-family:inherit;text-align:left;} .rs-open .rn-ri{width:38px;height:38px;} .rs-open span{flex:1;display:flex;flex-direction:column;} .rs-open b{font-family:'EQ Baloo',sans-serif;font-size:20px;color:#8A5A00;} .rs-open small{font-weight:800;color:#A07A30;font-size:12px;} .rs-open i{font-style:normal;font-size:28px;color:#C98A1C;}
+.rs-box{max-height:88vh;display:flex;flex-direction:column;} .rs-box h2{margin:0;text-align:center;font-family:'EQ Baloo',sans-serif;} .rs-bal{text-align:center;font-weight:900;color:#5A6A8A;margin:2px 0 8px;} .rs-bal b{color:#C98A1C;font-size:18px;}
+.rs-tabs{display:flex;gap:6px;background:#F0F4F8;border-radius:14px;padding:4px;margin-bottom:10px;} .rs-tabs button{flex:1;border:none;background:none;border-radius:11px;padding:9px 2px;font:900 13px 'EQ Nunito',sans-serif;color:#66737F;cursor:pointer;} .rs-tabs button.on{background:#fff;color:#C98A1C;box-shadow:0 2px 6px rgba(60,90,80,.15);}
+.rs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow-y:auto;flex:1;min-height:0;padding:2px;} .rs-it{position:relative;border:3px solid transparent;border-radius:16px;background:#FFF6DE;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-family:inherit;min-height:92px;justify-content:center;}
+.rs-it b{font-size:34px;line-height:1.1;} .rs-it span{font-weight:900;font-size:13px;color:#24345C;} .rs-it em{font-style:normal;font-weight:900;font-size:11px;color:#C98A1C;} .rs-it.on{border-color:#3CC47C;background:#E6FAEE;} .rs-it.lock{opacity:.7;}
+.rs-scn{background-size:cover;background-position:center;justify-content:flex-end;} .rs-scn span,.rs-scn em{background:rgba(255,255,255,.92);border-radius:8px;padding:1px 6px;} .rs-scn.lock{filter:grayscale(.5);}
+.rs-note{font-size:12px;font-weight:800;color:#7C8AA5;text-align:center;margin:8px 0;} .rs-tot{font-weight:900;color:#8A5A00;background:#FFF6D6;border-radius:14px;padding:6px 12px;margin:6px 0;}
 .rn-best{font-weight:900;color:#C98A1C;font-size:17px;} .rn-load{font-weight:900;font-size:22px;color:var(--muted);}
 .rn-wrap{position:relative;align-self:stretch;width:100%;height:100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#3FB0FB;} .rn-wrap canvas{display:block;width:100%;height:100%;}
 .rn-hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none;} .rn-hud span{background:rgba(255,255,255,.9);border-radius:14px;padding:5px 11px;font-weight:900;font-size:17px;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.12);}
@@ -1260,7 +1268,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 </div>
 
 <script src="vocab.js?v=9"></script>
-<script src="run.js?v=25" defer></script>
+<script src="run.js?v=26" defer></script>
 <script src="buggy.js?v=15" defer></script>
 <script src="chat.js?v=8"></script>
 <script src="simon.js?v=1"></script>
@@ -2616,7 +2624,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='28/11 · v47';
+var APP_VER='28/11 · v48';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}

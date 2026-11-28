@@ -412,3 +412,8 @@ le acepte la voz a la nena.
   tienen una letra; al romperlos cae la letra y hay que atraparla con la paleta. Al completar la palabra la voz la dice (inglés + castellano),
   gana un poder de regalo y aparece la siguiente (1 a 4 palabras por nivel). Si una letra se cae, aparece en otro ladrillo. Al final del
   nivel se muestran las palabras armadas (se pueden tocar para escucharlas).
+- ✅ HECHO (28/11, pedido del dueño): 💍 Carrera Mágica con ANILLOS DORADOS en vez de estrellitas (se confundían con las ⭐ de la app;
+  img/run/ring.webp). Las ⭐ viejas de la carrera pasaron a anillos. TIENDA DE ANILLOS en la pantalla de inicio de la carrera
+  (openRingShop en run.js): PAISAJES (4 gratis: Pradera, Playa, Nieve, Golosinas; el resto se desbloquea de 150 a 500 anillos; se puede
+  elegir uno o "Sorpresa" que rota entre los desbloqueados), ESTELAS (brillitos, corazones, flores, burbujas, arcoíris, fuego) y GORROS
+  para el corredor (moño, gorra, flor, galera, corona). S.run = {rings, scnOwn, sel, items, trail, hat}.
