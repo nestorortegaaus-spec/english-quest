@@ -500,3 +500,4 @@ le acepte la voz a la nena.
 - 🛒 Cuando se despide toda la 1ª generación (h.gen1 vacío), los amigos sorpresa que no le tocaron pasan a la tienda a 3000 💎 (exShop/friendPrice) (v109).
 - 🔁 Frases que le costaron (error en algún paso) se guardan en S.phrMiss y vuelven en un juego de Frases al día siguiente, con esa frase primero; se dan por aprendidas tras 2 veces sin error (la 2ª a los 3 días) (v110).
 - 🔊 Preguntas / ¿De quién es?: el parlante va al costado derecho del globo (centrado), ya no tapa la frase (v111).
+- 👀 Preguntas y ¿De quién es? (nivel 4+): botón "¿Qué dice? Ver en castellano" para la pregunta; al acertar (o tras 2 errores) se muestra sola la traducción, y abajo queda escrita la respuesta correcta con su traducción (v112).

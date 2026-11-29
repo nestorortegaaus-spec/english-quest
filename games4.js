@@ -91,14 +91,17 @@ window.startQA=function(u,lv){
   if(r>=R){ finishGameNode('💬 ¡Qué buena charla!','Respondiste '+R+' preguntas ('+first+' a la primera) 🗣️'); return; }
   var q=pool[r], ans=q[3].replace('{n}',nm), opts=shuffle([ans].concat(shuffle(q.slice(5)).slice(0,lv>=3?3:2))), tries=0;
   host.innerHTML='<div class="g2 qa"><div class="g2-sub">💬 Elegí la mejor respuesta</div>'
-   +'<div class="qa-q"><img src="'+guideImg('think')+'" alt=""><div class="qa-bub"><b>'+q[1]+'</b>'+(lv<4?'<small>'+q[2]+'</small>':'')+'<button class="ls-spk sm" id="qaSay">🔊</button></div></div>'
-   +'<div class="rv-opts qa-opts">'+opts.map(function(o,i){return '<button class="rv-opt qa-o" data-i="'+i+'">'+o+'</button>';}).join('')+'</div></div>';
+   +'<div class="qa-q"><img src="'+guideImg('think')+'" alt=""><div class="qa-bub"><b>'+q[1]+'</b>'+(lv<4?'<small>'+q[2]+'</small>':'<small id="qaEs" style="display:none">'+q[2]+'</small><button class="qa-tr" id="qaTr">👀 ¿Qué dice? Ver en castellano</button>')+'<button class="ls-spk sm" id="qaSay">🔊</button></div></div>'
+   +'<div class="rv-opts qa-opts">'+opts.map(function(o,i){return '<button class="rv-opt qa-o" data-i="'+i+'">'+o+'</button>';}).join('')+'</div><div class="rv-fb qa-fb" id="qaF"></div></div>';
   document.getElementById('qaSay').onclick=function(){ say(q[1],0.8); }; say(q[1],0.85);
+  /* 👀 en niveles altos la traducción está escondida (para que intente entender), pero se puede ver tocando; al acertar o tras 2 errores se muestra sola */
+  function showEs(){ var e=document.getElementById('qaEs'), t=document.getElementById('qaTr'); if(e)e.style.display='block'; if(t)t.remove(); }
+  var trB=document.getElementById('qaTr'); if(trB)trB.onclick=function(){ sTap(); showEs(); };
   host.querySelectorAll('.qa-o').forEach(function(b){ b.onclick=function(){ if(!GAME.on||b.disabled)return; var o=opts[+b.dataset.i];
    if(o===ans){ b.classList.add('ok'); host.querySelectorAll('.qa-o').forEach(function(x){x.disabled=true;}); if(!tries)first++; sGood(); burst(14);
     var im=host.querySelector('.qa-q img'); if(im)im.src=guideImg('cheer');
-    sayBoth(ans,q[4].replace('{n}',nm)); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2600); }
-   else { tries++; b.disabled=true; b.classList.add('no'); sBad(); } }; }); }
+    showEs(); document.getElementById('qaF').innerHTML='<b>'+ans+'</b><br>= '+q[4].replace('{n}',nm); sayBoth(ans,q[4].replace('{n}',nm)); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2600); }
+   else { tries++; b.disabled=true; b.classList.add('no'); sBad(); if(tries>=2)showEs(); } }; }); }
  gScore('0/'+R); round();
 };
 

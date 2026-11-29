@@ -30,13 +30,15 @@ window.startAnimalQ=function(u,lv){
   if(r>=R){ finishGameNode('🐾 ¡Sabés un montón de animales!','Acertaste '+R+' preguntas ('+first+' a la primera) 🦁'); return; }
   var q=pool[r], opts=[q[2]], tries=0; var av=AVOID[q[0]]||''; shuffle(ALLAN).forEach(function(e){ if(opts.length<NO&&opts.indexOf(e)<0&&av.indexOf(e)<0)opts.push(e); }); opts=shuffle(opts);
   host.innerHTML='<div class="g2 aq"><div class="g2-sub">🐾 Escuchá y tocá el animal</div>'
-   +'<div class="qa-q"><img src="'+guideImg('think')+'" alt=""><div class="qa-bub"><b>'+q[0]+'</b>'+(lv<4?'<small>'+q[1]+'</small>':'')+'<button class="ls-spk sm" id="aqSay">🔊</button></div></div>'
+   +'<div class="qa-q"><img src="'+guideImg('think')+'" alt=""><div class="qa-bub"><b>'+q[0]+'</b>'+(lv<4?'<small>'+q[1]+'</small>':'<small id="aqEs" style="display:none">'+q[1]+'</small><button class="qa-tr" id="aqTr">👀 ¿Qué dice? Ver en castellano</button>')+'<button class="ls-spk sm" id="aqSay">🔊</button></div></div>'
    +'<div class="oo-opts">'+opts.map(function(e,i){ return '<button class="ls-card oo-o" data-i="'+i+'"><b>'+e+'</b></button>'; }).join('')+'</div><div class="rv-fb" id="aqF"></div></div>';
   document.getElementById('aqSay').onclick=function(){ say(q[0],0.8); }; say(q[0],0.85);
+  function showEs(){ var e=document.getElementById('aqEs'), t=document.getElementById('aqTr'); if(e)e.style.display='block'; if(t)t.remove(); }
+  var trB=document.getElementById('aqTr'); if(trB)trB.onclick=function(){ sTap(); showEs(); };
   host.querySelectorAll('.oo-o').forEach(function(b){ b.onclick=function(){ if(!GAME.on||b.disabled)return; var e=opts[+b.dataset.i];
    if(e===q[2]){ b.classList.add('ok'); host.querySelectorAll('.oo-o').forEach(function(x){x.disabled=true;}); if(!tries)first++; sGood(); burst(14); try{markWord({en:q[3],es:q[4],e:q[2]},!tries);}catch(_){}
-    document.getElementById('aqF').innerHTML='<b>'+q[2]+' '+q[3]+'</b> = '+q[4]; sayBoth('The '+q[3]+'!','¡'+q[4].charAt(0).toUpperCase()+q[4].slice(1)+'!'); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2400); }
-   else { tries++; b.disabled=true; b.classList.add('no'); sBad(); } }; }); }
+    showEs(); document.getElementById('aqF').innerHTML='<b>'+q[2]+' '+q[3]+'</b> = '+q[4]; sayBoth('The '+q[3]+'!','¡'+q[4].charAt(0).toUpperCase()+q[4].slice(1)+'!'); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2400); }
+   else { tries++; b.disabled=true; b.classList.add('no'); sBad(); if(tries>=2)showEs(); } }; }); }
  gScore('0/'+R); round();
 };
 
