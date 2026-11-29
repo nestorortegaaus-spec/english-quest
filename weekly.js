@@ -88,3 +88,38 @@ setInterval(function(){ try{ var p=document.getElementById('s-path'); if(p&&p.cl
 /* textos más largos (temporada para 9 años): achicar la letra según el largo para que entre todo */
 (function(){ var _r=window.renderStoryPage; window.renderStoryPage=function(){ var r=_r.apply(this,arguments); try{ var en=document.getElementById('stEn'), es=document.getElementById('stEs'), L=en.textContent.length;
  en.style.fontSize=L>120?'19px':L>80?'22px':''; es.style.fontSize=L>120?'15px':''; }catch(e){} return r; }; })();
+/* 🎨 INTEGRAR A LAS MASCOTAS EN LA ESCENA (que no parezcan pegadas):
+   1) sombra de contacto en el piso, 2) "respira" desde los pies en vez de flotar, 3) la luz de cada escena las tiñe
+   (filtro de color + capa de luz encima con mezcla soft-light), 4) luz de borde en escenas de noche, 5) un poco de bruma de profundidad. */
+(function(){
+var TONE={ /* f: filtro de los personajes · o: capa de luz sobre la escena · rim: luz de borde · sh: color de sombra */
+ ch1:{f:'saturate(.9) brightness(.97)',o:'linear-gradient(180deg,rgba(200,205,215,.35),rgba(120,125,135,.25))',sh:'rgba(40,40,50,.45)'},
+ ch2:{f:'sepia(.18) saturate(1.1) brightness(1.02)',o:'linear-gradient(100deg,rgba(255,140,60,.55),rgba(255,120,160,.15) 55%,rgba(80,60,140,.25))',rim:'rgba(255,170,80,.9)',sh:'rgba(90,40,30,.45)'},
+ ch3:{f:'saturate(1.05)',o:'linear-gradient(180deg,rgba(255,250,200,.25),rgba(60,140,50,.3))',sh:'rgba(30,60,20,.45)'},
+ ch4:{f:'sepia(.2) saturate(1.1) brightness(1.04)',o:'linear-gradient(180deg,rgba(255,220,120,.4),rgba(230,170,70,.3))',sh:'rgba(120,70,20,.4)'},
+ ch5:{f:'sepia(.08) saturate(1.05)',o:'linear-gradient(180deg,rgba(255,240,190,.3),rgba(200,160,90,.2))',sh:'rgba(90,60,20,.4)'},
+ ch6:{f:'saturate(.85) brightness(.85) hue-rotate(-8deg)',o:'linear-gradient(180deg,rgba(80,200,255,.45),rgba(10,60,160,.55))',rim:'rgba(120,220,255,.8)',sh:'rgba(0,30,80,.45)'},
+ ch7:{f:'brightness(1.04)',o:'linear-gradient(180deg,rgba(255,255,255,.25),rgba(140,200,255,.25))',sh:'rgba(40,80,120,.3)'},
+ ch8:{f:'saturate(.75) brightness(.78) hue-rotate(-10deg)',o:'linear-gradient(180deg,rgba(40,60,140,.55),rgba(150,190,255,.35))',rim:'rgba(170,210,255,.9)',sh:'rgba(10,20,60,.5)'},
+ ch9:{f:'saturate(1.08) brightness(1.02)',o:'linear-gradient(180deg,rgba(255,200,230,.35),rgba(255,170,120,.25))',sh:'rgba(120,50,60,.4)'},
+ ch10:{f:'saturate(.85) brightness(.8)',o:'radial-gradient(circle at 25% 25%,rgba(255,220,90,.55),rgba(60,30,140,.45) 60%)',rim:'rgba(255,220,120,.95)',sh:'rgba(20,10,60,.5)'},
+ ch11:{f:'saturate(.85) brightness(.82)',o:'radial-gradient(circle at 50% 40%,rgba(255,200,255,.4),rgba(40,30,90,.5) 70%)',rim:'rgba(255,180,255,.85)',sh:'rgba(30,10,50,.5)'},
+ ch12:{f:'saturate(.95) brightness(.9)',o:'radial-gradient(circle at 50% 20%,rgba(255,200,120,.45),rgba(70,40,140,.4) 70%)',rim:'rgba(255,190,110,.9)',sh:'rgba(40,20,60,.5)'}};
+var css=document.createElement('style');
+css.textContent='.ss-c{animation:ssIn .6s backwards, ssBreath 3.2s ease-in-out .6s infinite!important;transform-origin:50% 100%;filter:var(--sf,none) drop-shadow(0 0 0 transparent)!important;}'
+ +'.ss-c.fly{animation:ssIn .6s backwards, ssFly 2.2s ease-in-out .6s infinite!important;} .ss-c.shiver{animation:ssIn .6s backwards, ssShiver .18s linear .6s infinite!important;}'
+ +'@keyframes ssBreath{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) scale(1.015,.985)}}'
+ +'.ss-c::after{content:"";position:absolute;left:12%;right:12%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(ellipse at center,var(--sh,rgba(0,0,0,.35)) 0%,transparent 70%);z-index:-1;}'
+ +'.ss-c.fly::after{opacity:.35;bottom:-14%;}'
+ +'.ss-c.rim img{filter:drop-shadow(0 0 1.2cqh var(--rim)) drop-shadow(-.4cqh -.3cqh 0 var(--rim));}'
+ +'.ss-light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;z-index:3;}'
+ +'.ss-haze{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(255,255,255,.06) 80%,rgba(0,0,0,.12));z-index:3;}'
+ +'.ss-vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 6cqh rgba(0,0,0,.28);z-index:3;}';
+document.head.appendChild(css);
+var _sc=window.storyScene;
+window.storyScene=function(sc){ var h=_sc.apply(this,arguments); try{ var t=sc&&sc.art&&window.STORY_ART&&STORY_ART[sc.art]?TONE[sc.art]:null;
+  var vars=t?'--sf:'+t.f+';--sh:'+t.sh+';'+(t.rim?'--rim:'+t.rim+';':''):'';
+  if(vars)h=h.replace(/class="ss-c( [^"]*)?"/g,function(m,c){ return 'class="ss-c'+(c||'')+(t.rim?' rim':'')+'"'; }).replace(/(<div class="ss-c[^"]*" style=")/g,'$1'+vars);
+  var add=(t?'<div class="ss-light" style="background:'+t.o+'"></div>':'')+'<div class="ss-haze"></div><div class="ss-vig"></div>';
+  var i=h.lastIndexOf('</div>'); h=h.slice(0,i)+add+h.slice(i); }catch(e){} return h; };
+})();
