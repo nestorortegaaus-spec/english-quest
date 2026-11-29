@@ -486,3 +486,4 @@ le acepte la voz a la nena.
 - 🕹️ Sala de Juegos con música propia estilo videojuego retro (chiptune, onda cuadrada + arpegios + bombo 8-bit) a volumen máximo; se apaga al entrar a un juego y con el mismo interruptor de padres (v98).
 - 🎵 Música del inicio más relajada: tempo más lento, notas más espaciadas y suaves, y una melodía de 16 compases sin estribillo repetido (v99).
 - 🎓 Amigos sorpresa (los que llegan al graduarse uno): en la Casa ya no se ve ni se dice su nombre, solo la silueta con '🎓 ???' (v100).
+- 🕹️ Canción de la Sala de Juegos más lenta y relajada (misma melodía gamer, arpegio y bombo más suaves) (v101).
