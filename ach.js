@@ -22,12 +22,13 @@ var ACH=[
  {id:'story',e:'📖',n:'La llave arcoíris',u:'capítulos',d:'Capítulos de la historia que leíste',v:function(){return ((S.ser&&S.ser.read)||[]).length;},t:[1,4,8,12],g:[30,60,100,200]}
 ];
 function tierOf(a){ var v=a.v(), t=-1; a.t.forEach(function(x,i){ if(v>=x)t=i; }); return t; }
-function cup(tier,big){ var T=TIERS[Math.max(0,tier)]; return '<span class="tr-cup'+(tier<0?' none':'')+(big?' big':'')+'" style="--tc:'+T.c+'"><img src="img/troph/cup_'+T.k+'.webp" alt="" onerror="this.remove()"><i>🏆</i></span>'; }
+/* copa de ChatGPT (img/troph/): el emblema del trofeo va dentro del círculo blanco del frente; sin trofeo = copa con candado */
+function cup(tier,big,emb){ var k=tier<0?'lock':TIERS[tier].k; return '<span class="tr-cup'+(big?' big':'')+' t-'+k+'"><img src="img/troph/cup_'+k+'.webp" alt="">'+(tier>=0&&emb?'<b class="tr-in">'+emb+'</b>':'')+'</span>'; }
 window.ACH=ACH;
 var QUEUE=[], showing=false;
 function pop(){ if(showing||!QUEUE.length)return; var a=QUEUE.shift(); showing=true;
  var ov=document.createElement('div'); ov.className='pk-ov ach-ov';
- var T=TIERS[a._tier]; ov.innerHTML='<div class="pk-box ach-box tr-pop">'+cup(a._tier,1)+'<b class="tr-emb">'+a.e+'</b><small>¡Trofeo de '+T.n.toUpperCase()+'!</small><h2>'+a.n+'</h2><p class="ach-learn">'+a.v()+' '+a.u+' 🎉</p><div class="rewpill">💎 +'+a.g[a._tier]+'</div><button class="btn teal">¡Genial!</button></div>';
+ var T=TIERS[a._tier]; ov.innerHTML='<div class="pk-box ach-box tr-pop">'+cup(a._tier,1,a.e)+'<small>¡Trofeo de '+T.n.toUpperCase()+'!</small><h2>'+a.n+'</h2><p class="ach-learn">'+a.v()+' '+a.u+' 🎉</p><div class="rewpill">💎 +'+a.g[a._tier]+'</div><button class="btn teal">¡Genial!</button></div>';
  document.body.appendChild(ov); try{ sWin(); burst(120); say('New trophy!'); }catch(e){}
  ov.querySelector('.btn').onclick=function(){ ov.remove(); showing=false; try{sTap();}catch(e){} setTimeout(pop,250); }; }
 
@@ -54,11 +55,13 @@ window.checkAch=function(){ try{ var on=document.querySelector('.screen.on'); if
   var got=null; ACH.forEach(function(a){ var t=tierOf(a), had=S.troph[a.id]==null?-1:S.troph[a.id]; if(!got&&t>had){ S.troph[a.id]=t; S.gems+=a.g[t]; a._tier=t; got=a; } });
   if(got){ save(); if(!QUEUE.length&&!showing){ QUEUE.push(got); pop(); } } }catch(e){} };
 window.achGrid=function(){ if(!S.troph)S.troph={}; return '<div class="tr-shelf">'+ACH.map(function(a){ var t=S.troph[a.id]; t=t==null?tierOf(a):t; var v=a.v(), nx=a.t[t+1];
-  return '<button class="tr-it'+(t<0?' lock':'')+'" data-id="'+a.id+'">'+cup(t)+'<b class="tr-emb">'+a.e+'</b><span>'+a.n+'</span><small>'+(t>=0?TIERS[t].n:'Sin trofeo')+'</small>'
+  return '<button class="tr-it'+(t<0?' lock':'')+'" data-id="'+a.id+'">'+cup(t,0,a.e)+'<div class="tr-ped"><img src="img/troph/pedestal.webp" alt=""><span>'+a.n+'</span></div><small class="tr-tier t'+t+'">'+(t>=0?TIERS[t].n:a.e+' Sin trofeo')+'</small>'
    +(nx?'<i class="tr-bar"><u style="width:'+Math.min(100,Math.round(v/nx*100))+'%"></u></i><em>'+v+' / '+nx+'</em>':'<em>¡Máximo! 💎</em>')+'</button>'; }).join('')+'</div>'; };
 window.openAch=function(){ try{sTap();}catch(e){} var n=ACH.filter(function(a){ return (S.troph&&S.troph[a.id]>=0); }).length;
  var ov=document.createElement('div'); ov.className='pk-ov tr-ov';
- ov.innerHTML='<div class="pk-box tr-room"><h2>🏆 Mis trofeos</h2><p class="tr-sub">Cada trofeo sube de <b style="color:#D08A4E">bronce</b> a <b style="color:#8FA0B2">plata</b>, <b style="color:#E0A21A">oro</b> y <b style="color:#3BB8E8">diamante</b> 💎</p>'+achGrid()+wkHTML()+'<button class="btn teal" id="trX">Cerrar</button></div>';
+ ov.innerHTML='<div class="tr-room"><div class="tr-head"><button class="tr-x" id="trX">✕</button><div class="tr-rib"><img src="img/troph/ribbon.webp" alt=""><span>Mis trofeos</span></div></div>'
+  +'<p class="tr-sub"><img src="img/troph/cup_bronze.webp" alt=""><img src="img/troph/cup_silver.webp" alt=""><img src="img/troph/cup_gold.webp" alt=""><img src="img/troph/cup_diamond.webp" alt=""><br>Cada trofeo sube de bronce a plata, oro y diamante</p>'
+  +achGrid()+'<div class="tr-board">'+wkHTML()+'</div></div>';
  document.body.appendChild(ov); ov.querySelector('#trX').onclick=function(){ov.remove();}; ov.onclick=function(e){ if(e.target===ov)ov.remove(); };
  ov.querySelectorAll('.tr-it').forEach(function(b){ b.onclick=function(){ var a=ACH.find(function(x){return x.id===b.dataset.id;}), t=S.troph[a.id]; t=t==null?-1:t;
   toast(a.e+' '+a.d+': '+a.v()+' '+a.u+'. '+(a.t[t+1]?'Próximo: '+TIERS[t+1].n+' con '+a.t[t+1]+' '+a.u:'¡Ya es de diamante!')); }; }); };
