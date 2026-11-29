@@ -61,11 +61,12 @@ window.startBricksArcade=function(){ var B=st(); ARCADE_RET=true; GAME.stop(); s
  try{ mgSetup('🧱 Brick Breaker'); }catch(e){} document.getElementById('s-game').classList.add('bk'); document.body.classList.add('bk-narr-top'); document.getElementById('gTitle').textContent='🧱 Brick Breaker'; gScore('🔮'+(S.crys||0));
  var host=document.getElementById('gameHost');
  function draw(){ host.innerHTML='<div class="bk-lobby" style="--t1:'+T.top+';--t2:'+T.bot+'"><div class="gs-cover" style="background-image:url(img/ui/cover_bricks_v2.webp)"><h2>Brick Breaker</h2></div><div class="bk-lv"><small>Nivel</small><b>'+lv+'</b><span>'+T.n+(artOf(lv)?' · '+artOf(lv).e+' '+artOf(lv).n:'')+'</span></div>'
+   +'<button class="btn teal bk-go" id="bkGo">¡Jugar el nivel '+lv+'! · 1 🔮</button>'
    +'<div class="bk-sh"><div class="bk-sh-h">⚡ Poderes <small>Tenés 💎 '+(S.gems||0)+' · tocá para comprar</small></div><div class="bk-sh-g">'
    +POW.map(function(p){ var n=B.inv[p.id]||0; return '<button class="bk-pw'+((S.gems||0)<p.p?' poor':'')+'" data-id="'+p.id+'" style="--c:'+p.c+'"><b>'+p.e+'</b><span>'+p.n+'</span><small>'+p.d+'</small><em>💎 '+p.p+'</em>'+(n?'<i>'+n+'</i>':'')+'</button>'; }).join('')
    +'</div><div class="bk-tip">🔤 Rompé los <b>ladrillos dorados</b>: sueltan letras. ¡Atrapalas para armar la palabra del dibujo y ganá un poder! ✨</div></div>'
    +'<div class="bk-spd"><div class="bk-spd-h">🕹️ Velocidad de las flechas ⬅️ ➡️ <b id="bkSpdV">'+(B.spd||6)+'</b></div><div class="bk-spd-r"><span>🐢</span><div class="bk-spd-t"><input type="range" id="bkSpd" min="1" max="10" step="1" value="'+(B.spd||6)+'"><i style="left:'+((5-1)/9*100)+'%" title="referencia"></i><small style="left:'+((5-1)/9*100)+'%">antes</small></div><span>🐇</span></div></div>'
-   +'<button class="btn teal" id="bkGo">¡Jugar el nivel '+lv+'! · 1 🔮</button></div>';
+   +'</div>';
   host.querySelectorAll('.bk-pw').forEach(function(b){ b.onclick=function(){ var p=powById(b.dataset.id);
    if((S.gems||0)<p.p){ try{sBad();}catch(e){} toast('Te faltan '+(p.p-(S.gems||0))+' 💎 para '+p.n+'. ¡Estudiá para ganar más!'); return; }
    S.gems-=p.p; B.inv[p.id]=(B.inv[p.id]||0)+1; save(); try{sGood();burst(16);}catch(e){} toast(p.e+' ¡Compraste '+p.n+'!'); draw(); }; });
@@ -241,7 +242,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
   /* dibujo */
   bg();
   /* arriba: vidas, 3 estrellas de progreso y ladrillos rotos (estilo de la referencia) */
-  for(var hi=0;hi<3;hi++){ heart(20+hi*24,23,hi<lives); }
+  var hx0=document.getElementById('s-game').classList.contains('arc')?58:20; for(var hi=0;hi<3;hi++){ heart(hx0+hi*24,23,hi<lives); }
   var pr=cleared/Math.max(1,total); c.fillStyle='rgba(15,25,80,.8)'; roundRect(c,W-160,8,150,30,15); c.fill(); c.strokeStyle='rgba(120,160,255,.55)'; c.lineWidth=2; c.stroke();
   for(var si=0;si<3;si++){ starShape(W-140+si*22,23,8.5,pr>=(si+1)/3); }
   c.fillStyle='#fff'; c.font='800 15px "EQ Baloo",Nunito,sans-serif'; c.textAlign='right'; c.fillText(cleared+' / '+total,W-20,24);
