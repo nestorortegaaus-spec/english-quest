@@ -123,3 +123,32 @@ window.storyScene=function(sc){ var h=_sc.apply(this,arguments); try{ var t=sc&&
   var add=(t?'<div class="ss-light" style="background:'+t.o+'"></div>':'')+'<div class="ss-haze"></div><div class="ss-vig"></div>';
   var i=h.lastIndexOf('</div>'); h=h.slice(0,i)+add+h.slice(i); }catch(e){} return h; };
 })();
+/* 📖 LOOK DE LIBRO DE CUENTOS (dueño 29/11: "como un cuento de libro"): hoja de papel con lomo y hojas apiladas,
+   ilustración impresa en la página, letra de libro con letra capital, traducción en cursiva con adorno,
+   número de página y animación de dar vuelta la hoja. Se aplica a todos los cuentos. */
+(function(){
+var css=document.createElement('style');
+css.textContent=
+ '#s-story{background:radial-gradient(ellipse at 50% 30%,#8A5A34,#5A3820 70%)!important;}'
++'#s-story .hud .pill{background:#FBF3DE;color:#6B3E1E;border:2px solid #D9B77A;box-shadow:0 3px 0 rgba(0,0,0,.25);}'
++'#s-story .hud #stTitle{font-family:"Georgia","Noto Serif",serif;font-style:italic;font-weight:700;font-size:16px;}'
++'#s-story #stPage{display:none;}'
++'#s-story .story{position:relative;margin:4px 12px 10px;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.55),transparent 60%),linear-gradient(90deg,rgba(120,80,30,.22) 0,rgba(120,80,30,.05) 4%,transparent 8%),#FBF4E2;'
++'border-radius:6px 18px 18px 6px;box-shadow:2px 2px 0 #EFE5CB,4px 4px 0 #E4D6B2,6px 6px 0 #D8C79C,8px 10px 18px rgba(0,0,0,.45);transform-origin:left center;}'
++'#s-story .story::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(170,120,60,.35);border-radius:4px 12px 12px 4px;pointer-events:none;}'
++'#s-story .scene{margin:16px 16px 6px!important;border:0!important;border-radius:10px!important;box-shadow:0 0 0 3px #FBF4E2,0 0 0 4.5px rgba(150,100,50,.5),0 6px 12px rgba(80,50,20,.25)!important;}'
++'#s-story .stext{background:none!important;box-shadow:none!important;margin:0 8px!important;padding:6px 14px 2px!important;position:relative;}'
++'#s-story .sen{font-family:"Georgia","Noto Serif",serif!important;font-weight:700!important;color:#3B2414!important;line-height:1.32!important;letter-spacing:.1px;}'
++'#s-story .sen::first-letter{font-size:2.3em;float:left;line-height:.9;margin:4px 6px 0 0;color:#B5402A;font-family:"Georgia","Noto Serif",serif;text-shadow:1px 1px 0 #E8C27A;}'
++'#s-story .ses{font-family:"Georgia","Noto Serif",serif!important;font-style:italic;font-weight:400!important;color:#7A5A3A!important;border-top:none!important;margin-top:4px!important;padding-top:0!important;}'
++'#s-story .ses::before{content:"❦";display:block;text-align:center;color:#C9A060;font-style:normal;font-size:15px;margin:2px 0;}'
++'#s-story .stext::after{content:attr(data-pg);display:block;text-align:center;font-family:"Georgia","Noto Serif",serif;font-style:italic;font-size:13px;color:#A07A50;margin-top:6px;}'
++'#s-story .srow .btn.teal{background:linear-gradient(180deg,#C8553D,#A63E2B)!important;box-shadow:0 4px 0 #6E2618!important;font-family:"Georgia","Noto Serif",serif!important;font-style:italic;}'
++'#s-story .srow .btn.ghost{background:#FBF3DE!important;border:2px solid #D9B77A;}'
++'#s-story .story.turn{animation:bookTurn .55s ease-out;} @keyframes bookTurn{0%{transform:perspective(900px) rotateY(-28deg);opacity:.2;filter:brightness(.8)}100%{transform:none;opacity:1}}';
+document.head.appendChild(css);
+var _r=window.renderStoryPage;
+window.renderStoryPage=function(){ var r=_r.apply(this,arguments); try{ var st=document.querySelector('#s-story .story'), tx=document.querySelector('#s-story .stext'), S0=STORIES[ST.s];
+ if(tx)tx.setAttribute('data-pg','— '+(ST.p+1)+' de '+S0.pages.length+' —');
+ if(st){ st.classList.remove('turn'); void st.offsetWidth; st.classList.add('turn'); } }catch(e){} return r; };
+})();
