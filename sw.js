@@ -1,4 +1,4 @@
-const CACHE = 'eq-v166';
+const CACHE = 'eq-v167';
 const CORE = ['./', './index.html', './manifest.json', './icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
