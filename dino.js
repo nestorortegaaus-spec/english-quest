@@ -66,7 +66,7 @@ function play(host){
    +'<div class="dn-mis" id="dnMis"></div><div class="dn-arrow" id="dnArr"><i>⬆</i><small id="dnArrL">🥚</small></div>'
    +'<div class="rn-big" id="dnBig"></div><div class="rn-hitfx" id="dnHit"></div>'
    +'<div class="dn-joy" id="dnJoy"><div class="dn-knob" id="dnKnob"></div></div>'
-   +'<button class="dn-btn jump" id="dnJump">⬆️</button><button class="dn-btn dash" id="dnDash">💥</button><div class="dn-quiz" id="dnQ"></div></div>';
+   +'<button class="dn-btn jump" id="dnJump"><span>⬆</span></button><button class="dn-btn dash" id="dnDash">💥</button><div class="dn-quiz" id="dnQ"></div></div>';
   var wrap=document.getElementById('dnW'), W=wrap.clientWidth||360, H=wrap.clientHeight||600;
   var R=new T.WebGLRenderer({antialias:true,alpha:true}); R.setClearColor(0,0); R.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); R.setSize(W,H); R.outputEncoding=T.sRGBEncoding;
   wrap.insertBefore(R.domElement,wrap.firstChild);
@@ -97,7 +97,7 @@ function play(host){
   rockTex.wrapS=rockTex.wrapT=T.RepeatWrapping;
   function pillar(x,z,r,top,thick){ var bot=thick?top-thick:th(x,z)-1, hgt=top-bot, rt=rockTex.clone(); rt.needsUpdate=true; rt.repeat.set(Math.max(1,r),Math.max(1,hgt/2));
    var m=new T.Mesh(new T.CylinderGeometry(r,thick?r*0.55:r*1.08,hgt,18),[new T.MeshLambertMaterial({map:rt}),new T.MeshLambertMaterial({color:WD.grass}),new T.MeshLambertMaterial({map:rt})]);
-   m.position.set(x,bot+hgt/2,z); scene.add(m); var p={x:x,z:z,r:r,top:top,bot:bot,m:m}; PL.push(p); return p; }
+   m.position.set(x,bot+hgt/2,z); scene.add(m); if(!thick){ var ps=shadow(r*3.4); ps.position.set(x,th(x,z)+0.05,z); ps.material.opacity=0.75; } var p={x:x,z:z,r:r,top:top,bot:bot,m:m}; PL.push(p); return p; }
   var path=[], ang0=0.35;
   for(var k=0;k<6;k++){ var a=ang0+k*0.32, rr=30-k*0.6, px=Math.cos(a)*rr, pz=-Math.sin(a)*rr*0.9; path.push(pillar(px,pz,1.9,th(px,pz)+1.25*(k+1))); }
   var lp=path[5], fa=ang0+6*0.32, FI=pillar(Math.cos(fa)*27,-Math.sin(fa)*24,4.4,lp.top+1.1,2.2);
@@ -111,12 +111,20 @@ function play(host){
   var COL=[];
   function freeSpot(x,z,minD){ if(th(x,z)<0.25)return false; if(Math.sqrt(x*x+z*z)>RAD-10)return false; for(var i=0;i<PL.length;i++){ var p=PL[i]; if(Math.hypot(x-p.x,z-p.z)<p.r+minD)return false; } if(Math.hypot(x,z-40)<7)return false; return true; }
   for(var dI=0;dI<70;dI++){ var dx=(rnd()-.5)*2*RAD, dz=(rnd()-.5)*2*RAD; if(!freeSpot(dx,dz,2.5))continue; if(COL.some(function(c){return Math.hypot(c.x-dx,c.z-dz)<4;}))continue;
-   var dd=WD.deco[(rnd()*WD.deco.length)|0]; if(!TX[dd[0]])continue; var s=spr(dd[0],dd[1]*(0.85+rnd()*0.3)); s.position.set(dx,th(dx,dz)-0.05,dz); COL.push({x:dx,z:dz,r:Math.min(1.4,dd[1]*0.22),s:s,w:dd[1]}); }
+   var dd=WD.deco[(rnd()*WD.deco.length)|0]; if(!TX[dd[0]])continue; var s=spr(dd[0],dd[1]*(0.85+rnd()*0.3)); s.position.set(dx,th(dx,dz)-0.05,dz); var dsh=shadow(dd[1]*0.75); dsh.position.set(dx,th(dx,dz)+0.04,dz); dsh.material.opacity=0.6; COL.push({x:dx,z:dz,r:Math.min(1.4,dd[1]*0.22),s:s,w:dd[1]}); }
 
   /* --- gemas 3D --- */
   var GEMC=[0xFF4D6D,0x37D67A,0x3FA9F5,0xFFC83D,0xB36BFF], GEMN=[['red','rojas','🔴'],['green','verdes','🟢'],['blue','azules','🔵'],['yellow','amarillas','🟡'],['purple','violetas','🟣']], gemGeo=new T.OctahedronGeometry(0.42,0), gems=[], gemsGot=0;
-  function gem(x,z,y){ var c=GEMC[gems.length%5], m=new T.Mesh(gemGeo,new T.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:0.35}));
-   m.scale.set(1,1.45,1); var gy=(y!=null?y:th(x,z))+0.9; m.position.set(x,gy,z); scene.add(m); gems.push({m:m,y:gy,ph:gems.length*0.7,ci:gems.length%5}); }
+  /* 💎 gemas facetadas con brillo: material con reflejo, halo de luz detrás y destellos (dirección estética del dueño 29/11) */
+  var haloTex=canvasTex(64,64,function(c){ var g=c.createRadialGradient(32,32,1,32,32,31); g.addColorStop(0,'rgba(255,255,255,.95)'); g.addColorStop(0.35,'rgba(255,255,255,.45)'); g.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=g; c.fillRect(0,0,64,64); });
+  var twTex=canvasTex(64,64,function(c){ c.fillStyle='#fff'; c.translate(32,32); c.beginPath(); for(var i=0;i<8;i++){ var a=i/8*Math.PI*2, r=i%2?4:30; c.lineTo(Math.cos(a)*r,Math.sin(a)*r); } c.closePath(); c.fill(); });
+  var gemSh=new T.MeshBasicMaterial({map:null,transparent:true,depthWrite:false,opacity:0.0});
+  function gem(x,z,y){ var c=GEMC[gems.length%5], m=new T.Mesh(gemGeo,new T.MeshPhongMaterial({color:c,emissive:c,emissiveIntensity:0.28,specular:0xffffff,shininess:90,flatShading:true}));
+   m.scale.set(1,1.45,1); var gy=(y!=null?y:th(x,z))+0.9; m.position.set(x,gy,z); scene.add(m);
+   var halo=new T.Sprite(new T.SpriteMaterial({map:haloTex,color:c,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0.55})); halo.scale.set(1.9,1.9,1); halo.position.set(x,gy,z); scene.add(halo);
+   var tw=new T.Sprite(new T.SpriteMaterial({map:twTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0})); tw.scale.set(0.7,0.7,1); scene.add(tw);
+   var gsh=shadow(1.1); gsh.position.set(x,(y!=null?y:th(x,z))+0.04,z); gsh.material.opacity=0.5;
+   gems.push({m:m,y:gy,ph:gems.length*0.7,ci:gems.length%5,halo:halo,tw:tw,sh:gsh}); }
   function ring(cx,cz,cy,r,n){ for(var i=0;i<n;i++){ var a=i/n*Math.PI*2; gem(cx+Math.cos(a)*r,cz+Math.sin(a)*r,cy==null?null:cy); } }
   for(var g1=0;g1<9;g1++){ var gz=34-g1*3.2; gem(Math.sin(g1*0.6)*2,gz); }
   path.forEach(function(p){ gem(p.x,p.z,p.top); }); steps.forEach(function(p){ gem(p.x,p.z,p.top); });
@@ -218,10 +226,11 @@ function play(host){
     show('s-reward'); },1600); }
 
   /* --- bucle --- */
-  var F=new T.Vector3(), V=new T.Vector3(), camYaw=0, last=0, landed=true, tileW=W*3.3, tileH=tileW*533/3200;
+  var F=new T.Vector3(), V=new T.Vector3(), camYaw=0, last=0, landed=true, tileW=W*4.6, tileH=tileW*533/3200;
   function update(dt){ t+=dt;
    waterTex.offset.x=t*0.01; waterTex.offset.y=t*0.006;
-   gems.forEach(function(g){ if(g.got)return; g.m.rotation.y+=dt*2.2; g.m.position.y=g.y+Math.sin(t*2.4+g.ph)*0.15; });
+   gems.forEach(function(g){ if(g.got){ if(g.halo&&g.halo.parent){ scene.remove(g.halo); scene.remove(g.tw); scene.remove(g.sh); } return; } g.m.rotation.y+=dt*2.2; var yy=g.y+Math.sin(t*2.4+g.ph)*0.15; g.m.position.y=yy;
+    if(g.halo){ g.halo.position.y=yy; g.halo.material.opacity=0.4+0.2*Math.sin(t*3+g.ph); var k=(t*0.8+g.ph)%2.2; g.tw.material.opacity=k<0.5?Math.sin(k/0.5*Math.PI):0; g.tw.material.rotation=t*2; g.tw.position.set(g.m.position.x+0.22,yy+0.35,g.m.position.z); } });
    eggs.forEach(function(e){ if(e.got)return; var wob=Math.sin(t*5+e.x)*0.12; if(e.m.isSprite)e.m.material.rotation=wob; else e.m.rotation.z=wob; e.glow.material.opacity=0.55+Math.sin(t*3)*0.35; });
    if(portalOn){ portal.rotation.y+=dt*0.8; pin.material.opacity=0.55+Math.sin(t*4)*0.2; } else portal.rotation.y=Math.sin(t*0.5)*0.2;
    fx.forEach(function(f){ f.life-=dt; f.s.position.x+=f.vx*dt; f.s.position.y+=f.vy*dt; f.s.position.z+=f.vz*dt; f.vy-=f.g*dt; if(f.grow){var gs=f.s.scale.x+dt*1.6; f.s.scale.set(gs,gs,1);} f.s.material.opacity=Math.max(0,f.life/0.8); if(f.life<=0)scene.remove(f.s); }); fx=fx.filter(function(f){return f.life>0;});
@@ -231,10 +240,10 @@ function play(host){
    jx=Math.max(-1,Math.min(1,jx)); jy=Math.max(-1,Math.min(1,jy));
    if(me.hurt>0){ me.hurt-=dt; jx=0; jy=0; } if(me.inv>0)me.inv-=dt; if(me.dashCd>0)me.dashCd-=dt;
    /* girar con el costado, avanzar con arriba (la cámara siempre queda atrás: el dino se ve de espaldas) */
-   var fwd=-jy, turn=-jx*(Math.abs(fwd)>0.3?2.1:2.6); if(Math.abs(jx)<0.12)turn=0; me.yaw+=turn*dt;
+   var fwd=-jy, turn=-jx*(Math.abs(fwd)>0.3?1.5:1.8); /* giro más suave: menos mareo */ if(Math.abs(jx)<0.12)turn=0; me.yaw+=turn*dt;
    var want=fwd>0.15?fwd*9.5:fwd<-0.15?fwd*4:0; if(Math.abs(jx)>0.5&&fwd<=0.15&&fwd>=-0.15)want=2.5;
    if(me.dash>0){ me.dash-=dt; want=21; if(Math.random()<0.6)dust(me,1); }
-   me.sp+=(want-me.sp)*Math.min(1,dt*(me.dash>0?14:7));
+   me.sp+=(want-me.sp)*Math.min(1,dt*(me.dash>0?14:want===0?22:7)); /* al soltar la palanca frena enseguida */
    F.set(-Math.sin(me.yaw),0,-Math.cos(me.yaw));
    var nx=me.x+F.x*me.sp*dt+me.kx*dt, nz=me.z+F.z*me.sp*dt+me.kz*dt; me.kx*=Math.pow(0.05,dt); me.kz*=Math.pow(0.05,dt);
    /* paredes de las columnas y troncos */
@@ -268,18 +277,18 @@ function play(host){
    /* sprite del dino */
    var moving=Math.abs(me.sp)>0.6&&me.ground, pose=me.dash>0?'charge':!me.ground?'jump':moving&&Math.floor(t*(me.sp>6?9:6))%2?'run2':'run1';
    if(hero.material.map!==TX[pose]){ hero.material.map=TX[pose]; hero.material.needsUpdate=true; }
-   var im=IM[pose]||{width:1,height:1}, pw=(PWID[pose]||440)/440*2.0; hero.scale.set(pw,pw*im.height/im.width,1);
-   var bob=moving&&me.dash<=0?Math.abs(Math.sin(t*12))*0.12:0;
+   var im=IM[pose]||{width:1,height:1}, pw=(PWID[pose]||440)/440*2.25; hero.scale.set(pw,pw*im.height/im.width,1);
+   var bob=moving&&me.dash<=0?Math.abs(Math.sin(t*12))*0.12:0; me.dustT=(me.dustT||0)-dt; if(moving&&me.sp>5&&me.dustT<=0){ me.dustT=0.14; dust({x:me.x-Math.sin(me.yaw)*-0.9,y:me.y,z:me.z-Math.cos(me.yaw)*-0.9},1); }
    hero.position.set(me.x,me.y+bob,me.z); hero.material.rotation=me.hurt>0?Math.sin(me.hurt*20)*0.5:(-(joy.x||0)*0.12);
    var gh=groundAt(me.x,me.z,me.y+0.01); heroSh.position.set(me.x,gh+0.05,me.z); var hs=Math.max(0.4,1.9-(me.y-gh)*0.18); heroSh.scale.set(hs/1.9,hs/1.9,1);
    if(me.dz>0){ me.dz-=dt; dz.position.set(me.x,me.y+hero.scale.y+0.2,me.z); dz.material.rotation=t*5; if(me.dz<=0)dz.visible=false; }
    /* cámara atrás del dino */
-   var dy=me.yaw-camYaw; while(dy>Math.PI)dy-=2*Math.PI; while(dy<-Math.PI)dy+=2*Math.PI; camYaw+=dy*Math.min(1,dt*5);
+   var dy=me.yaw-camYaw; while(dy>Math.PI)dy-=2*Math.PI; while(dy<-Math.PI)dy+=2*Math.PI; camYaw+=dy*Math.min(1,dt*3.2);
    var sh=cam.userData.shake||0; if(sh>0)cam.userData.shake=Math.max(0,sh-dt);
-   var cf=new T.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw)), camY=Math.max(me.y,th(me.x,me.z))+3.9;
-   cam.position.set(me.x-cf.x*8.6+(sh?(Math.random()-.5)*sh:0),camY,me.z-cf.z*8.6);
+   var cf=new T.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw)), camY=Math.max(me.y,th(me.x,me.z))+3.1;
+   cam.position.set(me.x-cf.x*7.4+(sh?(Math.random()-.5)*sh:0),camY,me.z-cf.z*7.4);
    var cg=th(cam.position.x,cam.position.z)+1.2; if(cam.position.y<cg)cam.position.y=cg;
-   cam.lookAt(me.x+cf.x*5,me.y+1.3,me.z+cf.z*5);
+   cam.lookAt(me.x+cf.x*5,me.y+1.5,me.z+cf.z*5);
    /* los decorados que quedan entre la cámara y el dino se vuelven transparentes */
    var cx=cam.position.x, cz=cam.position.z, sx=me.x-cx, sz=me.z-cz, sl=sx*sx+sz*sz||1;
    COL.forEach(function(c){ var u=((c.x-cx)*sx+(c.z-cz)*sz)/sl, op=1; if(u>-0.15&&u<1.05){ var qx=cx+sx*u-c.x, qz=cz+sz*u-c.z; if(qx*qx+qz*qz<(c.w*0.45+0.8)*(c.w*0.45+0.8))op=0.22; }
