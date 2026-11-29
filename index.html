@@ -2676,7 +2676,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v109';
+var APP_VER='29/11 · v110';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3901,8 +3901,18 @@ var PHR=[
 function startPhrase(u,lv){
  lv=lv||1; var host=gSetup('🧩 Frases · Nivel '+lv);
  if(!S.phr)S.phr=0; var cands=PHR.filter(function(t){return t.lv<=Math.min(5,lv)&&t.lv>=Math.min(5,lv)-1;}); if(!cands.length)cands=PHR;
- var T=cands[S.phr%cands.length]; S.phr++; save();
- var items=shuffle(T.s), STEPS=['look','gap','gap','order','swap','listen','order'];
+ /* 🔁 FRASES QUE LE COSTARON: si en un paso se equivocó, esa frase (patrón + palabra) se guarda en S.phrMiss y vuelve en un
+    juego de Frases más adelante (al día siguiente). Si la arma sin errores 2 veces seguidas (espaciadas), se da por aprendida. */
+ var MISS=S.phrMiss||(S.phrMiss=[]), now=Date.now(); MISS=S.phrMiss=MISS.filter(function(m){return PHR[m.p];});
+ var due=MISS.filter(function(m){return m.due<=now&&PHR[m.p].lv<=Math.min(5,lv)+1;}).sort(function(a,b){return a.due-b.due;})[0], T, REV=false;
+ if(due){ T=PHR[due.p]; REV=true; } else { T=cands[S.phr%cands.length]; S.phr++; } save();
+ var PI=PHR.indexOf(T), missW=MISS.filter(function(m){return m.p===PI;}).map(function(m){return m.w;});
+ var items=shuffle(T.s); if(REV){ items=items.filter(function(x){return missW.indexOf(x[0])>=0;}).concat(items.filter(function(x){return missW.indexOf(x[0])<0;})); setTimeout(function(){ try{toast('🔁 Repasamos una frase que te costó la otra vez. ¡Vos podés!');}catch(e){} },600); }
+ function track(w,wasErr){ var m=MISS.find(function(x){return x.p===PI&&x.w===w;});
+  if(wasErr){ if(!m){ m={p:PI,w:w,n:0}; MISS.push(m); } m.n=0; m.due=Date.now()+20*3600000; }
+  else if(m){ m.n++; if(m.n>=2)MISS.splice(MISS.indexOf(m),1); else m.due=Date.now()+3*86400000; }
+  if(MISS.length>60)MISS.splice(0,MISS.length-60); save(); }
+ var _items0=items, STEPS=['look','gap','gap','order','swap','listen','order'];
  if(lv>=2)STEPS.push(SR?'say':'order'); if(lv>=3)STEPS.splice(2,0,'swap');
  var canJoin=!/\?$/.test(T.en)&&!T.two&&T.en.split(' ').length<=5; if(lv>=3&&canJoin)STEPS.splice(STEPS.length-1,0,'long'); if(lv>=4&&canJoin)STEPS.push('long');
  var R=STEPS.length, r=0, first=0, prev=null;
@@ -3913,7 +3923,7 @@ function startPhrase(u,lv){
   if(r>=R){finishGameNode('🧩 ¡Armaste frases!','Hiciste '+R+' pasos ('+first+' sin errores). ¡Ya sabés decir "'+T.en.replace('{}','…').replace(/\.$/,'')+'"! 🗣️');return;}
   var st=STEPS[r], it=items[r%items.length], others=items.filter(function(x){return x!==it;}), err=false;
   gScore((r+1)+'/'+R);
-  function ok(){ if(!err)first++; sGood(); burst(12); say(it._full||sent(it)); prev=items[r%items.length]; r++; GAME.timer=setTimeout(next,it._full&&it._full.length>40?2600:1500); }
+  function ok(){ if(!err)first++; try{track(it[0],err);}catch(_){} sGood(); burst(12); say(it._full||sent(it)); prev=items[r%items.length]; r++; GAME.timer=setTimeout(next,it._full&&it._full.length>40?2600:1500); }
   function bad(el){ err=true; sBad(); if(el){el.classList.add('no');setTimeout(function(){el.classList.remove('no');},400);} }
   var h='<div class="g2 ph">';
   if(st==='look'){
