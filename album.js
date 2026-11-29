@@ -24,7 +24,9 @@ var ALB_HAS=('dog cat bird fish horse cow lion rabbit apple banana bread milk eg
  +'blocks robot dice skateboard balloon bee ant butterfly spider ladybug snail worm mosquito cricket beetle pig '
  +'sheep goat chicken rooster duck turkey chick bull mouse whale shark octopus crab dolphin seal shrimp squid lobster shell tooth tongue lips leg arm '
  +'finger nail brain heart bone eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty cup plate spoon fork knife pot glass bowl salt '
- +'chopsticks butter honey juice tea pancakes croissant donut waffle cookie cereal scarf gloves boots cap crown tie shorts swimsuit sandals ring sofa window light_bulb').split(' ');
+ +'chopsticks butter honey juice tea pancakes croissant donut waffle cookie cereal scarf gloves boots cap crown tie shorts swimsuit sandals ring sofa window light_bulb '
+ +'mirror clock key toilet bathtub stairs broom hamburger hot_dog fries sandwich taco spaghetti rice salad popcorn meat potato onion garlic broccoli lettuce cucumber pepper '
+ +'eggplant mushroom avocado pear peach cherry pineapple mango kiwi coconut melon blueberries green_apple ten thirty forty fifty sixty seventy eighty ninety one_hundred guitar piano').split(' ');
 var UI='img/alb/ui_';
 function slug(en){ return String(en).toLowerCase().replace(/[^a-z0-9]+/g,'_'); }
 function hasArt(w){ return ALB_HAS.indexOf(slug(w.en))>=0; }
