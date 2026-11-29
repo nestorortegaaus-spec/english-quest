@@ -496,3 +496,4 @@ le acepte la voz a la nena.
   - Despedida: 💎 400 + ⭐ 40 + medalla, postales y queda en el álbum. Solo la PRIMERA despedida de cada personaje trae un amigo sorpresa (ex) nuevo; después no llega nadie, solo se libera el lugar.
   - Máximo 5 amigos a la vez (MAX_PETS). Casa vacía = pantalla "La Casa está vacía"; en los juegos acompaña el Zorrito por defecto.
 - 🛒 Mapachito, Perezoso, Erizo, Panda Rojo y Nutria pasan a la tienda de la Casa (2000-3000 💎); quedan 9 amigos sorpresa: koala, leoncito, tortuguita, buhito, osito, alpaca, ardillita, hipopótamo, cervatillo (v107).
+- 🎁 Amigos sorpresa SOLO para la 1ª generación (h.gen1 = los amigos que tenía al activar la regla): cada uno de ellos al despedirse trae 1 sorpresa; los que llegan después (sorpresas o comprados) no traen nada. Con 5 amigos → 5 sorpresas y se acaban (v108).
