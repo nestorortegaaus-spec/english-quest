@@ -175,7 +175,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
  cvs.addEventListener('touchend',function(e){ touches(e); },{passive:false}); cvs.addEventListener('touchcancel',function(){ HOLD=0; });
  cvs.addEventListener('mousemove',function(e){ if(!HOLD)movePad(e.clientX);}); cvs.addEventListener('mousedown',function(e){ var d=btnAt(e.clientX,e.clientY); if(d)HOLD=d; else movePad(e.clientX); launch();}); window.addEventListener('mouseup',function(){ HOLD=0; });
  function drawBtns(){ btnLayout(); [[-1,BTN.lx],[1,BTN.rx]].forEach(function(b){ var on=HOLD===b[0];
-   c.save(); c.globalAlpha=on?0.95:0.75; var g=c.createRadialGradient(b[1],BTN.y-BTN.r*0.4,2,b[1],BTN.y,BTN.r); g.addColorStop(0,on?'#FFF3B0':'#FFFFFF'); g.addColorStop(1,on?'#FFC400':'#D8E4FF');
+   c.save(); c.globalAlpha=on?0.85:0.75; var g=c.createRadialGradient(b[1],BTN.y-BTN.r*0.4,2,b[1],BTN.y,BTN.r); g.addColorStop(0,'#FFFFFF'); g.addColorStop(1,on?'#C4D4FF':'#D8E4FF'); /* los dos iguales y transparentes; al apretar solo se achica un poco */
    c.fillStyle=g; c.beginPath(); c.arc(b[1],BTN.y,BTN.r*(on?0.94:1),0,Math.PI*2); c.fill(); c.lineWidth=3; c.strokeStyle='rgba(40,60,120,.5)'; c.stroke();
    c.fillStyle='#2A3D7A'; c.beginPath(); var a=BTN.r*0.45; c.moveTo(b[1]+b[0]*a,BTN.y); c.lineTo(b[1]-b[0]*a*0.6,BTN.y-a); c.lineTo(b[1]-b[0]*a*0.6,BTN.y+a); c.closePath(); c.fill(); c.restore(); }); }
  window.__bk={cur:function(){return cur;},done:function(){return wDone;},drops:function(){return drops;},balls:function(){return balls;},bricks:function(){return bricks;},pad:pad,E:E,use:function(id){use(id,true);},win:function(){ bricks.forEach(function(b){ if(!b.steel&&b.alive){b.alive=false;cleared++;} }); }};
