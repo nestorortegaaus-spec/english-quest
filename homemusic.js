@@ -21,10 +21,10 @@ function deg2midi(s,d,oct){ var sc=s.scale, o=Math.floor(d/7); return s.key+(oct
 function chord(s,root){ return [0,2,4].map(function(x){ return deg2midi(s,root+x,-1); }); }
 var HM={on:false,iv:0,g:null,t:0,step:0,w:0};
 function midi(n){ return 440*Math.pow(2,(n-69)/12); }
-function note(c,f,t0,d,type,v){ var o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.value=f; if(type==='square'||type==='sawtooth')v*=0.35;
+function note(c,f,t0,d,type,v){ var o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.value=f; v*=3.2; if(type==='square'||type==='sawtooth')v*=0.35;
  g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(v,t0+0.03); g.gain.exponentialRampToValueAtTime(0.0001,t0+d); o.connect(g); g.connect(HM.g); o.start(t0); o.stop(t0+d+0.05); }
 function start(){ if(HM.on||S.hmOff||(typeof muted!=='undefined'&&muted))return; var c=AC(); if(!c||c.state!=='running')return;
- var w=S.world||1, s=song(w); HM.on=true; HM.w=w; HM.g=c.createGain(); HM.g.gain.value=0.0001; HM.g.connect(c.destination); HM.g.gain.exponentialRampToValueAtTime(0.32,c.currentTime+2);
+ var w=S.world||1, s=song(w); HM.on=true; HM.w=w; HM.g=c.createGain(); HM.g.gain.value=0.0001; var comp=c.createDynamicsCompressor(); comp.threshold.value=-10; comp.ratio.value=6; HM.g.connect(comp); comp.connect(c.destination); HM.g.gain.exponentialRampToValueAtTime(1.0,c.currentTime+1.5); /* volumen al máximo (pedido del dueño); el compresor evita que sature */
  HM.t=c.currentTime+0.15; HM.step=0; var b=s.tempo, V=s.voice;
  HM.iv=setInterval(function(){ if(!HM.on)return; while(HM.t<c.currentTime+0.7){ var st=HM.step, bar=Math.floor(st/8)%4, root=s.prog[bar], ch=chord(s,root), pos=st%8;
    /* bajo */ if(pos===0)note(c,midi(deg2midi(s,root,-2)),HM.t,b*3.6,V[2],0.06); if(s.style==='march'&&pos===4)note(c,midi(deg2midi(s,root+4,-2)),HM.t,b*1.8,V[2],0.05);
