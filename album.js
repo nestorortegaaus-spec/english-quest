@@ -11,7 +11,9 @@
      cada 50 figuritas = 💎200 + medalla · ✨ brillante (marco dorado): 1 de cada 10 figuritas nuevas.
    Estado: S.alb = {own:{en:1|2(brillante)}, rep:{en:n}, pg:{en:[días,día]}, packs:n, done:{unidad:1}, third:{unidad:1}, m50:n, v:2} */
 (function(){
-var ALB_HAS='dog cat bird fish horse cow lion rabbit apple banana bread milk egg cheese water cake'.split(' ');
+var ALB_HAS=('dog cat bird fish horse cow lion rabbit apple banana bread milk egg cheese water cake '
+ +'red blue green yellow black white orange purple one two three four five six seven eight '
+ +'mom dad sister brother baby grandma grandpa family head hand eye ear nose mouth foot hair').split(' ');
 var UI='img/alb/ui_';
 function slug(en){ return String(en).toLowerCase().replace(/[^a-z0-9]+/g,'_'); }
 function hasArt(w){ return ALB_HAS.indexOf(slug(w.en))>=0; }
