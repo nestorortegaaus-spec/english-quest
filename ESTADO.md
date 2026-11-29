@@ -499,3 +499,4 @@ le acepte la voz a la nena.
 - 🎁 Amigos sorpresa SOLO para la 1ª generación (h.gen1 = los amigos que tenía al activar la regla): cada uno de ellos al despedirse trae 1 sorpresa; los que llegan después (sorpresas o comprados) no traen nada. Con 5 amigos → 5 sorpresas y se acaban (v108).
 - 🛒 Cuando se despide toda la 1ª generación (h.gen1 vacío), los amigos sorpresa que no le tocaron pasan a la tienda a 3000 💎 (exShop/friendPrice) (v109).
 - 🔁 Frases que le costaron (error en algún paso) se guardan en S.phrMiss y vuelven en un juego de Frases al día siguiente, con esa frase primero; se dan por aprendidas tras 2 veces sin error (la 2ª a los 3 días) (v110).
+- 🔊 Preguntas / ¿De quién es?: el parlante va al costado derecho del globo (centrado), ya no tapa la frase (v111).
