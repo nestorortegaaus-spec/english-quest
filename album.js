@@ -45,17 +45,22 @@ function pages(){ if(PAGES)return PAGES; var seen={}; PAGES=[];
   if(ws.length)PAGES.push({n:u.n,u:ui,w:ws}); });
  return PAGES; }
 function allW(){ var o=[]; pages().forEach(function(P){ o=o.concat(P.w); }); return o; }
-function A(){ if(!S.alb)S.alb={own:{},rep:{},pg:{},packs:0,done:{},third:{},m50:0}; var a=S.alb; ['own','rep','pg','done','third'].forEach(function(k){ if(!a[k])a[k]={}; }); if(!a.tray)a.tray=[]; if(!a.miss)a.miss={};
+function A(){ if(!S.alb)S.alb={own:{},rep:{},pg:{},packs:0,done:{},third:{},m50:0}; var a=S.alb; ['own','rep','pg','done','third'].forEach(function(k){ if(!a[k])a[k]={}; }); if(!a.tray)a.tray=[]; if(!a.miss)a.miss={}; if(!a.ready)a.ready=[]; if(!a.packQ)a.packQ=[];
+ if(a.v2b!==1){ a.v2b=1; a.packs=0; a.ready=[]; a.packQ=[]; } /* 29/11: se acaban los sobres genéricos: ahora cada sobre trae palabras que aprendió */
  if(a.v!==2){ /* primera vez (o pasaje desde la versión con emojis): regalo de las que ya domina, sin gemas, y se recalculan las metas */
-  var h=S.hist||{}; allW().forEach(function(w){ var x=h[w.en]; if(x&&x[0]>=8&&x[0]>=x[1]*3)a.own[w.en]=a.own[w.en]||1; });
   a.done={}; a.third={}; pages().forEach(function(P){ var c=pageCount(P); if(c===P.w.length)a.done[P.u]=1; if(c>=Math.ceil(P.w.length/3))a.third[P.u]=1; });
-  a.m50=Math.floor(count()/50); if(!a.init)a.packs=Math.max(a.packs||0,2); a.init=1; a.v=2; try{save();}catch(e){} }
+  a.m50=Math.floor(count()/50); a.init=1; a.v=2; try{save();}catch(e){} }
  /* palabras que ya aprendió (3 días) y ahora tienen dibujo nuevo: se pegan solas */
- allW().forEach(function(w){ var p=a.pg[w.en]; if(p&&p[0]>=LEARN_DAYS&&!a.own[w.en]&&!inTray(w.en)){ a.tray.push({en:w.en,sh:0}); } });
  return a; }
 function inTray(en){ var t=(S.alb&&S.alb.tray)||[]; return t.some(function(x){return x.en===en;}); }
 /* 🧠 bien aprendida: acertada en 3+ días distintos, o muchos aciertos y pocos errores. Solo esas pueden salir en los sobres (pedido del dueño) */
-function learned(w){ var a=S.alb||{pg:{}}, p=(a.pg||{})[w.en], h=(S.hist||{})[w.en]; return (p&&p[0]>=3)||(h&&h[0]>=6&&h[0]>=h[1]*3); }
+function learned(w){ var a=S.alb||{pg:{}}, p=(a.pg||{})[w.en]; return !!(p&&p[0]>=LEARN_DAYS); } /* SOLO 5 días distintos acertándola (dueño 29/11) */
+/* 🎁 SOBRES = palabras aprendidas: cada 3 palabras con dibujo que aprende (5 días) se arma 1 sobre con ESAS 3 figuritas */
+var PACK_N=3;
+function queueLearned(){ var a=S.alb; if(!a)return 0; var made=0, inQ=function(en){ return a.ready.indexOf(en)>=0||a.packQ.some(function(pk){return pk.indexOf(en)>=0;}); };
+ allW().forEach(function(w){ if(learned(w)&&!a.own[w.en]&&!inTray(w.en)&&!inQ(w.en))a.ready.push(w.en); });
+ while(a.ready.length>=PACK_N){ a.packQ.push(a.ready.splice(0,PACK_N)); made++; } return made; }
+function packN(){ var a=S.alb; return a?a.packQ.length:0; }
 function count(){ var a=S.alb||{own:{}}; return allW().filter(function(w){return a.own[w.en];}).length; }
 function pageCount(P){ var a=S.alb||{own:{}}; return P.w.filter(function(w){return a.own[w.en];}).length; }
 function practiced(w){ return !!(S.hist&&S.hist[w.en]); }
@@ -71,13 +76,13 @@ function give(w){ var a=A(); if(a.own[w.en]||inTray(w.en)){ a.rep[w.en]=(a.rep[w
 function paste(en){ var a=A(), t=a.tray.find(function(x){return x.en===en;}); if(!t)return; a.tray.splice(a.tray.indexOf(t),1); a.own[en]=t.sh?2:1; delete a.miss[en];
  var w=allW().find(function(x){return x.en===en;}); if(w)checkRewards(w); try{save();}catch(e){} }
 function pageOf(w){ var P=pages(); for(var i=0;i<P.length;i++)if(P[i].w.some(function(x){return x.en===w.en;}))return P[i]; return null; }
-var QUEUE=[], LEARN_DAYS=5, PAGE_GEMS=50, PAGE_STARS=3, STOPS_PER_PACK=9; /* ajustes del dueño 29/11: más días para aprenderla, menos sobres y 1/3 de gemas por página */
+var QUEUE=[], LEARN_DAYS=5, PAGE_GEMS=50, PAGE_STARS=3; /* ajustes del dueño 29/11: más días para aprenderla, menos sobres y 1/3 de gemas por página */
 function checkRewards(w){ var a=A(), P=pageOf(w); if(!P)return; var c=pageCount(P);
- if(!a.third[P.u]&&c>=Math.ceil(P.w.length/3)&&c<P.w.length){ a.third[P.u]=1; a.packs++; QUEUE.push({t:'third',p:P}); }
+ if(!a.third[P.u]&&c>=Math.ceil(P.w.length/3)&&c<P.w.length){ a.third[P.u]=1; QUEUE.push({t:'third',p:P}); }
  if(!a.done[P.u]&&c>=P.w.length){ a.done[P.u]=1; a.third[P.u]=1; S.gems=(S.gems||0)+PAGE_GEMS; S.stars=(S.stars||0)+PAGE_STARS; QUEUE.push({t:'page',p:P}); }
  var m=Math.floor(count()/50); if(m>(a.m50||0)){ a.m50=m; S.gems=(S.gems||0)+200; S.medals=(S.medals||0)+1; QUEUE.push({t:'m50',n:m*50}); } }
 function flushQueue(){ if(!QUEUE.length)return; var x=QUEUE.shift(); try{save();}catch(e){}
- if(x.t==='third'){ try{sWin();burst(60);}catch(e){} toast('🎉 ¡Ya tenés 1/3 de la página "'+x.p.n+'"! Ganaste 1 sobre 🎁'); if(QUEUE.length)setTimeout(flushQueue,2600); return; }
+ if(x.t==='third'){ try{sWin();burst(60);}catch(e){} toast('🎉 ¡Ya tenés 1/3 de la página "'+x.p.n+'"!'); if(QUEUE.length)setTimeout(flushQueue,2600); return; }
  var ov=document.createElement('div'); ov.className='ab-prize';
  ov.innerHTML='<div class="ab-prize-in"><img src="'+UI+(x.t==='page'?'badge':'chest')+'.webp" alt=""><h2>'+(x.t==='page'?'¡Página "'+x.p.n+'" completa!':'¡'+x.n+' figuritas!')+'</h2><div class="rewpill">'+(x.t==='page'?'💎 +'+PAGE_GEMS+' · ⭐ +'+PAGE_STARS:'💎 +200 · 🏅 Medalla')+'</div><button class="btn teal" id="abPrOk">¡Genial! 🎉</button></div>';
  document.body.appendChild(ov); try{sWin();burst(160);}catch(e){} ov.querySelector('#abPrOk').onclick=function(){ ov.remove(); if(OV)draw(); setTimeout(flushQueue,300); }; }
@@ -85,15 +90,15 @@ function flushQueue(){ if(!QUEUE.length)return; var x=QUEUE.shift(); try{save();
 /* 🧠 APRENDER: acertar en 3 días distintos → figurita (si ya tiene dibujo) */
 var _mark=window.markWord;
 window.markWord=function(w,ok){ var r=_mark.apply(this,arguments); try{ if(ok&&w&&w.en){ var a=A(), p=a.pg[w.en]||[0,''], d=dkey(); if(p[1]!==d){ p[0]++; p[1]=d; a.pg[w.en]=p; }
-  if(p[0]>=LEARN_DAYS&&!a.own[w.en]){ var hit=allW().find(function(x){return x.en===w.en;});
-   if(hit&&!inTray(hit.en)){ give(hit); toast('🃏 ¡Ganaste la figurita de "'+hit.en+'"! Pegala en tu álbum 📖'); albBadge(); } } } }catch(e){} return r; };
+  if(p[0]===LEARN_DAYS&&p[1]===d&&!a.own[w.en]&&allW().some(function(x){return x.en===w.en;})){ var made=queueLearned(); save(); albBadge();
+   if(made)toast('🎁 ¡Ganaste un sobre de figuritas! Aprendiste "'+w.en+'" 🧠'); else if(a.ready.indexOf(w.en)>=0)toast('🧠 ¡Aprendiste "'+w.en+'"! ('+a.ready.length+'/'+PACK_N+' para un sobre 🎁)'); } } }catch(e){} return r; };
 /* 🎁 SOBRES: cada parada del camino terminada da 1 sobre */
 var _adv=window.advance;
-window.advance=function(){ var r=_adv.apply(this,arguments); try{ var a=A(); a.stops=(a.stops||0)+1; if(a.stops%STOPS_PER_PACK===0)a.packs++; save(); }catch(e){} /* 1 sobre cada 3 paradas */ return r; };
+/* (los sobres ya no se ganan por paradas del camino: solo por palabras aprendidas) */
 
 /* ===== PANTALLA DEL ÁLBUM ===== */
 var OV=null, VIEW='index', CUR=0;
-window.openAlbum=function(){ try{sTap();}catch(e){} A(); if(OV)OV.remove(); OV=document.createElement('div'); OV.className='ab-ov'; document.body.appendChild(OV); VIEW='index'; draw(); };
+window.openAlbum=function(){ try{sTap();}catch(e){} A(); queueLearned(); try{save();}catch(e){} if(OV)OV.remove(); OV=document.createElement('div'); OV.className='ab-ov'; document.body.appendChild(OV); VIEW='index'; draw(); };
 /* ✋ ARRASTRAR (o tocar figurita + tocar lugar) */
 var SEL=null;
 function tryPaste(en,slot){ var a=A();
@@ -114,8 +119,8 @@ function dragSetup(el){ var en=el.dataset.en, ghost=null, sx=0, sy=0, moved=fals
 function close(){ if(OV){OV.remove();OV=null;} albBadge(); }
 function head(t){ var a=A(), rt=repTotal();
  return '<div class="ab-top"><button class="ab-x" id="abX">'+(VIEW==='page'?'←':'✕')+'</button><div class="ab-tt">'+t+'</div>'
-  +'<button class="ab-pk'+(a.packs?' has':'')+'" id="abPk"><img src="'+UI+'pack.webp" alt=""><span>'+a.packs+'</span></button>'
-  +'<button class="ab-rp'+(rt>=5?' has':'')+'" id="abRp">🔁<span>'+(rt>=5?'¡Canje!':Math.min(rt,5)+'/5')+'</span></button></div>'; }
+  +'<button class="ab-pk'+(packN()?' has':'')+'" id="abPk"><img src="'+UI+'pack.webp" alt=""><span>'+packN()+'</span></button>'
+  +'</div>'; } /* sin repetidas nuevas: el canje solo aparece si quedaron 5 de antes */
 function pageIdx(en){ var P=pages(); for(var i=0;i<P.length;i++)if(P[i].w.some(function(x){return x.en===en;}))return i; return -1; }
 function goTray(en){ var a=A(); if(!a.tray.length){ VIEW='index'; draw(); setTimeout(flushQueue,300); return; } var i=pageIdx(en||a.tray[0].en); if(i<0){ VIEW='index'; draw(); return; } CUR=i; VIEW='page'; draw(); }
 function draw(){ if(!OV)return; var a=A(), P=pages(), h='';
@@ -141,11 +146,11 @@ function draw(){ if(!OV)return; var a=A(), P=pages(), h='';
  OV.innerHTML='<div class="ab-box'+(VIEW==='page'&&a.tray.length?' wtray':'')+'">'+h+'</div>';
  var hs=OV.querySelector('.ab-slot.hint'); if(hs)setTimeout(function(){ try{hs.scrollIntoView({block:'center',behavior:'smooth'});}catch(_){} },150);
  OV.querySelector('#abX').onclick=function(){ try{sTap();}catch(e){} if(VIEW==='page'){VIEW='index';draw();} else close(); };
- OV.querySelector('#abPk').onclick=openPack; OV.querySelector('#abRp').onclick=openTrade;
+ OV.querySelector('#abPk').onclick=openPack; var rpb=OV.querySelector('#abRp'); if(rpb)rpb.onclick=openTrade;
  OV.querySelectorAll('.ab-pg').forEach(function(b){ b.onclick=function(){ var i=+b.dataset.i; if(!pageOpen(P[i])){ try{sBad();}catch(e){} toast('🔒 Esta página se abre cuando llegues a "'+P[i].n+'" en el camino'); return; } try{sTap();}catch(e){} CUR=i; VIEW='page'; draw(); }; });
  OV.querySelectorAll('.ab-slot').forEach(function(b){ b.onclick=function(){ var w=P[CUR].w[+b.dataset.k]; if(a.own[w.en]){ say(w.en,0.85); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); toast(w.en+' = '+w.es); return; }
   if(SEL){ tryPaste(SEL,b); return; } say(w.en,0.8); /* tocar el lugar vacío: escucha la palabra */
-  if(!inTray(w.en)){ toast('Todavía no la tenés. Sale en los sobres 🎁 o acertando la palabra en '+LEARN_DAYS+' días distintos'); } }; });
+  if(!inTray(w.en)){ toast('Todavía no la tenés. Acertá "'+w.en+'" en '+LEARN_DAYS+' días distintos y sale en un sobre 🎁'); } }; });
  var gt=OV.querySelector('#abGoTray'); if(gt)gt.onclick=function(){ try{sTap();}catch(e){} goTray(); };
  OV.querySelectorAll('.ab-ti.other').forEach(function(b){ b.onclick=function(){ try{sTap();}catch(e){} CUR=+b.dataset.go; draw(); }; });
  var all=OV.querySelector('#abAll'); if(all)all.onclick=function(){ if(!confirm('¿Pegar todas las figuritas solas? Es más divertido pegarlas vos 😉'))return; a.tray.slice().forEach(function(t){ paste(t.en); }); try{sWin();burst(80);}catch(e){} draw(); setTimeout(flushQueue,400); };
@@ -155,18 +160,15 @@ function draw(){ if(!OV)return; var a=A(), P=pages(), h='';
  if(nx)nx.onclick=function(){ for(var i=CUR+1;i<P.length;i++)if(pageOpen(P[i])){CUR=i;draw();return;} toast('🔒 Las páginas que siguen se abren avanzando en el camino'); };
 }
 /* 🎁 abrir un sobre: 3 figuritas de palabras que ya practicó (más chance de las que le faltan) */
-function openPack(){ var a=A(); if(!a.packs){ try{sBad();}catch(e){} toast('🎁 Ganás un sobre cada '+STOPS_PER_PACK+' paradas del camino'); return; }
- var pool=allW().filter(function(w){ return learned(w)||a.own[w.en]; }); /* solo palabras que ya sabe bien */
- if(pool.length<3){ toast('Seguí practicando: los sobres traen figuritas de las palabras que ya aprendiste 🙂'); return; }
- a.packs--; var miss=pool.filter(function(w){return !a.own[w.en]&&!inTray(w.en);}), got=[];
- for(var k=0;k<3;k++){ var src=(miss.length&&Math.random()<0.6)?miss:pool, w=src[(Math.random()*src.length)|0]; miss=miss.filter(function(x){return x!==w;}); var r=give(w); got.push({w:w,r:r}); }
+function openPack(){ var a=A(); if(!a.packQ.length){ try{sBad();}catch(e){} toast('🎁 Cada '+PACK_N+' palabras que aprendés (acertándolas en '+LEARN_DAYS+' días distintos) ganás un sobre. Vas '+a.ready.length+'/'+PACK_N); return; }
+ var got=a.packQ.shift().map(function(en){ var w=allW().find(function(x){return x.en===en;}); return w?{w:w,r:give(w)}:null; }).filter(Boolean);
  try{save();}catch(e){}
  var box=document.createElement('div'); box.className='ab-pack';
  box.innerHTML='<div class="ab-pack-in"><div class="ab-env" id="abEnv"><img src="'+UI+'pack.webp" alt=""><small>¡Tocá para abrir!</small></div><div class="ab-cards" id="abCards"></div><button class="btn teal" id="abPkOk" style="display:none">¡A pegarlas! 📖</button></div>';
  OV.appendChild(box);
  box.querySelector('#abEnv').onclick=function(){ var env=this; env.classList.add('open'); env.querySelector('img').src=UI+'packopen.webp'; env.querySelector('small').textContent=''; try{sWin();burst(60);}catch(e){}
   var cs=box.querySelector('#abCards');
-  setTimeout(function(){ env.style.display='none'; got.forEach(function(g,i){ setTimeout(function(){ var d=document.createElement('div'); d.className='ab-card '+g.r; d.innerHTML=sticker(g.w,g.r==='new'&&(a.tray.find(function(x){return x.en===g.w.en;})||{}).sh)+'<span class="ab-tag">'+(g.r==='new'?'¡NUEVA!':'Repetida 🔁')+'</span>'; cs.appendChild(d); say(g.w.en,0.85); if(i===2)box.querySelector('#abPkOk').style.display=''; },i*900); }); },700); };
+  setTimeout(function(){ env.style.display='none'; got.forEach(function(g,i){ setTimeout(function(){ var d=document.createElement('div'); d.className='ab-card '+g.r; d.innerHTML=sticker(g.w,g.r==='new'&&(a.tray.find(function(x){return x.en===g.w.en;})||{}).sh)+'<span class="ab-tag">'+(g.r==='new'?'¡NUEVA!':'Repetida 🔁')+'</span>'; cs.appendChild(d); say(g.w.en,0.85); if(i===got.length-1)box.querySelector('#abPkOk').style.display=''; },i*900); }); },700); };
  box.querySelector('#abPkOk').onclick=function(){ box.remove(); goTray(); };
 }
 /* 🔁 canje: 5 repetidas = 1 figurita que le falte (a elección, de temas que ya practicó) */
@@ -204,7 +206,7 @@ function openTrade(){ var a=A(), rt=repTotal();
    box.querySelector('#abTrOk').onclick=function(){ box.remove(); goTray(w.en); }; }; }); };
 }
 /* insignia de sobres en el botón de la Casa */
-function albBadge(){ var b=document.getElementById('hmAlbN'); if(!b)return; var a=S.alb, n=a?(a.packs||0)+((a.tray||[]).length):0; b.textContent=n; b.style.display=n?'':'none'; }
+function albBadge(){ var b=document.getElementById('hmAlbN'); if(!b)return; var a=S.alb, n=a?((a.packQ||[]).length)+((a.tray||[]).length):0; b.textContent=n; b.style.display=n?'':'none'; }
 window.albBadge=albBadge; window.albumPages=pages; window.albumGive=give;
-setInterval(function(){ try{ if(S&&S.name){ A(); albBadge(); } }catch(e){} },4000);
+setInterval(function(){ try{ if(S&&S.name){ A(); if(!document.querySelector('.ab-pack'))queueLearned(); albBadge(); } }catch(e){} },4000);
 })();
