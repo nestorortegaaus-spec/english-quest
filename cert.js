@@ -10,6 +10,9 @@ var PASS=10, NQ=12;
 function mastered(){ var h=S.hist||{}, out=[], seen={};
  UNITS.forEach(function(u){ (u.w||[]).forEach(function(w){ var x=h[w.en]; if(!x||seen[w.en])return; if(x[0]>=3&&x[0]>=x[1]*2){ seen[w.en]=1; out.push(w); } }); }); return out; }
 function st(){ if(!S.certs)S.certs={}; return S.certs; }
+/* para el panel de padres: nivel actual por certificados y avance al próximo */
+window.certInfo=function(){ var c=st(), m=mastered().length, got=null; LV.forEach(function(l){ if(c[l.k])got=l; }); var nx=nextLv();
+ return {m:m,got:got&&{n:got.n,e:got.e},next:nx&&{n:nx.n,e:nx.e,w:nx.w,ready:m>=nx.w},prevW:got?got.w:0}; };
 function nextLv(){ var c=st(); return LV.find(function(l){ return !c[l.k]; }); }
 window.openCerts=function(){ try{sTap();}catch(e){} var c=st(), m=mastered().length, nx=nextLv();
  var ov=document.createElement('div'); ov.className='pk-ov';

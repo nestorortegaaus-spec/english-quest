@@ -1319,6 +1319,12 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .ce-ready::after{content:'¡Rendí!';position:absolute;top:-10px;right:-8px;background:#FF4D6D;color:#fff;font-size:11px;font-weight:900;font-family:'EQ Nunito',sans-serif;border-radius:10px;padding:1px 6px;border:2px solid #fff;animation:abwig 1.6s ease-in-out infinite;}
 .ce-note img{width:130px;margin:0 auto;animation:hrpop .6s ease;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));}
 #s-game.gd{background:#2A1660!important;} #s-game.gd #gameHost{padding:0;max-width:none!important;width:100%!important;}
+.pa-per{width:100%;border-collapse:collapse;font-size:14px;} .pa-per th{text-align:left;font-weight:800;color:#3B4A44;padding:7px 4px;} .pa-per th small{display:block;font-weight:600;font-size:11px;color:#8A9A93;}
+.pa-per td{text-align:center;font-weight:900;color:#2F6B55;padding:7px 2px;font-size:15px;white-space:nowrap;} .pa-per thead td{font-size:12px;color:#8A9A93;font-weight:800;} .pa-per tbody tr{border-top:1px solid #E6EFEA;}
+.pa-tots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;} .pa-tots div{background:#F3F8F5;border-radius:14px;padding:10px;text-align:center;} .pa-tots b{display:block;font-size:20px;color:#2F6B55;} .pa-tots span{font-size:12px;color:#6B7D76;font-weight:700;}
+.pa-lv-row{display:flex;align-items:center;gap:12px;} .pa-lv-med{width:64px;height:64px;flex:none;display:flex;align-items:center;justify-content:center;} .pa-lv-med .ce-ico{width:64px;height:64px;object-fit:contain;} .pa-lv-none{font-size:42px;}
+.pa-lv-t b{display:block;font-size:22px;color:#2F4A40;} .pa-lv-t span{font-size:14px;color:#6B7D76;font-weight:700;}
+.pa-test{border:2px dashed #B9D7CB;} .pa-new{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;} .pa-new small{font-size:12px;opacity:.85;font-weight:700;}
 .pa-tgames{display:flex;flex-wrap:wrap;gap:6px;} .pa-tgames .pa-pin{flex:1 1 45%;margin:0;}
 .gd-wrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding-top:2px;}
 .gd-board{position:relative;touch-action:none;} .gd-board canvas{display:block;}
@@ -2468,7 +2474,7 @@ function openSleep(){ var p=playD(); show('s-sleep'); var host=document.getEleme
  sayBoth('Great job today! See you tomorrow!','¡Muy bien por hoy! ¡Nos vemos mañana!'); }
 function moreTime(){ askPin('Dar más tiempo',function(){ var p=playD(); p.extra=(p.extra||0)+30; p.warned=0; save(); toast('+30 minutos para hoy'); renderPath(); show('s-path'); }); }
 
-function markWord(w,ok){ if(!w||!w.en)return; if(ok&&window.wkInc)wkInc('ok'); try{noteAnswer(ok);}catch(e){} if(!S.hist)S.hist={}; if(!S.hfirst)S.hfirst={}; if(!S.hist[w.en]&&!S.hfirst[w.en])S.hfirst[w.en]=dkey(); var h=S.hist[w.en]||[0,0]; h[ok?0:1]++; S.hist[w.en]=h; }
+function markWord(w,ok){ if(!w||!w.en)return; if(ok&&window.wkInc)wkInc('ok'); try{noteAnswer(ok);}catch(e){} if(!S.hist)S.hist={}; if(!S.hfirst)S.hfirst={}; if(!S.hist[w.en]&&!S.hfirst[w.en])S.hfirst[w.en]=dkey(); var h=S.hist[w.en]||[0,0]; h[ok?0:1]++; S.hist[w.en]=h; if(h[0]>=3&&h[0]>=h[1]*2){ if(!S.learnD)S.learnD={}; if(!S.learnD[w.en])S.learnD[w.en]=dkey(); } }
 
 /* ===== TIENDA Y ÁLBUM ===== */
 var ACC_SLOTS=[{k:'head',n:'Cabeza',e:'👒'},{k:'eyes',n:'Cara',e:'🕶️'},{k:'neck',n:'Cuello',e:'📿'},{k:'hand',n:'En la mano',e:'🎈'},{k:'back',n:'Espalda',e:'🦸'}];
@@ -2799,37 +2805,56 @@ function paSetLimit(n){S.limit=n;save();renderParents();}
 function paSetHm(v){ S.hmOff=v==='off'; save(); try{homeMusic.sync();}catch(e){} renderParents(); }
 function paSetSess(n){S.sessMin=n; if(n===0){REST_PENDING=false; try{playD().breakUntil=0;}catch(e){}} save();renderParents();}
 function paSetCrys(n){ if(n==='off'){S.arcadeOff=true;} else {S.crysMax=n;S.arcadeOff=false;S.crys=Math.min(S.crys||0,n);} save();renderParents(); }
+/* 👨‍👩‍👧 PANEL PARA PADRES (rehecho 29/11): lo importante arriba — nivel por certificados, palabras y frases aprendidas
+   y tiempo de juego en 7/15/30 días; después hoy, actividad, temas y palabras a practicar. Ajustes iguales.
+   Al final, la ZONA DE PRUEBAS: probar juegos y lo último que se agregó sin tocar su avance (modo prueba). */
+var PA_LATEST={n:'Magic Guardians',e:'🛡️',d:'Juego de defensa nuevo en la Sala de Juegos',go:function(){ testGame('guard'); }};
+function paPeriods(){ var P=[7,15,30], r=P.map(function(){ return {sec:0,days:0,stops:0,ok:0,n:0,newW:0,learn:0,phr:0,phrL:0}; }), lim={};
+ P.forEach(function(n,j){ var d=new Date(); d.setDate(d.getDate()-(n-1)); lim[j]=dkey(d); });
+ for(var i=0;i<30;i++){ var d=new Date(); d.setDate(d.getDate()-i); var k=dkey(d), l=S.dlog&&S.dlog[k], st=(S.days&&S.days[k])||0, ph=(S.phrD&&S.phrD[k])||0;
+  P.forEach(function(n,j){ if(i>=n)return; var x=r[j]; if(l){ x.sec+=l.sec||0; x.ok+=l.ok||0; x.n+=l.n||0; } x.stops+=st; if(st||(l&&l.sec>60))x.days++; x.phr+=ph; }); }
+ function cnt(obj,j){ var c=0; for(var w in (obj||{}))if(obj[w]>=lim[j])c++; return c; }
+ P.forEach(function(n,j){ r[j].newW=cnt(S.hfirst,j); r[j].learn=cnt(S.learnD,j); r[j].phrL=cnt(S.phrL,j); });
+ return r; }
+function paHM(sec){ var m=Math.round(sec/60); if(m<60)return m+' min'; return Math.floor(m/60)+'h '+(m%60<10?'0':'')+(m%60)+'m'; }
 function renderParents(){
  var h=S.hist||{}, keys=Object.keys(h), tot=0, ok=0, DN=['D','L','M','M','J','V','S'];
  keys.forEach(function(k){ok+=h[k][0];tot+=h[k][0]+h[k][1];});
+ /* palabras que ya cumplían el criterio antes de que existiera el registro: se toma la fecha en que la vio por primera vez */
+ if(!S.learnD)S.learnD={}; keys.forEach(function(k){ var x=h[k]; if(x[0]>=3&&x[0]>=x[1]*2&&!S.learnD[k])S.learnD[k]=(S.hfirst&&S.hfirst[k])||'2000-01-01'; });
  var wi=worldInfo(S.world||1), nds=buildWorld(S.world||1).length, prog=Math.min(S.prog,nds);
- var mast=keys.filter(function(k){return h[k][0]>=3&&h[k][1]===0;});
  var hard=keys.filter(function(k){return h[k][1]>0;}).sort(function(a,b){return (h[b][1]-h[b][0]*0.3)-(h[a][1]-h[a][0]*0.3);}).slice(0,8);
  var days=[]; for(var i=13;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=dkey(d);days.push({d:d,k:k,n:(S.days&&S.days[k])||0,l:(S.dlog&&S.dlog[k])||null});}
  var pd=playD(), mins=Math.round(pd.sec/60), L=limitMin(), acc=tot?Math.round(ok/tot*100):0, nm=(S.name||'').split(' ')[0]||'tu hija';
- var week=days.slice(7), wkStops=week.reduce(function(a,x){return a+x.n;},0), wkDays=week.filter(function(x){return x.n>0;}).length;
+ var ci=window.certInfo?certInfo():{m:0,got:null,next:null,prevW:0}, R=paPeriods();
+ var learnT=Object.keys(S.learnD).length, phrT=Object.keys(S.phrL||{}).length, phrArm=0; for(var pk in (S.phrD||{}))phrArm+=S.phrD[pk];
+ var allSec=0; for(var dk in (S.dlog||{}))allSec+=S.dlog[dk].sec||0;
  var out='<div class="pa2">';
  // HERO
- out+='<div class="pa-hero"><div class="pa-hero-t"><small>Progreso de</small><h2>'+nm+'</h2><span>'+(wi.ic||'🌍')+' Mundo '+(S.world||1)+' · '+wi.n+'</span><span>🌱 Nivel '+lvl()+' · ⭐ '+(S.stars||0)+' · 💎 '+(S.gems||0)+'</span></div>'
+ out+='<div class="pa-hero"><div class="pa-hero-t"><small>Progreso de</small><h2>'+nm+'</h2><span>'+(wi.ic||'🌍')+' Mundo '+(S.world||1)+' · '+wi.n+'</span><span>🔥 '+curStreak()+' días de racha</span></div>'
   +paRing(prog/nds,'#5FA88B',118,Math.round(prog/nds*100)+'%','del mundo')+'</div>';
- // 📊 resumen de la semana (comparado con la anterior)
- (function(){ function wk(from,to){ var r={stops:0,days:0,sec:0,ok:0,n:0,newW:[]}; for(var i=from;i<to;i++){ var d=new Date(); d.setDate(d.getDate()-i); var k=dkey(d), st=(S.days&&S.days[k])||0, l=S.dlog&&S.dlog[k];
-   r.stops+=st; if(st)r.days++; if(l){ r.sec+=l.sec; r.ok+=l.ok; r.n+=l.n; } Object.keys(S.hfirst||{}).forEach(function(w){ if(S.hfirst[w]===k)r.newW.push(w); }); } return r; }
-  var A=wk(0,7), B=wk(7,14), accA=A.n?Math.round(A.ok/A.n*100):null, accB=B.n?Math.round(B.ok/B.n*100):null;
-  function cmp(a,b,u){ if(b==null||a==null)return ''; var d=a-b; return d===0?'<em class="eq">igual que la semana pasada</em>':'<em class="'+(d>0?'up':'dn')+'">'+(d>0?'▲ ':'▼ ')+Math.abs(d)+(u||'')+' vs. semana pasada</em>'; }
-  var txt='📊 English Quest – resumen de la semana de '+nm+':\n• Practicó '+A.days+' de 7 días ('+A.stops+' paradas, '+Math.round(A.sec/60)+' min)\n• Palabras nuevas: '+A.newW.length+(A.newW.length?' ('+A.newW.slice(0,12).join(', ')+')':'')+'\n'+(accA!=null?'• Respuestas bien: '+accA+'%\n':'')+'• Racha: '+curStreak()+' días';
-  window.__weekTxt=txt;
-  out+='<div class="pa-card pa-week"><div class="pa-h">📊 Resumen de la semana <small>últimos 7 días</small></div>'
-   +'<div class="pa-wk"><div><b>'+A.days+'/7</b><span>días que practicó</span>'+cmp(A.days,B.days,' días')+'</div><div><b>'+Math.round(A.sec/60)+' min</b><span>tiempo total</span>'+cmp(Math.round(A.sec/60),B.sec?Math.round(B.sec/60):null,' min')+'</div>'
-   +'<div><b>'+A.newW.length+'</b><span>palabras nuevas</span>'+cmp(A.newW.length,B.newW.length)+'</div><div><b>'+(accA!=null?accA+'%':'—')+'</b><span>respuestas bien</span>'+cmp(accA,accB,'%')+'</div></div>'
-   +(A.newW.length?'<div class="pa-h" style="font-size:16px;margin-top:12px">Palabras nuevas de esta semana</div><div class="pa-tags">'+A.newW.slice(0,24).map(function(w){return '<span>'+wordInfo(w).e+' '+w+'</span>';}).join('')+'</div>':'')
-   +'<button class="pa-pin" style="margin-top:12px" onclick="shareWeek()">📤 Compartir resumen</button></div>'; })();
- // KPIs
- out+='<div class="pa-kpis">'
-  +'<div class="pa-k"><i style="background:#FFF1DD">🔥</i><b>'+curStreak()+'</b><span>días de racha</span></div>'
-  +'<div class="pa-k"><i style="background:#E6F2EC">📅</i><b>'+wkDays+'/7</b><span>días que practicó esta semana</span></div>'
-  +'<div class="pa-k"><i style="background:#E8F0FA">🗣️</i><b>'+keys.length+'</b><span>palabras practicadas</span></div>'
-  +'<div class="pa-k"><i style="background:#F1ECFA">🏆</i><b>'+mast.length+'</b><span>palabras dominadas</span></div></div>';
+ // 🎓 NIVEL POR CERTIFICADOS
+ (function(){ var nx=ci.next, base=ci.prevW, pc=nx?Math.min(100,Math.round((ci.m-base)/Math.max(1,nx.w-base)*100)):100;
+  out+='<div class="pa-card pa-lvl"><div class="pa-h">🎓 Nivel de inglés <small>según los certificados</small></div><div class="pa-lv-row">'
+   +'<div class="pa-lv-med">'+(ci.got?ci.got.e:'<span class="pa-lv-none">🌱</span>')+'</div><div class="pa-lv-t"><b>'+(ci.got?'Nivel '+ci.got.n:'Todavía sin certificado')+'</b><span>'+ci.m+' palabras dominadas</span></div></div>'
+   +(nx?'<div class="pa-row" style="margin-top:10px"><span>Próximo: <b>'+nx.n+'</b> ('+nx.w+' palabras)</span><b>'+ci.m+'/'+nx.w+'</b></div><div class="pa-meter"><i style="width:'+pc+'%;background:#E8B04B"></i></div>'
+    +(nx.ready?'<div class="pa-tip">✅ Ya puede rendir el examen de <b>'+nx.n+'</b> (botón 🎓 del inicio).</div>':'<div class="pa-note" style="margin-top:6px">Le faltan '+(nx.w-ci.m)+' palabras dominadas para rendir '+nx.n+'.</div>')
+    :'<div class="pa-tip">🏆 ¡Tiene todos los certificados!</div>')+'</div>'; })();
+ // 📈 PERÍODOS
+ function row(ic,t,f,sub){ return '<tr><th>'+ic+' '+t+(sub?'<small>'+sub+'</small>':'')+'</th>'+R.map(function(x){ return '<td>'+f(x)+'</td>'; }).join('')+'</tr>'; }
+ out+='<div class="pa-card"><div class="pa-h">📈 Cómo viene</div><table class="pa-per"><thead><tr><th></th><td>7 días</td><td>15 días</td><td>30 días</td></tr></thead><tbody>'
+  +row('🧠','Palabras aprendidas',function(x){return x.learn;},'acertadas 3+ veces, pocas fallas')
+  +row('👀','Palabras nuevas vistas',function(x){return x.newW;})
+  +row('🧩','Frases aprendidas',function(x){return x.phrL;},'armadas sin errores')
+  +row('🛠️','Frases armadas',function(x){return x.phr;})
+  +row('⏱️','Tiempo de juego',function(x){return paHM(x.sec);})
+  +row('📅','Días que practicó',function(x){return x.days;})
+  +row('✅','Respuestas bien',function(x){return x.n?Math.round(x.ok/x.n*100)+'%':'—';})
+  +'</tbody></table>'
+  +'<div class="pa-tots"><div><b>'+learnT+'</b><span>palabras aprendidas en total</span></div><div><b>'+phrT+'</b><span>frases aprendidas en total</span></div><div><b>'+phrArm+'</b><span>frases armadas en total</span></div><div><b>'+paHM(allSec)+'</b><span>de juego (últimos 60 días)</span></div></div>'
+  +'<div class="pa-note" style="margin-top:8px">Las frases se cuentan desde el 29/11.</div>'
+  +'<button class="pa-pin" style="margin-top:12px" onclick="shareWeek()">📤 Compartir resumen</button></div>';
+ var A=R[0]; window.__weekTxt='📊 English Quest – cómo viene '+nm+' (últimos 7 días):\n• Palabras aprendidas: '+A.learn+'\n• Palabras nuevas: '+A.newW+'\n• Frases armadas: '+A.phr+' ('+A.phrL+' aprendidas)\n• Tiempo de juego: '+paHM(A.sec)+' en '+A.days+' días\n'+(A.n?'• Respuestas bien: '+Math.round(A.ok/A.n*100)+'%\n':'')+'• Nivel: '+(ci.got?ci.got.n:'sin certificado aún')+' ('+ci.m+' palabras dominadas)';
  // Hoy
  var lim=L>0?L+(pd.extra||0):0;
  out+='<div class="pa-card"><div class="pa-h">Hoy</div><div class="pa-today">'
@@ -2837,35 +2862,25 @@ function renderParents(){
   +'<div class="pa-today-r"><div class="pa-row"><span>⏱️ Tiempo de juego</span><b>'+mins+' min'+(lim?' de '+lim:'')+'</b></div>'
   +(lim?'<div class="pa-meter"><i style="width:'+Math.min(100,mins/lim*100)+'%;background:'+(mins>=lim?'#E07A6A':'#6C9BD2')+'"></i></div>':'')
   +'<div class="pa-row"><span>✅ Respuestas bien hoy</span><b>'+(pd.words?Math.round(pd.ok/pd.words*100)+'%':'—')+'</b></div>'
-  +'<div class="pa-row"><span>🧠 Respuestas hoy</span><b>'+(pd.words||0)+'</b></div></div></div></div>';
+  +'<div class="pa-row"><span>🧩 Frases armadas hoy</span><b>'+((S.phrD&&S.phrD[dkey()])||0)+'</b></div></div></div></div>';
  // Actividad 14 días
- out+='<div class="pa-card"><div class="pa-h">Actividad · últimos 14 días <small>paradas completadas por día</small></div>'+paBars(days.map(function(x){return x.n;}),days.map(function(x){return DN[x.d.getDay()];}),{goal:DAILY_GOAL,c1:'#A9CDBE',c2:'#5FA88B'})
-  +'<div class="pa-legend"><span><i style="background:#5FA88B"></i>cumplió la meta</span><span><i style="background:#A9CDBE"></i>practicó</span><span><i class="dash"></i>meta diaria</span></div>'
-  +'<div class="pa-tip">Esta semana completó <b>'+wkStops+' paradas</b> en <b>'+wkDays+' días</b>. '+(wkDays>=5?'¡Excelente constancia! 🌟':wkDays>=3?'Buen ritmo 👍':'Unos minutos todos los días rinden más que mucho un solo día.')+'</div></div>';
- // minutos y aciertos por día
- var has=days.filter(function(x){return x.l;}).length;
- out+='<div class="pa-card"><div class="pa-h">Minutos por día</div>'+paBars(days.map(function(x){return x.l?Math.round(x.l.sec/60):0;}),days.map(function(x){return DN[x.d.getDay()];}),{c1:'#9DBCE0'})
-  +'<div class="pa-h" style="margin-top:14px">Aciertos por día</div>'+paLine(days.map(function(x){return x.l&&x.l.n?Math.round(x.l.ok/x.l.n*100):null;}),days.map(function(x){return DN[x.d.getDay()];}),'#6C9BD2')
-  +(has<3?'<div class="pa-tip">Estos dos gráficos se empezaron a registrar ahora: se van a completar en los próximos días.</div>':'')+'</div>';
- // aciertos generales + por tema
- var th=[]; UNITS.forEach(function(U){ if(U.isP)return; var pr=0,okk=0,tt=0,ms=0; U.w.forEach(function(w){var x=h[w.en]; if(x){pr++;okk+=x[0];tt+=x[0]+x[1]; if(x[0]>=3&&x[1]===0)ms++;}}); if(pr)th.push({n:U.n,e:(U.w[0]&&U.w[0].e)||'📘',pr:pr,tot:U.w.length,acc:tt?okk/tt:0,ms:ms}); });
+ out+='<div class="pa-card"><div class="pa-h">Minutos por día <small>últimos 14 días</small></div>'+paBars(days.map(function(x){return x.l?Math.round(x.l.sec/60):0;}),days.map(function(x){return DN[x.d.getDay()];}),{c1:'#9DBCE0'})
+  +'<div class="pa-h" style="margin-top:14px">Paradas por día</div>'+paBars(days.map(function(x){return x.n;}),days.map(function(x){return DN[x.d.getDay()];}),{goal:DAILY_GOAL,c1:'#A9CDBE',c2:'#5FA88B'})
+  +'<div class="pa-legend"><span><i style="background:#5FA88B"></i>cumplió la meta</span><span><i style="background:#A9CDBE"></i>practicó</span><span><i class="dash"></i>meta diaria</span></div></div>';
+ // temas
+ var th=[]; UNITS.forEach(function(U){ if(U.isP)return; var pr=0,okk=0,tt=0; U.w.forEach(function(w){var x=h[w.en]; if(x){pr++;okk+=x[0];tt+=x[0]+x[1];}}); if(pr)th.push({n:U.n,e:(U.w[0]&&U.w[0].e)||'📘',pr:pr,tot:U.w.length,acc:tt?okk/tt:0}); });
  th.sort(function(a,b){return b.pr-a.pr;});
  out+='<div class="pa-card"><div class="pa-h">Aciertos en total</div><div class="pa-today">'+paRing(acc/100,acc>=75?'#5FA88B':acc>=50?'#E8B04B':'#E07A6A',96,acc+'%','bien')
   +'<div class="pa-today-r"><div class="pa-row"><span>Respuestas bien</span><b>'+ok+'</b></div><div class="pa-row"><span>Respuestas a repasar</span><b>'+(tot-ok)+'</b></div><div class="pa-note">'+(acc>=80?'Va muy bien: está lista para temas nuevos.':acc>=60?'Va bien. Repasar las palabras de abajo ayuda mucho.':'Conviene repasar juntos las palabras que le cuestan.')+'</div></div></div>'
   +(th.length?'<div class="pa-h" style="margin-top:14px">Temas que más practicó</div><div class="pa-themes">'+th.slice(0,6).map(function(t){var pc=Math.round(t.pr/t.tot*100);
-    return '<div class="pa-th"><div class="pa-th-l"><b>'+t.e+'</b><span>'+t.n+'</span><em>'+t.pr+'/'+t.tot+'</em></div><div class="pa-meter"><i style="width:'+pc+'%;background:'+(t.acc>=.75?'#5FA88B':t.acc>=.5?'#E8B04B':'#E07A6A')+'"></i></div></div>';}).join('')+'</div><div class="pa-legend"><span><i style="background:#5FA88B"></i>bien</span><span><i style="background:#E8B04B"></i>regular</span><span><i style="background:#E07A6A"></i>a repasar</span></div>':'')+'</div>';
- // palabras
- var cs=S.chatSt||{n:0,said:0,tap:0,last:'',days:{}}, cw=0; for(var di=0;di<7;di++){ var dd=new Date(); dd.setDate(dd.getDate()-di); cw+=cs.days[dkey(dd)]||0; }
- var ctot=(cs.said||0)+(cs.tap||0), cpc=ctot?Math.round((cs.said||0)/ctot*100):0;
- out+='<div class="pa-card"><div class="pa-h">🗣️ Charla con su mascota <small>se cuenta desde el 28/11</small></div><div class="pa-wk">'
-  +'<div><b>'+cw+'</b><span>charlas esta semana</span></div><div><b>'+(cs.n||0)+'</b><span>charlas en total</span></div>'
-  +'<div><b>'+(S.chatInvA||0)+' de '+(S.chatInv||0)+'</b><span>invitaciones de su mascota que aceptó 💬</span></div><div><b>'+(cs.said||0)+'</b><span>respuestas dichas en voz alta 🎤'+(ctot?' ('+cpc+'%)':'')+'</span></div><div><b>'+(cs.tap||0)+'</b><span>respuestas tocadas 👆</span></div><div><b>'+(cs.free||0)+'</b><span>respuestas propias, fuera de las opciones ✨</span></div></div>'
-  +'<div class="pa-note" style="margin-top:8px">'+(cs.last?'Última charla: '+cs.last.split('-').reverse().join('/'):'Todavía no charló con su mascota. El botón está en la 🏡 Casa de Amigos.')+(ctot&&cpc<30?' · Animala a responder hablando con el micrófono 🎤: es lo que más ayuda a la pronunciación.':'')+'</div></div>';
- out+='<div class="pa-card"><div class="pa-h">🏆 Trofeos <small>'+(window.ACH?ACH.filter(function(a){return S.troph&&S.troph[a.id]>=0;}).length+' de '+ACH.length:'')+'</small></div>'+(window.achGrid?achGrid():'')+(window.wkHTML?wkHTML():'')+'</div>';
+    return '<div class="pa-th"><div class="pa-th-l"><b>'+t.e+'</b><span>'+t.n+'</span><em>'+t.pr+'/'+t.tot+'</em></div><div class="pa-meter"><i style="width:'+pc+'%;background:'+(t.acc>=.75?'#5FA88B':t.acc>=.5?'#E8B04B':'#E07A6A')+'"></i></div></div>';}).join('')+'</div>':'')+'</div>';
+ // a practicar
+ var pm=(S.phrMiss||[]).filter(function(m){return PHR[m.p];}).slice(0,6);
  out+='<div class="pa-card"><div class="pa-h">Palabras para practicar juntos <small>tocá para escucharla</small></div>'+(hard.length?'<div class="pa-list">'+hard.map(function(k){var w=wordInfo(k),t=h[k][0]+h[k][1],pc=Math.round(h[k][0]/t*100);
-   return '<button class="pa-w" onclick="say(\''+k.replace(/'/g,'')+'\')"><b>'+w.e+'</b><span><strong>'+k+'</strong><small>'+w.es+'</small></span><div class="pa-mini"><div class="pa-meter"><i style="width:'+pc+'%;background:'+(pc>=60?'#E8B04B':'#E07A6A')+'"></i></div><em>'+h[k][0]+' de '+t+'</em></div></button>';}).join('')+'</div>':'<div class="pa-note">Todavía no hay errores registrados. ¡Vamos bien! 💚</div>')+'</div>';
- if(mast.length)out+='<div class="pa-card"><div class="pa-h">Palabras que ya domina <small>'+mast.length+'</small></div><div class="pa-tags">'+mast.slice(0,30).map(function(k){return '<span>'+wordInfo(k).e+' '+k+'</span>';}).join('')+(mast.length>30?'<span class="more">+'+(mast.length-30)+'</span>':'')+'</div></div>';
- // ajustes
+   return '<button class="pa-w" onclick="say(\''+k.replace(/'/g,'')+'\')"><b>'+w.e+'</b><span><strong>'+k+'</strong><small>'+w.es+'</small></span><div class="pa-mini"><div class="pa-meter"><i style="width:'+pc+'%;background:'+(pc>=60?'#E8B04B':'#E07A6A')+'"></i></div><em>'+h[k][0]+' de '+t+'</em></div></button>';}).join('')+'</div>':'<div class="pa-note">Todavía no hay errores registrados. ¡Vamos bien! 💚</div>')
+  +(pm.length?'<div class="pa-h" style="margin-top:14px">Frases que le costaron <small>vuelven a aparecer para repasar</small></div><div class="pa-tags">'+pm.map(function(m){ return '<span>'+PHR[m.p].en.replace('{}',m.w).replace('{}','…')+'</span>'; }).join('')+'</div>':'')+'</div>';
+ out+='<div class="pa-card"><div class="pa-h">🏆 Trofeos <small>'+(window.ACH?ACH.filter(function(a){return S.troph&&S.troph[a.id]>=0;}).length+' de '+ACH.length:'')+'</small></div>'+(window.achGrid?achGrid():'')+'</div>';
+ // ajustes (sin cambios)
  out+='<div class="pa-card"><div class="pa-h">Ajustes</div>'
   +paSeg('🎯 Meta diaria (paradas)',[[3,'3'],[5,'5'],[8,'8'],[10,'10']],DAILY_GOAL,'paSetGoal')
   +paSeg('⏱️ Límite de tiempo por día',[[30,'30 min'],[45,'45'],[60,'60'],[90,'90'],[150,'2:30 h'],[210,'3:30 h'],[270,'4:30 h'],[0,'Sin límite']],L,'paSetLimit')
@@ -2874,15 +2889,18 @@ function renderParents(){
   +paSeg('🕹️ Sala de Juegos (cristales 🔮 máximos)',[[3,'3'],[5,'5'],[8,'8'],['off','Apagada']],S.arcadeOff?'off':crysMax(),'paSetCrys')
   +'<div class="pa-note">'+(sessMin()>0?'El descanso también aparece antes si nota que está cansada (muchos errores seguidos).':'Descansos apagados: no aparece el descanso de 5 min (ni siquiera si nota cansancio).')+' La Sala de Juegos se abre después de 2 paradas del día. Hoy tiene '+(S.crys||0)+' 🔮.</div></div>';
  out+='<div class="pa-card"><div class="pa-h">Clave de padres</div><div class="pa-note" style="margin:0 0 10px">Se pide para entrar a este panel y para dar más tiempo de juego.</div><button class="pa-pin" onclick="changePin()">🔒 Cambiar clave</button></div>';
- out+='<div class="pa-card"><div class="pa-h">🔮 Cristales para probar</div><div class="pa-note" style="margin:0 0 10px">Llena los cristales de la Sala de Juegos (hasta el máximo de '+crysMax()+') para probar los juegos.</div><button class="btn teal" onclick="S.crys=crysMax();save();toast(\'🔮 ¡Cristales llenos! (\'+S.crys+\')\');renderParents();">🔮 Llenar cristales</button></div>';
- out+='<div class="pa-card"><div class="pa-h">🧪 Probar juegos de la Sala</div><div class="pa-note" style="margin:0 0 10px">Jugá cualquier juego (aunque no esté comprado) sin gastar cristales ni cambiar su avance, niveles o palabras. Al salir del juego todo vuelve a como estaba.</div><div class="pa-tgames">'+CARTS.filter(function(c){return !c.soon;}).map(function(c){ return '<button class="pa-pin" onclick="testGame(\''+c.id+'\')">'+c.e+' '+c.n+'</button>'; }).join('')+'</div></div>';
- out+='<div class="pa-card"><div class="pa-h">🧪 Probar el álbum</div><div class="pa-note" style="margin:0 0 10px">Abre un sobre de prueba con 3 figuritas para probar pegarlas arrastrando. Al cerrar el álbum se deshace todo.</div><button class="btn teal" onclick="albumDemo()">🎁 Abrir sobre de prueba</button></div>';
+ // 🧪 ZONA DE PRUEBAS
+ out+='<div class="pa-card pa-test"><div class="pa-h">🧪 Zona de pruebas <small>no cambia nada de su avance</small></div>'
+  +'<div class="pa-note" style="margin:0 0 10px">Para probar vos. No gasta sus cristales, no guarda niveles ni palabras y no sube nada a la nube. Al salir, todo queda como estaba.</div>'
+  +'<button class="btn teal pa-new" onclick="PA_LATEST.go()">✨ Probar lo último: '+PA_LATEST.e+' '+PA_LATEST.n+'<small>'+PA_LATEST.d+'</small></button>'
+  +'<div class="pa-h" style="font-size:15px;margin-top:14px">Juegos de la Sala</div><div class="pa-tgames">'+CARTS.filter(function(c){return !c.soon;}).map(function(c){ return '<button class="pa-pin" onclick="testGame(\''+c.id+'\')">'+c.e+' '+c.n+'</button>'; }).join('')+'</div>'
+  +'<div class="pa-h" style="font-size:15px;margin-top:14px">Álbum de figuritas</div><button class="pa-pin" onclick="albumDemo()">🎁 Abrir un sobre de prueba</button></div>';
  out+='<div class="pa-card pa-danger"><div class="pa-h">Avance guardado</div><div class="pa-note" style="margin:0 0 10px">Todo se guarda solo en este teléfono.</div><button class="pa-reset" onclick="if(confirm(\'¿Empezar de cero? Se borra todo el avance.\')){try{localStorage.removeItem(\'englishQuest\');}catch(e){}location.reload();}">Empezar de cero</button></div>';
  out+='<div class="pa-card"><div class="pa-h">Versión de la app</div><div class="pa-note" style="margin:0 0 10px">Tenés la versión <b>'+APP_VER+'</b>. Si no ves los últimos cambios, tocá el botón: baja la versión nueva (no borra el avance).</div><button class="pa-pin" onclick="forceUpdate()">🔄 Buscar actualización</button></div>';
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v174';
+var APP_VER='29/11 · v175';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4108,6 +4126,9 @@ var PHR=[
  {lv:5,en:'Although it was {}, we {}.',two:1,s:[['raining','Aunque llovía, jugamos afuera.','🌧️⚽','played outside'],['late','Aunque era tarde, vimos una película.','🌙🎬','watched a movie'],['cold','Aunque hacía frío, fuimos a la plaza.','🥶🌳','went to the park'],['difficult','Aunque era difícil, terminamos el rompecabezas.','🧩💪','finished the puzzle']]},
  {lv:5,en:'Before I go to bed, I {}.',s:[['brush my teeth','Antes de acostarme, me lavo los dientes.','🪥'],['put on my pajamas','Antes de acostarme, me pongo el pijama.','👚'],['read a story','Antes de acostarme, leo un cuento.','📖'],['say good night','Antes de acostarme, digo buenas noches.','🌙']]}
 ];
+/* 📈 registro para el panel de padres: frases armadas por día y frases aprendidas (armada sin errores, fecha de la primera vez) */
+function phrNote(txt,clean){ var k=dkey(); if(!S.phrD)S.phrD={}; S.phrD[k]=(S.phrD[k]||0)+1; var ks=Object.keys(S.phrD).sort(); while(ks.length>60)delete S.phrD[ks.shift()];
+ if(clean&&txt){ if(!S.phrL)S.phrL={}; var t=String(txt).toLowerCase().replace(/[^a-z' ]/g,'').trim(); if(t&&!S.phrL[t])S.phrL[t]=k; } }
 function startPhrase(u,lv){
  lv=lv||1; var host=gSetup('🧩 Frases · Nivel '+lv);
  if(!S.phr)S.phr=0; var cands=PHR.filter(function(t){return t.lv<=Math.min(5,lv)&&t.lv>=Math.min(5,lv)-1;}); if(!cands.length)cands=PHR;
@@ -4133,7 +4154,7 @@ function startPhrase(u,lv){
   if(r>=R){finishGameNode('🧩 ¡Armaste frases!','Hiciste '+R+' pasos ('+first+' sin errores). ¡Ya sabés decir "'+T.en.replace('{}','…').replace(/\.$/,'')+'"! 🗣️');return;}
   var st=STEPS[r], it=items[r%items.length], others=items.filter(function(x){return x!==it;}), err=false;
   gScore((r+1)+'/'+R);
-  function ok(){ if(!err)first++; try{track(it[0],err);}catch(_){} sGood(); burst(12); say(it._full||sent(it)); prev=items[r%items.length]; r++; GAME.timer=setTimeout(next,it._full&&it._full.length>40?2600:1500); }
+  function ok(){ if(!err)first++; try{track(it[0],err);}catch(_){} try{phrNote(it._full||sent(it),!err);}catch(_){} sGood(); burst(12); say(it._full||sent(it)); prev=items[r%items.length]; r++; GAME.timer=setTimeout(next,it._full&&it._full.length>40?2600:1500); }
   function bad(el){ err=true; sBad(); if(el){el.classList.add('no');setTimeout(function(){el.classList.remove('no');},400);} }
   var h='<div class="g2 ph">';
   if(st==='look'){
@@ -4706,7 +4727,7 @@ if('serviceWorker' in navigator){
 <script src="weekly.js?v=6"></script>
 <script src="maze.js?v=2"></script>
 <script src="guard.js?v=1"></script>
-<script src="cert.js?v=4"></script>
+<script src="cert.js?v=5"></script>
 <script src="bricks.js?v=22"></script>
 </body>
 </html>
