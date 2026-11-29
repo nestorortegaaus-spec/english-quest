@@ -45,14 +45,17 @@ function pages(){ if(PAGES)return PAGES; var seen={}; PAGES=[];
   if(ws.length)PAGES.push({n:u.n,u:ui,w:ws}); });
  return PAGES; }
 function allW(){ var o=[]; pages().forEach(function(P){ o=o.concat(P.w); }); return o; }
-function A(){ if(!S.alb)S.alb={own:{},rep:{},pg:{},packs:0,done:{},third:{},m50:0}; var a=S.alb; ['own','rep','pg','done','third'].forEach(function(k){ if(!a[k])a[k]={}; });
+function A(){ if(!S.alb)S.alb={own:{},rep:{},pg:{},packs:0,done:{},third:{},m50:0}; var a=S.alb; ['own','rep','pg','done','third'].forEach(function(k){ if(!a[k])a[k]={}; }); if(!a.tray)a.tray=[]; if(!a.miss)a.miss={};
  if(a.v!==2){ /* primera vez (o pasaje desde la versión con emojis): regalo de las que ya domina, sin gemas, y se recalculan las metas */
   var h=S.hist||{}; allW().forEach(function(w){ var x=h[w.en]; if(x&&x[0]>=8&&x[0]>=x[1]*3)a.own[w.en]=a.own[w.en]||1; });
   a.done={}; a.third={}; pages().forEach(function(P){ var c=pageCount(P); if(c===P.w.length)a.done[P.u]=1; if(c>=Math.ceil(P.w.length/3))a.third[P.u]=1; });
   a.m50=Math.floor(count()/50); if(!a.init)a.packs=Math.max(a.packs||0,2); a.init=1; a.v=2; try{save();}catch(e){} }
  /* palabras que ya aprendió (3 días) y ahora tienen dibujo nuevo: se pegan solas */
- allW().forEach(function(w){ var p=a.pg[w.en]; if(p&&p[0]>=LEARN_DAYS&&!a.own[w.en]){ a.own[w.en]=1; } });
+ allW().forEach(function(w){ var p=a.pg[w.en]; if(p&&p[0]>=LEARN_DAYS&&!a.own[w.en]&&!inTray(w.en)){ a.tray.push({en:w.en,sh:0}); } });
  return a; }
+function inTray(en){ var t=(S.alb&&S.alb.tray)||[]; return t.some(function(x){return x.en===en;}); }
+/* 🧠 bien aprendida: acertada en 3+ días distintos, o muchos aciertos y pocos errores. Solo esas pueden salir en los sobres (pedido del dueño) */
+function learned(w){ var a=S.alb||{pg:{}}, p=(a.pg||{})[w.en], h=(S.hist||{})[w.en]; return (p&&p[0]>=3)||(h&&h[0]>=6&&h[0]>=h[1]*3); }
 function count(){ var a=S.alb||{own:{}}; return allW().filter(function(w){return a.own[w.en];}).length; }
 function pageCount(P){ var a=S.alb||{own:{}}; return P.w.filter(function(w){return a.own[w.en];}).length; }
 function practiced(w){ return !!(S.hist&&S.hist[w.en]); }
@@ -62,8 +65,11 @@ function q(t){ return String(t).replace(/'/g,''); }
 function sticker(w,shiny){ return '<div class="ab-st'+(shiny?' shiny':'')+'"><img class="ab-fr" src="'+UI+(shiny?'gold':'frame')+'.webp" alt=""><img class="ab-art" src="'+artSrc(w)+'" alt=""><span class="ab-w">'+w.en+'</span>'+(shiny?'<i class="ab-glint"></i>':'')+'</div>'; }
 
 /* ⭐ entrega de una figurita. Devuelve 'new' | 'rep' */
-function give(w){ var a=A(); if(a.own[w.en]){ a.rep[w.en]=(a.rep[w.en]||0)+1; return 'rep'; }
- var shiny=(count()+1)%10===0; a.own[w.en]=shiny?2:1; checkRewards(w); return 'new'; }
+/* las figuritas nuevas NO se pegan solas: van a la BANDEJA (a.tray) y la nena las pega arrastrándolas a su lugar */
+function give(w){ var a=A(); if(a.own[w.en]||inTray(w.en)){ a.rep[w.en]=(a.rep[w.en]||0)+1; return 'rep'; }
+ var shiny=(count()+a.tray.length+1)%10===0; a.tray.push({en:w.en,sh:shiny?1:0}); return 'new'; }
+function paste(en){ var a=A(), t=a.tray.find(function(x){return x.en===en;}); if(!t)return; a.tray.splice(a.tray.indexOf(t),1); a.own[en]=t.sh?2:1; delete a.miss[en];
+ var w=allW().find(function(x){return x.en===en;}); if(w)checkRewards(w); try{save();}catch(e){} }
 function pageOf(w){ var P=pages(); for(var i=0;i<P.length;i++)if(P[i].w.some(function(x){return x.en===w.en;}))return P[i]; return null; }
 var QUEUE=[], LEARN_DAYS=5, PAGE_GEMS=50, PAGE_STARS=3, STOPS_PER_PACK=9; /* ajustes del dueño 29/11: más días para aprenderla, menos sobres y 1/3 de gemas por página */
 function checkRewards(w){ var a=A(), P=pageOf(w); if(!P)return; var c=pageCount(P);
@@ -80,7 +86,7 @@ function flushQueue(){ if(!QUEUE.length)return; var x=QUEUE.shift(); try{save();
 var _mark=window.markWord;
 window.markWord=function(w,ok){ var r=_mark.apply(this,arguments); try{ if(ok&&w&&w.en){ var a=A(), p=a.pg[w.en]||[0,''], d=dkey(); if(p[1]!==d){ p[0]++; p[1]=d; a.pg[w.en]=p; }
   if(p[0]>=LEARN_DAYS&&!a.own[w.en]){ var hit=allW().find(function(x){return x.en===w.en;});
-   if(hit){ give(hit); toast('🃏 ¡Figurita nueva para tu álbum: '+hit.en+'!'); setTimeout(flushQueue,2400); } } } }catch(e){} return r; };
+   if(hit&&!inTray(hit.en)){ give(hit); toast('🃏 ¡Ganaste la figurita de "'+hit.en+'"! Pegala en tu álbum 📖'); albBadge(); } } } }catch(e){} return r; };
 /* 🎁 SOBRES: cada parada del camino terminada da 1 sobre */
 var _adv=window.advance;
 window.advance=function(){ var r=_adv.apply(this,arguments); try{ var a=A(); a.stops=(a.stops||0)+1; if(a.stops%STOPS_PER_PACK===0)a.packs++; save(); }catch(e){} /* 1 sobre cada 3 paradas */ return r; };
@@ -88,53 +94,86 @@ window.advance=function(){ var r=_adv.apply(this,arguments); try{ var a=A(); a.s
 /* ===== PANTALLA DEL ÁLBUM ===== */
 var OV=null, VIEW='index', CUR=0;
 window.openAlbum=function(){ try{sTap();}catch(e){} A(); if(OV)OV.remove(); OV=document.createElement('div'); OV.className='ab-ov'; document.body.appendChild(OV); VIEW='index'; draw(); };
+/* ✋ ARRASTRAR (o tocar figurita + tocar lugar) */
+var SEL=null;
+function tryPaste(en,slot){ var a=A();
+ if(slot&&slot.dataset.en===q(en)){ SEL=null; paste(en); try{sGood();burst(30);}catch(e){} say(en,0.85); draw(); var s2=OV.querySelector('.ab-slot[data-k="'+slot.dataset.k+'"]'); if(s2){ s2.classList.add('stick'); } setTimeout(flushQueue,900); return true; }
+ a.miss[en]=(a.miss[en]||0)+1; try{save();sBad();}catch(e){} SEL=null;
+ if(a.miss[en]>=2){ toast('💡 Mirá el lugar que brilla'); } else toast('¡Casi! Leé bien la palabra 🙂 (tocá un lugar para escucharla)');
+ draw(); return false; }
+function dragSetup(el){ var en=el.dataset.en, ghost=null, sx=0, sy=0, moved=false;
+ el.addEventListener('pointerdown',function(e){ e.preventDefault(); sx=e.clientX; sy=e.clientY; moved=false; try{el.setPointerCapture(e.pointerId);}catch(_){}
+  ghost=el.cloneNode(true); ghost.className='ab-ti ghost'; var r=el.getBoundingClientRect(); ghost.style.width=r.width+'px'; ghost.style.left=(e.clientX-r.width/2)+'px'; ghost.style.top=(e.clientY-r.height/2)+'px'; document.body.appendChild(ghost); el.classList.add('lift'); });
+ el.addEventListener('pointermove',function(e){ if(!ghost)return; var H=window.innerHeight; if(e.clientY>H-230)OV.scrollTop+=12; else if(e.clientY<130)OV.scrollTop-=12; /* se desplaza solo al llevarla arriba o abajo */ if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8)moved=true; var w=ghost.offsetWidth; ghost.style.left=(e.clientX-w/2)+'px'; ghost.style.top=(e.clientY-w/2)+'px';
+  OV.querySelectorAll('.ab-slot.over').forEach(function(s){s.classList.remove('over');}); ghost.style.display='none'; var tr=OV.querySelector('.ab-tray'); if(tr)tr.style.pointerEvents='none'; var t=document.elementFromPoint(e.clientX,e.clientY); if(tr)tr.style.pointerEvents=''; ghost.style.display=''; var sl=t&&t.closest&&t.closest('.ab-slot.word'); if(sl)sl.classList.add('over'); });
+ function end(e){ if(!ghost)return; ghost.style.display='none'; var t=document.elementFromPoint(e.clientX,e.clientY); ghost.remove(); ghost=null; el.classList.remove('lift');
+  var sl=t&&t.closest&&t.closest('.ab-slot.word');
+  if(!moved){ SEL=en; OV.querySelectorAll('.ab-ti').forEach(function(x){x.classList.remove('sel');}); el.classList.add('sel'); try{sTap();}catch(_){} toast('Ahora tocá el lugar con su palabra 👆'); return; }
+  if(sl)tryPaste(en,sl); else { OV.querySelectorAll('.ab-slot.over').forEach(function(s){s.classList.remove('over');}); } }
+ el.addEventListener('pointerup',end); el.addEventListener('pointercancel',function(){ if(ghost){ghost.remove();ghost=null;} el.classList.remove('lift'); }); }
 function close(){ if(OV){OV.remove();OV=null;} albBadge(); }
 function head(t){ var a=A(), rt=repTotal();
  return '<div class="ab-top"><button class="ab-x" id="abX">'+(VIEW==='page'?'←':'✕')+'</button><div class="ab-tt">'+t+'</div>'
   +'<button class="ab-pk'+(a.packs?' has':'')+'" id="abPk"><img src="'+UI+'pack.webp" alt=""><span>'+a.packs+'</span></button>'
   +'<button class="ab-rp'+(rt>=5?' has':'')+'" id="abRp">🔁<span>'+(rt>=5?'¡Canje!':Math.min(rt,5)+'/5')+'</span></button></div>'; }
+function pageIdx(en){ var P=pages(); for(var i=0;i<P.length;i++)if(P[i].w.some(function(x){return x.en===en;}))return i; return -1; }
+function goTray(en){ var a=A(); if(!a.tray.length){ VIEW='index'; draw(); setTimeout(flushQueue,300); return; } var i=pageIdx(en||a.tray[0].en); if(i<0){ VIEW='index'; draw(); return; } CUR=i; VIEW='page'; draw(); }
 function draw(){ if(!OV)return; var a=A(), P=pages(), h='';
  if(VIEW==='index'){ var n=count(), T=allW().length;
   h+=head('Mi álbum');
+  if(a.tray.length)h+='<button class="ab-paste-bn" id="abGoTray"><span class="ab-pb-st">'+a.tray.slice(0,3).map(function(t){ return '<img src="'+artSrc({en:t.en})+'" alt="">'; }).join('')+'</span><b>¡Tenés '+a.tray.length+' figurita'+(a.tray.length>1?'s':'')+' para pegar!</b><small>Tocá acá 👆</small></button>';
   h+='<div class="ab-cover"><img src="'+UI+'cover.webp" alt=""><div class="ab-cv-t"><b>'+n+'</b><span>de '+T+' figuritas</span><div class="ab-bar"><i style="width:'+Math.round(n/Math.max(1,T)*100)+'%"></i></div><small>¡Pronto llegan figuritas nuevas!</small></div></div>';
   h+='<div class="ab-pages">'+P.map(function(Pg,i){ var c=pageCount(Pg), open=pageOpen(Pg), done=a.done[Pg.u];
    return '<button class="ab-pg'+(open?'':' lock')+(done?' done':'')+'" data-i="'+i+'"><div class="ab-book"><img class="ab-bk" src="'+UI+'paper.webp" alt=""><img class="ab-bk-art" src="'+artSrc(Pg.w[0])+'" alt="">'+(open?'':'<span class="ab-lock">🔒</span>')+(done?'<img class="ab-rib" src="'+UI+'badge.webp" alt="">':'')+'</div><b>'+Pg.n+'</b><small>'+(open?c+' / '+Pg.w.length:'Llegá a este tema')+'</small><em><i style="width:'+Math.round(c/Pg.w.length*100)+'%"></i></em></button>'; }).join('')+'</div>';
  } else { var Pg=P[CUR], c=pageCount(Pg);
   h+=head(Pg.n+' <small>'+c+'/'+Pg.w.length+'</small>');
-  h+='<div class="ab-paper'+(a.done[Pg.u]?' done':'')+'">'+(a.done[Pg.u]?'<img class="ab-done" src="'+UI+'badge.webp" alt="">':'')+'<div class="ab-grid">'+Pg.w.map(function(w,k){ var o=a.own[w.en];
-   return o?'<button class="ab-slot got" data-k="'+k+'">'+sticker(w,o===2)+'</button>':'<button class="ab-slot" data-k="'+k+'"><img class="ab-sil" src="'+artSrc(w)+'" alt=""><span class="ab-num">'+(k+1)+'</span></button>'; }).join('')+'</div>'
+  /* opción B: el lugar vacío muestra la PALABRA en inglés (en el mundo 1 también la silueta suave); tras 2 errores, la silueta y titila */
+  var w1=(S.world||1)<=1;
+  h+='<div class="ab-paper'+(a.done[Pg.u]?' done':'')+'">'+(a.done[Pg.u]?'<img class="ab-done" src="'+UI+'badge.webp" alt="">':'')+'<div class="ab-grid">'+Pg.w.map(function(w,k){ var o=a.own[w.en], hint=(a.miss[w.en]||0)>=2;
+   return o?'<button class="ab-slot got" data-k="'+k+'">'+sticker(w,o===2)+'</button>':'<button class="ab-slot word'+(hint?' hint':'')+'" data-k="'+k+'" data-en="'+q(w.en)+'">'+((w1||hint)?'<img class="ab-sil" src="'+artSrc(w)+'" alt="">':'')+'<b class="ab-sw">'+w.en+'</b><span class="ab-num">'+(k+1)+'</span></button>'; }).join('')+'</div>'
    +'<div class="ab-nav"><button class="btn ghost" id="abPrev">← Anterior</button><button class="btn ghost" id="abNext">Siguiente →</button></div></div>';
+  if(a.tray.length){ var here=a.tray.filter(function(t){ return Pg.w.some(function(w){return w.en===t.en;}); }), other=a.tray.filter(function(t){ return here.indexOf(t)<0; });
+   h+='<div class="ab-tray"><div class="ab-tray-h">🃏 Para pegar: <b>arrastrá</b> cada figurita a su palabra</div><div class="ab-tray-row">'
+    +here.map(function(t){ return '<div class="ab-ti" data-en="'+q(t.en)+'"><div class="ab-st'+(t.sh?' shiny':'')+'"><img class="ab-fr" src="'+UI+(t.sh?'gold':'frame')+'.webp" alt=""><img class="ab-art" src="'+artSrc({en:t.en})+'" alt=""></div></div>'; }).join('')
+    +other.map(function(t){ var pi=pageIdx(t.en); return '<button class="ab-ti other" data-go="'+pi+'"><img src="'+artSrc({en:t.en})+'" alt=""><small>📖 '+(P[pi]?P[pi].n:'')+'</small></button>'; }).join('')
+    +'</div><button class="ab-all" id="abAll">Pegar todas</button></div>'; }
  }
- OV.innerHTML='<div class="ab-box">'+h+'</div>';
+ OV.innerHTML='<div class="ab-box'+(VIEW==='page'&&a.tray.length?' wtray':'')+'">'+h+'</div>';
+ var hs=OV.querySelector('.ab-slot.hint'); if(hs)setTimeout(function(){ try{hs.scrollIntoView({block:'center',behavior:'smooth'});}catch(_){} },150);
  OV.querySelector('#abX').onclick=function(){ try{sTap();}catch(e){} if(VIEW==='page'){VIEW='index';draw();} else close(); };
  OV.querySelector('#abPk').onclick=openPack; OV.querySelector('#abRp').onclick=openTrade;
  OV.querySelectorAll('.ab-pg').forEach(function(b){ b.onclick=function(){ var i=+b.dataset.i; if(!pageOpen(P[i])){ try{sBad();}catch(e){} toast('🔒 Esta página se abre cuando llegues a "'+P[i].n+'" en el camino'); return; } try{sTap();}catch(e){} CUR=i; VIEW='page'; draw(); }; });
- OV.querySelectorAll('.ab-slot').forEach(function(b){ b.onclick=function(){ var w=P[CUR].w[+b.dataset.k]; if(a.own[w.en]){ say(w.en,0.85); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); toast(w.en+' = '+w.es); }
-  else { try{sBad();}catch(e){} toast('Todavía no la tenés. Acertala en '+LEARN_DAYS+' días distintos o buscala en un sobre 🎁'); } }; });
+ OV.querySelectorAll('.ab-slot').forEach(function(b){ b.onclick=function(){ var w=P[CUR].w[+b.dataset.k]; if(a.own[w.en]){ say(w.en,0.85); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); toast(w.en+' = '+w.es); return; }
+  if(SEL){ tryPaste(SEL,b); return; } say(w.en,0.8); /* tocar el lugar vacío: escucha la palabra */
+  if(!inTray(w.en)){ toast('Todavía no la tenés. Sale en los sobres 🎁 o acertando la palabra en '+LEARN_DAYS+' días distintos'); } }; });
+ var gt=OV.querySelector('#abGoTray'); if(gt)gt.onclick=function(){ try{sTap();}catch(e){} goTray(); };
+ OV.querySelectorAll('.ab-ti.other').forEach(function(b){ b.onclick=function(){ try{sTap();}catch(e){} CUR=+b.dataset.go; draw(); }; });
+ var all=OV.querySelector('#abAll'); if(all)all.onclick=function(){ if(!confirm('¿Pegar todas las figuritas solas? Es más divertido pegarlas vos 😉'))return; a.tray.slice().forEach(function(t){ paste(t.en); }); try{sWin();burst(80);}catch(e){} draw(); setTimeout(flushQueue,400); };
+ OV.querySelectorAll('.ab-ti:not(.other)').forEach(dragSetup);
  var pv=OV.querySelector('#abPrev'), nx=OV.querySelector('#abNext');
  if(pv)pv.onclick=function(){ for(var i=CUR-1;i>=0;i--)if(pageOpen(P[i])){CUR=i;draw();return;} toast('Esta es la primera página 📖'); };
  if(nx)nx.onclick=function(){ for(var i=CUR+1;i<P.length;i++)if(pageOpen(P[i])){CUR=i;draw();return;} toast('🔒 Las páginas que siguen se abren avanzando en el camino'); };
 }
 /* 🎁 abrir un sobre: 3 figuritas de palabras que ya practicó (más chance de las que le faltan) */
 function openPack(){ var a=A(); if(!a.packs){ try{sBad();}catch(e){} toast('🎁 Ganás un sobre cada '+STOPS_PER_PACK+' paradas del camino'); return; }
- var pool=allW().filter(function(w){ return practiced(w)||a.own[w.en]; });
- if(pool.length<3){ toast('Practicá un poco más en el camino para abrir sobres 🙂'); return; }
- a.packs--; var miss=pool.filter(function(w){return !a.own[w.en];}), got=[];
+ var pool=allW().filter(function(w){ return learned(w)||a.own[w.en]; }); /* solo palabras que ya sabe bien */
+ if(pool.length<3){ toast('Seguí practicando: los sobres traen figuritas de las palabras que ya aprendiste 🙂'); return; }
+ a.packs--; var miss=pool.filter(function(w){return !a.own[w.en]&&!inTray(w.en);}), got=[];
  for(var k=0;k<3;k++){ var src=(miss.length&&Math.random()<0.6)?miss:pool, w=src[(Math.random()*src.length)|0]; miss=miss.filter(function(x){return x!==w;}); var r=give(w); got.push({w:w,r:r}); }
  try{save();}catch(e){}
  var box=document.createElement('div'); box.className='ab-pack';
- box.innerHTML='<div class="ab-pack-in"><div class="ab-env" id="abEnv"><img src="'+UI+'pack.webp" alt=""><small>¡Tocá para abrir!</small></div><div class="ab-cards" id="abCards"></div><button class="btn teal" id="abPkOk" style="display:none">¡Pegarlas en el álbum! 📖</button></div>';
+ box.innerHTML='<div class="ab-pack-in"><div class="ab-env" id="abEnv"><img src="'+UI+'pack.webp" alt=""><small>¡Tocá para abrir!</small></div><div class="ab-cards" id="abCards"></div><button class="btn teal" id="abPkOk" style="display:none">¡A pegarlas! 📖</button></div>';
  OV.appendChild(box);
  box.querySelector('#abEnv').onclick=function(){ var env=this; env.classList.add('open'); env.querySelector('img').src=UI+'packopen.webp'; env.querySelector('small').textContent=''; try{sWin();burst(60);}catch(e){}
   var cs=box.querySelector('#abCards');
-  setTimeout(function(){ env.style.display='none'; got.forEach(function(g,i){ setTimeout(function(){ var d=document.createElement('div'); d.className='ab-card '+g.r; d.innerHTML=sticker(g.w,a.own[g.w.en]===2&&g.r==='new')+'<span class="ab-tag">'+(g.r==='new'?'¡NUEVA!':'Repetida 🔁')+'</span>'; cs.appendChild(d); say(g.w.en,0.85); if(i===2)box.querySelector('#abPkOk').style.display=''; },i*900); }); },700); };
- box.querySelector('#abPkOk').onclick=function(){ box.remove(); draw(); setTimeout(flushQueue,300); };
+  setTimeout(function(){ env.style.display='none'; got.forEach(function(g,i){ setTimeout(function(){ var d=document.createElement('div'); d.className='ab-card '+g.r; d.innerHTML=sticker(g.w,g.r==='new'&&(a.tray.find(function(x){return x.en===g.w.en;})||{}).sh)+'<span class="ab-tag">'+(g.r==='new'?'¡NUEVA!':'Repetida 🔁')+'</span>'; cs.appendChild(d); say(g.w.en,0.85); if(i===2)box.querySelector('#abPkOk').style.display=''; },i*900); }); },700); };
+ box.querySelector('#abPkOk').onclick=function(){ box.remove(); goTray(); };
 }
 /* 🔁 canje: 5 repetidas = 1 figurita que le falte (a elección, de temas que ya practicó) */
 /* 🔁 CANJE (rediseñado para que se entienda de un vistazo): 5 repetidas → 1 figurita que le falte, a elección.
    Paso 1: se ven 5 casilleros que se llenan con sus repetidas + flecha + regalo. Paso 2 (si llegó a 5): elige cuál quiere. */
 function openTrade(){ var a=A(), rt=repTotal();
- var miss=allW().filter(function(w){ return !a.own[w.en]&&practiced(w); });
+ var miss=allW().filter(function(w){ return !a.own[w.en]&&!inTray(w.en)&&learned(w); });
  var reps=[]; Object.keys(a.rep).forEach(function(k){ for(var i=0;i<a.rep[k];i++)reps.push(k); });
  function wOf(en){ return allW().find(function(x){return x.en===en;}); }
  var slots=''; for(var i=0;i<5;i++){ var w=reps[i]&&wOf(reps[i]); slots+='<div class="ab-ts'+(w?' on':'')+'">'+(w?'<img src="'+artSrc(w)+'" alt="">':'<b>?</b>')+'</div>'; }
@@ -161,11 +200,11 @@ function openTrade(){ var a=A(), rt=repTotal();
   box.querySelectorAll('.ab-tr').forEach(function(b){ b.onclick=function(){ var w=miss[+b.dataset.i]; var need=5;
    Object.keys(a.rep).sort(function(x,y){return a.rep[y]-a.rep[x];}).forEach(function(k){ while(need>0&&a.rep[k]>0){ a.rep[k]--; need--; } if(!a.rep[k])delete a.rep[k]; });
    give(w); try{save();sWin();burst(100);}catch(e){} say(w.en,0.85);
-   box.querySelector('.ab-pack-in').innerHTML='<h2>🎉 ¡Nueva figurita!</h2><div class="ab-card new" style="width:150px">'+sticker(w,a.own[w.en]===2)+'</div><button class="btn teal" id="abTrOk">¡Pegarla en el álbum! 📖</button>';
-   box.querySelector('#abTrOk').onclick=function(){ box.remove(); draw(); setTimeout(flushQueue,300); }; }; }); };
+   box.querySelector('.ab-pack-in').innerHTML='<h2>🎉 ¡Nueva figurita!</h2><div class="ab-card new" style="width:150px">'+sticker(w,0)+'</div><button class="btn teal" id="abTrOk">¡A pegarla! 📖</button>';
+   box.querySelector('#abTrOk').onclick=function(){ box.remove(); goTray(w.en); }; }; }); };
 }
 /* insignia de sobres en el botón de la Casa */
-function albBadge(){ var b=document.getElementById('hmAlbN'); if(!b)return; var a=S.alb, n=a?(a.packs||0):0; b.textContent=n; b.style.display=n?'':'none'; }
+function albBadge(){ var b=document.getElementById('hmAlbN'); if(!b)return; var a=S.alb, n=a?(a.packs||0)+((a.tray||[]).length):0; b.textContent=n; b.style.display=n?'':'none'; }
 window.albBadge=albBadge; window.albumPages=pages; window.albumGive=give;
 setInterval(function(){ try{ if(S&&S.name){ A(); albBadge(); } }catch(e){} },4000);
 })();
