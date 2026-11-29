@@ -60,7 +60,7 @@ function sticker(w,shiny){ return '<div class="ab-st'+(shiny?' shiny':'')+'"><im
 function give(w){ var a=A(); if(a.own[w.en]){ a.rep[w.en]=(a.rep[w.en]||0)+1; return 'rep'; }
  var shiny=(count()+1)%10===0; a.own[w.en]=shiny?2:1; checkRewards(w); return 'new'; }
 function pageOf(w){ var P=pages(); for(var i=0;i<P.length;i++)if(P[i].w.some(function(x){return x.en===w.en;}))return P[i]; return null; }
-var QUEUE=[], LEARN_DAYS=5, PAGE_GEMS=50, PAGE_STARS=3, STOPS_PER_PACK=3; /* ajustes del dueño 29/11: más días para aprenderla, menos sobres y 1/3 de gemas por página */
+var QUEUE=[], LEARN_DAYS=5, PAGE_GEMS=50, PAGE_STARS=3, STOPS_PER_PACK=9; /* ajustes del dueño 29/11: más días para aprenderla, menos sobres y 1/3 de gemas por página */
 function checkRewards(w){ var a=A(), P=pageOf(w); if(!P)return; var c=pageCount(P);
  if(!a.third[P.u]&&c>=Math.ceil(P.w.length/3)&&c<P.w.length){ a.third[P.u]=1; a.packs++; QUEUE.push({t:'third',p:P}); }
  if(!a.done[P.u]&&c>=P.w.length){ a.done[P.u]=1; a.third[P.u]=1; S.gems=(S.gems||0)+PAGE_GEMS; S.stars=(S.stars||0)+PAGE_STARS; QUEUE.push({t:'page',p:P}); }
