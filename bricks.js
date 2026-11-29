@@ -164,9 +164,20 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
  function movePad(cx){ pad.x=Math.max(0,Math.min(W-pad.w,px(cx)-pad.w/2)); balls.forEach(function(b){ if(b.stuck)b.x=pad.x+(b.off!=null?b.off:pad.w/2); }); }
  function launch(){ balls.forEach(function(b){ if(b.stuck){ b.stuck=false; b.off=null; b.dy=-curSpd(); b.dx=curSpd()*0.7*(Math.random()<.5?1:-1); } }); }
  function curSpd(){ return spd*(E.slow>0?0.65:1); }
- cvs.addEventListener('touchmove',function(e){e.preventDefault();movePad(e.touches[0].clientX);},{passive:false});
- cvs.addEventListener('touchstart',function(e){e.preventDefault();movePad(e.touches[0].clientX);launch();},{passive:false});
- cvs.addEventListener('mousemove',function(e){movePad(e.clientX);}); cvs.addEventListener('mousedown',function(e){movePad(e.clientX);launch();});
+ /* ⬅️➡️ BOTONES abajo (uno en cada extremo): mantener apretado mueve la paleta. Tocar en otro lado sigue moviéndola con el dedo. */
+ var HOLD=0, BTN={r:0,y:0,lx:0,rx:0};
+ function btnLayout(){ var top=padY+pad.h+14; BTN.y=top+(H-top)/2; BTN.r=Math.max(24,Math.min(38,(H-top)/2-6)); BTN.lx=BTN.r+14; BTN.rx=W-BTN.r-14; }
+ function py(cy){ var rc=cvs.getBoundingClientRect(); return (cy-rc.top)*(H/rc.height); }
+ function btnAt(cx,cy){ btnLayout(); var x=px(cx), y=py(cy); if(y<padY+pad.h+10)return 0; if(Math.hypot(x-BTN.lx,y-BTN.y)<BTN.r*1.5)return -1; if(Math.hypot(x-BTN.rx,y-BTN.y)<BTN.r*1.5)return 1; return 0; }
+ function touches(e){ var h=0, mv=null; for(var i=0;i<e.touches.length;i++){ var t=e.touches[i], d=btnAt(t.clientX,t.clientY); if(d)h=d; else mv=t; } HOLD=h; return mv; }
+ cvs.addEventListener('touchmove',function(e){e.preventDefault(); var t=touches(e); if(t)movePad(t.clientX);},{passive:false});
+ cvs.addEventListener('touchstart',function(e){e.preventDefault(); var t=touches(e); if(t)movePad(t.clientX); launch();},{passive:false});
+ cvs.addEventListener('touchend',function(e){ touches(e); },{passive:false}); cvs.addEventListener('touchcancel',function(){ HOLD=0; });
+ cvs.addEventListener('mousemove',function(e){ if(!HOLD)movePad(e.clientX);}); cvs.addEventListener('mousedown',function(e){ var d=btnAt(e.clientX,e.clientY); if(d)HOLD=d; else movePad(e.clientX); launch();}); window.addEventListener('mouseup',function(){ HOLD=0; });
+ function drawBtns(){ btnLayout(); [[-1,BTN.lx],[1,BTN.rx]].forEach(function(b){ var on=HOLD===b[0];
+   c.save(); c.globalAlpha=on?0.95:0.75; var g=c.createRadialGradient(b[1],BTN.y-BTN.r*0.4,2,b[1],BTN.y,BTN.r); g.addColorStop(0,on?'#FFF3B0':'#FFFFFF'); g.addColorStop(1,on?'#FFC400':'#D8E4FF');
+   c.fillStyle=g; c.beginPath(); c.arc(b[1],BTN.y,BTN.r*(on?0.94:1),0,Math.PI*2); c.fill(); c.lineWidth=3; c.strokeStyle='rgba(40,60,120,.5)'; c.stroke();
+   c.fillStyle='#2A3D7A'; c.beginPath(); var a=BTN.r*0.45; c.moveTo(b[1]+b[0]*a,BTN.y); c.lineTo(b[1]-b[0]*a*0.6,BTN.y-a); c.lineTo(b[1]-b[0]*a*0.6,BTN.y+a); c.closePath(); c.fill(); c.restore(); }); }
  window.__bk={cur:function(){return cur;},done:function(){return wDone;},drops:function(){return drops;},balls:function(){return balls;},bricks:function(){return bricks;},pad:pad,E:E,use:function(id){use(id,true);},win:function(){ bricks.forEach(function(b){ if(!b.steel&&b.alive){b.alive=false;cleared++;} }); }};
  /* poderes */
  function drawBar(){ bar.innerHTML=POW.map(function(p){ var n=B.inv[p.id]||0, on=E[p.id]>0; return '<button class="bk-b'+(n?'':' off')+(on?' on':'')+'" data-id="'+p.id+'" style="--c:'+p.c+'"><b>'+p.e+'</b>'+(n?'<i>'+n+'</i>':'')+'</button>'; }).join('');
@@ -194,7 +205,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
  function lostLetter(dp){ if(!cur||dp.w!==cur.w||cur.got[dp.li])return; placeLetter(dp.li); msg='¡Se cayó la '+dp.letter.toUpperCase()+'! Apareció en otro ladrillo'; msgT=70; }
  function checkWord(){ if(!cur||cur.got.indexOf(false)>=0)return; var w=cur.w; wDone.push(w); try{ markWord(w,true); say(w.en); sWin(); burst(60); }catch(e){} msg=w.e+' '+w.en+' = '+w.es+' 🎉'; msgT=130; var gift=pickR(POW); setTimeout(function(){ if(GAME.on)use(gift.id,true); },900); setTimeout(function(){ if(GAME.on)nextWord(); },2200); cur=null; }
  drawBar(); nextWord();
- function loop(){ if(!GAME.on)return; t++;
+ function loop(){ if(!GAME.on)return; t++; if(HOLD){ pad.x=Math.max(0,Math.min(W-pad.w,pad.x+HOLD*Math.max(6,W*0.018))); balls.forEach(function(b){ if(b.stuck)b.x=pad.x+(b.off!=null?b.off:pad.w/2); }); }
   ['wide','fire','laser','slow','magnet'].forEach(function(k){ if(E[k]>0){ E[k]--; if(E[k]===0){ if(k==='wide')pad.w=pad.baseW; drawBar(); } } });
   /* fila que se mueve (niveles 5, 10, 15…) */
   if(moveRow>=0)bricks.forEach(function(b){ if(b.row===moveRow){ b.ox=Math.sin(t*0.02)*gap*6; } });
@@ -251,9 +262,9 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
   balls.forEach(function(b){ var fire=E.fire>0; if(!b.tr)b.tr=[]; if(!b.stuck){ b.tr.unshift([b.x,b.y]); if(b.tr.length>12)b.tr.pop(); } else b.tr=[];
    b.tr.forEach(function(q,i){ c.fillStyle=fire?'rgba(255,120,40,'+(0.45-i*0.035)+')':'rgba(120,180,255,'+(0.45-i*0.035)+')'; c.beginPath(); c.arc(q[0],q[1],Math.max(1,b.r-i*0.55),0,7); c.fill(); });
    var rg=c.createRadialGradient(b.x-3,b.y-3,1,b.x,b.y,b.r+2); rg.addColorStop(0,'#FFFFFF'); rg.addColorStop(1,fire?'#FF7A2E':'#BFD8FF'); c.shadowColor=fire?'#FF5A1F':'#7FC4FF'; c.shadowBlur=fire?22:18; c.fillStyle=rg; c.beginPath(); c.arc(b.x,b.y,b.r,0,7); c.fill(); c.shadowBlur=0; });
-  if(balls.some(function(b){return b.stuck;})){ c.fillStyle='rgba(255,255,255,.75)'; c.font='800 13px Nunito,sans-serif'; c.textAlign='center'; c.fillText('Tocá para lanzar 🚀 · mové la paleta con el dedo',W/2,H-18); }
+  if(balls.some(function(b){return b.stuck;})){ c.fillStyle='rgba(255,255,255,.75)'; c.font='800 13px Nunito,sans-serif'; c.textAlign='center'; c.fillText('Tocá para lanzar 🚀 · usá ⬅️ ➡️ o el dedo',W/2,H-18); }
   if(msgT>0){ msgT--; c.globalAlpha=Math.min(1,msgT/20); c.fillStyle='#FFFFFF'; c.font='900 18px Nunito,sans-serif'; c.textAlign='center'; c.shadowColor='#000'; c.shadowBlur=6; c.fillText(msg,W/2,H*0.62); c.shadowBlur=0; c.globalAlpha=1; }
-  GAME.raf=requestAnimationFrame(loop); }
+  drawBtns(); GAME.raf=requestAnimationFrame(loop); }
  function end(win){ var B2=st(); if(win){ B2.lv=level+1; B2.best=Math.max(B2.best||1,level+1); } save();
   var nx=theme(level+1), b=document.getElementById('rewBody');
   b.innerHTML='<div class="chest">'+(win?'🏆':'🧱')+'</div><h2>'+(win?'¡Nivel '+level+' superado!':'¡Casi!')+'</h2><p>'+(win?'Se abrió el <b>nivel '+(level+1)+'</b> de Brick Breaker: '+nx.n+' 🎉':'Rompiste '+cleared+' de '+total+' ladrillos. ¡Probá otra vez! 💪')+'</p>'
