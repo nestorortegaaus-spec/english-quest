@@ -71,6 +71,7 @@ var RUN_ITEMS=[
  {id:'bk_shield',k:'back',e:'🛡️',n:'Escudo',p:220},{id:'bk_butterfly',k:'back',e:'🦋',n:'Mariposa',p:280},{id:'bk_rocket',k:'back',e:'🚀',n:'Cohete',p:350},
  {id:'bk_flag',k:'back',e:'🚩',n:'Banderita',p:140},{id:'bk_teddy',k:'back',e:'🧸',n:'Osito',p:200},{id:'bk_guitar',k:'back',e:'🎸',n:'Guitarra',p:260}
 ];
+RUN_ITEMS.forEach(function(it){ it.p*=3; }); /* x3 (pedido del dueño 29/11: juntaba muchos anillos); los ya comprados quedan */
 window.RUN_ITEMS=RUN_ITEMS; window.RING_SCN=RING_SCN;
 function runSt(){ if(!S.run)S.run={best:0}; var r=S.run; if(r.rings==null)r.rings=r.stars||0; /* las ⭐ viejas pasan a anillos */
  if(r.chars&&r.chars.length){ r.chars.forEach(function(k){ r.rings+=RUN_PRICE[k]||400; }); r.chars=[]; } /* devuelve los anillos de corredores comprados */
