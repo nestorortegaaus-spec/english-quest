@@ -1175,7 +1175,8 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .acc3d{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;display:inline-block;}
 
 /* 📖 ÁLBUM DE FIGURITAS (arte ChatGPT en img/alb/) */
-.hm-albb{position:relative;border:none;background:none;width:52px;height:56px;cursor:pointer;margin-right:4px;flex:none;padding:0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));animation:abfloat 2.6s ease-in-out infinite;}
+#s-home .rd-top{gap:4px;padding:10px 6px 6px;} #s-home .rd-title.two{font-size:15px;padding:8px 8px 3px;} #s-home .rd-home{flex:none;} #s-home .rd-pill{font-size:15px;padding:0 8px;height:36px;gap:3px;flex:none;} /* que entren completas las gemas y estrellas */
+.hm-albb{position:relative;border:none;background:none;width:44px;height:48px;cursor:pointer;margin-right:4px;flex:none;padding:0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));animation:abfloat 2.6s ease-in-out infinite;}
 .hm-albb img{width:100%;height:100%;object-fit:contain;} @keyframes abfloat{50%{transform:translateY(-3px) rotate(-3deg)}}
 .hm-albb i{position:absolute;top:-4px;right:-6px;background:#FF4D6D;color:#fff;font-style:normal;font-weight:900;font-size:12px;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff;}
 .ab-ov{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.25) 0 2px,transparent 3px) 0 0/38px 38px,radial-gradient(circle at 70% 60%,rgba(255,230,140,.35) 0 2px,transparent 3px) 0 0/54px 54px,linear-gradient(180deg,#5B3CC4,#8E5BE0 45%,#F3A6D8);display:flex;justify-content:center;overflow-y:auto;}
@@ -2752,7 +2753,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v126';
+var APP_VER='29/11 · v127';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
