@@ -547,3 +547,4 @@ le acepte la voz a la nena.
 - 🧪 Panel de padres: "Abrir sobre de prueba" (albumDemo) para probar pegar figuritas; al cerrar el álbum se restaura S.alb (v153).
 - 🔇 Sin música en el inicio; solo suena la canción gamer en la Sala de Juegos (v154).
 - 🃏 Álbum: si no quedan palabras por aprender, las 1-2 figuritas sobrantes salen en un último sobre (440 = 146 sobres de 3 + 1 de 2) para que se pueda completar (v155).
+- 🎉 Ceremonia al aprobar un certificado (v156, ceremony() en cert.js): rayos dorados girando, medalla del nivel que entra girando, confeti, zorrito, "Congratulations, [nombre]!" con voz, y el diploma entra con animación al tocar "Recibir mi diploma".

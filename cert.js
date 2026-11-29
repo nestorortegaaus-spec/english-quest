@@ -34,6 +34,7 @@ function exam(l){ var pool=shuffle(mastered()), qs=pool.slice(0,NQ), i=0, ok=0;
  function end(){ var pass=ok>=PASS, c=st();
   if(pass){ var d=new Date(); c[l.k]=d.toLocaleDateString('es-AR'); c[l.k+'_w']=mastered().length; S.gems=(S.gems||0)+100; S.stars=(S.stars||0)+10; try{sWin();burst(220);}catch(e){} } else { c['f_'+l.k]=dkey(); try{sBad();}catch(e){} }
   try{save();}catch(e){}
+  if(pass){ ov.remove(); ceremony(l,ok,qs.length); return; }
   ov.innerHTML='<div class="pk-box"><div class="chest">'+(pass?'🎓':'💪')+'</div><h2>'+(pass?'¡Aprobaste el nivel '+l.n+'!':'¡Casi!')+'</h2><p>Acertaste <b>'+ok+' de '+qs.length+'</b>'+(pass?'':' (hacen falta '+PASS+'). Mañana podés volver a intentar.')+'</p>'
    +(pass?'<div class="rewpill">💎 +100 · ⭐ +10</div><button class="btn sun" id="ceD">🎓 Ver mi diploma</button>':'')+'<button class="btn ghost" id="ceC">Cerrar</button></div>';
   ov.querySelector('#ceC').onclick=function(){ ov.remove(); }; var dd=ov.querySelector('#ceD'); if(dd)dd.onclick=function(){ ov.remove(); diploma(l); }; }
@@ -54,7 +55,19 @@ function diploma(l){ var c=st(), nm=(S.name||'').trim()||'Exploradora', m=c[l.k+
  document.body.appendChild(ov); ov.querySelector('#ceX2').onclick=function(){ ov.remove(); };
  function pr(){ var t=document.title; document.title='Certificado English Quest '+l.n; document.body.classList.add('ce-printing'); setTimeout(function(){ window.print(); setTimeout(function(){ document.body.classList.remove('ce-printing'); document.title=t; },600); },150); }
  ov.querySelector('#cePr').onclick=pr; ov.querySelector('#cePdf').onclick=pr; }
-window.certDiploma=diploma;
+/* 🎉 CEREMONIA al aprobar: rayos dorados girando, la medalla del nivel entra girando, confeti, zorrito y "Congratulations!" */
+function ceremony(l,ok,n){ var nm=((S.name||'').trim().split(' ')[0]||'Exploradora').replace(/[<>&]/g,'');
+ var ov=document.createElement('div'); ov.className='cer-ov';
+ var conf=''; var cs=['#FFD84A','#FF7AB6','#7FD3FF','#B6F2A0','#fff']; for(var i=0;i<40;i++)conf+='<i class="cer-c" style="left:'+(Math.random()*100)+'%;background:'+cs[i%5]+';animation-delay:'+(Math.random()*2.5)+'s;animation-duration:'+(2.6+Math.random()*2)+'s"></i>';
+ ov.innerHTML='<div class="cer-rays"></div><div class="cer-glow"></div>'+conf
+  +'<h1 class="cer-h">Congratulations!</h1><div class="cer-sub">¡Felicitaciones, '+nm+'!</div>'
+  +'<img class="cer-med" src="img/cert/'+l.k+'.webp" alt="">'
+  +'<div class="cer-lv">Aprobaste el nivel <b>'+l.n+'</b> 🎉</div>'
+  +'<div class="cer-box">Acertaste <b>'+ok+' de '+n+'</b><br><span>💎 +100 · ⭐ +10</span></div>'
+  +'<img class="cer-fox" src="img/guide/fox_cheer.webp" alt=""><button class="cer-btn" id="cerGo">🎓 Recibir mi diploma</button>';
+ document.body.appendChild(ov); try{ sWin(); burst(220); setTimeout(function(){ say('Congratulations, '+nm+'!',0.85); },700); }catch(e){}
+ ov.querySelector('#cerGo').onclick=function(){ try{sTap();}catch(e){} ov.classList.add('out'); setTimeout(function(){ ov.remove(); diploma(l); var d=document.querySelector('.ce-dip2'); if(d)d.classList.add('ce-enter'); },350); }; }
+window.certDiploma=diploma; window.certCeremony=ceremony;
 /* aviso cuando puede rendir un nivel nuevo (una vez por día) */
 setInterval(function(){ try{ var p=document.getElementById('s-path'); if(!p||!p.classList.contains('on')||document.querySelector('.pk-ov'))return; var nx=nextLv(); if(!nx)return; var c=st();
  if(c.n_===dkey()||c['f_'+nx.k]===dkey())return; if(mastered().length<nx.w)return; c.n_=dkey(); try{save();}catch(e){} toast('🎓 ¡Ya podés rendir el examen del nivel '+nx.n+'! Tocá 🎓 arriba'); }catch(e){} },9000);

@@ -1300,6 +1300,21 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .tr-board{margin-top:14px;background:url(img/troph/board.webp) center/100% 100% no-repeat;padding:22px 22px 26px;} .tr-board .wk-h{color:#FFE08A;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.35);} .tr-board .wk-h small{display:block;color:#fff;font-size:13px;margin:2px 0 0;}
 .tr-board .wk{background:rgba(255,248,230,.95);}
 .tr-bar{display:block;width:80%;height:9px;background:rgba(0,0,0,.35);border:1.5px solid #F5C542;border-radius:6px;overflow:hidden;margin-top:4px;} .tr-bar u{display:block;height:100%;background:linear-gradient(90deg,#FFE08A,#FFB21A);}
+.cer-ov{position:fixed;inset:0;z-index:92;overflow:hidden;background:radial-gradient(circle at 50% 38%,#2C5AA0,#14284F 70%);color:#fff;text-align:center;font-family:'EQ Baloo',sans-serif;animation:fade .3s;}
+.cer-ov.out{opacity:0;transition:opacity .35s;}
+.cer-rays{position:absolute;left:50%;top:38%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(rgba(255,220,120,.26) 0 10deg,transparent 10deg 20deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 8%,transparent 30%);mask:radial-gradient(circle,#000 8%,transparent 30%);animation:cerSpin 18s linear infinite;}
+@keyframes cerSpin{to{transform:rotate(360deg)}}
+.cer-glow{position:absolute;left:50%;top:38%;width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,230,140,.8),transparent 65%);animation:cerPulse 2s ease-in-out infinite;} @keyframes cerPulse{50%{transform:scale(1.12);opacity:.8}}
+.cer-c{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:cerFall linear infinite;} @keyframes cerFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(540deg)}}
+.cer-h{position:absolute;top:6%;left:0;right:0;margin:0;font-size:clamp(32px,10vw,46px);color:#FFE08A;text-shadow:0 3px 0 #9A5A00,0 6px 14px rgba(0,0,0,.5);animation:hrpop .6s .2s backwards;}
+.cer-sub{position:absolute;top:13.5%;left:0;right:0;font-size:clamp(18px,5.6vw,24px);font-weight:800;animation:fade .6s .5s backwards;}
+.cer-med{position:absolute;left:50%;top:38%;width:min(58vw,260px);transform:translate(-50%,-50%);filter:drop-shadow(0 12px 14px rgba(0,0,0,.45));animation:cerMed 1.1s cubic-bezier(.2,1.4,.4,1) backwards,cerFloat 3s ease-in-out 1.1s infinite;}
+@keyframes cerMed{0%{transform:translate(-50%,-50%) scale(.1) rotate(-540deg);opacity:0}100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}} @keyframes cerFloat{50%{transform:translate(-50%,-54%)}}
+.cer-lv{position:absolute;top:60%;left:0;right:0;font-size:clamp(20px,6.4vw,27px);font-weight:800;} .cer-lv b{color:#FFE08A;}
+.cer-box{position:absolute;top:66.5%;left:10%;right:10%;background:rgba(255,255,255,.12);border:2px solid rgba(255,224,138,.6);border-radius:18px;padding:10px;font-size:18px;font-weight:800;} .cer-box b{color:#FFE08A;} .cer-box span{display:inline-block;background:#fff;color:#22325A;border-radius:14px;padding:3px 14px;margin-top:6px;font-size:19px;}
+.cer-fox{position:absolute;left:2%;bottom:11%;width:min(30vw,140px);animation:hmhappy 1.2s ease-in-out infinite;}
+.cer-btn{position:absolute;left:8%;right:8%;bottom:3.5%;height:60px;border:none;border-radius:22px;background:linear-gradient(180deg,#FFD84A,#F5B82E);box-shadow:0 5px 0 #B07A00;color:#6B3E00;font-family:'EQ Baloo',sans-serif;font-size:22px;font-weight:800;cursor:pointer;animation:abwig 2s ease-in-out 1.5s infinite;}
+.ce-dip2.ce-enter{animation:ceEnter .8s cubic-bezier(.2,1.2,.4,1);} @keyframes ceEnter{0%{transform:translateY(80%) scale(.6) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -2828,7 +2843,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v155';
+var APP_VER='29/11 · v156';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4648,7 +4663,7 @@ if('serviceWorker' in navigator){
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=1"></script>
 <script src="weekly.js?v=6"></script>
-<script src="cert.js?v=2"></script>
+<script src="cert.js?v=3"></script>
 <script src="bricks.js?v=10"></script>
 </body>
 </html>
