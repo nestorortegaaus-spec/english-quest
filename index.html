@@ -1329,6 +1329,9 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .mz-pad button.on{transform:translateY(4px);box-shadow:0 2px 0 #7A8BC8;background:linear-gradient(180deg,#E6ECFF,#B8C6F0);}
 .mz-pad button[data-d=u]{grid-column:2;grid-row:1;} .mz-pad button[data-d=l]{grid-column:1;grid-row:2;} .mz-pad button[data-d=r]{grid-column:3;grid-row:2;} .mz-pad button[data-d=d]{grid-column:2;grid-row:3;}
 .mz-pad i{grid-column:2;grid-row:2;margin:10px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFE680,#F5B82E);box-shadow:0 4px 0 #B07A00;}
+.bk-spd{background:#fff;border-radius:18px;padding:10px 14px 18px;margin:8px 0;box-shadow:0 4px 0 rgba(40,60,120,.15);} .bk-spd-h{font-weight:900;color:#2A3D7A;font-size:15px;display:flex;align-items:center;gap:6px;} .bk-spd-h b{margin-left:auto;background:#2A3D7A;color:#fff;border-radius:10px;padding:0 10px;}
+.bk-spd-r{display:flex;align-items:center;gap:8px;margin-top:6px;} .bk-spd-r span{font-size:22px;} .bk-spd-t{position:relative;flex:1;}
+.bk-spd-t input{width:100%;height:34px;accent-color:#5B6CFF;margin:0;} .bk-spd-t i{position:absolute;top:30px;width:2px;height:8px;background:#FF7A00;transform:translateX(-50%);margin-left:0;} .bk-spd-t small{position:absolute;top:36px;transform:translateX(-50%);font-size:10px;font-weight:900;color:#FF7A00;}
 </style>
 </head>
 <body>
@@ -2858,7 +2861,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v168';
+var APP_VER='29/11 · v169';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4681,6 +4684,6 @@ if('serviceWorker' in navigator){
 <script src="weekly.js?v=6"></script>
 <script src="maze.js?v=2"></script>
 <script src="cert.js?v=4"></script>
-<script src="bricks.js?v=18"></script>
+<script src="bricks.js?v=19"></script>
 </body>
 </html>

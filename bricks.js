@@ -63,10 +63,12 @@ window.startBricksArcade=function(){ var B=st(); ARCADE_RET=true; GAME.stop(); s
    +'<div class="bk-sh"><div class="bk-sh-h">⚡ Poderes <small>Tenés 💎 '+(S.gems||0)+' · tocá para comprar</small></div><div class="bk-sh-g">'
    +POW.map(function(p){ var n=B.inv[p.id]||0; return '<button class="bk-pw'+((S.gems||0)<p.p?' poor':'')+'" data-id="'+p.id+'" style="--c:'+p.c+'"><b>'+p.e+'</b><span>'+p.n+'</span><small>'+p.d+'</small><em>💎 '+p.p+'</em>'+(n?'<i>'+n+'</i>':'')+'</button>'; }).join('')
    +'</div><div class="bk-tip">🔤 Rompé los <b>ladrillos dorados</b>: sueltan letras. ¡Atrapalas para armar la palabra del dibujo y ganá un poder! ✨</div></div>'
+   +'<div class="bk-spd"><div class="bk-spd-h">🕹️ Velocidad de las flechas ⬅️ ➡️ <b id="bkSpdV">'+(B.spd||6)+'</b></div><div class="bk-spd-r"><span>🐢</span><div class="bk-spd-t"><input type="range" id="bkSpd" min="1" max="10" step="1" value="'+(B.spd||6)+'"><i style="left:'+((5-1)/9*100)+'%" title="referencia"></i><small style="left:'+((5-1)/9*100)+'%">antes</small></div><span>🐇</span></div></div>'
    +'<button class="btn teal" id="bkGo">¡Jugar el nivel '+lv+'! · 1 🔮</button></div>';
   host.querySelectorAll('.bk-pw').forEach(function(b){ b.onclick=function(){ var p=powById(b.dataset.id);
    if((S.gems||0)<p.p){ try{sBad();}catch(e){} toast('Te faltan '+(p.p-(S.gems||0))+' 💎 para '+p.n+'. ¡Estudiá para ganar más!'); return; }
    S.gems-=p.p; B.inv[p.id]=(B.inv[p.id]||0)+1; save(); try{sGood();burst(16);}catch(e){} toast(p.e+' ¡Compraste '+p.n+'!'); draw(); }; });
+  var sl=document.getElementById('bkSpd'); if(sl)sl.oninput=function(){ B.spd=+sl.value; document.getElementById('bkSpdV').textContent=sl.value; save(); };
   document.getElementById('bkGo').onclick=function(){ if((S.crys||0)<1){ try{sBad();}catch(e){} toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!'); return; } S.crys--; save(); play(lv); }; }
  draw(); };
 
@@ -202,7 +204,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
  function lostLetter(dp){ if(!cur||dp.w!==cur.w||cur.got[dp.li])return; placeLetter(dp.li); msg='¡Se cayó la '+dp.letter.toUpperCase()+'! Apareció en otro ladrillo'; msgT=70; }
  function checkWord(){ if(!cur||cur.got.indexOf(false)>=0)return; var w=cur.w; wDone.push(w); try{ markWord(w,true); say(w.en); sWin(); burst(60); }catch(e){} msg=w.e+' '+w.en+' = '+w.es+' 🎉'; msgT=130; var gift=pickR(POW); setTimeout(function(){ if(GAME.on)use(gift.id,true); },900); setTimeout(function(){ if(GAME.on)nextWord(); },2200); cur=null; }
  drawBar(); nextWord();
- function loop(){ if(!GAME.on)return; t++; if(!HOLD)HOLDT=0; if(HOLD){ HOLDT=(HOLDT||0)+1; /* 29/11: más lento y progresivo (el dueño: muy sensible) — arranca suave y acelera un poco si se mantiene */ var sp=W*(HOLDT<8?0.008:HOLDT<24?0.011:0.014); pad.x=Math.max(0,Math.min(W-pad.w,pad.x+HOLD*Math.max(2,sp))); balls.forEach(function(b){ if(b.stuck)b.x=pad.x+(b.off!=null?b.off:pad.w/2); }); }
+ function loop(){ if(!GAME.on)return; t++; if(!HOLD)HOLDT=0; if(HOLD){ HOLDT=(HOLDT||0)+1; /* 29/11: más lento y progresivo (el dueño: muy sensible) — arranca suave y acelera un poco si se mantiene */ var sp=W*(HOLDT<8?0.008:HOLDT<24?0.011:0.014)*((st().spd||6)/5) /* velocidad elegida en el menú (5 = referencia v168) */; pad.x=Math.max(0,Math.min(W-pad.w,pad.x+HOLD*Math.max(2,sp))); balls.forEach(function(b){ if(b.stuck)b.x=pad.x+(b.off!=null?b.off:pad.w/2); }); }
   ['wide','fire','laser','slow','magnet'].forEach(function(k){ if(E[k]>0){ E[k]--; if(E[k]===0){ if(k==='wide')pad.w=pad.baseW; drawBar(); } } });
   /* fila que se mueve (niveles 5, 10, 15…) */
   if(moveRow>=0)bricks.forEach(function(b){ if(b.row===moveRow){ b.ox=Math.sin(t*0.02)*gap*6; } });
