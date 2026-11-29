@@ -535,3 +535,4 @@ le acepte la voz a la nena.
 - 🎨 Mi historieta (v140, create.js, botón naranja en el camino): elige fondo (16 mundos), pone sus mascotas y figuritas del álbum, las arrastra, agranda/achica/da vuelta, y les pone un globito en inglés armado con los patrones de Frases (PHR) o escrito por ella. ▶️ lee la escena. Guarda hasta 12 (S.comics). 💎15 la primera del día.
 - 🎓 Diploma con arte ChatGPT (v141): img/cert/frame.jpg (marco A4 apaisado) + medallas img/cert/{starter,a1,a2,b1}.webp; botones Imprimir y Guardar PDF (A4 apaisado, 1 hoja).
 - 🗑️ Se sacó Mi historieta (no le gustó al dueño) (v142).
+- 🏠 Inicio: Desafío del día y La llave arcoíris comparten una fila (pt-row2) (v143). El dueño no quiere más filas en el inicio.

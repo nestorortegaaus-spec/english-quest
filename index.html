@@ -1278,6 +1278,8 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .ce-med{position:absolute;left:79.5%;top:58.5%;width:15%;filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.25));} .ce-lv{position:absolute;left:79.5%;width:15%;top:52%;text-align:center;font-size:2.6cqw;font-weight:800;color:#6C4BD6;}
 .ce-btns{display:flex;gap:10px;width:100%;max-width:520px;}
 @media print{ body.ce-printing>*:not(.ce-print-ov){display:none!important;} body.ce-printing .ce-print-ov{position:static;background:#fff;padding:0;} body.ce-printing .ce-btns{display:none;} body.ce-printing .ce-dip,body.ce-printing .ce-dip2{box-shadow:none;max-width:none;} body.ce-printing .ce-tip{display:none;} body.ce-printing .ce-dip2{width:277mm;} @page{size:A4 landscape;margin:10mm;} }
+#s-path.pt .pt-row2{display:flex;gap:10px;margin:0 14px 10px;} #s-path.pt .pt-row2 .pt-big{margin:0!important;flex:1;min-width:0;font-size:16px;padding:6px 8px 6px 62px;min-height:64px;}
+#s-path.pt .pt-row2 #hDay span{display:none;} #s-path.pt .pt-row2 .pt-ic{transform:translateY(-50%) scale(.82);transform-origin:left center;left:4px;}
 </style>
 </head>
 <body>
@@ -1309,8 +1311,10 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
     </div>
     <div style="padding:0 14px 2px;color:var(--muted);font-weight:800;font-size:13px;" id="hHello">¡Hola!</div>
     <div class="dl" id="hDaily"></div>
+    <div class="pt-row2">
     <button class="ar-entry dc-entry pt-big" id="hDay" onclick="openDaily()"><em class="pt-ic pt-cal"><img src="img/ui/ic_cal.webp" alt=""><small id="hCalM">JUL</small><big id="hCalD">17</big></em><b>Desafío del día</b><span>3 palabras nuevas <q>💎 25</q></span></button>
-    <button class="ar-entry dc-entry pt-big wk-entry" onclick="openSerial()"><em class="pt-ic wk-ic">📖</em><b>La llave arcoíris</b><span>Un capítulo nuevo cada semana</span></button>
+    <button class="ar-entry dc-entry pt-big wk-entry" onclick="openSerial()"><em class="pt-ic wk-ic">📖</em><b>La llave<br>arcoíris</b></button>
+    </div>
     <div class="hm-entries"><button class="ar-entry hm-entry pt-sq" id="hHome" onclick="openHome()"><em class="pt-ic"><img src="img/ui/ic_house.webp" alt=""></em><b>Casa de Amigos</b></button><button class="ar-entry pt-sq" id="hArc" onclick="openArcade()"><em class="pt-ic"><img src="img/ui/ic_pad.webp" alt=""></em><b>Sala de Juegos</b><span>🔮 <i id="hCrys">0</i></span></button></div>
     <div class="path-scroll" id="pathScroll"><div id="pathNodes"></div></div>
   </section>
@@ -2803,7 +2807,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v142';
+var APP_VER='29/11 · v143';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
