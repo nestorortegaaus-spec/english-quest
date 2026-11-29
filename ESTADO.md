@@ -495,3 +495,4 @@ le acepte la voz a la nena.
   - Crecen SOLO con el tiempo: 4 días bebé + 4 días chiquito (GROW_AT); tocar más no acelera. Grande 7 días → puede despedirse.
   - Despedida: 💎 400 + ⭐ 40 + medalla, postales y queda en el álbum. Solo la PRIMERA despedida de cada personaje trae un amigo sorpresa (ex) nuevo; después no llega nadie, solo se libera el lugar.
   - Máximo 5 amigos a la vez (MAX_PETS). Casa vacía = pantalla "La Casa está vacía"; en los juegos acompaña el Zorrito por defecto.
+- 🛒 Mapachito, Perezoso, Erizo, Panda Rojo y Nutria pasan a la tienda de la Casa (2000-3000 💎); quedan 9 amigos sorpresa: koala, leoncito, tortuguita, buhito, osito, alpaca, ardillita, hipopótamo, cervatillo (v107).
