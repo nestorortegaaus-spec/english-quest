@@ -28,7 +28,10 @@ var ALB_HAS=('dog cat bird fish horse cow lion rabbit apple banana bread milk eg
  +'mirror clock key toilet bathtub stairs broom hamburger hot_dog fries sandwich taco spaghetti rice salad popcorn meat potato onion garlic broccoli lettuce cucumber pepper '
  +'eggplant mushroom avocado pear peach cherry pineapple mango kiwi coconut melon blueberries green_apple ten thirty forty fifty sixty seventy eighty ninety one_hundred guitar piano '
  +'drum trumpet violin saxophone microphone headphones radio music phone computer camera television battery keyboard video_game email printer flashlight park airport bank church stadium museum '
- +'cinema hotel factory gas_station desert forest island rock cactus palm_tree sunflower rose tulip fire kangaroo crocodile snake hippo rhino camel gorilla wolf deer sloth').split(' ');
+ +'cinema hotel factory gas_station desert forest island rock cactus palm_tree sunflower rose tulip fire kangaroo crocodile snake hippo rhino camel gorilla wolf deer sloth '
+ +'dinosaur dragon unicorn ghost alien monster wizard fairy mermaid vampire day night morning calendar birthday alarm_clock christmas halloween easter fireworks '
+ +'twenty_one twenty_five thirty_three thirty_eight forty_six fifty_two sixty_four seventy_seven eighty_five ninety_nine math science art history geography homework '
+ +'test crayon calculator pen medicine bandage toothbrush soap shower vaccine wheelchair germ').split(' ');
 var UI='img/alb/ui_';
 function slug(en){ return String(en).toLowerCase().replace(/[^a-z0-9]+/g,'_'); }
 function hasArt(w){ return ALB_HAS.indexOf(slug(w.en))>=0; }
