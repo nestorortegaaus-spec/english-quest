@@ -32,7 +32,7 @@ window.openReview=function(u,node){
  function intro(){ host.innerHTML='<div class="dc rv"><div class="dc-step">🔁 '+(hardCount()>=3?'Estas palabras te costaron. ¡Vamos a repasarlas!':'¡Vamos a repasar estas palabras!')+'</div><div class="dc-ws rv-ws">'
    +list.map(function(w,i){return '<button data-i="'+i+'"><b>'+(w.e||'💬')+'</b><span>'+w.en+'</span><small>'+w.es+'</small></button>';}).join('')
    +'</div><p class="rv-tip">Tocá cada una para escucharla 👂</p><button class="btn teal" id="rvGo">¡Empezar! →</button></div>';
-  host.querySelectorAll('.rv-ws button').forEach(function(b){ b.onclick=function(){ var w=list[+b.dataset.i]; sayBoth(w.en,w.es); b.classList.add('heard'); }; });
+  host.querySelectorAll('.rv-ws button').forEach(function(b){ b.onclick=function(){ var w=list[+b.dataset.i]; say(w.en); b.classList.add('heard'); }; });
   document.getElementById('rvGo').onclick=function(){ sTap(); next(); };
   sayBoth('Let\'s practice!','¡Vamos a repasar!'); }
  function next(){ if(!GAME.on)return; if(qi>=Q.length)return finish(); var q=Q[qi], w=q.w, opts=shuffle([w].concat(pool(w))), done=false, tries=0;
@@ -48,7 +48,7 @@ window.openReview=function(u,node){
   opts.forEach(function(o){ var b=document.createElement('button'); b.className=txt?'rv-opt':'ls-card'; b.textContent=txt==='en'?o.en:txt==='es'?o.es:o.e;
    b.onclick=function(){ if(done||b.disabled)return;
     if(o===w){ done=true; b.classList.add('ok'); sGood(); if(!tries){ markWord(w,true); } burst(tries?6:14);
-     document.getElementById('rvF').innerHTML='<b>'+(w.e||'💬')+' '+w.en+'</b> = '+w.es; sayBoth(w.en,w.es);
+     document.getElementById('rvF').innerHTML='<b>'+(w.e||'💬')+' '+w.en+'</b> = '+w.es; say(w.en);
      if(tries){ miss[w.en]=1; Q.push({w:w,t:q.t==='listen'?'read':q.t==='read'?'listen':q.t}); total++; } else if(!miss[w.en])firstOk[w.en]=(firstOk[w.en]||0)+1;
      qi++; GAME.timer=setTimeout(next,1700); }
     else { tries++; b.disabled=true; b.classList.add('no'); sBad(); if(tries===1)markWord(w,false); say(o.en); } };
@@ -60,7 +60,7 @@ window.openReview=function(u,node){
   S.gems+=g; S.stars=(S.stars||0)+st; S.rev={day:today,n:((S.rev&&S.rev.day===today)?S.rev.n:0)+1}; S.revN=(S.revN||0)+1; if(window.wkInc)wkInc('rev'); save(); hdr();
   host.innerHTML='<div class="dc-done"><div class="dc-big">🏆</div><h2>¡Repaso terminado!</h2>'
    +'<p>'+(after<before?'Palabras difíciles: <b>'+before+' → '+after+'</b> 💪':'¡Seguí practicando y van a ser fáciles!')+'</p>'
-   +'<div class="dc-ws rv-ws">'+list.map(function(w){ var ok=!miss[w.en]; return '<button onclick="sayBoth(\''+w.en.replace(/'/g,'')+'\',\''+w.es.replace(/'/g,'')+'\')"><b>'+(w.e||'💬')+'</b><span>'+w.en+'</span><small>'+(ok?'✅ ¡bien!':'🔁 a repasar')+'</small></button>'; }).join('')+'</div>'
+   +'<div class="dc-ws rv-ws">'+list.map(function(w){ var ok=!miss[w.en]; return '<button onclick="say(\''+w.en.replace(/'/g,'')+'\')"><b>'+(w.e||'💬')+'</b><span>'+w.en+'</span><small>'+(ok?'✅ ¡bien!':'🔁 a repasar')+'</small></button>'; }).join('')+'</div>'
    +'<div class="rewpill rv-prize">🎉 ¡Ganaste <b>💎 '+g+'</b>'+(st?' y <b>⭐ '+st+'</b>':'')+'!'+(first?'':'<small>El premio grande (💎 50) es una vez por día</small>')+'</div><button class="btn teal" onclick="exitGame()">¡Genial! →</button></div>';
   if(node){ var gem=g, nn=after<before?'Palabras difíciles: '+before+' → '+after+' 💪':'Repasaste '+list.length+' palabras'; GAME.timer=setTimeout(function(){ finishGameNode('🔁 ¡Muy buen repaso!',nn+' · 💎 +'+gem); },2600); }
   sWin(); burst(140); try{mgGuide('cheer','Great practice!','¡Muy buen repaso!',4000);}catch(e){} sayBoth('Great practice!','¡Muy buen repaso! ¡Ganaste '+g+' gemas!'); try{toast('💎 +'+g+' gemas');}catch(e){} }

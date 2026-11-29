@@ -29,7 +29,7 @@ window.startListenCount=function(u,lv){
   document.getElementById('lcSay').onclick=function(){ say(ok.txt,0.75); }; GAME.timer=setTimeout(function(){ say(ok.txt,0.85); },350);
   host.querySelectorAll('.lc-o').forEach(function(b){ b.onclick=function(){ if(!GAME.on||b.disabled)return; var o=opts[+b.dataset.i];
    if(o===ok){ b.classList.add('ok'); host.querySelectorAll('.lc-o').forEach(function(x){x.disabled=true;}); if(!tries)first++; try{markWord({en:w.en,es:w.es,e:w.e},!tries);}catch(e){} sGood(); burst(14);
-    document.getElementById('lcF').innerHTML='<b>'+ok.txt+'</b> = '+ok.es; sayBoth(ok.txt,ok.es); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2300); }
+    document.getElementById('lcF').innerHTML='<b>'+ok.txt+'</b> = '+ok.es; say(ok.txt); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2300); }
    else { tries++; b.disabled=true; b.classList.add('no'); sBad(); say(o.txt); } }; }); }
  gScore('0/'+R); round();
 };
@@ -62,7 +62,7 @@ window.startOddOne=function(u,lv){
   say('Which one is different?',0.85);
   host.querySelectorAll('.oo-o').forEach(function(b){ b.onclick=function(){ if(!GAME.on||b.disabled)return; var e=opts[+b.dataset.i];
    if(e===odd){ b.classList.add('ok'); host.querySelectorAll('.oo-o').forEach(function(x){x.disabled=true; if(x!==b)x.classList.add('grp');}); if(!tries)first++; sGood(); burst(16);
-    document.getElementById('ooF').innerHTML='<b>'+three.join(' ')+'</b> are <b>'+g[0]+'</b> = son '+g[1]; sayBoth('They are '+g[0]+'!','¡Son '+g[1]+'!'); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2600); }
+    document.getElementById('ooF').innerHTML='<b>'+three.join(' ')+'</b> are <b>'+g[0]+'</b> = son '+g[1]; say('They are '+g[0]+'!'); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2600); }
    else { tries++; b.disabled=true; b.classList.add('no'); sBad(); } }; }); }
  gScore('0/'+R); round();
 };

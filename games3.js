@@ -29,7 +29,7 @@ window.startMissing=function(u,lv){
      if(k<idx.length){ GAME.timer=setTimeout(draw,500); return; }
      if(!tries)first++; markWord(w,!tries); sGood(); burst(14);
      var sl=host.querySelector('.ms-slots'); if(sl)sl.innerHTML=word.split('').map(function(c){return '<span class="ok">'+c+'</span>';}).join('');
-     sayBoth(w.en,w.es); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,1900); }
+     say(w.en); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,1900); }
     else { tries++; b.disabled=true; b.classList.add('no'); sBad(); } }; });
    if(k===0)GAME.timer=setTimeout(function(){ say(w.en,0.8); },300); }
   draw(); }
@@ -77,7 +77,7 @@ window.startRhymes=function(u,lv){
   document.getElementById('rhSay').onclick=function(){ say(a[0],0.75); };
   say(a[0]+'. What rhymes with '+a[0]+'?',0.85);
   host.querySelectorAll('.op-o').forEach(function(btn){ btn.onclick=function(){ if(!GAME.on||btn.disabled)return; var o=opts[+btn.dataset.i];
-   if(o===b){ btn.classList.add('ok'); host.querySelectorAll('.op-o').forEach(function(x){x.disabled=true;}); if(!tries)first++; markWord({en:b[0],es:b[1],e:b[2]},!tries); sGood(); burst(14); sayBoth(a[0]+', '+b[0]+'!',a[1]+' y '+b[1]+' riman en inglés'); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2400); }
+   if(o===b){ btn.classList.add('ok'); host.querySelectorAll('.op-o').forEach(function(x){x.disabled=true;}); if(!tries)first++; markWord({en:b[0],es:b[1],e:b[2]},!tries); sGood(); burst(14); say(a[0]+', '+b[0]+'!'); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2400); }
    else { tries++; btn.disabled=true; btn.classList.add('no'); sBad(); say(o[0]); } }; }); }
  gScore('0/'+R); round();
 };

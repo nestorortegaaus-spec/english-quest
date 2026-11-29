@@ -30,7 +30,7 @@ window.startSimon=function(u,lv){
  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
  function line(){ return (simon?'Simon says: ':'')+need.map(function(c){return c[0];}).join(' and ')+'!'; }
  function lineEs(){ return (simon?'Simón dice: ':'')+need.map(function(c){return c[1];}).join(' y ')+'!'; }
- function speak(){ var en=line(); flap(true,700+en.length*60); if(lv<2)sayBoth(en,lineEs()); else say(en,lv>=4?0.9:0.8); }
+ function speak(){ var en=line(); flap(true,700+en.length*60); say(en,lv>=4?0.9:0.8); }
  function showLine(full){ bub((hideTxt&&!full?'<b class="sm-ear">👂 Escuchá bien…</b>':'<b>'+(simon?'<span class="sm-says">Simon says:</span> ':'')+cap(need.map(function(c){return c[0];}).join(' and '))+'!</b>')
    +(es&&(!hideTxt||full)?'<small>'+lineEs()+'</small>':'')+'<em class="sm-rep" id="smRep">🔊</em>');
   var rp=document.getElementById('smRep'); if(rp)rp.onclick=function(e){ e.stopPropagation(); speak(); }; }

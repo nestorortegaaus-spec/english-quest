@@ -201,7 +201,7 @@ function play(host){
     +'<div class="dn-qe">'+w.e+'</div><div class="dn-qo">'+opts.map(function(o,i){return '<button data-i="'+i+'">'+o.en+'</button>';}).join('')+'</div></div>';
    Q.classList.add('on'); setTimeout(function(){ say('Hi! What is this?',0.9); },300);
    Q.querySelectorAll('.dn-qo button').forEach(function(b){ b.onclick=function(){ var o=opts[+b.dataset.i]; if(b.disabled)return;
-    if(o===w){ b.classList.add('ok'); if(!tries){ words++; } markWord(w,!tries); sGood(); sayBoth(w.en,w.es); Q.querySelector('.dn-qb').innerHTML='<b>Yes! '+w.e+' '+w.en+'!</b><small>¡Sí! '+w.es+' · ¡Gracias! 💛</small>'; Q.querySelectorAll('.dn-qo button').forEach(function(x){x.disabled=true;});
+    if(o===w){ b.classList.add('ok'); if(!tries){ words++; } markWord(w,!tries); sGood(); say(w.en); Q.querySelector('.dn-qb').innerHTML='<b>Yes! '+w.e+' '+w.en+'!</b><small>¡Sí! '+w.es+' · ¡Gracias! 💛</small>'; Q.querySelectorAll('.dn-qo button').forEach(function(x){x.disabled=true;});
      setTimeout(function(){ Q.classList.remove('on'); paused=false; last=0; if(eggsGot>=5)openPortal(); else big('🥚 '+eggsGot+'/5',1100); },2100); }
     else { tries++; b.disabled=true; b.classList.add('no'); sBad(); say(o.en); } }; }); }
   function openPortal(){ portalOn=true; lock.visible=false; pring.material.color.set(0xFFD36B); pring.material.emissive=new T.Color(0xFF9A3C); pring.material.emissiveIntensity=0.5; pin.material.opacity=0.75; SFX.gate(); big('🌀 ¡Se abrió el portal!<br><small>Volvé al principio</small>',2200); sayBoth('The portal is open!','¡Se abrió el portal!'); }

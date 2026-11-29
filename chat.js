@@ -97,7 +97,7 @@ window.openDaily=function(){ var st=dchState(), ws=dayWords(), host=gSetup('📅
    sWin(); burst(160); sayBoth('Great job! See you tomorrow!','¡Muy bien! ¡Nos vemos mañana!'); return; }
   var s=steps[i], w=s[1]; gScore((i+1)+'/'+steps.length);
   if(s[0]==='learn'){ host.innerHTML='<div class="dc"><div class="dc-step">✨ Palabra nueva '+(i+1)+' de 3</div><div class="dc-card"><b>'+w.e+'</b><span>'+w.en+'</span><small>'+w.es+'</small></div><button class="ls-spk" id="dcS">🔊</button><button class="btn teal" id="dcN">¡La aprendí! →</button></div>';
-   sayBoth(w.en,w.es); document.getElementById('dcS').onclick=function(){say(w.en,0.7);}; document.getElementById('dcN').onclick=function(){sTap();i++;next();}; return; }
+   say(w.en); document.getElementById('dcS').onclick=function(){say(w.en,0.7);}; document.getElementById('dcN').onclick=function(){sTap();i++;next();}; return; }
   if(s[0]==='pick'){ var others=shuffle(UNITS[0].w.concat(UNITS[1].w).filter(function(x){return x.e!==w.e&&ws.indexOf(x)<0;})).slice(0,1).concat(ws.filter(function(x){return x!==w;})), opts=shuffle([w].concat(others)).slice(0,4); if(opts.indexOf(w)<0)opts[0]=w;
    host.innerHTML='<div class="dc"><div class="dc-step">👂 ¿Cuál es? Escuchá y tocá</div><button class="ls-spk" id="dcS">🔊</button><div class="dc-word">'+w.en+'</div><div class="ls-grid" id="dcO"></div></div>';
    var O=document.getElementById('dcO'); shuffle(opts).forEach(function(o){ var b=document.createElement('button'); b.className='ls-card'; b.textContent=o.e; b.onclick=function(){ if(o===w){ b.classList.add('ok'); sGood(); markWord(w,true); first++; say(w.en); i++; GAME.timer=setTimeout(next,1100); } else { b.classList.add('no'); sBad(); markWord(w,false); } }; O.appendChild(b); });

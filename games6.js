@@ -37,7 +37,7 @@ window.startAnimalQ=function(u,lv){
   var trB=document.getElementById('aqTr'); if(trB)trB.onclick=function(){ sTap(); showEs(); };
   host.querySelectorAll('.oo-o').forEach(function(b){ b.onclick=function(){ if(!GAME.on||b.disabled)return; var e=opts[+b.dataset.i];
    if(e===q[2]){ b.classList.add('ok'); host.querySelectorAll('.oo-o').forEach(function(x){x.disabled=true;}); if(!tries)first++; sGood(); burst(14); try{markWord({en:q[3],es:q[4],e:q[2]},!tries);}catch(_){}
-    showEs(); document.getElementById('aqF').innerHTML='<b>'+q[2]+' '+q[3]+'</b> = '+q[4]; sayBoth('The '+q[3]+'!','¡'+q[4].charAt(0).toUpperCase()+q[4].slice(1)+'!'); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2400); }
+    showEs(); document.getElementById('aqF').innerHTML='<b>'+q[2]+' '+q[3]+'</b> = '+q[4]; say('The '+q[3]+'!'); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2400); }
    else { tries++; b.disabled=true; b.classList.add('no'); sBad(); if(tries>=2)showEs(); } }; }); }
  gScore('0/'+R); round();
 };

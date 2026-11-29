@@ -47,7 +47,7 @@ window.startOpposites=function(u,lv){
    +'<div class="op-opts">'+opts.map(function(o,i){return '<button class="ls-card op-o" data-i="'+i+'"><b>'+o[2]+'</b><span>'+o[0]+'</span>'+(lv<2?'<small>'+o[1]+'</small>':'')+'</button>';}).join('')+'</div></div>';
   say(a[0]+'. What is the opposite?',0.85);
   host.querySelectorAll('.op-o').forEach(function(btn){ btn.onclick=function(){ if(!GAME.on||btn.disabled)return; var o=opts[+btn.dataset.i];
-   if(o===b){ btn.classList.add('ok'); host.querySelectorAll('.op-o').forEach(function(x){x.disabled=true;}); if(!tries)first++; markWord({en:b[0],es:b[1],e:b[2]},!tries); sGood(); burst(14); sayBoth(a[0]+' and '+b[0]+'!',a[1]+' y '+b[1]); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2300); }
+   if(o===b){ btn.classList.add('ok'); host.querySelectorAll('.op-o').forEach(function(x){x.disabled=true;}); if(!tries)first++; markWord({en:b[0],es:b[1],e:b[2]},!tries); sGood(); burst(14); say(a[0]+' and '+b[0]+'!'); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2300); }
    else { tries++; btn.disabled=true; btn.classList.add('no'); sBad(); say(o[0]); } }; }); }
  gScore('0/'+R); round();
 };

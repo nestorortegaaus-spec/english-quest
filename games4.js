@@ -100,7 +100,7 @@ window.startQA=function(u,lv){
   host.querySelectorAll('.qa-o').forEach(function(b){ b.onclick=function(){ if(!GAME.on||b.disabled)return; var o=opts[+b.dataset.i];
    if(o===ans){ b.classList.add('ok'); host.querySelectorAll('.qa-o').forEach(function(x){x.disabled=true;}); if(!tries)first++; sGood(); burst(14);
     var im=host.querySelector('.qa-q img'); if(im)im.src=guideImg('cheer');
-    showEs(); document.getElementById('qaF').innerHTML='<b>'+ans+'</b><br>= '+q[4].replace('{n}',nm); sayBoth(ans,q[4].replace('{n}',nm)); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2600); }
+    showEs(); document.getElementById('qaF').innerHTML='<b>'+ans+'</b><br>= '+q[4].replace('{n}',nm); say(ans); r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,2600); }
    else { tries++; b.disabled=true; b.classList.add('no'); sBad(); if(tries>=2)showEs(); } }; }); }
  gScore('0/'+R); round();
 };
@@ -122,7 +122,7 @@ window.startBingo=function(u,lv){
  host.querySelectorAll('.bn-c').forEach(function(b){ b.onclick=function(){ if(!GAME.on||done||marked[+b.dataset.i])return; var i=+b.dataset.i, want=calls[ci];
   if(i===want){ marked[i]=1; b.classList.add('ok'); var w=card[i]; markWord(w,true); tone(560,.08,'triangle',.15,0); burst(8);
    var nl=linesNow(); if(nl>lines){ lines=nl; document.getElementById('bnL').textContent='Líneas: '+lines; sWin(); burst(40); sayBoth('Bingo!','¡Bingo! ¡Línea!'); try{mgGuide('cheer','Bingo!','¡Línea!',2200);}catch(e){} ci++; GAME.timer=setTimeout(call,2200); return; }
-   say(w.en); ci++; GAME.timer=setTimeout(call,1100); }
+   try{ hearReveal(document.getElementById('bnTxt'),w); }catch(_){ say(w.en); } ci++; GAME.timer=setTimeout(call,2200); }
   else { errs++; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); sBad(); markWord(card[want],false); setTimeout(function(){ say(card[want].en,0.7); },500); } }; });
  gScore('🎱'); GAME.timer=setTimeout(call,1800);
 };

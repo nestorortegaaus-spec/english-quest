@@ -192,7 +192,7 @@ function play(host){
     /* cajas */
     rows.forEach(function(row){ if(row.done)return; if(Math.abs(wrapT(r.t)-row.t)<1.2||(oldT<row.t&&r.t>=row.t&&Math.abs(wrapT(r.t)-row.t)<3)){ row.boxes.forEach(function(b){ if(b.taken||Math.abs(b.d-r.d)>1.6)return;
       b.taken=1; b.s.visible=false; b.lb.visible=false;
-      if(r.me){ var ok=b.w===row.w; if(ok){ words++; markWord(row.w,true); me.item=pickR(['banana','bubble','rocket','wave',place>2?'rocket':'bubble']); SFX.power(); sayBoth(row.w.en,row.w.es); big('✨ <b>'+row.w.en+'</b> = '+row.w.es,1300); pwBtn(); }
+      if(r.me){ var ok=b.w===row.w; if(ok){ words++; markWord(row.w,true); me.item=pickR(['banana','bubble','rocket','wave',place>2?'rocket':'bubble']); SFX.power(); say(row.w.en); big('✨ <b>'+row.w.en+'</b> = '+row.w.es,1300); pwBtn(); }
        else { wrongs++; markWord(row.w,false); SFX.wrong(); say(row.w.en); big('🙈 Era <b>'+row.w.en+'</b>',1300); }
        document.getElementById('bgAsk').classList.remove('on'); row.done=true; setTimeout(function(){ if(GAME.on)resetRow(row); },2500); }
       else if(!r.item&&Math.random()<0.55){ r.item=pickR(['banana','bubble','banana','rocket']); r.itemT=1+Math.random()*4; } }); } });

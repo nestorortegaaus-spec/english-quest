@@ -192,7 +192,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
  function nextWord(){ cur=null; if(wDone.length>=wN||!WQ.length)return; var w=WQ.shift(); cur={w:w,got:w.en.split('').map(function(){return false;})}; for(var i=0;i<w.en.length;i++)placeLetter(i); setTimeout(function(){ try{ say(w.en,0.8); }catch(e){} },500); msg='🔤 Armá la palabra: '+w.e; msgT=90; }
  function gotLetter(dp){ if(!cur||dp.w!==cur.w||cur.got[dp.li])return; cur.got[dp.li]=true; try{tone(700+dp.li*80,.09,'triangle',.16,0);}catch(e){} checkWord(); }
  function lostLetter(dp){ if(!cur||dp.w!==cur.w||cur.got[dp.li])return; placeLetter(dp.li); msg='¡Se cayó la '+dp.letter.toUpperCase()+'! Apareció en otro ladrillo'; msgT=70; }
- function checkWord(){ if(!cur||cur.got.indexOf(false)>=0)return; var w=cur.w; wDone.push(w); try{ markWord(w,true); sayBoth(w.en,w.es); sWin(); burst(60); }catch(e){} msg=w.e+' '+w.en+' = '+w.es+' 🎉'; msgT=130; var gift=pickR(POW); setTimeout(function(){ if(GAME.on)use(gift.id,true); },900); setTimeout(function(){ if(GAME.on)nextWord(); },2200); cur=null; }
+ function checkWord(){ if(!cur||cur.got.indexOf(false)>=0)return; var w=cur.w; wDone.push(w); try{ markWord(w,true); say(w.en); sWin(); burst(60); }catch(e){} msg=w.e+' '+w.en+' = '+w.es+' 🎉'; msgT=130; var gift=pickR(POW); setTimeout(function(){ if(GAME.on)use(gift.id,true); },900); setTimeout(function(){ if(GAME.on)nextWord(); },2200); cur=null; }
  drawBar(); nextWord();
  function loop(){ if(!GAME.on)return; t++;
   ['wide','fire','laser','slow','magnet'].forEach(function(k){ if(E[k]>0){ E[k]--; if(E[k]===0){ if(k==='wide')pad.w=pad.baseW; drawBar(); } } });
@@ -257,7 +257,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
  function end(win){ var B2=st(); if(win){ B2.lv=level+1; B2.best=Math.max(B2.best||1,level+1); } save();
   var nx=theme(level+1), b=document.getElementById('rewBody');
   b.innerHTML='<div class="chest">'+(win?'🏆':'🧱')+'</div><h2>'+(win?'¡Nivel '+level+' superado!':'¡Casi!')+'</h2><p>'+(win?'Se abrió el <b>nivel '+(level+1)+'</b> de Brick Breaker: '+nx.n+' 🎉':'Rompiste '+cleared+' de '+total+' ladrillos. ¡Probá otra vez! 💪')+'</p>'
-   +(wDone.length?'<div class="bk-words"><small>Palabras que armaste</small>'+wDone.map(function(w){ return '<button onclick="sayBoth(\''+w.en.replace(/\'/g,'')+'\',\''+w.es.replace(/\'/g,'')+'\')"><b>'+w.e+'</b><span>'+w.en+'</span><i>'+w.es+'</i></button>'; }).join('')+'</div>':'')
+   +(wDone.length?'<div class="bk-words"><small>Palabras que armaste</small>'+wDone.map(function(w){ return '<button onclick="say(\''+w.en.replace(/\'/g,'')+'\')"><b>'+w.e+'</b><span>'+w.en+'</span><i>'+w.es+'</i></button>'; }).join('')+'</div>':'')
    +'<div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div><button class="btn teal" onclick="startBricksArcade()">'+(win?'Seguir al nivel '+(level+1):'Reintentar')+'</button><div style="height:8px"></div>'
    +'<button class="btn ghost" onclick="openArcade()">Volver a la Sala de Juegos</button>';
   show('s-reward'); if(win){ try{sWin();burst(160);}catch(e){} } }

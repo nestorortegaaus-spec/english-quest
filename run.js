@@ -346,7 +346,7 @@ function play(host){
    if(o.k==='shield'){PW.shield=true;shieldS.visible=true;} else PW[o.k]=10; big('<img src="'+IMG+'pw_'+o.k+'.webp"> '+names[0],1200); say(names[1]); hud(); }
   function passGate(g){ g.passed=true; var mine=g.lanes.filter(function(o){return o.lane===lane;})[0], ok=mine&&mine.w===g.w;
    document.getElementById('rnAsk').classList.remove('on');
-   if(ok){ words++; var v=(PW.x2>0?2:1)*10; stars+=v; markWord(g.w,true); burst(40); SFX.gate(); sayBoth(g.w.en,g.w.es); big('✨ <b>'+g.w.en+'</b> = '+g.w.es+' · +'+v+' anillos',1700); }
+   if(ok){ words++; var v=(PW.x2>0?2:1)*10; stars+=v; markWord(g.w,true); burst(40); SFX.gate(); say(g.w.en); big('✨ <b>'+g.w.en+'</b> = '+g.w.es+' · +'+v+' anillos',1700); }
    else { wrongs++; markWord(g.w,false); SFX.wrong(); say(g.w.en); big('🙈 Era <b>'+g.w.en+'</b> = '+g.w.es,1900); }
    g.lanes.forEach(function(o){ o.fade=true; }); hud(); }
 
