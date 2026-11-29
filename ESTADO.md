@@ -483,3 +483,4 @@ le acepte la voz a la nena.
 - ✅ HECHO (29/11, pedido del dueño): 3 paisajes NUEVOS para la Carrera que se compran con anillos (RING_SCN): 🌋 Isla Volcán 300,
   🍄 Bosque de Hongos 400, ☁️ Reino de las Nubes 500. Hechos con UNA sola imagen de ChatGPT (3 tiras de fondo + 12 decorados): las tiras
   salieron nítidas (se guardan como webp con el cielo transparente arriba para fundirse con el cielo del juego). Decorados vo_*, mu_*, cl_*.
+- 🕹️ Sala de Juegos con música propia estilo videojuego retro (chiptune, onda cuadrada + arpegios + bombo 8-bit) a volumen máximo; se apaga al entrar a un juego y con el mismo interruptor de padres (v98).
