@@ -1258,6 +1258,18 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .wk-box{max-height:86vh;} .wk-list{display:flex;flex-direction:column;gap:8px;max-height:56vh;overflow-y:auto;} .wk-ch{display:flex;align-items:center;gap:10px;border:none;background:#F3EEFF;border-radius:14px;padding:10px 12px;font-family:inherit;font-weight:800;color:#3A2A6E;text-align:left;cursor:pointer;font-size:15px;}
 .wk-ch b{font-size:20px;} .wk-ch span{flex:1;} .wk-ch small{color:#FF4D8A;font-weight:900;} .wk-ch.lock{opacity:.55;} .wk-ch.rd{background:#E6FFF2;}
 .wk-q{display:flex;flex-direction:column;gap:10px;width:100%;} .wk-q .btn{font-size:19px;} .wk-news{display:flex;flex-direction:column;gap:8px;text-align:left;font-size:16px;} .wk-news div{background:#F3EEFF;border-radius:12px;padding:8px 10px;}
+.ce-list{display:flex;flex-direction:column;gap:8px;} .ce-it{display:flex;align-items:center;gap:10px;background:#F6F1FF;border-radius:14px;padding:10px;text-align:left;} .ce-it>b{font-size:30px;} .ce-it>div{flex:1;display:flex;flex-direction:column;} .ce-it small{color:#7C6AA8;font-weight:800;font-size:12px;}
+.ce-it.got{background:#FFF6D6;} .ce-it .btn{width:auto;padding:8px 12px;font-size:14px;} .ce-bar{display:block;height:8px;background:#fff;border-radius:6px;overflow:hidden;margin-top:4px;} .ce-bar u{display:block;height:100%;background:linear-gradient(90deg,#57C4A6,#FFB21A);}
+.ce-w{color:#FF4D8A!important;} .ce-top{display:flex;justify-content:space-between;font-weight:900;color:#4E33A8;} .ce-w2{font-family:'EQ Baloo',sans-serif;font-size:40px;color:#1F3E86;} .ce-op{display:flex;flex-direction:column;gap:8px;} .ce-op .btn{font-size:18px;}
+.ce-print-ov{position:fixed;inset:0;z-index:90;background:#ECE6F8;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:14px;gap:12px;}
+.ce-dip{width:100%;max-width:720px;background:#FFFDF4;border:10px solid var(--cc);border-radius:18px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);box-sizing:border-box;}
+.ce-in{border:3px dashed var(--cc);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 10px 14px;gap:2px;box-sizing:border-box;font-family:'EQ Baloo',sans-serif;color:#2E2A5A;}
+.ce-in h1{margin:0;font-size:clamp(20px,5vw,40px);color:#4E33A8;} .ce-in h3{margin:0 0 6px;color:#8C7BB8;font-size:clamp(12px,2.6vw,18px);} .ce-in p{margin:2px 0;font-size:clamp(11px,2.4vw,17px);} .ce-es{color:#7C6AA8;}
+.ce-name{font-size:clamp(24px,6.5vw,52px);color:#FF4D8A;border-bottom:3px solid var(--cc);padding:0 20px;margin:4px 0;} .ce-stars{color:#F5B82E;font-size:clamp(14px,3vw,22px);}
+.ce-badge{font-size:clamp(28px,7vw,54px);display:flex;align-items:center;gap:6px;margin:4px 0;} .ce-badge span{font-size:clamp(20px,5vw,40px);color:var(--cc);}
+.ce-foot{display:flex;justify-content:space-around;width:100%;align-items:flex-end;margin-top:8px;} .ce-foot div{display:flex;flex-direction:column;align-items:center;font-size:clamp(11px,2.4vw,16px);} .ce-foot small{color:#8C7BB8;border-top:2px solid #CCC;padding-top:2px;} .ce-foot img{height:clamp(40px,9vw,70px);}
+.ce-btns{display:flex;gap:10px;width:100%;max-width:420px;}
+@media print{ body.ce-printing>*:not(.ce-print-ov){display:none!important;} body.ce-printing .ce-print-ov{position:static;background:#fff;padding:0;} body.ce-printing .ce-btns{display:none;} body.ce-printing .ce-dip{box-shadow:none;max-width:none;} @page{size:A4 landscape;margin:10mm;} }
 </style>
 </head>
 <body>
@@ -1282,7 +1294,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
   <section class="screen pt" id="s-path">
     <div class="hud">
       <button class="pill s" onclick="openShop('star')" style="border:none;cursor:pointer;font-family:inherit;">⭐ <span id="hStars">0</span></button>
-      <div class="pill g">🌱 Nv.<span id="hLvl">1</span></div><button class="pill ach-pill" onclick="openAch()" aria-label="Mis medallas">🏆</button>
+      <div class="pill g">🌱 Nv.<span id="hLvl">1</span></div><button class="pill ach-pill" onclick="openAch()" aria-label="Mis medallas">🏆</button><button class="pill ach-pill" onclick="openCerts()" aria-label="Mis certificados">🎓</button>
       <div class="grow"></div>
       <button class="pill" onclick="openVoice()" style="cursor:pointer;border:none;color:#8C7BD6;font-family:inherit;">🎙️ Voz</button>
       <button class="pill gem" onclick="openShop()">💎 <span id="hGems">0</span></button>
@@ -2783,7 +2795,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v138';
+var APP_VER='29/11 · v139';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4603,6 +4615,7 @@ if('serviceWorker' in navigator){
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=1"></script>
 <script src="weekly.js?v=1"></script>
+<script src="cert.js?v=1"></script>
 <script src="bricks.js?v=10"></script>
 </body>
 </html>

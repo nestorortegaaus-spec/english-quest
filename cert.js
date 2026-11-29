@@ -1,0 +1,54 @@
+/* 🎓 CERTIFICADOS DE NIVEL IMPRIMIBLES (plan de largo plazo, dueño 29/11)
+   Niveles por PALABRAS DOMINADAS (acertada 3+ veces y con el doble de aciertos que de errores, en S.hist):
+   Starter 150 · A1 400 · A2 900 · B1 1600 (referencia aproximada del Marco Común Europeo para chicos).
+   Al llegar, puede rendir un EXAMEN de 12 preguntas con sus palabras dominadas (6 escuchar, 6 leer). Aprueba con 10.
+   Si no aprueba, puede volver a intentar al día siguiente. Aprobado → diploma con su nombre para imprimir (S.certs).
+   El nombre se usa solo en su celular para imprimir; no se sube a ningún lado. */
+(function(){
+var LV=[{k:'starter',n:'Starter',e:'🌱',w:150,c:'#57C4A6'},{k:'a1',n:'A1',e:'🥉',w:400,c:'#E0A36B'},{k:'a2',n:'A2',e:'🥈',w:900,c:'#8FA3B8'},{k:'b1',n:'B1',e:'🥇',w:1600,c:'#F5B82E'}];
+var PASS=10, NQ=12;
+function mastered(){ var h=S.hist||{}, out=[], seen={};
+ UNITS.forEach(function(u){ (u.w||[]).forEach(function(w){ var x=h[w.en]; if(!x||seen[w.en])return; if(x[0]>=3&&x[0]>=x[1]*2){ seen[w.en]=1; out.push(w); } }); }); return out; }
+function st(){ if(!S.certs)S.certs={}; return S.certs; }
+function nextLv(){ var c=st(); return LV.find(function(l){ return !c[l.k]; }); }
+window.openCerts=function(){ try{sTap();}catch(e){} var c=st(), m=mastered().length, nx=nextLv();
+ var ov=document.createElement('div'); ov.className='pk-ov';
+ ov.innerHTML='<div class="pk-box ce-box"><h2>🎓 Mis certificados</h2><p>Palabras que dominás: <b>'+m+'</b></p><div class="ce-list">'
+  +LV.map(function(l){ var got=c[l.k], ready=!got&&nx===l&&m>=l.w, wait=c['f_'+l.k]===dkey();
+   return '<div class="ce-it'+(got?' got':'')+'"><b>'+l.e+'</b><div><strong>Nivel '+l.n+'</strong><small>'+(got?'¡Aprobado! '+got:l.w+' palabras dominadas')+'</small>'
+    +(!got?'<i class="ce-bar"><u style="width:'+Math.min(100,Math.round(m/l.w*100))+'%"></u></i>':'')+'</div>'
+    +(got?'<button class="btn teal ce-pr" data-k="'+l.k+'">🖨️ Ver</button>':ready?(wait?'<small class="ce-w">Mañana podés volver a intentar</small>':'<button class="btn sun ce-go" data-k="'+l.k+'">📝 Rendir</button>'):'')+'</div>'; }).join('')
+  +'</div><button class="btn ghost" id="ceX">Cerrar</button></div>';
+ document.body.appendChild(ov); ov.querySelector('#ceX').onclick=function(){ ov.remove(); };
+ ov.querySelectorAll('.ce-go').forEach(function(b){ b.onclick=function(){ ov.remove(); exam(LV.find(function(l){return l.k===b.dataset.k;})); }; });
+ ov.querySelectorAll('.ce-pr').forEach(function(b){ b.onclick=function(){ ov.remove(); diploma(LV.find(function(l){return l.k===b.dataset.k;})); }; }); };
+/* 📝 examen */
+function exam(l){ var pool=shuffle(mastered()), qs=pool.slice(0,NQ), i=0, ok=0;
+ var ov=document.createElement('div'); ov.className='pk-ov'; document.body.appendChild(ov);
+ function q(){ if(i>=qs.length)return end(); var w=qs[i], listen=i%2===0, opts=shuffle([w].concat(shuffle(pool.filter(function(x){return x!==w&&x.e!==w.e;})).slice(0,3)));
+  ov.innerHTML='<div class="pk-box ce-ex"><div class="ce-top"><b>'+l.e+' Examen '+l.n+'</b><span>'+(i+1)+'/'+qs.length+'</span></div>'
+   +(listen?'<p>👂 Escuchá y elegí</p><button class="ls-spk" id="ceS">🔊</button>':'<p>📖 ¿Qué significa?</p><div class="ce-w2">'+w.en+'</div>')
+   +'<div class="ce-op">'+opts.map(function(o,k){ return '<button class="btn ghost" data-k="'+k+'">'+(listen?(o.e||'')+' '+o.es:o.es)+'</button>'; }).join('')+'</div></div>';
+  if(listen){ setTimeout(function(){say(w.en,0.85);},300); ov.querySelector('#ceS').onclick=function(){ say(w.en,0.75); }; }
+  ov.querySelectorAll('.ce-op button').forEach(function(b){ b.onclick=function(){ var good=opts[+b.dataset.k]===w; if(good){ok++;try{sGood();}catch(e){}}else{try{sBad();}catch(e){}} i++; setTimeout(q,350); }; }); }
+ function end(){ var pass=ok>=PASS, c=st();
+  if(pass){ var d=new Date(); c[l.k]=d.toLocaleDateString('es-AR'); c[l.k+'_w']=mastered().length; S.gems=(S.gems||0)+100; S.stars=(S.stars||0)+10; try{sWin();burst(220);}catch(e){} } else { c['f_'+l.k]=dkey(); try{sBad();}catch(e){} }
+  try{save();}catch(e){}
+  ov.innerHTML='<div class="pk-box"><div class="chest">'+(pass?'🎓':'💪')+'</div><h2>'+(pass?'¡Aprobaste el nivel '+l.n+'!':'¡Casi!')+'</h2><p>Acertaste <b>'+ok+' de '+qs.length+'</b>'+(pass?'':' (hacen falta '+PASS+'). Mañana podés volver a intentar.')+'</p>'
+   +(pass?'<div class="rewpill">💎 +100 · ⭐ +10</div><button class="btn sun" id="ceD">🎓 Ver mi diploma</button>':'')+'<button class="btn ghost" id="ceC">Cerrar</button></div>';
+  ov.querySelector('#ceC').onclick=function(){ ov.remove(); }; var dd=ov.querySelector('#ceD'); if(dd)dd.onclick=function(){ ov.remove(); diploma(l); }; }
+ q(); }
+/* 🖨️ diploma para imprimir */
+function diploma(l){ var c=st(), nm=(S.name||'').trim()||'Exploradora', m=c[l.k+'_w']||mastered().length;
+ var ov=document.createElement('div'); ov.className='ce-print-ov';
+ ov.innerHTML='<div class="ce-dip" style="--cc:'+l.c+'"><div class="ce-in"><div class="ce-stars">⭐ ⭐ ⭐</div><h1>Certificate of English</h1><h3>Certificado de inglés</h3>'
+  +'<p>This certifies that · Se certifica que</p><div class="ce-name">'+nm.replace(/[<>&]/g,'')+'</div>'
+  +'<p>passed the <b>'+l.n+'</b> level of <b>English Quest</b></p><p class="ce-es">aprobó el nivel <b>'+l.n+'</b> de English Quest</p>'
+  +'<div class="ce-badge">'+l.e+'<span>'+l.n+'</span></div><div class="ce-foot"><div><b>'+c[l.k]+'</b><small>Fecha · Date</small></div><div><img src="img/guide/fox_cheer.webp" alt=""><small>Zorrito, tu guía</small></div><div><b>'+m+'</b><small>palabras dominadas</small></div></div></div></div>'
+  +'<div class="ce-btns"><button class="btn sun" id="cePr">🖨️ Imprimir</button><button class="btn ghost" id="ceX2">Cerrar</button></div>';
+ document.body.appendChild(ov); ov.querySelector('#ceX2').onclick=function(){ ov.remove(); }; ov.querySelector('#cePr').onclick=function(){ document.body.classList.add('ce-printing'); setTimeout(function(){ window.print(); setTimeout(function(){document.body.classList.remove('ce-printing');},500); },100); }; }
+window.certDiploma=diploma;
+/* aviso cuando puede rendir un nivel nuevo (una vez por día) */
+setInterval(function(){ try{ var p=document.getElementById('s-path'); if(!p||!p.classList.contains('on')||document.querySelector('.pk-ov'))return; var nx=nextLv(); if(!nx)return; var c=st();
+ if(c.n_===dkey()||c['f_'+nx.k]===dkey())return; if(mastered().length<nx.w)return; c.n_=dkey(); try{save();}catch(e){} toast('🎓 ¡Ya podés rendir el examen del nivel '+nx.n+'! Tocá 🎓 arriba'); }catch(e){} },9000);
+})();
