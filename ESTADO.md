@@ -509,3 +509,4 @@ le acepte la voz a la nena.
   - Repetidas: 5 = 1 figurita faltante a elección. Premios: página completa 💎150+⭐10 · 1/3 de página = 1 sobre · cada 50 figuritas 💎200+medalla · brillante 1 de cada 10 (efecto holográfico CSS).
   - Primera vez: regala las figuritas de palabras ya dominadas (sin gemas) y 2 sobres.
   - Arte ChatGPT: ALB_ART[en] e ALB_UI en album.js (pendiente: recortar las hojas). El álbum viejo de la tienda (S.stk) quedó oculto.
+- 💬 Charla con la mascota: +100 preguntas nuevas (118 en total: 35 nivel 1, 35 nivel 2, 30 nivel 3 nuevas) y rotación con mazo (S.chatDeck): no repite ninguna hasta pasar por todas las de su nivel (v116).
