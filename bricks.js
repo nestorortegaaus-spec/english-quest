@@ -117,7 +117,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
   bricks.push({x:gap+cc*(bw+gap),y:topY+r*(bh+gap),w:bw,h:bh,word:words[k%words.length],col:AR?ACOL[AR.m[r][cc-aoff]][0]:PAL[r%PAL.length][0],col2:AR?ACOL[AR.m[r][cc-aoff]][1]:PAL[r%PAL.length][1],alive:true,hp:hp,max:hp,steel:steel,pow:!steel&&Math.random()<powP?pickR(POW).id:null,row:r,ox:0}); k++; }
  if(bricks.filter(function(b){return !b.steel;}).length<4)bricks.forEach(function(b){b.steel=false;b.hp=1;b.max=1;});
  var total=bricks.filter(function(b){return !b.steel;}).length, cleared=0, combo=0;
- var padY=H-Math.max(120,Math.round(H*0.17)), baseW=Math.max(64,W*Math.max(0.2,0.3-0.008*(L-1)));
+ var padY=H-Math.max(170,Math.round(H*0.25)), baseW=Math.max(64,W*Math.max(0.2,0.3-0.008*(L-1)));
  var pad={w:baseW,baseW:baseW,h:14,x:W/2-baseW/2,y:padY};
  var spd=Math.min(7.2,3.6+0.18*(L-1)), lives=3, msg='', msgT=0, sayT=0;
  var E={wide:0,fire:0,laser:0,slow:0,magnet:0,shield:0,bomb:0}, shots=[], shotT=0, drops=[], parts=[], t=0;
