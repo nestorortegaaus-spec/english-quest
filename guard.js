@@ -3,21 +3,21 @@
    caminando y tiran piedritas. El zorrito tira chispas mágicas: rompe caramelos y ladrillos; la piedra no se rompe;
    los arbustos tapan. Los gólems vencidos sueltan las LETRAS de la palabra en inglés y burbujas de poder.
    Poderes: Shield (escudo al zorrito y al cristal), Freeze (congela gólems), Fire (golpe a todos los gólems).
-   Botonera: imagen img/guard/pad2.webp (cruz grande y pegada) con zonas táctiles encima (multitouch: moverse y tirar a la vez).
+   Botonera: imagen img/guard/pad3.webp (cruz grande y pegada) con zonas táctiles encima (multitouch: moverse y tirar a la vez).
    No da gemas (regla: los arcade no dan gemas). */
 (function(){
 var IMG='img/guard/', CACHE={}, KEYS=null;
 function im(n){ if(!CACHE[n]){ CACHE[n]=new Image(); CACHE[n].src=IMG+n+'.webp'; } return CACHE[n]; }
-['board','pad2','candy','brick','brickboom','stone','rock','bush','crystal','boom','spark','pebble','shield','b_heart','b_shield','b_snow','b_star',
+['board','pad3','candy','brick','brickboom','stone','rock','bush','crystal','boom','spark','pebble','shield','b_heart','b_shield','b_snow','b_star',
  'fox_u','fox_d','fox_l','fox_r','gol_u','gol_d','gol_l','gol_r'].forEach(im);
 function st(){ if(!S.guard)S.guard={lv:1,best:0}; return S.guard; }
 /* tablero: grilla 13x11 dentro de board.webp (1086x1448) */
 var BW=1086, SRC_H=1180, GX0=75, GY0=300, GCW=970/13, GCH=785/11, COLS=13, ROWS=11, CRY={x:6,y:10}, START={x:4,y:10};
 var SPAWNS=[[0,0],[6,0],[12,0]];
-/* botonera: coordenadas en pad2.webp (853x632) */
+/* botonera: coordenadas en pad3.webp (853x632) */
 var PW=853, PH=632, PAD={x:223,y:276,r:215}, MAG={x:630,y:371,r:150},
  SPL=[{k:'shield',x0:438,x1:568,cx:549},{k:'freeze',x0:570,x1:698,cx:680},{k:'fire',x0:700,x1:832,cx:810}], SPY0=78, SPY1=218, BADGE_Y=198;
-var ARW={u:[149,102,148,108],d:[149,342,148,108],l:[49,202,108,148],r:[289,202,108,148]}; /* brazos de la cruz: x,y,ancho,alto */
+var ARW={u:[131,80,184,150],d:[131,322,184,150],l:[27,184,150,184],r:[269,184,150,184]}; /* brazos de la cruz: x,y,ancho,alto */
 var D={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}, DIRS=['u','d','l','r'];
 document.addEventListener('keydown',function(e){ var g=document.getElementById('s-game'); if(!KEYS||!GAME.on||!g||!g.classList.contains('gd'))return; if(KEYS(e.key,true))e.preventDefault(); });
 document.addEventListener('keyup',function(e){ var g=document.getElementById('s-game'); if(!KEYS||!g||!g.classList.contains('gd'))return; KEYS(e.key,false); });
@@ -52,7 +52,7 @@ window.startGuard=function(){ var G=st(); ARCADE_RET=true; GAME.stop(); show('s-
  host.innerHTML='<div class="gd-wrap" id="gdWrap"><div class="gd-board" id="gdBoard"><canvas id="gdCv"></canvas>'
   +'<div class="gd-hud"><div class="mz-pill"><img src="'+IMG+'fox_d.webp" alt=""><span id="gdHp"></span></div><div class="mz-pill"><img src="'+IMG+'crystal.webp" alt=""><span id="gdCr"></span></div><div style="flex:1"></div><div class="mz-pill"><img src="'+IMG+'gol_d.webp" alt=""><b id="gdLeft"></b></div><button class="mz-pill gd-pause" id="gdPause">❚❚</button></div>'
   +'<div class="mz-word gd-word" id="gdWord"></div></div>'
-  +'<div class="gd-pad" id="gdPad"><img src="'+IMG+'pad2.webp" alt="" draggable="false">'+arrows
+  +'<div class="gd-pad" id="gdPad"><img src="'+IMG+'pad3.webp" alt="" draggable="false">'+arrows
   +'<i class="gd-glow rd" id="gdM" style="left:'+((MAG.x-138)/PW*100)+'%;top:'+((MAG.y-138)/PH*100)+'%;width:'+(276/PW*100)+'%;height:'+(276/PH*100)+'%"></i>'+badges+'</div></div>';
  play(G.lv); };
 
