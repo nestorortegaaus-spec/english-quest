@@ -519,3 +519,4 @@ le acepte la voz a la nena.
 - 📖 Álbum: +48 figuritas (Naturaleza, Emociones, Deportes, Zoológico, Frutas y Verduras, Lugares, Más Acciones) → 19 páginas, 144 figuritas (v123).
 - 📖 Álbum: +32 figuritas (Más Acciones, Profesiones, Juguetes, Bichitos y el chanchito de La Granja) → 23 páginas, 176 figuritas (v124). Falta la hoja de La Granja y El Mar.
 - 📖 Álbum: +24 figuritas con el formato nuevo de 24 por imagen (6x4, 1024x1536; recortar con R=6 C=4 cutmulti.py) → 25 páginas, 200 figuritas (v125).
+- 📖 Álbum: prueba de 48 figuritas en UNA imagen (8x6, 1024x1536) salió bien para objetos simples → 30 páginas, 248 figuritas (v126). cutmulti.py ahora detecta filas/columnas por las franjas blancas (R=8 C=6).
