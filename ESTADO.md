@@ -516,3 +516,4 @@ le acepte la voz a la nena.
 - 🏁 Carrera mágica: accesorios con anillos al triple de precio (360 a 1050 💍); paisajes igual; lo ya comprado se mantiene (v120).
 - 📖 Álbum: +48 figuritas (Acciones, Mi Casa, Ropa, Escuela, Clima, Transporte) → 12 páginas, 96 figuritas (v121).
 - 💕 Caricias en la Casa (petlove.js): cada mascota tiene 798 a 1134 frases distintas al tocarla (reacción + sonido de su animal × frases de cariño + sus frases propias de PET_CHAT); rotan sin repetir hasta decirlas todas (S.loveIx) (v122).
+- 📖 Álbum: +48 figuritas (Naturaleza, Emociones, Deportes, Zoológico, Frutas y Verduras, Lugares, Más Acciones) → 19 páginas, 144 figuritas (v123).

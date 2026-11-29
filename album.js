@@ -16,7 +16,10 @@ var ALB_HAS=('dog cat bird fish horse cow lion rabbit apple banana bread milk eg
  +'mom dad sister brother baby grandma grandpa family head hand eye ear nose mouth foot hair '
  +'run jump eat sleep play read sing walk house car ball book chair bed door tree '
  +'shirt pants dress shoes hat socks jacket glasses pencil notebook school teacher backpack paper scissors ruler '
- +'sun rain snow cloud wind hot cold rainbow bus train plane boat bike truck taxi rocket').split(' ');
+ +'sun rain snow cloud wind hot cold rainbow bus train plane boat bike truck taxi rocket '
+ +'soccer swimming tennis basketball skating skiing volleyball gymnastics hospital store beach farm castle library kitchen bedroom '
+ +'monkey elephant giraffe zebra bear penguin grapes strawberry watermelon carrot tomato corn lemon write draw cook '
+ +'flower sea mountain moon star leaf volcano tiger happy sad angry scared tired surprised silly calm').split(' ');
 var UI='img/alb/ui_';
 function slug(en){ return String(en).toLowerCase().replace(/[^a-z0-9]+/g,'_'); }
 function hasArt(w){ return ALB_HAS.indexOf(slug(w.en))>=0; }
