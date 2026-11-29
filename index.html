@@ -1460,11 +1460,11 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 
 <script src="vocab.js?v=11"></script>
 <script src="picfix.js?v=2"></script>
-<script src="run.js?v=37" defer></script>
+<script src="run.js?v=38" defer></script>
 <script src="buggy.js?v=16" defer></script>
 <script src="chat.js?v=10"></script>
 <script src="simon.js?v=2"></script>
-<script src="dino.js?v=10"></script>
+<script src="dino.js?v=11"></script>
 <script src="review.js?v=11"></script>
 <script src="ach.js?v=8"></script>
 <script src="games2.js?v=2"></script>
@@ -2857,7 +2857,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v164';
+var APP_VER='29/11 · v165';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -2868,12 +2868,12 @@ function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e
 var CARTS=[
  {id:'kart',n:'Kart Quest',e:'🏎️',p:400,d:'Carreras de karts con portones de palabras en inglés'},
  {id:'buggy',n:'Buggy Splash',e:'🏖️',p:2500,d:'Carreras de buggys en la playa: tirá poderes y agarrá la palabra'},
- {id:'run',n:'Carrera Mágica',e:'🦊',p:2000,d:'Corré, saltá y pasá por la puerta de la palabra en inglés'},
+ {id:'run',n:'Magic Run',e:'🦊',p:2000,d:'Corré, saltá y pasá por la puerta de la palabra en inglés'},
  {id:'snow',n:'Snow Rush',e:'🏂',p:900,d:'Próximamente',soon:true},
  {id:'space',n:'Star Pilot',e:'🚀',p:1600,d:'Próximamente',soon:true},
- {id:'dino',n:'Dino Aventura',e:'🦖',p:3000,d:'Explorá islas 3D: juntá gemas, encontrá huevos y aprendé palabras'},
+ {id:'dino',n:'Dino Adventure',e:'🦖',p:3000,d:'Explorá islas 3D: juntá gemas, encontrá huevos y aprendé palabras'},
  {id:'bricks',n:'Brick Breaker',e:'🧱',p:3500,d:'Rompé los ladrillos con la pelota y aprendé las palabras que esconden'},
- {id:'maze',n:'Laberinto',e:'🦊',p:3000,d:'Comé las gemas, juntá las letras de la palabra y escapá de las nubecitas'}
+ {id:'maze',n:'Maze Quest',e:'🦊',p:3000,d:'Comé las gemas, juntá las letras de la palabra y escapá de las nubecitas'}
 ];
 var CRYS_GAINED=0;
 function crysMax(){return S.crysMax||5;}
@@ -4678,7 +4678,7 @@ if('serviceWorker' in navigator){
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=1"></script>
 <script src="weekly.js?v=6"></script>
-<script src="maze.js?v=1"></script>
+<script src="maze.js?v=2"></script>
 <script src="cert.js?v=4"></script>
 <script src="bricks.js?v=16"></script>
 </body>

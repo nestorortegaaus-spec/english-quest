@@ -26,9 +26,9 @@ var DW=[
 
 window.startDino=function(){
  if(CLEAN){ try{CLEAN();}catch(e){} CLEAN=null; }
- var host=gSetup('🦖 Dino Aventura'); GAME.quiet=true; ARCADE_RET=true;
+ var host=gSetup('🦖 Dino Adventure'); GAME.quiet=true; ARCADE_RET=true;
  if(!S.dino)S.dino={unl:1,done:{},sel:0,eggs:0}; if(!S.dino.done)S.dino.done={}; gScore('🔮'+(S.crys||0));
- host.innerHTML='<div class="rn-start bg-start dn-start"><div class="gs-cover" style="background-image:url(img/ui/cover_dino.webp)"><h2>Dino Aventura</h2></div>'
+ host.innerHTML='<div class="rn-start bg-start dn-start"><div class="gs-cover" style="background-image:url(img/ui/cover_dino.webp)"><h2>Dino Adventure</h2></div>'
   +'<div class="rn-howto"><span><b>🕹️</b>mové el dino con el círculo de la izquierda</span><span><b>⬆️ 💥</b>saltá y embestí con los botones</span>'
   +'<span><b>🥚</b>encontrá los 5 huevos: ¡cada dino bebé te pregunta una palabra!</span><span><b>💎 🌀</b>juntá gemas y entrá al portal</span></div>'
   +'<div class="bg-tracks">'+DW.map(function(w,i){ var lock=i>=S.dino.unl, ok=S.dino.done[w.id];
@@ -63,7 +63,7 @@ function play(host){
   if(!TX.run1){ var ph=emojiTex('🦖',256); ['run1','run2','jump','charge'].forEach(function(n){ TX[n]=ph; IM[n]={width:1,height:1}; }); }
   ['run2','jump','charge'].forEach(function(n){ if(!TX[n]){ TX[n]=TX.run1; IM[n]=IM.run1; } });
   if(!TX.enemy){ TX.enemy=emojiTex(WD.en,128); IM.enemy={width:1,height:1}; }
-  S.crys--; save(); gScore('🔮'+S.crys); document.getElementById('gTitle').textContent=WD.e+' Dino Aventura · '+WD.n;
+  S.crys--; save(); gScore('🔮'+S.crys); document.getElementById('gTitle').textContent=WD.e+' Dino Adventure · '+WD.n;
   host.innerHTML='<div class="rn-wrap dn-wrap" id="dnW"><div class="rn-hud dn-hud"><span id="dnHp">❤️❤️❤️</span><span id="dnEgg">🥚 0/5</span><span id="dnGem">💎 0</span></div>'
    +'<div class="dn-mis" id="dnMis"></div><div class="dn-arrow" id="dnArr"><i>⬆</i><small id="dnArrL">🥚</small></div>'
    +'<div class="rn-big" id="dnBig"></div><div class="rn-hitfx" id="dnHit"></div>'

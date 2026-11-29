@@ -26,8 +26,8 @@ function words(){ var out=[], seen={}; try{ UNITS.forEach(function(u){ if(u.isP)
 window.startMaze=function(){ var M=st(); ARCADE_RET=true; GAME.stop(); show('s-game');
  if((S.crys||0)<1){ try{sBad();}catch(e){} toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!'); openArcade(); return; }
  S.crys--; save();
- try{ mgSetup('🦊 Laberinto'); }catch(e){} var sc=document.getElementById('s-game'); sc.classList.add('mz'); sc.classList.remove('bk');
- document.getElementById('gTitle').textContent='🦊 Laberinto · Nivel '+M.lv; gScore('🔮'+(S.crys||0));
+ try{ mgSetup('🦊 Maze Quest'); }catch(e){} var sc=document.getElementById('s-game'); sc.classList.add('mz'); sc.classList.remove('bk');
+ document.getElementById('gTitle').textContent='🦊 Maze Quest · Level '+M.lv; gScore('🔮'+(S.crys||0));
  var head=HEADS.indexOf(buddyId())>=0?buddyId():'fox';
  var host=document.getElementById('gameHost');
  host.innerHTML='<div class="mz-wrap"><div class="mz-hud"><div class="mz-pill"><img src="'+IMG+head+'_c.webp" alt=""><span id="mzLives"></span></div><div class="mz-pill"><img src="'+IMG+'coin.webp" alt=""><b id="mzPts">0</b></div></div>'
@@ -103,7 +103,7 @@ function play(level,head){
  function win(){ if(over)return; over=true; var M=st(); M.lv=level+1; M.best=Math.max(M.best||0,pts); save(); setTimeout(function(){ end(true); },500); }
  function lose(){ if(over)return; over=true; var M=st(); M.best=Math.max(M.best||0,pts); save(); setTimeout(function(){ end(false); },600); }
  function end(okWin){ GAME.stop(); var b=document.getElementById('rewBody');
-  b.innerHTML='<div class="chest">'+(okWin?'🏆':'🦊')+'</div><h2>'+(okWin?'¡Laberinto '+level+' superado!':'¡Casi!')+'</h2><p>'+(okWin?'Comiste todas las gemas. ¡Se abrió el laberinto '+(level+1)+'! 🎉':'Las nubecitas te atraparon. ¡Probá otra vez! 💪')+'</p><div class="rewpill">🪙 '+pts+' puntos</div>'
+  b.innerHTML='<div class="chest">'+(okWin?'🏆':'🦊')+'</div><h2>'+(okWin?'¡Maze '+level+' superado!':'¡Casi!')+'</h2><p>'+(okWin?'Comiste todas las gemas. ¡Se abrió el laberinto '+(level+1)+'! 🎉':'Las nubecitas te atraparon. ¡Probá otra vez! 💪')+'</p><div class="rewpill">🪙 '+pts+' puntos</div>'
    +(done.length?'<div class="bk-words"><small>Palabras que armaste</small>'+done.map(function(w2){ return '<button onclick="say(\''+w2.en+'\')"><b>'+w2.e+'</b><span>'+w2.en+'</span><i>'+w2.es+'</i></button>'; }).join('')+'</div>':'')
    +'<div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div><button class="btn teal" onclick="startMaze()">'+(okWin?'Siguiente laberinto':'Reintentar')+'</button><div style="height:8px"></div><button class="btn ghost" onclick="openArcade()">Volver a la Sala de Juegos</button>';
   show('s-reward'); if(okWin){ try{ sWin(); burst(160); }catch(e){} } }
