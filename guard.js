@@ -3,21 +3,21 @@
    caminando y tiran piedritas. El zorrito tira chispas mágicas: rompe caramelos y ladrillos; la piedra no se rompe;
    los arbustos tapan. Los gólems vencidos sueltan las LETRAS de la palabra en inglés y burbujas de poder.
    Poderes: Shield (escudo al zorrito y al cristal), Freeze (congela gólems), Fire (golpe a todos los gólems).
-   Botonera: imagen img/guard/pad.webp con zonas táctiles encima (multitouch: moverse y tirar a la vez).
+   Botonera: imagen img/guard/pad2.webp (cruz grande y pegada) con zonas táctiles encima (multitouch: moverse y tirar a la vez).
    No da gemas (regla: los arcade no dan gemas). */
 (function(){
 var IMG='img/guard/', CACHE={}, KEYS=null;
 function im(n){ if(!CACHE[n]){ CACHE[n]=new Image(); CACHE[n].src=IMG+n+'.webp'; } return CACHE[n]; }
-['board','pad','candy','brick','brickboom','stone','rock','bush','crystal','boom','spark','pebble','shield','b_heart','b_shield','b_snow','b_star',
+['board','pad2','candy','brick','brickboom','stone','rock','bush','crystal','boom','spark','pebble','shield','b_heart','b_shield','b_snow','b_star',
  'fox_u','fox_d','fox_l','fox_r','gol_u','gol_d','gol_l','gol_r'].forEach(im);
 function st(){ if(!S.guard)S.guard={lv:1,best:0}; return S.guard; }
 /* tablero: grilla 13x11 dentro de board.webp (1086x1448) */
 var BW=1086, SRC_H=1180, GX0=75, GY0=300, GCW=970/13, GCH=785/11, COLS=13, ROWS=11, CRY={x:6,y:10}, START={x:4,y:10};
 var SPAWNS=[[0,0],[6,0],[12,0]];
-/* botonera: coordenadas en pad.webp (853x632) */
-var PW=853, PH=632, PAD={x:222,y:286,r:215}, MAG={x:630,y:371,r:150},
+/* botonera: coordenadas en pad2.webp (853x632) */
+var PW=853, PH=632, PAD={x:223,y:276,r:215}, MAG={x:630,y:371,r:150},
  SPL=[{k:'shield',x0:438,x1:568,cx:549},{k:'freeze',x0:570,x1:698,cx:680},{k:'fire',x0:700,x1:832,cx:810}], SPY0=78, SPY1=218, BADGE_Y=198;
-var ARW={u:[222,143],d:[222,416],l:[98,272],r:[348,272]};
+var ARW={u:[149,102,148,108],d:[149,342,148,108],l:[49,202,108,148],r:[289,202,108,148]}; /* brazos de la cruz: x,y,ancho,alto */
 var D={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}, DIRS=['u','d','l','r'];
 document.addEventListener('keydown',function(e){ var g=document.getElementById('s-game'); if(!KEYS||!GAME.on||!g||!g.classList.contains('gd'))return; if(KEYS(e.key,true))e.preventDefault(); });
 document.addEventListener('keyup',function(e){ var g=document.getElementById('s-game'); if(!KEYS||!g||!g.classList.contains('gd'))return; KEYS(e.key,false); });
@@ -48,11 +48,11 @@ window.startGuard=function(){ var G=st(); ARCADE_RET=true; GAME.stop(); show('s-
  document.getElementById('gTitle').textContent='🛡️ Magic Guardians · Level '+G.lv; gScore('🔮'+(S.crys||0));
  var host=document.getElementById('gameHost');
  var badges=SPL.map(function(s,i){ return '<b class="gd-bd" id="gdB'+i+'" style="left:'+(s.cx/PW*100)+'%;top:'+(BADGE_Y/PH*100)+'%"></b><i class="gd-off" id="gdO'+i+'" style="left:'+(s.x0/PW*100)+'%;top:'+(SPY0/PH*100)+'%;width:'+((s.x1-s.x0)/PW*100)+'%;height:'+((SPY1-SPY0-20)/PH*100)+'%"></i><i class="gd-glow sq" id="gdS'+i+'" style="left:'+(s.x0/PW*100)+'%;top:'+(SPY0/PH*100)+'%;width:'+((s.x1-s.x0)/PW*100)+'%;height:'+((SPY1-SPY0-20)/PH*100)+'%"></i>'; }).join('');
- var arrows=DIRS.map(function(d){ var a=ARW[d]; return '<i class="gd-glow" id="gdA'+d+'" style="left:'+((a[0]-62)/PW*100)+'%;top:'+((a[1]-62)/PH*100)+'%;width:'+(124/PW*100)+'%;height:'+(124/PH*100)+'%"></i>'; }).join('');
+ var arrows=DIRS.map(function(d){ var a=ARW[d]; return '<i class="gd-glow sq" id="gdA'+d+'" style="left:'+(a[0]/PW*100)+'%;top:'+(a[1]/PH*100)+'%;width:'+(a[2]/PW*100)+'%;height:'+(a[3]/PH*100)+'%"></i>'; }).join('');
  host.innerHTML='<div class="gd-wrap" id="gdWrap"><div class="gd-board" id="gdBoard"><canvas id="gdCv"></canvas>'
   +'<div class="gd-hud"><div class="mz-pill"><img src="'+IMG+'fox_d.webp" alt=""><span id="gdHp"></span></div><div class="mz-pill"><img src="'+IMG+'crystal.webp" alt=""><span id="gdCr"></span></div><div style="flex:1"></div><div class="mz-pill"><img src="'+IMG+'gol_d.webp" alt=""><b id="gdLeft"></b></div><button class="mz-pill gd-pause" id="gdPause">❚❚</button></div>'
   +'<div class="mz-word gd-word" id="gdWord"></div></div>'
-  +'<div class="gd-pad" id="gdPad"><img src="'+IMG+'pad.webp" alt="" draggable="false">'+arrows
+  +'<div class="gd-pad" id="gdPad"><img src="'+IMG+'pad2.webp" alt="" draggable="false">'+arrows
   +'<i class="gd-glow rd" id="gdM" style="left:'+((MAG.x-138)/PW*100)+'%;top:'+((MAG.y-138)/PH*100)+'%;width:'+(276/PW*100)+'%;height:'+(276/PH*100)+'%"></i>'+badges+'</div></div>';
  play(G.lv); };
 
@@ -73,11 +73,21 @@ function play(level){
  var WL=words(), wi=0, word=null, li=0, done=[], msg='', msgT=0;
  function blk(x,y){ return (y>=0&&y<ROWS&&x>=0&&x<COLS)?M[y][x]:null; }
  function inside(x,y){ return x>=0&&y>=0&&x<COLS&&y<ROWS; }
- function occupied(x,y,self){ if(x===CRY.x&&y===CRY.y)return true; if(self!==P&&((P.tx===x&&P.ty===y)||(Math.round(P.x)===x&&Math.round(P.y)===y)))return true;
+ function occupied(x,y,self){ if(x===CRY.x&&y===CRY.y)return true; if(self!==P&&Math.abs(P.x-x)<0.95&&Math.abs(P.y-y)<0.95)return true;
   for(var i=0;i<GO.length;i++){ var g=GO[i]; if(g===self)continue; if((g.tx===x&&g.ty===y)||(Math.round(g.x)===x&&Math.round(g.y)===y))return true; }
   for(i=0;i<poofs.length;i++)if(poofs[i].x===x&&poofs[i].y===y)return true; return false; }
  function walk(x,y,self){ if(!inside(x,y))return false; var b=blk(x,y); if(b&&b.t!=='bush')return false; return !occupied(x,y,self); }
  /* movimiento por casillas, suave */
+ /* 🦊 el zorrito se mueve SOLO mientras se mantiene apretada la flecha (sin terminar la casilla al soltar).
+    Al doblar se acomoda solo al carril más cercano para entrar en los pasillos. */
+ function free(cx2,cy2){ if(!inside(cx2,cy2))return false; var b=blk(cx2,cy2); if(b&&b.t!=='bush')return false; if(cx2===CRY.x&&cy2===CRY.y)return false; return true; }
+ function movePlayer(dt,dir){ P.mv=false; if(!dir)return; P.f=dir; var v=D[dir], s=P.sp*dt, ax=v[0]?'x':'y', pr=v[0]?'y':'x', lane=Math.round(P[pr]), off=P[pr]-lane;
+  if(Math.abs(off)>0.02){ var fx=Math.round(P.x+v[0]*0.55), fy=Math.round(P.y+v[1]*0.55); var ahead=v[0]?free(fx,lane):free(lane,fy);
+   if(!ahead&&Math.abs(off)>0.3)return; var k=Math.min(Math.abs(off),s*1.2); P[pr]-=Math.sign(off)*k; if(Math.abs(off)>s){ P.mv=true; return; } P[pr]=lane; }
+  var sign=v[0]||v[1], cur=P[ax], nxt=cur+sign*s, edge=nxt+sign*0.45, cell=Math.round(edge), lx=v[0]?cell:lane, ly=v[0]?lane:cell;
+  if(!free(lx,ly)){ var lim=cell-sign; nxt=sign>0?Math.min(nxt,lim):Math.max(nxt,lim); }
+  for(var i=0;i<GO.length;i++){ var g=GO[i], gx=v[0]?nxt:P.x, gy=v[0]?P.y:nxt; if(Math.abs(g.x-gx)<0.9&&Math.abs(g.y-gy)<0.9&&Math.abs(g[ax]-nxt)<Math.abs(g[ax]-cur)){ nxt=cur; break; } }
+  if(nxt!==cur)P.mv=true; P[ax]=nxt; P.tx=Math.round(P.x); P.ty=Math.round(P.y); }
  function move(e,dt,dir){ if(e.x===e.tx&&e.y===e.ty){ if(!dir)return false; e.f=dir; var nx=e.x+D[dir][0], ny=e.y+D[dir][1]; if(!walk(nx,ny,e))return false; e.tx=nx; e.ty=ny; }
   var dx=e.tx-e.x, dy=e.ty-e.y, dist=Math.abs(dx)+Math.abs(dy), s=e.sp*dt;
   if(dist<=s){ e.x=e.tx; e.y=e.ty; } else { e.x+=Math.sign(dx)*s; e.y+=Math.sign(dy)*s; } return true; }
@@ -147,7 +157,7 @@ function play(level){
  var touches={}, padDir=null, fireHeld=false, keyDir=[];
  function zone(px,py){ var r=pad.getBoundingClientRect(), x=(px-r.left)/r.width*PW, y=(py-r.top)/r.height*PH;
   var dx=x-PAD.x, dy=y-PAD.y, dd=Math.sqrt(dx*dx+dy*dy);
-  if(dd<PAD.r+20){ if(dd<30)return {z:'pad',d:null}; return {z:'pad',d:Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u')}; }
+  if(dd<PAD.r+20){ if(dd<16)return {z:'pad',d:null}; return {z:'pad',d:Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u')}; }
   for(var i=0;i<SPL.length;i++)if(x>=SPL[i].x0&&x<=SPL[i].x1&&y>=SPY0-10&&y<=SPY1+6)return {z:'sp',i:i};
   if(Math.sqrt((x-MAG.x)*(x-MAG.x)+(y-MAG.y)*(y-MAG.y))<MAG.r+25)return {z:'mag'};
   if(x>PW*0.55)return {z:'mag'}; return {z:'pad',d:null}; }
@@ -193,7 +203,7 @@ function play(level){
    if(freezeT>0){ c.fillStyle='rgba(140,210,255,.35)'; c.beginPath(); c.ellipse(cx(g.x),by(g.y)-CH*0.55,CW*0.6,CH*0.75,0,0,7); c.fill(); c.font=Math.round(CW*0.5)+'px sans-serif'; c.textAlign='center'; c.fillText('❄️',cx(g.x),by(g.y)-CH*1.35); }
    if(g.big&&g.hp>1){ c.font=Math.round(CW*0.42)+'px sans-serif'; c.textAlign='center'; c.fillText('💪',cx(g.x)+CW*0.5,by(g.y)-CH*1.2); } }}); });
   poofs.forEach(function(p){ L.push({y:p.y,f:function(){ var k=1-p.t/0.7; c.globalAlpha=0.9; c.save(); c.translate(cx(p.x),by(p.y)-CH*0.5); c.rotate(t/200); var s=CW*(0.6+k); c.drawImage(im('spark'),-s/2,-s*0.28,s,s*0.56); c.restore(); c.globalAlpha=1; }}); });
-  L.push({y:P.y,f:function(){ if(hurtT>0&&Math.floor(t/100)%2)return; var mv2=P.x!==P.tx||P.y!==P.ty, bob=mv2?-Math.abs(Math.sin(t/90))*2.5:Math.sin(t/400)*1;
+  L.push({y:P.y,f:function(){ if(hurtT>0&&Math.floor(t/100)%2)return; var mv2=!!P.mv, bob=mv2?-Math.abs(Math.sin(t/90))*2.5:Math.sin(t/400)*1;
    spr('fox_'+P.f,P.x,P.y,1.3,{dy:bob}); if(shieldT>0){ c.globalAlpha=(shieldT<2&&Math.floor(t/120)%2)?0.25:0.6; spr('shield',P.x,P.y+0.15,1.6); c.globalAlpha=1; } }});
   L.sort(function(a,b){ return a.y-b.y; }).forEach(function(o){ o.f(); });
   for(y=0;y<ROWS;y++)for(x=0;x<COLS;x++)if(M[y][x]&&M[y][x].t==='bush'){ var hide=(Math.round(P.x)===x&&Math.round(P.y)===y); if(hide)c.globalAlpha=0.75; spr('bush',x,y,1.15); c.globalAlpha=1; }
@@ -210,7 +220,7 @@ function play(level){
  function rr(x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
  var last=performance.now();
  function loop(t){ if(!GAME.on)return; var dt=Math.min(0.05,(t-last)/1000); last=t;
-  if(!over&&!paused){ var dir=padDir||keyDir[keyDir.length-1]||null; if(!move(P,dt,dir)&&dir)P.f=dir;
+  if(!over&&!paused){ var dir=padDir||keyDir[keyDir.length-1]||null; movePlayer(dt,dir);
    if(P.cool>0)P.cool-=dt; if(fireHeld)fire();
    spawn(dt); updGolems(dt); updShots(dt); pick();
    if(shieldT>0)shieldT-=dt; if(freezeT>0)freezeT-=dt; if(hurtT>0)hurtT-=dt; if(msgT>0)msgT-=dt;
