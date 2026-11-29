@@ -497,3 +497,4 @@ le acepte la voz a la nena.
   - Máximo 5 amigos a la vez (MAX_PETS). Casa vacía = pantalla "La Casa está vacía"; en los juegos acompaña el Zorrito por defecto.
 - 🛒 Mapachito, Perezoso, Erizo, Panda Rojo y Nutria pasan a la tienda de la Casa (2000-3000 💎); quedan 9 amigos sorpresa: koala, leoncito, tortuguita, buhito, osito, alpaca, ardillita, hipopótamo, cervatillo (v107).
 - 🎁 Amigos sorpresa SOLO para la 1ª generación (h.gen1 = los amigos que tenía al activar la regla): cada uno de ellos al despedirse trae 1 sorpresa; los que llegan después (sorpresas o comprados) no traen nada. Con 5 amigos → 5 sorpresas y se acaban (v108).
+- 🛒 Cuando se despide toda la 1ª generación (h.gen1 vacío), los amigos sorpresa que no le tocaron pasan a la tienda a 3000 💎 (exShop/friendPrice) (v109).
