@@ -1332,6 +1332,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .bk-spd{background:#fff;border-radius:18px;padding:10px 14px 18px;margin:8px 0;box-shadow:0 4px 0 rgba(40,60,120,.15);} .bk-spd-h{font-weight:900;color:#2A3D7A;font-size:15px;display:flex;align-items:center;gap:6px;} .bk-spd-h b{margin-left:auto;background:#2A3D7A;color:#fff;border-radius:10px;padding:0 10px;}
 .bk-spd-r{display:flex;align-items:center;gap:8px;margin-top:6px;} .bk-spd-r span{font-size:22px;} .bk-spd-t{position:relative;flex:1;}
 .bk-spd-t input{width:100%;height:34px;accent-color:#5B6CFF;margin:0;} .bk-spd-t i{position:absolute;top:30px;width:2px;height:8px;background:#FF7A00;transform:translateX(-50%);margin-left:0;} .bk-spd-t small{position:absolute;top:36px;transform:translateX(-50%);font-size:10px;font-weight:900;color:#FF7A00;}
+#s-game.bk .bk-bar{gap:3px;padding:6px 6px;} #s-game.bk .bk-b{width:min(36px,9vw);height:min(36px,9vw);flex:none;} #s-game.bk .bk-b b{font-size:min(17px,4.4vw);} /* entran los 9 poderes */
 </style>
 </head>
 <body>
@@ -2861,7 +2862,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v170';
+var APP_VER='29/11 · v171';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4684,6 +4685,6 @@ if('serviceWorker' in navigator){
 <script src="weekly.js?v=6"></script>
 <script src="maze.js?v=2"></script>
 <script src="cert.js?v=4"></script>
-<script src="bricks.js?v=20"></script>
+<script src="bricks.js?v=21"></script>
 </body>
 </html>
