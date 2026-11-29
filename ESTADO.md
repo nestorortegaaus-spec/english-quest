@@ -514,3 +514,4 @@ le acepte la voz a la nena.
 - 📖 Álbum rehecho con arte ChatGPT (v118): SOLO figuritas dibujadas (img/alb/<palabra>.webp, lista ALB_HAS en album.js; sin emojis). Tapa, marco, marco dorado (brillante), sobre cerrado/abierto, medalla y cofre en img/alb/ui_*.webp. Hoy: 16 figuritas (Animales y Comida). Las palabras aprendidas (3 días) sin dibujo se pegan solas cuando llega su dibujo. PARA SUMAR: recortar la hoja con scratchpad gridcut.py a img/alb/ y agregar las palabras a ALB_HAS.
 - 📖 Álbum: +32 figuritas (Colores, Números, Familia, El Cuerpo) → 6 páginas, 48 figuritas (v119). Hojas con varios objetos por celda (números): recortar con scratchpad cutmulti.py.
 - 🏁 Carrera mágica: accesorios con anillos al triple de precio (360 a 1050 💍); paisajes igual; lo ya comprado se mantiene (v120).
+- 📖 Álbum: +48 figuritas (Acciones, Mi Casa, Ropa, Escuela, Clima, Transporte) → 12 páginas, 96 figuritas (v121).

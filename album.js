@@ -13,7 +13,10 @@
 (function(){
 var ALB_HAS=('dog cat bird fish horse cow lion rabbit apple banana bread milk egg cheese water cake '
  +'red blue green yellow black white orange purple one two three four five six seven eight '
- +'mom dad sister brother baby grandma grandpa family head hand eye ear nose mouth foot hair').split(' ');
+ +'mom dad sister brother baby grandma grandpa family head hand eye ear nose mouth foot hair '
+ +'run jump eat sleep play read sing walk house car ball book chair bed door tree '
+ +'shirt pants dress shoes hat socks jacket glasses pencil notebook school teacher backpack paper scissors ruler '
+ +'sun rain snow cloud wind hot cold rainbow bus train plane boat bike truck taxi rocket').split(' ');
 var UI='img/alb/ui_';
 function slug(en){ return String(en).toLowerCase().replace(/[^a-z0-9]+/g,'_'); }
 function hasArt(w){ return ALB_HAS.indexOf(slug(w.en))>=0; }
