@@ -487,3 +487,4 @@ le acepte la voz a la nena.
 - 🎵 Música del inicio más relajada: tempo más lento, notas más espaciadas y suaves, y una melodía de 16 compases sin estribillo repetido (v99).
 - 🎓 Amigos sorpresa (los que llegan al graduarse uno): en la Casa ya no se ve ni se dice su nombre, solo la silueta con '🎓 ???' (v100).
 - 🕹️ Canción de la Sala de Juegos más lenta y relajada (misma melodía gamer, arpegio y bombo más suaves) (v101).
+- 🎵 Canciones de los mundos aún más relajadas (más lentas, acompañamiento más espaciado). 🕹️ La canción gamer de la Sala de Juegos cambia cada semana de uso (S.arcT0; semana 0 = la original) (v102).
