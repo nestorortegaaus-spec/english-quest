@@ -1254,6 +1254,10 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .ab-tr-row .ab-tr img.ab-sil2{width:72%;height:auto;max-height:70%;object-fit:contain;} .ab-tr-w{position:absolute;bottom:2px;left:0;right:0;font-size:11px;font-weight:900;color:#3A2A8E;}
 .ab-tr-row .ab-tr em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#FF4D8A;color:#fff;font-style:normal;font-weight:900;font-size:9px;border-radius:8px;padding:1px 5px;white-space:nowrap;}
 .ab-tr .ab-st img.ab-fr{width:100%;height:100%;} .ab-tr .ab-st img.ab-art{width:70%;height:auto;max-height:66%;} .ab-tr-grid .ab-tr{background:none;padding:0;aspect-ratio:1/1.08;} .ab-tr .ab-w{font-size:12px;} .ab-tr-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.wk-entry{background:linear-gradient(135deg,#9B6BE8,#FF7AB6)!important;} .wk-ic{font-size:30px;display:flex;align-items:center;justify-content:center;font-style:normal;}
+.wk-box{max-height:86vh;} .wk-list{display:flex;flex-direction:column;gap:8px;max-height:56vh;overflow-y:auto;} .wk-ch{display:flex;align-items:center;gap:10px;border:none;background:#F3EEFF;border-radius:14px;padding:10px 12px;font-family:inherit;font-weight:800;color:#3A2A6E;text-align:left;cursor:pointer;font-size:15px;}
+.wk-ch b{font-size:20px;} .wk-ch span{flex:1;} .wk-ch small{color:#FF4D8A;font-weight:900;} .wk-ch.lock{opacity:.55;} .wk-ch.rd{background:#E6FFF2;}
+.wk-q{display:flex;flex-direction:column;gap:10px;width:100%;} .wk-q .btn{font-size:19px;} .wk-news{display:flex;flex-direction:column;gap:8px;text-align:left;font-size:16px;} .wk-news div{background:#F3EEFF;border-radius:12px;padding:8px 10px;}
 </style>
 </head>
 <body>
@@ -1286,6 +1290,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
     <div style="padding:0 14px 2px;color:var(--muted);font-weight:800;font-size:13px;" id="hHello">¡Hola!</div>
     <div class="dl" id="hDaily"></div>
     <button class="ar-entry dc-entry pt-big" id="hDay" onclick="openDaily()"><em class="pt-ic pt-cal"><img src="img/ui/ic_cal.webp" alt=""><small id="hCalM">JUL</small><big id="hCalD">17</big></em><b>Desafío del día</b><span>3 palabras nuevas <q>💎 25</q></span></button>
+    <button class="ar-entry dc-entry pt-big wk-entry" onclick="openSerial()"><em class="pt-ic wk-ic">📖</em><b>La llave arcoíris</b><span>Un capítulo nuevo cada semana</span></button>
     <div class="hm-entries"><button class="ar-entry hm-entry pt-sq" id="hHome" onclick="openHome()"><em class="pt-ic"><img src="img/ui/ic_house.webp" alt=""></em><b>Casa de Amigos</b></button><button class="ar-entry pt-sq" id="hArc" onclick="openArcade()"><em class="pt-ic"><img src="img/ui/ic_pad.webp" alt=""></em><b>Sala de Juegos</b><span>🔮 <i id="hCrys">0</i></span></button></div>
     <div class="path-scroll" id="pathScroll"><div id="pathNodes"></div></div>
   </section>
@@ -1757,7 +1762,7 @@ function worldInfo(w){
  var gp=galPlan(k), u=gp.u.slice(), pp=gp.p.slice();
  all.forEach(function(x){if(u.length<6&&u.indexOf(x)<0)u.push(x);}); ph.forEach(function(x){if(pp.length<2&&pp.indexOf(x)<0)pp.push(x);});
  var T=WTHEMES[k%WTHEMES.length], lap=Math.floor(k/WTHEMES.length);
- return Object.assign({},T,{n:T.n+(lap?' '+['','II','III','IV','V'][Math.min(4,lap)]:''),u:u,p:pp,s:STORIES.length>4?4+k%(STORIES.length-4):k%STORIES.length});
+ return Object.assign({},T,{n:T.n+(lap?' '+['','II','III','IV','V'][Math.min(4,lap)]:''),u:u,p:pp,s:(window.STORY_BASE||STORIES.length)>4?4+k%((window.STORY_BASE||STORIES.length)-4):k%(window.STORY_BASE||STORIES.length)});
 }
 /* efecto que flota sobre el camino según el tema */
 var WFX={petal:{e:['🌸','🌼'],m:'fall'},leaf:{e:['🍃','🍂'],m:'fall'},snow:{e:['❄️','•'],m:'fall'},bubble:{e:['🫧','○'],m:'rise'},note:{e:['🎵','🎶'],m:'rise'},heart:{e:['💗','✨'],m:'rise'},star:{e:['✨','⭐'],m:'twinkle'},spark:{e:['✨'],m:'twinkle'},cloud:{e:['☁️'],m:'drift'}};
@@ -2043,7 +2048,7 @@ var FR_EN={fox:'Fox',kitty:'Kitty',puppy:'Puppy',bunny:'Bunny',penguin:'Penguin'
 function storyRoles(st){ var r=[]; st.pages.forEach(function(pg){ (pg.sc&&pg.sc.c||[]).forEach(function(c){ if(r.indexOf(c[0])<0)r.push(c[0]); }); }); return r; }
 function ownedFriends(){ var o=['fox']; try{ var h=hData(); h.own.forEach(function(id){ var p=h.pets&&h.pets[id]; if(id!=='fox'&&p&&p.stage>0)o.push(id); }); }catch(e){} return o; }
 function storyPick(si){ try{Object.keys(FR_EN).forEach(function(k){GLOSS[k]=friendById(k).n;});}catch(e){} var st=STORIES[si], roles=storyRoles(st), own=ownedFriends();
- if(roles.length&&roles.length>own.length){ var ok=[]; STORIES.forEach(function(x,i){ var r=storyRoles(x); if(r.length&&r.length<=own.length)ok.push(i); });
+ if(roles.length&&roles.length>own.length){ var ok=[]; STORIES.forEach(function(x,i){ if(x.ser)return; var r=storyRoles(x); if(r.length&&r.length<=own.length)ok.push(i); });
   var alt=ok.length>=3?ok:ok.concat([0,1,2,3]); si=alt[(si+(S.world||1))%alt.length]; st=STORIES[si]; roles=storyRoles(st); }
  var map={}, free=own.filter(function(id){return roles.indexOf(id)<0;});
  roles.forEach(function(id,i){ if(own.indexOf(id)>=0)map[id]=id; });
@@ -2778,7 +2783,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v137';
+var APP_VER='29/11 · v138';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4597,6 +4602,7 @@ if('serviceWorker' in navigator){
 <script src="album.js?v=17"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=1"></script>
+<script src="weekly.js?v=1"></script>
 <script src="bricks.js?v=10"></script>
 </body>
 </html>
