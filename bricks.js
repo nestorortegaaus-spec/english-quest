@@ -259,7 +259,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
   balls.forEach(function(b){ var fire=E.fire>0; if(!b.tr)b.tr=[]; if(!b.stuck){ b.tr.unshift([b.x,b.y]); if(b.tr.length>12)b.tr.pop(); } else b.tr=[];
    b.tr.forEach(function(q,i){ c.fillStyle=fire?'rgba(255,120,40,'+(0.45-i*0.035)+')':'rgba(120,180,255,'+(0.45-i*0.035)+')'; c.beginPath(); c.arc(q[0],q[1],Math.max(1,b.r-i*0.55),0,7); c.fill(); });
    var rg=c.createRadialGradient(b.x-3,b.y-3,1,b.x,b.y,b.r+2); rg.addColorStop(0,'#FFFFFF'); rg.addColorStop(1,fire?'#FF7A2E':'#BFD8FF'); c.shadowColor=fire?'#FF5A1F':'#7FC4FF'; c.shadowBlur=fire?22:18; c.fillStyle=rg; c.beginPath(); c.arc(b.x,b.y,b.r,0,7); c.fill(); c.shadowBlur=0; });
-  if(balls.some(function(b){return b.stuck;})){ c.fillStyle='rgba(255,255,255,.75)'; c.font='800 13px Nunito,sans-serif'; c.textAlign='center'; c.fillText('Tocá para lanzar 🚀 · usá ⬅️ ➡️ o el dedo',W/2,H-18); }
+  if(balls.some(function(b){return b.stuck;})){ c.fillStyle='rgba(255,255,255,.75)'; c.font='800 13px Nunito,sans-serif'; c.textAlign='center'; /* sin instrucciones: es intuitivo (dueño 29/11) */ }
   if(msgT>0){ msgT--; c.globalAlpha=Math.min(1,msgT/20); c.fillStyle='#FFFFFF'; c.font='900 18px Nunito,sans-serif'; c.textAlign='center'; c.shadowColor='#000'; c.shadowBlur=6; c.fillText(msg,W/2,H*0.62); c.shadowBlur=0; c.globalAlpha=1; }
   drawBtns(); GAME.raf=requestAnimationFrame(loop); }
  function end(win){ var B2=st(); if(win){ B2.lv=level+1; B2.best=Math.max(B2.best||1,level+1); } save();
