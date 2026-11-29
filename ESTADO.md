@@ -545,3 +545,4 @@ le acepte la voz a la nena.
 - 📖 Cuentos con look de libro (v151): mesa de madera, hoja de papel con lomo y hojas apiladas, ilustración impresa con marco, letra de libro (Georgia/Noto Serif) con letra capital roja, traducción en cursiva con ❦, número de página y animación de dar vuelta la hoja. Aplica a todos los cuentos.
 - 🏆 Sala de trofeos con arte ChatGPT (v152): fondo img/troph/room.webp, cinta del título, pedestales con el nombre en la placa, copas bronce/plata/oro/diamante con el emblema en el círculo, copa con candado si no lo ganó, desafíos semanales en el cartel de madera.
 - 🧪 Panel de padres: "Abrir sobre de prueba" (albumDemo) para probar pegar figuritas; al cerrar el álbum se restaura S.alb (v153).
+- 🔇 Sin música en el inicio; solo suena la canción gamer en la Sala de Juegos (v154).

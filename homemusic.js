@@ -54,7 +54,7 @@ function start(arc){ if(HM.on||S.hmOff||(typeof muted!=='undefined'&&muted))retu
    /* melodía */ var m=s.mel[st%s.mel.length]; if(m!=null&&(s.style!=='skip'||pos%2===0||Math.random()<0.6))note(c,midi(deg2midi(s,m,1)),HM.t,b*(s.style==='chip'?1.3:1.9),V[0],0.04);
    HM.t+=b/2; HM.step++; } },180); }
 function stop(){ if(!HM.on)return; HM.on=false; clearInterval(HM.iv); try{ var c=AC(), g=HM.g; g.gain.cancelScheduledValues(c.currentTime); g.gain.setValueAtTime(Math.max(0.0001,g.gain.value),c.currentTime); g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+0.8); setTimeout(function(){ try{g.disconnect();}catch(e){} },1000); }catch(e){} }
-function sync(){ var on=document.querySelector('.screen.on'), id=on&&on.id, arc=id==='s-arcade', want=(id==='s-path'||arc)&&!S.hmOff, key=arc?'arcade':(S.world||1);
+function sync(){ var on=document.querySelector('.screen.on'), id=on&&on.id, arc=id==='s-arcade', want=arc&&!S.hmOff /* el inicio ya no tiene música (dueño 29/11): solo la Sala de Juegos */, key=arc?'arcade':(S.world||1);
  key=arc?'arcade'+arcWeek():key; if(want&&HM.on&&HM.w!==key)stop(); if(want)start(arc); else stop(); } /* camino = canción del mundo · Sala de Juegos = canción de videojuego */
 window.homeMusic={start:start,stop:stop,sync:sync,song:song};
 /* el audio solo puede arrancar después de que la nena toque la pantalla */
