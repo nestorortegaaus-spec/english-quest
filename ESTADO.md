@@ -557,3 +557,4 @@ le acepte la voz a la nena.
 - 🔤 Nombres de los juegos de la Sala en inglés (v165): Magic Run (antes Carrera Mágica), Dino Adventure (antes Dino Aventura), Maze Quest (antes Laberinto).
 - 🧱 Brick Breaker: las flechas mueven la paleta más despacio (arranca a ~1/3 de la velocidad anterior y acelera suave si mantiene apretado) (v166).
 - 🕹️ Brick Breaker: barra de velocidad de las flechas en el menú (1 a 10, S.brk.spd, por defecto 6; marca naranja "antes" = 5 = velocidad de v168) (v169).
+- 🧱 Brick Breaker más difícil (v170): pelota más rápida (4.2 + 0.25 por nivel, tope 8.2), más filas, ladrillos duros desde el nivel 2, triples desde el 4, de metal desde el 5, paleta más angosta. Velocidad de las flechas fija = la de la barra (sin aceleración), igual en todos los niveles.

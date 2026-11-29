@@ -87,7 +87,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
  var WQ=shuffle(wordsOf(U).filter(function(w){return /^[a-z]{3,6}$/i.test(w.en)&&w.e;})); var wN=Math.min(4,1+Math.floor(level/3)), wDone=[], cur=null;
  /* dificultad según el nivel */
  /* MUCHOS ladrillos chiquitos (pedido del dueño): 12 por fila y van sumando; sin palabras escritas */
- var L=level, cols=Math.min(15,12+Math.floor((L-1)/3)), rows=Math.min(14,5+Math.floor((L-1)*0.7)), gap=3;
+ var L=level, cols=Math.min(15,12+Math.floor((L-1)/3)), rows=Math.min(15,6+Math.floor((L-1)*0.8)), gap=3;
  var bw=(W-gap*(cols+1))/cols, bh=rows>10?14:16, topY=96;
  var PATS=['full','pyramid','checker','gaps','diamond','zigzag','frame','stairs','heart','columns','cross','waves'];
  var pat=L<=2?'full':PATS[(L-2)%PATS.length], AR=artOf(L), aoff=0;
@@ -107,7 +107,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
   if(pat==='cross')return Math.abs(cc-mc)<1||Math.abs(r-mr)<1||r===0;
   if(pat==='waves')return (r+Math.round(Math.sin(cc)*1.5))%3!==0;
   return true; }
- var toughP=L<3?0:Math.min(0.5,0.08*(L-2)), triP=L<8?0:Math.min(0.25,0.03*(L-7)), steelP=L<10?0:Math.min(0.12,0.015*(L-9)), powP=0.045;
+ var toughP=L<2?0.05:Math.min(0.55,0.12*(L-1)), triP=L<4?0:Math.min(0.3,0.05*(L-3)), steelP=L<5?0:Math.min(0.15,0.025*(L-4)), powP=0.04; /* más difícil (dueño 29/11) */
  /* colores tipo gomita, uno por fila (como la referencia): [claro, oscuro] */
  var PAL=[['#B04DF5','#7E24D6'],['#29B8F7','#0E86D6'],['#7DDA2A','#4FA80F'],['#FFB21E','#F07A0A'],['#FF4A6E','#D61E48'],['#FF7AD0','#D43FA0'],['#3FE0C5','#14A890'],['#FFD43B','#E0A800'],['#8C7BFF','#5B45E0']];
  var bricks=[], k=0, moveRow=L>=5&&L%5===0?Math.floor(rows/2):-1;
@@ -116,9 +116,9 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
   bricks.push({x:gap+cc*(bw+gap),y:topY+r*(bh+gap),w:bw,h:bh,word:words[k%words.length],col:AR?ACOL[AR.m[r][cc-aoff]][0]:PAL[r%PAL.length][0],col2:AR?ACOL[AR.m[r][cc-aoff]][1]:PAL[r%PAL.length][1],alive:true,hp:hp,max:hp,steel:steel,pow:!steel&&Math.random()<powP?pickR(POW).id:null,row:r,ox:0}); k++; }
  if(bricks.filter(function(b){return !b.steel;}).length<4)bricks.forEach(function(b){b.steel=false;b.hp=1;b.max=1;});
  var total=bricks.filter(function(b){return !b.steel;}).length, cleared=0, combo=0;
- var padY=H-Math.max(170,Math.round(H*0.25)), baseW=Math.max(64,W*Math.max(0.2,0.3-0.008*(L-1)));
+ var padY=H-Math.max(170,Math.round(H*0.25)), baseW=Math.max(56,W*Math.max(0.17,0.27-0.01*(L-1)));
  var pad={w:baseW,baseW:baseW,h:14,x:W/2-baseW/2,y:padY};
- var spd=Math.min(7.2,3.6+0.18*(L-1)), lives=3, msg='', msgT=0, sayT=0;
+ var spd=Math.min(8.2,4.2+0.25*(L-1)), lives=3, msg='', msgT=0, sayT=0;
  var E={wide:0,fire:0,laser:0,slow:0,magnet:0,shield:0,bomb:0}, shots=[], shotT=0, drops=[], parts=[], t=0;
  function heart(x,y,on){ c.save(); c.translate(x,y); c.beginPath(); c.moveTo(0,6); c.bezierCurveTo(-11,-2,-7,-11,0,-5); c.bezierCurveTo(7,-11,11,-2,0,6); c.closePath(); if(on){ c.fillStyle='#FF4A6E'; c.shadowColor='#FF4A6E'; c.shadowBlur=8; c.fill(); c.shadowBlur=0; c.fillStyle='rgba(255,255,255,.6)'; c.beginPath(); c.arc(-4,-4,2,0,7); c.fill(); } else { c.strokeStyle='rgba(255,255,255,.45)'; c.lineWidth=1.6; c.stroke(); } c.restore(); }
  function starShape(x,y,r,on){ c.save(); c.translate(x,y); c.beginPath(); for(var i=0;i<10;i++){ var a=-Math.PI/2+i*Math.PI/5, q=i%2?r*0.45:r; c.lineTo(Math.cos(a)*q,Math.sin(a)*q); } c.closePath(); if(on){ c.fillStyle='#FFD43B'; c.shadowColor='#FFD43B'; c.shadowBlur=8; c.fill(); c.shadowBlur=0; } else { c.strokeStyle='rgba(200,210,255,.6)'; c.lineWidth=1.6; c.stroke(); } c.restore(); }
@@ -204,7 +204,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
  function lostLetter(dp){ if(!cur||dp.w!==cur.w||cur.got[dp.li])return; placeLetter(dp.li); msg='¡Se cayó la '+dp.letter.toUpperCase()+'! Apareció en otro ladrillo'; msgT=70; }
  function checkWord(){ if(!cur||cur.got.indexOf(false)>=0)return; var w=cur.w; wDone.push(w); try{ markWord(w,true); say(w.en); sWin(); burst(60); }catch(e){} msg=w.e+' '+w.en+' = '+w.es+' 🎉'; msgT=130; var gift=pickR(POW); setTimeout(function(){ if(GAME.on)use(gift.id,true); },900); setTimeout(function(){ if(GAME.on)nextWord(); },2200); cur=null; }
  drawBar(); nextWord();
- function loop(){ if(!GAME.on)return; t++; if(!HOLD)HOLDT=0; if(HOLD){ HOLDT=(HOLDT||0)+1; /* 29/11: más lento y progresivo (el dueño: muy sensible) — arranca suave y acelera un poco si se mantiene */ var sp=W*(HOLDT<8?0.008:HOLDT<24?0.011:0.014)*((st().spd||6)/5) /* velocidad elegida en el menú (5 = referencia v168) */; pad.x=Math.max(0,Math.min(W-pad.w,pad.x+HOLD*Math.max(2,sp))); balls.forEach(function(b){ if(b.stuck)b.x=pad.x+(b.off!=null?b.off:pad.w/2); }); }
+ function loop(){ if(!GAME.on)return; t++; if(!HOLD)HOLDT=0; if(HOLD){ HOLDT=(HOLDT||0)+1; /* 29/11: más lento y progresivo (el dueño: muy sensible) — arranca suave y acelera un poco si se mantiene */ var sp=W*0.011*((st().spd||6)/5) /* velocidad FIJA: la que eligió en la barra, igual en todos los niveles (sin acelerar) */ /* velocidad elegida en el menú (5 = referencia v168) */; pad.x=Math.max(0,Math.min(W-pad.w,pad.x+HOLD*Math.max(2,sp))); balls.forEach(function(b){ if(b.stuck)b.x=pad.x+(b.off!=null?b.off:pad.w/2); }); }
   ['wide','fire','laser','slow','magnet'].forEach(function(k){ if(E[k]>0){ E[k]--; if(E[k]===0){ if(k==='wide')pad.w=pad.baseW; drawBar(); } } });
   /* fila que se mueve (niveles 5, 10, 15…) */
   if(moveRow>=0)bricks.forEach(function(b){ if(b.row===moveRow){ b.ox=Math.sin(t*0.02)*gap*6; } });
