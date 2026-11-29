@@ -2675,7 +2675,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v98';
+var APP_VER='29/11 · v99';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4452,7 +4452,7 @@ if('serviceWorker' in navigator){
  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();});} });
 }
 </script>
-<script src="homemusic.js?v=3"></script>
+<script src="homemusic.js?v=4"></script>
 <script src="food.js?v=12"></script>
 <script src="bricks.js?v=9"></script>
 </body>
