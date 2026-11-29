@@ -144,7 +144,14 @@ function openTrade(){ var a=A(), rt=repTotal();
   +'<button class="btn ghost" id="abTrX">Cerrar</button></div>';
  OV.appendChild(box); box.querySelector('#abTrX').onclick=function(){ box.remove(); };
  var go=box.querySelector('#abTrGo'); if(go)go.onclick=function(){ try{sTap();}catch(e){}
-  box.querySelector('.ab-pack-in').innerHTML='<h2>🎁 ¿Cuál querés?</h2><p class="ab-trtxt">Tocá la figurita que te falta</p><div class="ab-tr-grid">'+miss.slice(0,60).map(function(w,i){ return '<button class="ab-tr" data-i="'+i+'"><div class="ab-st"><img class="ab-fr" src="'+UI+'frame.webp" alt=""><img class="ab-art" src="'+artSrc(w)+'" alt=""><span class="ab-w">'+w.en+'</span></div></button>'; }).join('')+'</div><button class="btn ghost" id="abTrX2">Volver</button>';
+  /* se muestra por PÁGINA: las que ya tiene quedan apagadas con ✓ y las que le faltan resaltadas con "¡Te falta!" */
+  var secs=pages().filter(function(P){ return P.w.some(function(w){ return miss.indexOf(w)>=0; }); }).slice(0,14);
+  box.querySelector('.ab-pack-in').innerHTML='<h2>🎁 ¿Cuál querés?</h2><p class="ab-trtxt">Las que brillan son las que <b>te faltan</b>. Tocá una 👇</p><div class="ab-tr-list">'
+   +secs.map(function(P){ var nm=P.w.filter(function(w){return miss.indexOf(w)>=0;}).length;
+    return '<div class="ab-tr-sec"><div class="ab-tr-h">📖 '+P.n+' <small>te falta'+(nm>1?'n ':' ')+nm+'</small></div><div class="ab-tr-row">'+P.w.map(function(w){ var i=miss.indexOf(w);
+     if(i<0)return '<div class="ab-tr-own"><img src="'+artSrc(w)+'" alt=""><i>✓</i></div>';
+     return '<button class="ab-tr" data-i="'+i+'"><img class="ab-sil2" src="'+artSrc(w)+'" alt=""><span class="ab-tr-w">'+w.en+'</span><em>¡Te falta!</em></button>'; }).join('')+'</div></div>'; }).join('')
+   +'</div><button class="btn ghost" id="abTrX2">Volver</button>';
   box.querySelector('#abTrX2').onclick=function(){ box.remove(); openTrade(); };
   box.querySelectorAll('.ab-tr').forEach(function(b){ b.onclick=function(){ var w=miss[+b.dataset.i]; var need=5;
    Object.keys(a.rep).sort(function(x,y){return a.rep[y]-a.rep[x];}).forEach(function(k){ while(need>0&&a.rep[k]>0){ a.rep[k]--; need--; } if(!a.rep[k])delete a.rep[k]; });
