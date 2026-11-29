@@ -162,7 +162,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
  function launch(){ balls.forEach(function(b){ if(b.stuck){ b.stuck=false; b.off=null; b.dy=-curSpd(); b.dx=curSpd()*0.7*(Math.random()<.5?1:-1); } }); }
  function curSpd(){ return spd*(E.slow>0?0.65:1); }
  /* ⬅️➡️ BOTONES abajo (uno en cada extremo): mantener apretado mueve la paleta. Tocar en otro lado sigue moviéndola con el dedo. */
- var HOLD=0, BTN={r:0,y:0,lx:0,rx:0};
+ var HOLD=0, HOLDT=0, BTN={r:0,y:0,lx:0,rx:0};
  function btnLayout(){ var top=padY+pad.h+14; BTN.y=top+(H-top)/2; BTN.r=Math.max(24,Math.min(38,(H-top)/2-6)); BTN.lx=BTN.r+14; BTN.rx=W-BTN.r-14; }
  function py(cy){ var rc=cvs.getBoundingClientRect(); return (cy-rc.top)*(H/rc.height); }
  function btnAt(cx,cy){ btnLayout(); var x=px(cx), y=py(cy); if(y<padY+pad.h+10)return 0; if(Math.hypot(x-BTN.lx,y-BTN.y)<BTN.r*1.5)return -1; if(Math.hypot(x-BTN.rx,y-BTN.y)<BTN.r*1.5)return 1; return 0; }
@@ -202,7 +202,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
  function lostLetter(dp){ if(!cur||dp.w!==cur.w||cur.got[dp.li])return; placeLetter(dp.li); msg='¡Se cayó la '+dp.letter.toUpperCase()+'! Apareció en otro ladrillo'; msgT=70; }
  function checkWord(){ if(!cur||cur.got.indexOf(false)>=0)return; var w=cur.w; wDone.push(w); try{ markWord(w,true); say(w.en); sWin(); burst(60); }catch(e){} msg=w.e+' '+w.en+' = '+w.es+' 🎉'; msgT=130; var gift=pickR(POW); setTimeout(function(){ if(GAME.on)use(gift.id,true); },900); setTimeout(function(){ if(GAME.on)nextWord(); },2200); cur=null; }
  drawBar(); nextWord();
- function loop(){ if(!GAME.on)return; t++; if(HOLD){ pad.x=Math.max(0,Math.min(W-pad.w,pad.x+HOLD*Math.max(6,W*0.018))); balls.forEach(function(b){ if(b.stuck)b.x=pad.x+(b.off!=null?b.off:pad.w/2); }); }
+ function loop(){ if(!GAME.on)return; t++; if(!HOLD)HOLDT=0; if(HOLD){ HOLDT=(HOLDT||0)+1; var hs=W*(0.0055+Math.min(0.0055,HOLDT*0.00025)); /* arranca lento y acelera suave si mantiene apretado */ pad.x=Math.max(0,Math.min(W-pad.w,pad.x+HOLD*hs)); balls.forEach(function(b){ if(b.stuck)b.x=pad.x+(b.off!=null?b.off:pad.w/2); }); }
   ['wide','fire','laser','slow','magnet'].forEach(function(k){ if(E[k]>0){ E[k]--; if(E[k]===0){ if(k==='wide')pad.w=pad.baseW; drawBar(); } } });
   /* fila que se mueve (niveles 5, 10, 15…) */
   if(moveRow>=0)bricks.forEach(function(b){ if(b.row===moveRow){ b.ox=Math.sin(t*0.02)*gap*6; } });
