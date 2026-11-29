@@ -1318,6 +1318,17 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .ce-ready{position:relative;background:linear-gradient(180deg,#FFF3C4,#FFD84A)!important;animation:ceGlow 1.4s ease-in-out infinite;} @keyframes ceGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,200,40,.8),0 3px 8px rgba(40,90,150,.18)}50%{box-shadow:0 0 0 8px rgba(255,200,40,0),0 0 18px rgba(255,200,40,.9)}}
 .ce-ready::after{content:'¡Rendí!';position:absolute;top:-10px;right:-8px;background:#FF4D6D;color:#fff;font-size:11px;font-weight:900;font-family:'EQ Nunito',sans-serif;border-radius:10px;padding:1px 6px;border:2px solid #fff;animation:abwig 1.6s ease-in-out infinite;}
 .ce-note img{width:130px;margin:0 auto;animation:hrpop .6s ease;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));}
+#s-game.mz{background:url(img/maze/bg.webp) center top/cover!important;} #s-game.mz #gameHost{padding:0;max-width:none!important;width:100%!important;}
+.mz-wrap{position:relative;display:flex;flex-direction:column;align-items:center;height:100%;min-height:calc(100vh - 80px);padding:4px 8px 8px;box-sizing:border-box;gap:6px;}
+.mz-hud{display:flex;justify-content:space-between;width:100%;} .mz-pill{background:rgba(40,20,90,.85);border:3px solid #9B7BFF;border-radius:18px;height:40px;display:flex;align-items:center;gap:3px;padding:0 8px;color:#fff;font-family:'EQ Baloo',sans-serif;font-weight:800;font-size:19px;} .mz-pill img{height:28px;} .mz-pill span img{height:24px;}
+.mz-word{display:flex;gap:4px;align-items:center;justify-content:center;min-height:40px;} .mz-pic{background:#fff;border-radius:12px;padding:0 8px;font-size:26px;margin-right:4px;box-shadow:0 3px 0 rgba(0,0,0,.2);}
+.mz-t{width:34px;height:36px;border-radius:9px;background:linear-gradient(180deg,#FFE680,#F5B82E);box-shadow:0 3px 0 #B07A00;display:flex;align-items:center;justify-content:center;font-family:'EQ Baloo',sans-serif;font-size:22px;color:#7A3E00;filter:saturate(.35) brightness(1.15);} .mz-t.on{filter:none;} .mz-t.nx{filter:none;animation:ceGlow 1.2s ease-in-out infinite;}
+.mz-board{position:relative;width:100%;flex:none;min-height:0;display:flex;justify-content:center;align-items:flex-start;touch-action:none;} .mz-board canvas{border-radius:16px;box-shadow:0 10px 20px rgba(0,0,0,.4);}
+.mz-pad{position:relative;width:174px;height:174px;flex:none;display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);}
+.mz-pad button{border:none;border-radius:18px;background:linear-gradient(180deg,#fff,#DCE6FF);box-shadow:0 6px 0 #7A8BC8,0 8px 14px rgba(0,0,0,.3);font-size:26px;color:#3B3A8A;cursor:pointer;touch-action:none;margin:3px;opacity:.95;}
+.mz-pad button.on{transform:translateY(4px);box-shadow:0 2px 0 #7A8BC8;background:linear-gradient(180deg,#E6ECFF,#B8C6F0);}
+.mz-pad button[data-d=u]{grid-column:2;grid-row:1;} .mz-pad button[data-d=l]{grid-column:1;grid-row:2;} .mz-pad button[data-d=r]{grid-column:3;grid-row:2;} .mz-pad button[data-d=d]{grid-column:2;grid-row:3;}
+.mz-pad i{grid-column:2;grid-row:2;margin:10px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFE680,#F5B82E);box-shadow:0 4px 0 #B07A00;}
 </style>
 </head>
 <body>
@@ -2846,7 +2857,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v163';
+var APP_VER='29/11 · v164';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -2861,14 +2872,15 @@ var CARTS=[
  {id:'snow',n:'Snow Rush',e:'🏂',p:900,d:'Próximamente',soon:true},
  {id:'space',n:'Star Pilot',e:'🚀',p:1600,d:'Próximamente',soon:true},
  {id:'dino',n:'Dino Aventura',e:'🦖',p:3000,d:'Explorá islas 3D: juntá gemas, encontrá huevos y aprendé palabras'},
- {id:'bricks',n:'Brick Breaker',e:'🧱',p:3500,d:'Rompé los ladrillos con la pelota y aprendé las palabras que esconden'}
+ {id:'bricks',n:'Brick Breaker',e:'🧱',p:3500,d:'Rompé los ladrillos con la pelota y aprendé las palabras que esconden'},
+ {id:'maze',n:'Laberinto',e:'🦊',p:3000,d:'Comé las gemas, juntá las letras de la palabra y escapá de las nubecitas'}
 ];
 var CRYS_GAINED=0;
 function crysMax(){return S.crysMax||5;}
 function addCrys(n){var before=S.crys||0;S.crys=Math.min(crysMax(),before+n);CRYS_GAINED+=S.crys-before;}
 function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.classList.add('out');},1800);setTimeout(function(){t.remove();},2300);}
 function openArcade(){ sTap(); if(todayCount()<2){ toast('🧠 Primero aprendé un poquito: completá '+(2-todayCount())+' parada'+(2-todayCount()>1?'s':'')+' del camino hoy y se abre la Sala'); return; } if(S.arcadeOff){alert('La Sala de Juegos está apagada desde el panel para padres.');return;} renderArcade(); show('s-arcade'); }
-var CART_ART={kart:{img:'cover_kart',c:'linear-gradient(160deg,#FF6FB0,#9B5CF0)'},buggy:{img:'cover_buggy',c:'linear-gradient(160deg,#54C6FF,#2E86E8)'},run:{img:'cover_run',c:'linear-gradient(160deg,#B884FF,#7D52E6)'},dino:{img:'cover_dino',c:'linear-gradient(160deg,#5FE08A,#22B35E)'},bricks:{img:'cover_bricks_v2',c:'linear-gradient(160deg,#5B6CFF,#2A2A86)'},
+var CART_ART={kart:{img:'cover_kart',c:'linear-gradient(160deg,#FF6FB0,#9B5CF0)'},buggy:{img:'cover_buggy',c:'linear-gradient(160deg,#54C6FF,#2E86E8)'},run:{img:'cover_run',c:'linear-gradient(160deg,#B884FF,#7D52E6)'},dino:{img:'cover_dino',c:'linear-gradient(160deg,#5FE08A,#22B35E)'},bricks:{img:'cover_bricks_v2',c:'linear-gradient(160deg,#5B6CFF,#2A2A86)'},maze:{img:'cover_maze',c:'linear-gradient(160deg,#FF4FAE,#26D3D3)'},
  snow:{bg:'kart_bg_snow.jpg',t:'rgba(80,150,230,.55)'},space:{bg:'kart_bg_space.jpg',t:'rgba(150,90,200,.55)'}};
 function renderArcade(){
  if(!S.carts)S.carts=[];
@@ -2888,7 +2900,7 @@ function renderArcade(){
 function buyCart(id){var c=CARTS.find(function(x){return x.id===id;}); if(!c)return; if(S.gems<c.p){ sBad(); toast('🔒 Te faltan '+(c.p-S.gems)+' 💎 para '+c.n+'. ¡Jugá y estudiá para juntar más!'); return; }
  if(!confirm('¿Comprar '+c.n+' por '+c.p+' 💎?'))return; S.gems-=c.p; S.carts.push(id); if(!S.crys)addCrys(2); save(); sWin(); burst(160); renderArcade(); toast('¡'+c.n+' es tuyo! 🎉'); }
 var ARCADE_RET=false;
-function playCart(id){ if((S.crys||0)<1){sBad();toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!');return;} ARCADE_RET=true; if(id==='kart')startKart(); else if(id==='run'&&window.startRun)startRun(); else if(id==='buggy'&&window.startBuggy)startBuggy(); else if(id==='dino'&&window.startDino)startDino(); else if(id==='bricks')startBricksArcade(); }
+function playCart(id){ if((S.crys||0)<1){sBad();toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!');return;} ARCADE_RET=true; if(id==='kart')startKart(); else if(id==='run'&&window.startRun)startRun(); else if(id==='buggy'&&window.startBuggy)startBuggy(); else if(id==='dino'&&window.startDino)startDino(); else if(id==='bricks')startBricksArcade(); else if(id==='maze'&&window.startMaze)startMaze(); }
 /* 🧱 LADRILLOS MÁGICOS: ahora es un juego propio en bricks.js (startBricksArcade) */
 
 /* ===== 🏎️ KART QUEST (pseudo-3D) ===== */
@@ -3479,7 +3491,7 @@ var MG_HELLO={'De quién es':['Which animal is it?','¿Qué animal es?'],'La moc
 var MG_ON=false, MG_T=0;
 /* fondos de los minijuegos: rotan en cada juego (arte ChatGPT en img/ui/) */
 var MG_BGS=['game_bg','game_bg_beach','game_bg_space','game_bg_autumn','game_bg_sea','game_bg_snow','game_bg_city','game_bg_candy'];
-function mgSetup(title){ var sc=document.getElementById('s-game'); if(!sc)return; sc.classList.add('mg'); sc.classList.remove('bk'); document.body.classList.remove('bk-narr-top');
+function mgSetup(title){ var sc=document.getElementById('s-game'); if(!sc)return; sc.classList.add('mg'); sc.classList.remove('bk'); sc.classList.remove('mz'); document.body.classList.remove('bk-narr-top');
  S.mgBg=((S.mgBg||0)+1)%MG_BGS.length; sc.style.backgroundImage='url(img/ui/'+MG_BGS[S.mgBg]+'.webp)'; var key=MG_GUIDE.find(function(k){return title.indexOf(k)>=0;});
  MG_ON=!!key; sc.classList.toggle('mg-g',MG_ON); var w=document.getElementById('gProgW'); if(w)w.classList.remove('on');
  if(MG_ON){ var hi=MG_HELLO[key]||['Let\'s go!','¡Vamos!']; mgGuide('wave',hi[0],hi[1],3200); } }
@@ -4666,6 +4678,7 @@ if('serviceWorker' in navigator){
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=1"></script>
 <script src="weekly.js?v=6"></script>
+<script src="maze.js?v=1"></script>
 <script src="cert.js?v=4"></script>
 <script src="bricks.js?v=16"></script>
 </body>
