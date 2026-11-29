@@ -2857,7 +2857,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v165';
+var APP_VER='29/11 · v166';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4680,6 +4680,6 @@ if('serviceWorker' in navigator){
 <script src="weekly.js?v=6"></script>
 <script src="maze.js?v=2"></script>
 <script src="cert.js?v=4"></script>
-<script src="bricks.js?v=16"></script>
+<script src="bricks.js?v=17"></script>
 </body>
 </html>
