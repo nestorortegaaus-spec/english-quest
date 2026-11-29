@@ -1330,7 +1330,18 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .gd-board{position:relative;touch-action:none;} .gd-board canvas{display:block;}
 .gd-hud{position:absolute;top:4px;left:4px;right:4px;display:flex;gap:4px;align-items:center;} .gd-hud .mz-pill{height:34px;font-size:15px;padding:0 6px;border-width:2px;} .gd-hud .mz-pill img{height:24px;} .gd-hud span{display:flex;white-space:nowrap;} .gd-hud em{font-style:normal;font-size:14px;} .gd-hud em.off{opacity:.25;filter:grayscale(1);}
 .gd-pause{width:34px;justify-content:center;padding:0!important;cursor:pointer;}
-.gd-word{position:absolute;top:42px;left:0;right:0;min-height:34px;} .gd-word .mz-t{width:28px;height:30px;font-size:19px;} .gd-word .mz-pic{font-size:20px;}
+.gd-word{position:absolute;top:42px;left:auto;right:6px;min-height:34px;justify-content:flex-end;} .gd-word.sent{left:0;right:0;justify-content:center;}
+.gd-pic{background:#fff;border-radius:10px;width:34px;height:32px;display:flex;align-items:center;justify-content:center;margin-right:3px;box-shadow:0 3px 0 rgba(0,0,0,.2);} .gd-pic img{width:30px;height:30px;object-fit:contain;}
+.gd-word .gd-wt{width:auto;min-width:40px;padding:0 7px;font-size:17px;}
+.gd-mis{position:absolute;top:43px;left:6px;height:30px;display:flex;align-items:center;gap:4px;background:rgba(40,20,90,.9);border:2px solid #FFD34D;border-radius:15px;color:#fff;padding:0 9px 0 4px;font:800 14px 'EQ Baloo',sans-serif;white-space:nowrap;} .gd-mis img{height:24px;}
+.gd-mis.ok{background:linear-gradient(180deg,#5FD08A,#2E9E5B);border-color:#fff;} .gd-mis.fail{opacity:.55;filter:grayscale(.8);} .gd-mis.fail span{text-decoration:line-through;}
+.gd-say{position:absolute;transform:translate(-24%,-100%) scale(.6);opacity:0;transition:opacity .25s,transform .25s;background:#fff;border-radius:16px;padding:6px 12px;box-shadow:0 4px 0 rgba(60,30,120,.3),0 6px 14px rgba(0,0,0,.3);pointer-events:none;max-width:78%;z-index:3;}
+.gd-say.on{opacity:1;transform:translate(-24%,-100%) scale(1);} .gd-say b{display:block;font:800 17px/1.15 'EQ Baloo',sans-serif;color:#4A1E72;} .gd-say small{display:block;font:700 12px 'EQ Baloo',sans-serif;color:#8A7BB0;max-height:0;overflow:hidden;transition:max-height .3s;} .gd-say.es small{max-height:40px;}
+.gd-say:after{content:'';position:absolute;bottom:-9px;left:24%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0;}
+.gd-bar{height:14px;margin:0 6px;border-radius:8px;background:rgba(40,20,90,.85);border:2px solid #fff;overflow:hidden;} .gd-bar i{display:block;height:100%;background:linear-gradient(90deg,#FF6B8A,#FFB84D);transition:width .3s;}
+.gd-endsent{display:block;margin:8px auto;background:#fff;border:3px solid #FFD34D;border-radius:18px;padding:8px 16px;font:800 22px 'EQ Baloo',sans-serif;color:#4A1E72;cursor:pointer;} .gd-endsent small{display:block;font-size:12px;color:#8A7BB0;}
+.gd-words button b img{width:34px;height:34px;object-fit:contain;}
+ .gd-word .mz-t{width:28px;height:30px;font-size:19px;} .gd-word .mz-pic{font-size:20px;}
 .gd-pad{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin-top:-2px;} .gd-pad>img{display:block;width:100%;pointer-events:none;}
 .gd-glow{position:absolute;border-radius:28%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);opacity:0;transition:opacity .08s;pointer-events:none;} .gd-glow.on{opacity:1;}
 .gd-glow.rd{border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.45),rgba(255,255,255,0) 72%);} .gd-glow.rd.on{opacity:1;box-shadow:inset 0 0 0 6px rgba(255,255,255,.35);}
@@ -2772,7 +2783,7 @@ function askPin(title,ok){ pinPad(title,'Escribí la clave de padres',function(v
 /* 🧪 MODO PRUEBA DE PADRES: jugar cualquier juego de la Sala sin tocar el avance de la nena.
    Se guarda una copia de S, save() no escribe nada y la nube no sube; al salir del juego S vuelve exacto a la copia. */
 var TEST_SNAP=null;
-function testGame(id){ sTap(); TEST_SNAP=JSON.stringify(S); if(!S.carts)S.carts=[]; if(S.carts.indexOf(id)<0)S.carts.push(id); S.crys=Math.max(S.crys||0,crysMax()); S.arcadeOff=false;
+function testGame(id,prep){ sTap(); TEST_SNAP=JSON.stringify(S); if(prep)try{ prep(); }catch(e){} if(!S.carts)S.carts=[]; if(S.carts.indexOf(id)<0)S.carts.push(id); S.crys=Math.max(S.crys||0,crysMax()); S.arcadeOff=false;
  toast('🧪 Modo prueba: nada se guarda. Al salir volvés al panel.'); playCart(id); }
 function endTest(){ if(!TEST_SNAP)return; var snap=JSON.parse(TEST_SNAP); TEST_SNAP=null; Object.keys(S).forEach(function(k){ delete S[k]; }); Object.assign(S,snap); ARCADE_RET=false; try{ GAME.stop(); }catch(e){} save(); toast('🧪 Fin de la prueba: todo quedó como estaba'); }
 function openParentsGate(){ sTap(); askPin('Panel para padres',function(){ renderParents(); show('s-parents'); }); }
@@ -2808,7 +2819,7 @@ function paSetCrys(n){ if(n==='off'){S.arcadeOff=true;} else {S.crysMax=n;S.arca
 /* 👨‍👩‍👧 PANEL PARA PADRES (rehecho 29/11): lo importante arriba — nivel por certificados, palabras y frases aprendidas
    y tiempo de juego en 7/15/30 días; después hoy, actividad, temas y palabras a practicar. Ajustes iguales.
    Al final, la ZONA DE PRUEBAS: probar juegos y lo último que se agregó sin tocar su avance (modo prueba). */
-var PA_LATEST={n:'Magic Guardians',e:'🛡️',d:'Juego de defensa nuevo en la Sala de Juegos',go:function(){ testGame('guard'); }};
+var PA_LATEST={n:'Gólem Gigante',e:'🛡️',d:'Magic Guardians: el jefe del nivel 5 (armar la frase). En el botón de abajo, el nivel 1 con la misión del cristal',go:function(){ testGame('guard',function(){ S.guard={lv:5,best:0}; }); }};
 function paPeriods(){ var P=[7,15,30], r=P.map(function(){ return {sec:0,days:0,stops:0,ok:0,n:0,newW:0,learn:0,phr:0,phrL:0}; }), lim={};
  P.forEach(function(n,j){ var d=new Date(); d.setDate(d.getDate()-(n-1)); lim[j]=dkey(d); });
  for(var i=0;i<30;i++){ var d=new Date(); d.setDate(d.getDate()-i); var k=dkey(d), l=S.dlog&&S.dlog[k], st=(S.days&&S.days[k])||0, ph=(S.phrD&&S.phrD[k])||0;
@@ -2900,7 +2911,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v177';
+var APP_VER='29/11 · v178';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4721,12 +4732,12 @@ if('serviceWorker' in navigator){
 </script>
 <script src="homemusic.js?v=7"></script>
 <script src="food.js?v=14"></script>
-<script src="album.js?v=19"></script>
+<script src="album.js?v=20"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=2"></script>
 <script src="weekly.js?v=6"></script>
 <script src="maze.js?v=2"></script>
-<script src="guard.js?v=3"></script>
+<script src="guard.js?v=4"></script>
 <script src="cert.js?v=5"></script>
 <script src="bricks.js?v=22"></script>
 </body>

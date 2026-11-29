@@ -38,6 +38,7 @@ var UI='img/alb/ui_';
 function slug(en){ return String(en).toLowerCase().replace(/[^a-z0-9]+/g,'_'); }
 function hasArt(w){ return ALB_HAS.indexOf(slug(w.en))>=0; }
 function artSrc(w){ return 'img/alb/'+slug(w.en)+'.webp'; }
+window.albArt=function(en){ var k=slug(en); return ALB_HAS.indexOf(k)>=0?'img/alb/'+k+'.webp':''; }; /* lo usan los juegos para mostrar dibujos en vez de emojis */
 var PAGES=null;
 function pages(){ if(PAGES)return PAGES; var seen={}; PAGES=[];
  UNITS.forEach(function(u,ui){ if(u.isP)return; var ws=[];
