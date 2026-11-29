@@ -549,3 +549,4 @@ le acepte la voz a la nena.
 - 🃏 Álbum: si no quedan palabras por aprender, las 1-2 figuritas sobrantes salen en un último sobre (440 = 146 sobres de 3 + 1 de 2) para que se pueda completar (v155).
 - 🎉 Ceremonia al aprobar un certificado (v156, ceremony() en cert.js): rayos dorados girando, medalla del nivel que entra girando, confeti, zorrito, "Congratulations, [nombre]!" con voz, y el diploma entra con animación al tocar "Recibir mi diploma".
 - 🔔 Certificados (v157): cuando puede rendir, el botón 🎓 del inicio brilla en dorado con globito "¡Rendí!", y 1 vez por día aparece una ventana con la medalla del nivel y "📝 Rendir ahora" / "Más tarde".
+- 🧱 Brick Breaker: la paleta va más arriba (padY = H - max(120, 17% de H)) para que el dedo quede debajo sin taparla; se controla tocando en cualquier parte (v158).
