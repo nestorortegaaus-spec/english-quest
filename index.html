@@ -1330,9 +1330,11 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .gd-board{position:relative;touch-action:none;} .gd-board canvas{display:block;}
 .gd-hud{position:absolute;top:4px;left:4px;right:4px;display:flex;gap:4px;align-items:center;} .gd-hud .mz-pill{height:34px;font-size:15px;padding:0 6px;border-width:2px;} .gd-hud .mz-pill img{height:24px;} .gd-hud span{display:flex;white-space:nowrap;} .gd-hud em{font-style:normal;font-size:14px;} .gd-hud em.off{opacity:.25;filter:grayscale(1);}
 .gd-pause{width:34px;justify-content:center;padding:0!important;cursor:pointer;}
-.gd-word{position:absolute;top:42px;left:auto;right:6px;min-height:34px;justify-content:flex-end;} .gd-word.sent{left:0;right:0;justify-content:center;}
+.gd-word{position:absolute;top:42px;left:auto;right:6px;min-height:34px;justify-content:flex-end;} .gd-word.sent{left:0;right:0;justify-content:center;flex-direction:column;gap:3px;} .gd-tiles{display:flex;gap:4px;justify-content:center;align-items:center;}
+.gd-top{background:rgba(255,255,255,.95);color:#4A1E72;border-radius:12px;padding:1px 10px;font:800 14px 'EQ Baloo',sans-serif;box-shadow:0 2px 0 rgba(60,30,120,.3);max-width:94%;text-align:center;line-height:1.25;} .gd-top.tap{cursor:pointer;}
+.gd-word .gd-wt.ch{min-width:30px;padding:0 4px;}
 .gd-pic{background:#fff;border-radius:10px;width:34px;height:32px;display:flex;align-items:center;justify-content:center;margin-right:3px;box-shadow:0 3px 0 rgba(0,0,0,.2);} .gd-pic img{width:30px;height:30px;object-fit:contain;}
-.gd-word .gd-wt{width:auto;min-width:40px;padding:0 7px;font-size:17px;}
+.gd-word .gd-wt{width:auto!important;min-width:40px;padding:0 7px;font-size:17px;white-space:nowrap;}
 .gd-mis{position:absolute;top:43px;left:6px;height:30px;display:flex;align-items:center;gap:4px;background:rgba(40,20,90,.9);border:2px solid #FFD34D;border-radius:15px;color:#fff;padding:0 9px 0 4px;font:800 14px 'EQ Baloo',sans-serif;white-space:nowrap;} .gd-mis img{height:24px;}
 .gd-mis.ok{background:linear-gradient(180deg,#5FD08A,#2E9E5B);border-color:#fff;} .gd-mis.fail{opacity:.55;filter:grayscale(.8);} .gd-mis.fail span{text-decoration:line-through;}
 .gd-say{position:absolute;transform:translate(-24%,-100%) scale(.6);opacity:0;transition:opacity .25s,transform .25s;background:#fff;border-radius:16px;padding:6px 12px;box-shadow:0 4px 0 rgba(60,30,120,.3),0 6px 14px rgba(0,0,0,.3);pointer-events:none;max-width:78%;z-index:3;}
@@ -2819,7 +2821,8 @@ function paSetCrys(n){ if(n==='off'){S.arcadeOff=true;} else {S.crysMax=n;S.arca
 /* 👨‍👩‍👧 PANEL PARA PADRES (rehecho 29/11): lo importante arriba — nivel por certificados, palabras y frases aprendidas
    y tiempo de juego en 7/15/30 días; después hoy, actividad, temas y palabras a practicar. Ajustes iguales.
    Al final, la ZONA DE PRUEBAS: probar juegos y lo último que se agregó sin tocar su avance (modo prueba). */
-var PA_LATEST={n:'Gólem Gigante',e:'🛡️',d:'Magic Guardians: el jefe del nivel 5 (armar la frase). En el botón de abajo, el nivel 1 con la misión del cristal',go:function(){ testGame('guard',function(){ S.guard={lv:5,best:0}; }); }};
+var PA_LATEST={n:'Mundos de Magic Guardians',e:'🛡️',d:'5 mundos nuevos con su jefe: Hielo, Arena, Volcán y Bosque nocturno (elegí abajo)',go:function(){ testGame('guard',function(){ S.guard={lv:6,best:0}; }); }};
+var PA_GUARD=[['❄️ Hielo',6],['👑 Rey de las Nieves',10],['🏖️ Arena',11],['🦀 Cangrejo Rey',15],['🌋 Volcán',16],['🐉 Dragón de Lava',20],['🌙 Bosque nocturno',21],['🦉 Búho Brujo',25],['🗿 Gólem Gigante',5]];
 function paPeriods(){ var P=[7,15,30], r=P.map(function(){ return {sec:0,days:0,stops:0,ok:0,n:0,newW:0,learn:0,phr:0,phrL:0}; }), lim={};
  P.forEach(function(n,j){ var d=new Date(); d.setDate(d.getDate()-(n-1)); lim[j]=dkey(d); });
  for(var i=0;i<30;i++){ var d=new Date(); d.setDate(d.getDate()-i); var k=dkey(d), l=S.dlog&&S.dlog[k], st=(S.days&&S.days[k])||0, ph=(S.phrD&&S.phrD[k])||0;
@@ -2905,13 +2908,14 @@ function renderParents(){
   +'<div class="pa-note" style="margin:0 0 10px">Para probar vos. No gasta sus cristales, no guarda niveles ni palabras y no sube nada a la nube. Al salir, todo queda como estaba.</div>'
   +'<button class="btn teal pa-new" onclick="PA_LATEST.go()">✨ Probar lo último: '+PA_LATEST.e+' '+PA_LATEST.n+'<small>'+PA_LATEST.d+'</small></button>'
   +'<div class="pa-h" style="font-size:15px;margin-top:14px">Juegos de la Sala</div><div class="pa-tgames">'+CARTS.filter(function(c){return !c.soon;}).map(function(c){ return '<button class="pa-pin" onclick="testGame(\''+c.id+'\')">'+c.e+' '+c.n+'</button>'; }).join('')+'</div>'
+  +'<div class="pa-h" style="font-size:15px;margin-top:14px">Magic Guardians: mundos y jefes</div><div class="pa-tgames">'+PA_GUARD.map(function(g){ return '<button class="pa-pin" onclick="testGame(\'guard\',function(){ S.guard={lv:'+g[1]+',best:0}; })">'+g[0]+'</button>'; }).join('')+'</div>'
   +'<div class="pa-h" style="font-size:15px;margin-top:14px">Álbum de figuritas</div><button class="pa-pin" onclick="albumDemo()">🎁 Abrir un sobre de prueba</button></div>';
  out+='<div class="pa-card pa-danger"><div class="pa-h">Avance guardado</div><div class="pa-note" style="margin:0 0 10px">Todo se guarda solo en este teléfono.</div><button class="pa-reset" onclick="if(confirm(\'¿Empezar de cero? Se borra todo el avance.\')){try{localStorage.removeItem(\'englishQuest\');}catch(e){}location.reload();}">Empezar de cero</button></div>';
  out+='<div class="pa-card"><div class="pa-h">Versión de la app</div><div class="pa-note" style="margin:0 0 10px">Tenés la versión <b>'+APP_VER+'</b>. Si no ves los últimos cambios, tocá el botón: baja la versión nueva (no borra el avance).</div><button class="pa-pin" onclick="forceUpdate()">🔄 Buscar actualización</button></div>';
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v178';
+var APP_VER='29/11 · v179';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4737,7 +4741,7 @@ if('serviceWorker' in navigator){
 <script src="cloudsync.js?v=2"></script>
 <script src="weekly.js?v=6"></script>
 <script src="maze.js?v=2"></script>
-<script src="guard.js?v=4"></script>
+<script src="guard.js?v=5"></script>
 <script src="cert.js?v=5"></script>
 <script src="bricks.js?v=22"></script>
 </body>

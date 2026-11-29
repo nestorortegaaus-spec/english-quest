@@ -17,7 +17,32 @@ function im(n){ if(!CACHE[n]){ CACHE[n]=new Image(); CACHE[n].src=IMG+n+'.webp';
  'fox_u','fox_d','fox_l','fox_r','gol_u','gol_d','gol_l','gol_r'].forEach(im);
 function st(){ if(!S.guard)S.guard={lv:1,best:0}; return S.guard; }
 /* tablero: grilla 13x11 dentro de board.webp (1086x1448) */
-var BW=1086, SRC_H=1180, GX0=75, GY0=300, GCW=970/13, GCH=785/11, COLS=13, ROWS=11, CRY={x:6,y:10}, START={x:4,y:10};
+var BW=1086, SRC_H=1180, COLS=13, ROWS=11, CRY={x:6,y:10}, START={x:4,y:10};
+/* 🌍 MUNDOS: uno nuevo cada 5 niveles (el nivel 5, 10, 15… es su jefe). Después del 25 vuelven a empezar, más difíciles.
+   g = grilla dentro del tablero (x0,y0,ancho,alto en px de 1086x1448). Bloques: soft (1 golpe), hard (2), solid (no se rompe), bush (tapa).
+   boss: sentence = armar la frase · translate = frase en castellano, armarla en inglés · spell = deletrear · answer = responder la pregunta · listen = armarla de oído */
+var WORLDS=[
+ {k:'meadow',foe:['golems','gólems'],n:'Candy Meadow',es:'la Pradera de Caramelos',board:'board',g:[75,300,970,785],soft:'candy',hard:'brick',hardcr:'brickboom',boom:'brickboom',solid:'stone',rock:'rock',bush:'bush',en:'gol',boss:'gol_d',bossN:'Giant Golem',bossEs:'al Gólem Gigante',bg:'sentence',
+  softN:['pink candies','caramelos rosas','Candies'],hardN:['orange bricks','ladrillos naranjas','Bricks'],sp:1,hp:0},
+ {k:'ice',foe:['snowmen','muñecos de nieve'],n:'Ice Kingdom',es:'el Reino de Hielo',board:'board_ice',g:[78,272,932,815],en:'ice_e',boss:'ice_boss',bossN:'Snow King',bossEs:'al Rey de las Nieves',bg:'translate',
+  softN:['snow blocks','bloques de nieve','Snow'],hardN:['ice blocks','bloques de hielo','Ice'],sp:1.3,hp:0},
+ {k:'sand',foe:['crabs','cangrejos'],n:'Sand Island',es:'la Isla de Arena',board:'board_sand',g:[76,280,932,808],en:'sand_e',boss:'sand_boss',bossN:'Crab King',bossEs:'al Cangrejo Rey',bg:'spell',
+  softN:['sand castles','castillos de arena','Sand castles'],hardN:['coconut boxes','cajas de cocos','Boxes'],sp:1.15,hp:0},
+ {k:'lava',foe:['lava golems','gólems de lava'],n:'Lava Volcano',es:'el Volcán de Lava',board:'board_lava',g:[80,270,928,818],en:'lava_e',boss:'lava_boss',bossN:'Lava Dragon',bossEs:'al Dragón de Lava',bg:'answer',
+  softN:['lava rocks','rocas de lava','Lava rocks'],hardN:['black stones','piedras negras','Stones'],sp:0.9,hp:1},
+ {k:'night',foe:['shadows','sombras'],n:'Night Forest',es:'el Bosque Nocturno',board:'board_night',g:[80,278,930,812],en:'night_e',boss:'night_boss',bossN:'Wizard Owl',bossEs:'al Búho Brujo',bg:'listen',
+  softN:['mushrooms','hongos','Mushrooms'],hardN:['logs','troncos','Logs'],sp:1.1,hp:0,hide:1}];
+WORLDS.forEach(function(w){ if(w.k==='meadow')return; ['soft','hard','hardcr','boom','solid','bush'].forEach(function(t){ w[t]=w.k+'_'+t; }); w.rock=w.solid; });
+function worldOf(level){ return WORLDS[Math.floor((level-1)/5)%WORLDS.length]; }
+/* preguntas del Dragón de Lava: pregunta, traducción, respuesta */
+var QA=[['What color is the sky?','¿De qué color es el cielo?','The sky is blue'],['What color is the grass?','¿De qué color es el pasto?','The grass is green'],
+ ['Where do fish live?','¿Dónde viven los peces?','Fish live in water'],['What does a cat say?','¿Qué dice un gato?','A cat says meow'],
+ ['How many legs does a dog have?','¿Cuántas patas tiene un perro?','A dog has four legs'],['What is the weather like?','¿Cómo está el tiempo?','It is sunny today'],
+ ['What do you write with?','¿Con qué escribís?','I write with a pencil'],['Where do birds sleep?','¿Dónde duermen los pájaros?','Birds sleep in trees'],
+ ['What is your favorite fruit?','¿Cuál es tu fruta favorita?','I like red apples'],['What do bees make?','¿Qué hacen las abejas?','Bees make honey'],
+ ['Where is the moon?','¿Dónde está la luna?','The moon is in the sky'],['What do you wear on your feet?','¿Qué usás en los pies?','I wear my shoes'],
+ ['What color is a banana?','¿De qué color es una banana?','A banana is yellow'],['What do you drink in the morning?','¿Qué tomás a la mañana?','I drink warm milk'],
+ ['Who is your best friend?','¿Quién es tu mejor amigo?','My pet is my friend'],['What do cows give us?','¿Qué nos dan las vacas?','Cows give us milk']];
 var SPAWNS=[[0,0],[6,0],[12,0]];
 /* botonera: coordenadas en pad3.webp (853x632) */
 var PW=853, PH=632, PAD={x:223,y:276,r:215}, MAG={x:630,y:371,r:150},
@@ -30,10 +55,10 @@ function art(en){ try{ return window.albArt?albArt(en):''; }catch(e){ return '';
 function words(){ var out=[], seen={}; try{ UNITS.forEach(function(u){ if(u.isP)return; picW(u.w).forEach(function(w){ var e=String(w.en||''); if(w.np||!/^[a-z]{3,5}$/.test(e)||seen[e]||!w.e)return; seen[e]=1; out.push(w); }); }); }catch(e){}
  try{ out=prioW(out); }catch(e){ out=shuffle(out); } var wa=out.filter(function(w){ return art(w.en); }); if(wa.length>=8)out=wa; return out.slice(0,40); }
 /* 👑 frase del jefe: frases simples del juego de frases (3 a 5 palabras) */
-function bossSentence(level){ var c=[]; try{ PHR.forEach(function(t){ if(t.two||t.lv>2)return; t.s.forEach(function(x){ var full=t.en.replace('{}',x[0]), ws=full.replace(/[.!?]/g,'').split(' '); if(ws.length>=3&&ws.length<=5)c.push({full:full,ws:ws}); }); }); }catch(e){}
+function bossSentence(level){ var c=[]; try{ PHR.forEach(function(t){ if(t.two||t.lv>2)return; t.s.forEach(function(x){ var full=t.en.replace('{}',x[0]), ws=full.replace(/[.!?]/g,'').split(' '); if(ws.length>=3&&ws.length<=5)c.push({full:full,ws:ws,es:x[1]}); }); }); }catch(e){}
  var c4=c.filter(function(x){ return x.ws.length>=4; }); if(c4.length>=6)c=c4; if(!c.length)c=[{full:'The cat is big.',ws:['The','cat','is','big']}]; var pick=c[(level*7+Math.floor(Math.random()*c.length))%c.length], trap=[];
  for(var i=0;i<40&&trap.length<4;i++){ var o=c[(Math.random()*c.length)|0].ws, w=o[(Math.random()*o.length)|0]; if(pick.ws.map(function(x){return x.toLowerCase();}).indexOf(w.toLowerCase())<0&&trap.indexOf(w)<0)trap.push(w); }
- return {full:pick.full,ws:pick.ws,trap:trap.length?trap:['small','blue']}; }
+ return {full:pick.full,ws:pick.ws,es:pick.es||'',trap:trap.length?trap:['small','blue']}; }
 var MISSIONS={candy:{en:'Break {n} pink candies!',es:'¡Rompé {n} caramelos rosas!',lab:'Candies',ic:'candy'},
  brick:{en:'Break {n} orange bricks!',es:'¡Rompé {n} ladrillos naranjas!',lab:'Bricks',ic:'brick'},
  freeze:{en:'Freeze {n} golems!',es:'¡Congelá {n} gólems!',lab:'Frozen',ic:'b_snow'},
@@ -41,11 +66,11 @@ var MISSIONS={candy:{en:'Break {n} pink candies!',es:'¡Rompé {n} caramelos ros
  star:{en:'Find the hidden star!',es:'¡Encontrá la estrella escondida!',lab:'Hidden star',ic:'b_star'}};
 function rnd(seed){ return function(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }; }
 /* 🧱 mapa simétrico; la piedra nunca encierra a nadie */
-function makeMap(level,seed){ var r=rnd(seed), tries=0, M;
+function makeMap(level,seed){ var r=rnd(seed), tries=0, M, WD=worldOf(level), bushP=WD.hide?0.2:0.06;
  function keep(x,y){ if(y<=1&&(x<=1||x>=11||(x>=5&&x<=7)))return true; if(x===CRY.x&&y===CRY.y)return true; if(y===10&&(x===3||x===4||x===8||x===9))return true; if(y>=9&&x>=5&&x<=7)return true; return false; }
  do{ M=[]; for(var y=0;y<ROWS;y++){ M.push([]); for(var x=0;x<COLS;x++)M[y].push(null); }
   var dens=0.3+Math.min(0.08,level*0.01);
-  for(y=0;y<ROWS;y++)for(x=0;x<=6;x++){ if(keep(x,y)||keep(12-x,y))continue; if(r()>dens)continue; var q=r(), t=q<0.42?'candy':q<0.74?'brick':q<0.88?'stone':q<0.94?'bush':'rock';
+  for(y=0;y<ROWS;y++)for(x=0;x<=6;x++){ if(keep(x,y)||keep(12-x,y))continue; if(r()>dens)continue; var q=r(), t=q<0.42?'candy':q<0.74?'brick':q<0.88?'stone':q<0.88+bushP?'bush':'rock';
    if(t==='stone'&&level<2&&r()<0.5)t='brick'; M[y][x]={t:t,hp:t==='brick'?2:1}; M[y][12-x]={t:t,hp:t==='brick'?2:1}; }
   [[5,10],[5,9],[6,9],[7,9],[7,10]].forEach(function(p){ M[p[1]][p[0]]={t:'brick',hp:2}; }); /* fuerte del cristal */
   tries++; } while(!connected(M)&&tries<25);
@@ -61,12 +86,12 @@ window.startGuard=function(){ var G=st(); ARCADE_RET=true; GAME.stop(); show('s-
  if((S.crys||0)<1){ try{sBad();}catch(e){} toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!'); openArcade(); return; }
  S.crys--; save();
  try{ mgSetup('🛡️ Magic Guardians'); }catch(e){} var sc=document.getElementById('s-game'); sc.classList.add('gd'); sc.classList.remove('bk'); sc.classList.remove('mz');
- document.getElementById('gTitle').textContent='🛡️ Magic Guardians · '+(G.lv%5===0?'Boss!':'Level '+G.lv); gScore('🔮'+(S.crys||0));
+ var WD0=worldOf(G.lv); document.getElementById('gTitle').textContent='🛡️ Magic Guardians · '+(G.lv%5===0?'Boss!':'Level '+G.lv); gScore('🔮'+(S.crys||0));
  var host=document.getElementById('gameHost');
  var badges=SPL.map(function(s,i){ return '<b class="gd-bd" id="gdB'+i+'" style="left:'+(s.cx/PW*100)+'%;top:'+(BADGE_Y/PH*100)+'%"></b><i class="gd-off" id="gdO'+i+'" style="left:'+(s.x0/PW*100)+'%;top:'+(SPY0/PH*100)+'%;width:'+((s.x1-s.x0)/PW*100)+'%;height:'+((SPY1-SPY0-20)/PH*100)+'%"></i><i class="gd-glow sq" id="gdS'+i+'" style="left:'+(s.x0/PW*100)+'%;top:'+(SPY0/PH*100)+'%;width:'+((s.x1-s.x0)/PW*100)+'%;height:'+((SPY1-SPY0-20)/PH*100)+'%"></i>'; }).join('');
  var arrows=DIRS.map(function(d){ var a=ARW[d]; return '<i class="gd-glow sq" id="gdA'+d+'" style="left:'+(a[0]/PW*100)+'%;top:'+(a[1]/PH*100)+'%;width:'+(a[2]/PW*100)+'%;height:'+(a[3]/PH*100)+'%"></i>'; }).join('');
  host.innerHTML='<div class="gd-wrap" id="gdWrap"><div class="gd-board" id="gdBoard"><canvas id="gdCv"></canvas>'
-  +'<div class="gd-hud"><div class="mz-pill"><img src="'+IMG+'fox_d.webp" alt=""><span id="gdHp"></span></div><div class="mz-pill"><img src="'+IMG+'crystal.webp" alt=""><span id="gdCr"></span></div><div style="flex:1" id="gdBarW"></div><div class="mz-pill" id="gdLeftP"><img src="'+IMG+'gol_d.webp" alt=""><b id="gdLeft"></b></div><button class="mz-pill gd-pause" id="gdPause">❚❚</button></div>'
+  +'<div class="gd-hud"><div class="mz-pill"><img src="'+IMG+'fox_d.webp" alt=""><span id="gdHp"></span></div><div class="mz-pill"><img src="'+IMG+'crystal.webp" alt=""><span id="gdCr"></span></div><div style="flex:1" id="gdBarW"></div><div class="mz-pill" id="gdLeftP"><img src="'+IMG+WD0.en+'_d.webp" alt=""><b id="gdLeft"></b></div><button class="mz-pill gd-pause" id="gdPause">❚❚</button></div>'
   +'<div class="mz-word gd-word" id="gdWord"></div><div class="gd-mis" id="gdMis"></div><div class="gd-say" id="gdSay"><b></b><small></small></div></div>'
   +'<div class="gd-pad" id="gdPad"><img src="'+IMG+'pad3.webp" alt="" draggable="false">'+arrows
   +'<i class="gd-glow rd" id="gdM" style="left:'+((MAG.x-138)/PW*100)+'%;top:'+((MAG.y-138)/PH*100)+'%;width:'+(276/PW*100)+'%;height:'+(276/PH*100)+'%"></i>'+badges+'</div></div>';
@@ -79,7 +104,9 @@ function play(level){
  var W=Math.floor(Math.min(window.innerWidth,560,availH/(SRC_H/BW+PH/PW)));
  var H=Math.round(W*SRC_H/BW), sc=W/BW, DPR=Math.min(2,window.devicePixelRatio||1);
  cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; board.style.width=W+'px'; board.style.height=H+'px'; pad.style.width=W+'px'; c.setTransform(DPR,0,0,DPR,0,0);
- var X0=GX0*sc, Y0=GY0*sc, CW=GCW*sc, CH=GCH*sc;
+ var WD=worldOf(level), X0=WD.g[0]*sc, Y0=WD.g[1]*sc, CW=WD.g[2]/13*sc, CH=WD.g[3]/11*sc, cyc=Math.floor((level-1)/25), wIdx=Math.floor((level-1)/5);
+ var AGGRO=Math.min(0.85,0.45+0.08*wIdx);
+ ['board','soft','hard','hardcr','boom','solid','bush'].forEach(function(t){ im(WD[t]); }); ['u','d','l','r'].forEach(function(d){ im(WD.en+'_'+d); }); im(WD.boss);
  function cx(x){ return X0+(x+.5)*CW; } function by(y){ return Y0+(y+1)*CH; }
  /* estado */
  var total=Math.min(22,6+2*level), maxOn=Math.min(5,3+Math.floor(level/3)), spawned=0, killed=0, spawnT=1.2, spawnI=0;
@@ -87,9 +114,15 @@ function play(level){
  var P={x:START.x,y:START.y,tx:START.x,ty:START.y,f:'u',sp:3.3,cool:0};
  var GO=[], SH=[], ITEMS=[], FX=[], poofs=[];
  var WL=words(), wi=0, word=null, li=0, done=[], msg='', msgT=0;
- var isBoss=level%5===0, B=null, MIS=null;
+ var isBoss=level%5===0, B=null, MIS=null; var WELCOME=level>1&&level%5===1;
  if(isBoss){ total=999; maxOn=Math.min(3,1+Math.floor(level/10)); for(var by0=0;by0<=3;by0++)for(var bx0=0;bx0<COLS;bx0++)M[by0][bx0]=null;
-  var bs=bossSentence(level); B={x:6,y:2,dir:1,sp:0.8+Math.min(0.6,level*0.03),hit:0,cool:2.5,dropT:0,ws:bs.ws,full:bs.full,trap:bs.trap,got:0,down:0}; }
+  var bs=bossSentence(level); B={x:6,y:2,dir:1,sp:0.8+Math.min(0.6,level*0.03),hit:0,cool:2.5,dropT:0,ws:bs.ws,full:bs.full,trap:bs.trap,got:0,down:0,type:WD.bg,top:''};
+  if(B.type==='translate')B.top=bs.es;
+  if(B.type==='spell'){ var sw=WL.filter(function(w){ return w.en.length>=4&&w.en.length<=6; }); var wd=sw.length?sw[(Math.random()*sw.length)|0]:(WL[0]||{en:'star',es:'estrella'});
+   B.word=wd; B.full=wd.en; B.ws=wd.en.toUpperCase().split(''); B.trap='ABCDEFGHIJKLMNOPRSTUVWY'.split('').filter(function(ch){ return B.ws.indexOf(ch)<0; }); }
+  if(B.type==='answer'){ var qa=QA[(level*5+Math.floor(Math.random()*QA.length))%QA.length]; B.q=qa[0]; B.qes=qa[1]; B.full=qa[2]+'.'; B.ws=qa[2].split(' '); B.top=qa[0];
+   var tr=[]; QA.forEach(function(o){ o[2].split(' ').forEach(function(w){ if(B.ws.indexOf(w)<0&&tr.indexOf(w)<0)tr.push(w); }); }); B.trap=tr.sort(function(){return Math.random()-0.5;}).slice(0,6); }
+  if(B.type==='listen')B.top='🔊 Tap to listen'; }
  else { var keys=['candy','safe','brick','star','freeze'], mk=keys[(level-1-Math.floor((level-1)/5))%keys.length]; if(level<2&&mk==='freeze')mk='candy';
   var n=mk==='candy'?Math.min(8,4+Math.floor(level/2)):mk==='brick'?Math.min(7,3+Math.floor(level/2)):mk==='freeze'?3:1;
   if(mk==='star'){ var hid=[]; for(var hy=2;hy<ROWS-1;hy++)for(var hx=0;hx<COLS;hx++){ var hb2=M[hy][hx]; if(hb2&&(hb2.t==='candy'||hb2.t==='brick'))hid.push(hb2); } if(hid.length)hid[(Math.random()*hid.length)|0].star=1; else mk='candy'; }
@@ -97,8 +130,12 @@ function play(level){
  function sayEN(t,r){ try{ say(t,r||0.9); }catch(e){} }
  var sayT=null; function crySay(en,es,ms){ var el=document.getElementById('gdSay'); if(!el)return; el.querySelector('b').textContent=en; el.querySelector('small').textContent=es||''; el.style.left=cx(CRY.x)+'px'; el.style.top=(by(CRY.y)-CH*1.55)+'px';
   el.classList.add('on'); el.classList.toggle('es',!!es); clearTimeout(sayT); sayEN(en); setTimeout(function(){ el.classList.remove('es'); },3000); sayT=setTimeout(function(){ el.classList.remove('on'); },ms||4500); }
- function misTxt(){ var m=MISSIONS[MIS.k]; return m.en.replace('{n}',MIS.n); }
- function misHud(){ var el=document.getElementById('gdMis'); if(!el)return; if(!MIS){ el.style.display='none'; return; } var m=MISSIONS[MIS.k];
+ function misDef(){ var m=Object.assign({},MISSIONS[MIS.k]);
+  if(MIS.k==='candy'){ m.en='Break {n} '+WD.softN[0]+'!'; m.es='¡Rompé {n} '+WD.softN[1]+'!'; m.lab=WD.softN[2]; m.ic=WD.soft; }
+  if(MIS.k==='freeze'){ m.en='Freeze {n} '+WD.foe[0]+'!'; m.es='¡Congelá {n} '+WD.foe[1]+'!'; }
+  if(MIS.k==='brick'){ m.en='Break {n} '+WD.hardN[0]+'!'; m.es='¡Rompé {n} '+WD.hardN[1]+'!'; m.lab=WD.hardN[2]; m.ic=WD.hard; } return m; }
+ function misTxt(){ return misDef().en.replace('{n}',MIS.n); }
+ function misHud(){ var el=document.getElementById('gdMis'); if(!el)return; if(!MIS){ el.style.display='none'; return; } var m=misDef();
   el.className='gd-mis'+(MIS.ok?' ok':'')+(MIS.fail?' fail':''); el.innerHTML='<img src="'+IMG+m.ic+'.webp" alt=""><span>'+m.lab+(MIS.k==='safe'?'':' '+Math.min(MIS.c,MIS.n)+'/'+MIS.n)+(MIS.ok?' ✓':'')+'</span>'; }
  function misAdd(k,n){ if(!MIS||MIS.ok||MIS.fail||MIS.k!==k)return; MIS.c+=n||1; if(MIS.c>=MIS.n)misDone(); misHud(); }
  function misDone(){ if(!MIS||MIS.ok)return; MIS.ok=true; pts+=40; var ks=['shield','freeze','fire'], k=ks[(Math.random()*3)|0]; sp[k]=Math.min(3,sp[k]+1);
@@ -127,7 +164,9 @@ function play(level){
  /* palabra */
  function newWord(){ word=WL.length?WL[wi%WL.length]:{en:'star',es:'estrella',e:'⭐'}; wi++; li=0; drawWord(); try{ say(word.en,0.85); }catch(e){} }
  function drawWord(){ var el=document.getElementById('gdWord'); if(!el)return;
-  if(B){ el.classList.add('sent'); el.innerHTML=B.ws.map(function(w,i){ return '<b class="mz-t gd-wt'+(i<B.got?' on':i===B.got?' nx':'')+'">'+(i<B.got?w:'')+'</b>'; }).join(''); return; }
+  if(B){ el.classList.add('sent'); var a0=B.type==='spell'?art(B.full):'';
+   el.innerHTML=(B.top?'<div class="gd-top'+(B.type==='listen'||B.type==='answer'?' tap':'')+'">'+B.top+'</div>':'')+'<div class="gd-tiles">'+(a0?'<span class="gd-pic"><img src="'+a0+'" alt=""></span>':'')+B.ws.map(function(w,i){ return '<b class="mz-t gd-wt'+(B.type==='spell'?' ch':'')+(i<B.got?' on':i===B.got?' nx':'')+'">'+(i<B.got?w:(B.type==='listen'?'?':''))+'</b>'; }).join('')+'</div>';
+   var tp=el.querySelector('.gd-top.tap'); if(tp)tp.onclick=function(){ sayEN(B.type==='answer'?B.q:B.full,0.85); }; return; }
   if(!word)return; var a=art(word.en); el.innerHTML=(a?'<span class="gd-pic"><img src="'+a+'" alt=""></span>':'')+word.en.split('').map(function(ch,i){ return '<b class="mz-t'+(i<li?' on':i===li?' nx':'')+'">'+(i<li?ch.toUpperCase():'')+'</b>'; }).join(''); }
  function hearts(n,ch){ var s=''; for(var i=0;i<3;i++)s+='<em class="'+(i<n?'':'off')+'">'+ch+'</em>'; return s; }
  function hud(){ var a=document.getElementById('gdHp'); if(a)a.innerHTML=hearts(hp,'❤️'); a=document.getElementById('gdCr'); if(a)a.innerHTML=hearts(cry,'💜');
@@ -191,15 +230,15 @@ function play(level){
   msgT=1.1; try{ sGood(); }catch(e){} hud(); return false; }); }
  /* 🗿 gólems */
  function spawn(dt){ spawnT-=dt; poofs=poofs.filter(function(p){ p.t-=dt; if(p.t>0)return true;
-  var big=level>=3&&spawned%3===2; GO.push({x:p.x,y:p.y,tx:p.x,ty:p.y,f:'d',hp:big?2:1,big:big,sp:Math.min(2.6,1.45+level*0.1),think:0,cool:1.5+Math.random()*1.5,hit:0}); return false; });
+  var big=level>=3&&spawned%3===2; GO.push({x:p.x,y:p.y,tx:p.x,ty:p.y,f:'d',hp:(big?2:1)+WD.hp+(cyc>0&&spawned%2?1:0),big:big,sp:Math.min(3.2,(1.45+Math.min(level,12)*0.1)*WD.sp+cyc*0.3),think:0,cool:1.5+Math.random()*1.5,hit:0}); return false; });
   if(B&&B.down)return; if(spawnT>0||spawned>=total||GO.length+poofs.length>=maxOn)return; spawnT=Math.max(1.6,3.6-level*0.15);
   for(var k=0;k<3;k++){ var s=SPAWNS[(spawnI+k)%3]; if(B&&s[0]===6)continue; if(!blk(s[0],s[1])&&!occupied(s[0],s[1],null)){ poofs.push({x:s[0],y:s[1],t:0.7}); spawned++; spawnI=(spawnI+k+1)%3; try{ tone(200,.12,'sine',.05,0); }catch(e){} return; } } }
  function aligned(g,tx,ty){ if(g.x!==g.tx||g.y!==g.ty)return false; var x=Math.round(g.x), y=Math.round(g.y), d=D[g.f];
   if(d[0]&&y===ty&&Math.sign(tx-x)===d[0])return true; if(d[1]&&x===tx&&Math.sign(ty-y)===d[1])return true; return false; }
  function think(g){ var opts=DIRS.filter(function(d){ return walk(g.x+D[d][0],g.y+D[d][1],g); });
   var bias=Math.random(), pref;
-  if(bias<0.5){ pref=g.y<CRY.y-1?'d':(g.x<CRY.x?'r':'l'); if(Math.abs(g.x-CRY.x)>2&&Math.random()<0.4)pref=g.x<CRY.x?'r':'l'; }
-  else if(bias<0.7){ pref=Math.abs(P.x-g.x)>Math.abs(P.y-g.y)?(P.x>g.x?'r':'l'):(P.y>g.y?'d':'u'); }
+  if(bias<AGGRO){ pref=g.y<CRY.y-1?'d':(g.x<CRY.x?'r':'l'); if(Math.abs(g.x-CRY.x)>2&&Math.random()<0.4)pref=g.x<CRY.x?'r':'l'; }
+  else if(bias<AGGRO+0.2){ pref=Math.abs(P.x-g.x)>Math.abs(P.y-g.y)?(P.x>g.x?'r':'l'):(P.y>g.y?'d':'u'); }
   if(pref&&opts.indexOf(pref)>=0)return pref;
   if(pref&&Math.random()<0.6){ g.f=pref; return null; } /* mira hacia el bloque: lo va a romper a piedrazos */
   return opts.length?opts[(Math.random()*opts.length)|0]:null; }
@@ -238,8 +277,8 @@ function play(level){
  function lose(){ if(over)return; over=true; var G=st(); G.best=Math.max(G.best||0,pts); save(); setTimeout(function(){ end(false); },900); }
  function end(okWin){ GAME.stop(); KEYS=null; var b=document.getElementById('rewBody');
   window.__gdFull=B?B.full:'';
-  b.innerHTML='<div class="chest"><img src="'+IMG+(okWin?'crystal':'gol_d')+'.webp" alt="" style="width:120px;height:auto"></div><h2>'+(okWin?(B?'¡Venciste al Gólem Gigante!':'¡Level '+level+' superado!'):'¡Casi!')+'</h2><p>'+(okWin?'Salvaste el cristal. Se abrió el nivel '+(level+1)+'.':(cry<=0?'Los gólems rompieron el cristal.':'Los gólems te ganaron.')+' ¡Probá otra vez!')+'</p>'
-   +(B&&B.got>=B.ws.length?'<button class="gd-endsent" onclick="say(window.__gdFull)">'+B.full+'<small>tocá para escucharla</small></button>':'')
+  b.innerHTML='<div class="chest"><img src="'+IMG+(okWin?'crystal':WD.en+'_d')+'.webp" alt="" style="width:120px;height:auto"></div><h2>'+(okWin?(B?'¡Venciste '+WD.bossEs+'!':'¡Level '+level+' superado!'):'¡Casi!')+'</h2><p>'+(okWin?'Salvaste el cristal. Se abrió el nivel '+(level+1)+'.':(cry<=0?'Los gólems rompieron el cristal.':'Los gólems te ganaron.')+' ¡Probá otra vez!')+'</p>'
+   +(B&&B.got>=B.ws.length?'<button class="gd-endsent" onclick="say(window.__gdFull)">'+(B.q?'<small style="font-size:14px">'+B.q+'</small>':'')+B.full+(B.top&&B.type==='translate'?'<small style="font-size:13px">'+B.top+'</small>':'')+'<small>tocá para escucharla</small></button>':'')
    +(MIS?'<div class="rewpill">Misión del cristal: '+(MIS.ok?'¡cumplida!':'no cumplida')+'</div>':'')+'<div class="rewpill">Puntos: '+pts+'</div>'
    +(done.length?'<div class="bk-words gd-words"><small>Palabras que armaste</small>'+done.map(function(w2){ var a=art(w2.en); return '<button onclick="say(\''+w2.en+'\')">'+(a?'<b><img src="'+a+'" alt=""></b>':'')+'<span>'+w2.en+'</span><i>'+w2.es+'</i></button>'; }).join('')+'</div>':'')
    +'<div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div><button class="btn teal" onclick="startGuard()">'+(okWin?'Siguiente nivel':'Reintentar')+'</button><div style="height:8px"></div><button class="btn ghost" onclick="openArcade()">Volver a la Sala de Juegos</button>';
@@ -247,9 +286,10 @@ function play(level){
  /* 🎨 dibujo */
  function spr(n,x,y,wc,opt){ var i=im(n); if(!i.complete||!i.naturalWidth)return; var w=CW*wc, h=w*i.naturalHeight/i.naturalWidth, px=cx(x), py=by(y)+(opt&&opt.dy||0);
   c.drawImage(i,px-w/2,py-h,w,h); }
- function draw(t){ c.clearRect(0,0,W,H); var bi=im('board'); if(bi.complete&&bi.naturalWidth)c.drawImage(bi,0,0,BW,SRC_H,0,0,W,H);
+ function bspr(b){ return b.t==='candy'?WD.soft:b.t==='brick'?(b.cr?WD.hardcr:WD.hard):b.t==='stone'?WD.solid:b.t==='rock'?WD.rock:WD.bush; }
+ function draw(t){ c.clearRect(0,0,W,H); var bi=im(WD.board); if(bi.complete&&bi.naturalWidth)c.drawImage(bi,0,0,BW,SRC_H,0,0,W,H);
   var L=[];
-  for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){ var b=M[y][x]; if(b&&b.t!=='bush')L.push({y:y,f:(function(b,x,y){ return function(){ spr(b.t==='brick'&&b.cr?'brickboom':b.t,x,y,b.t==='rock'?0.85:1.05); }; })(b,x,y)}); }
+  for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){ var b=M[y][x]; if(b&&b.t!=='bush')L.push({y:y,f:(function(b,x,y){ return function(){ spr(bspr(b),x,y,b.t==='rock'&&WD.k==='meadow'?0.85:1.05); }; })(b,x,y)}); }
   L.push({y:CRY.y,f:function(){ var s=1.45+0.04*Math.sin(t/300); spr('crystal',CRY.x,CRY.y+0.35,s); if(shieldT>0){ c.globalAlpha=0.55+0.2*Math.sin(t/120); spr('shield',CRY.x,CRY.y+0.4,1.9); c.globalAlpha=1; } }});
   ITEMS.forEach(function(it){ L.push({y:it.y-0.01,f:function(){ if(it.t<3&&Math.floor(t/150)%2)return; var bob=Math.sin(t/220+it.x)*3;
    if(it.k==='letter'){ var px=cx(it.x), py=by(it.y)-CH*0.55+bob, s=CW*0.9; c.save(); c.shadowColor='rgba(255,210,60,.95)'; c.shadowBlur=10+6*Math.sin(t/160);
@@ -260,17 +300,17 @@ function play(level){
     c.fillStyle='#7A3E00'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(it.w,wx,wy+2); }
    else spr(it.k==='hstar'?'b_star':it.k,it.x,it.y,it.k==='hstar'?1:0.85,{dy:bob-CH*0.1}); }}); });
   if(B&&!B.down)L.push({y:B.y+0.3,f:function(){ var bob=Math.sin(t/260)*3; c.save(); c.shadowColor='rgba(170,90,255,.8)'; c.shadowBlur=18+8*Math.sin(t/300); if(B.hit>0)c.globalAlpha=0.55;
-   spr(freezeT>0?'gol_d':'gol_d',B.x,B.y+0.6,3.3,{dy:bob}); c.restore();
+   spr(WD.boss,B.x,B.y+0.6,WD.k==='meadow'?3.3:3.7,{dy:bob}); c.restore();
    if(freezeT>0){ c.fillStyle='rgba(140,210,255,.3)'; c.beginPath(); c.ellipse(cx(B.x),by(B.y)-CH*1.2,CW*1.6,CH*1.6,0,0,7); c.fill(); } }});
   GO.forEach(function(g){ L.push({y:g.y,f:function(){ var s=g.big?1.45:1.25, bob=(g.x!==g.tx||g.y!==g.ty)?-Math.abs(Math.sin(t/110))*2:0;
-   if(g.hit>0)c.globalAlpha=0.5; spr('gol_'+g.f,g.x,g.y,s,{dy:bob}); c.globalAlpha=1;
+   if(g.hit>0)c.globalAlpha=0.5; if(WD.hide&&Math.abs(g.x-P.x)+Math.abs(g.y-P.y)>4)c.globalAlpha*=0.35; spr(WD.en+'_'+g.f,g.x,g.y,s,{dy:bob}); c.globalAlpha=1;
    if(freezeT>0){ c.fillStyle='rgba(140,210,255,.35)'; c.beginPath(); c.ellipse(cx(g.x),by(g.y)-CH*0.55,CW*0.6,CH*0.75,0,0,7); c.fill(); c.font=Math.round(CW*0.5)+'px sans-serif'; c.textAlign='center'; c.fillText('❄️',cx(g.x),by(g.y)-CH*1.35); }
    if(g.big&&g.hp>1){ c.font=Math.round(CW*0.42)+'px sans-serif'; c.textAlign='center'; c.fillText('💪',cx(g.x)+CW*0.5,by(g.y)-CH*1.2); } }}); });
   poofs.forEach(function(p){ L.push({y:p.y,f:function(){ var k=1-p.t/0.7; c.globalAlpha=0.9; c.save(); c.translate(cx(p.x),by(p.y)-CH*0.5); c.rotate(t/200); var s=CW*(0.6+k); c.drawImage(im('spark'),-s/2,-s*0.28,s,s*0.56); c.restore(); c.globalAlpha=1; }}); });
   L.push({y:P.y,f:function(){ if(hurtT>0&&Math.floor(t/100)%2)return; var mv2=!!P.mv, bob=mv2?-Math.abs(Math.sin(t/90))*2.5:Math.sin(t/400)*1;
    spr('fox_'+P.f,P.x,P.y,1.3,{dy:bob}); if(shieldT>0){ c.globalAlpha=(shieldT<2&&Math.floor(t/120)%2)?0.25:0.6; spr('shield',P.x,P.y+0.15,1.6); c.globalAlpha=1; } }});
   L.sort(function(a,b){ return a.y-b.y; }).forEach(function(o){ o.f(); });
-  for(y=0;y<ROWS;y++)for(x=0;x<COLS;x++)if(M[y][x]&&M[y][x].t==='bush'){ var hide=(Math.round(P.x)===x&&Math.round(P.y)===y); if(hide)c.globalAlpha=0.75; spr('bush',x,y,1.15); c.globalAlpha=1; }
+  for(y=0;y<ROWS;y++)for(x=0;x<COLS;x++)if(M[y][x]&&M[y][x].t==='bush'){ var hide=(Math.round(P.x)===x&&Math.round(P.y)===y); if(hide)c.globalAlpha=0.75; spr(WD.bush,x,y,1.15); c.globalAlpha=1; }
   SH.forEach(function(s){ var px=cx(s.x), py=by(s.y)-CH*0.62;
    if(s.k==='spark'){ var a={r:0,d:Math.PI/2,l:Math.PI,u:-Math.PI/2}[s.d], w=CW*1.1; c.save(); c.translate(px,py); c.rotate(a); if(s.d==='l')c.scale(1,-1); c.drawImage(im('spark'),-w*0.75,-w*0.28,w,w*0.56); c.restore(); }
    else { var w2=CW*0.5; c.drawImage(im('pebble'),px-w2/2,py-w2*0.35,w2,w2*0.71); } });
@@ -278,7 +318,7 @@ function play(level){
    if(f.k==='boom'||f.k==='flame'){ var k=1-f.t/0.55, w=CW*(1.2+k*0.8); c.globalAlpha=Math.max(0,f.t/0.55); c.drawImage(im('boom'),px-w/2,py-w*0.55,w,w*0.95); c.globalAlpha=1;
     if(f.k==='flame'){ c.font=Math.round(CW*0.9)+'px sans-serif'; c.textAlign='center'; c.fillText('🔥',px,py-CH*0.6); } }
    else if(f.k==='chip'){ var q=1-f.t/0.5, qx=f.x+(f.tx-f.x)*q, qy=f.y+(f.ty-f.y)*q-Math.sin(q*Math.PI)*1.5; var w3=CW*0.55; c.drawImage(im('pebble'),cx(qx)-w3/2,by(qy)-CH*0.6-w3/2,w3,w3*0.71); }
-   else if(f.k==='bb'){ c.globalAlpha=Math.max(0,f.t/0.35); spr('brickboom',f.x,f.y,1.15,{dy:-(0.35-f.t)*30}); c.globalAlpha=1; }
+   else if(f.k==='bb'){ c.globalAlpha=Math.max(0,f.t/0.35); spr(WD.boom,f.x,f.y,1.15,{dy:-(0.35-f.t)*30}); c.globalAlpha=1; }
    else { c.fillStyle='rgba(255,255,255,'+(f.t/0.25*0.9)+')'; c.beginPath(); c.arc(px,py,CW*0.35*(1.3-f.t/0.25),0,7); c.fill(); } });
   if(msgT>0){ c.save(); c.font='900 '+Math.round(W*0.085)+'px "EQ Baloo",sans-serif'; c.textAlign='center'; c.lineWidth=6; c.strokeStyle='#4A1E72'; c.fillStyle='#FFE08A'; c.globalAlpha=Math.min(1,msgT); c.strokeText(msg,W/2,H*0.5); c.fillText(msg,W/2,H*0.5); c.restore(); }
   if(paused){ c.fillStyle='rgba(30,10,70,.55)'; c.fillRect(0,0,W,H); c.font='900 '+Math.round(W*0.1)+'px "EQ Baloo",sans-serif'; c.textAlign='center'; c.fillStyle='#fff'; c.fillText('Paused',W/2,H*0.5); } }
@@ -293,8 +333,13 @@ function play(level){
   FX=FX.filter(function(f){ f.t-=dt; return f.t>0; });
   draw(t); GAME.raf=requestAnimationFrame(loop); }
  hud(); misHud();
- if(B){ drawWord(); setTimeout(function(){ crySay('Build the sentence to beat the Giant Golem!','¡Armá la frase para vencer al Gólem Gigante! Pegale para que suelte las palabras.',5000); },500); }
- else { word=WL.length?WL[0]:{en:'star',es:'estrella'}; wi=1; li=0; drawWord(); setTimeout(function(){ crySay(misTxt(),MISSIONS[MIS.k].es.replace('{n}',MIS.n),5000); },500); setTimeout(function(){ if(!over&&word&&li===0)sayEN(word.en,0.85); },5200); }
+ if(B){ drawWord(); var intro={sentence:['Build the sentence to beat the '+WD.bossN+'!','¡Armá la frase para vencer '+WD.bossEs+'! Pegale para que suelte las palabras.'],
+   translate:['Build it in English to beat the '+WD.bossN+'!','Armá en inglés la frase de arriba para vencer '+WD.bossEs+'. Pegale para que suelte las palabras.'],
+   spell:['Spell the word to beat the '+WD.bossN+'!','Deletreá "'+(B.word&&B.word.es||'')+'" en inglés para vencer '+WD.bossEs+'. Pegale para que suelte las letras.'],
+   answer:[B.q,'Respondé la pregunta armando la respuesta: '+(B.qes||'')],
+   listen:['Listen and build the sentence!','Escuchá la frase y armala. Tocá arriba para escucharla otra vez.']}[B.type];
+  setTimeout(function(){ crySay(intro[0],intro[1],5500); },500); if(B.type==='listen')setTimeout(function(){ sayEN(B.full,0.8); },3200); if(B.type==='spell')setTimeout(function(){ sayEN(B.full,0.8); },3400); }
+ else { if(WELCOME)setTimeout(function(){ crySay('Welcome to the '+WD.n+'!','¡Bienvenida a '+WD.es+'!',3800); },400); word=WL.length?WL[0]:{en:'star',es:'estrella'}; wi=1; li=0; drawWord(); setTimeout(function(){ crySay(misTxt(),misDef().es.replace('{n}',MIS.n),5000); },WELCOME?4300:500); setTimeout(function(){ if(!over&&word&&li===0)sayEN(word.en,0.85); },5200); }
  GAME.on=true; GAME.raf=requestAnimationFrame(loop);
  window.__gd={P:P,GO:GO,M:M,sp:sp,cast:cast,fire:fire,B:function(){return B;},MIS:function(){return MIS;},items:function(){return ITEMS;},state:function(){ return {hp:hp,cry:cry,killed:killed,total:total,pts:pts,li:li,word:word&&word.en,golems:GO.length,items:ITEMS.length}; },kill:function(){ GO.slice().forEach(hurtGolem); }};
 }
