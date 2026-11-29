@@ -29,8 +29,6 @@ window.startDino=function(){
  var host=gSetup('🦖 Dino Adventure'); GAME.quiet=true; ARCADE_RET=true;
  if(!S.dino)S.dino={unl:1,done:{},sel:0,eggs:0}; if(!S.dino.done)S.dino.done={}; gScore('🔮'+(S.crys||0));
  host.innerHTML='<div class="rn-start bg-start dn-start"><div class="gs-cover" style="background-image:url(img/ui/cover_dino.webp)"><h2>Dino Adventure</h2></div>'
-  +'<div class="rn-howto"><span><b>🕹️</b>mové el dino con el círculo de la izquierda</span><span><b>⬆️ 💥</b>saltá y embestí con los botones</span>'
-  +'<span><b>🥚</b>encontrá los 5 huevos: ¡cada dino bebé te pregunta una palabra!</span><span><b>💎 🌀</b>juntá gemas y entrá al portal</span></div>'
   +'<div class="bg-tracks">'+DW.map(function(w,i){ var lock=i>=S.dino.unl, ok=S.dino.done[w.id];
     return '<button class="bg-tr'+(lock?' lock':'')+(S.dino.sel===i?' on':'')+'" data-i="'+i+'" style="background-image:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.45)),url(img/run/'+w.bg+')"><b>'+(lock?'🔒':w.e)+'</b><span>'+w.n+'</span><small>'+(lock?'Terminá el mundo anterior':ok?'🏆 récord: '+ok+' 💎':'¡Nuevo!')+'</small></button>'; }).join('')+'</div>'
   +(S.dino.eggs?'<div class="rn-best">🥚 Huevos encontrados: '+S.dino.eggs+'</div>':'')
