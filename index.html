@@ -1281,11 +1281,11 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 #s-path.pt .pt-row2{display:flex;gap:10px;margin:0 14px 10px;} #s-path.pt .pt-row2 .pt-big{margin:0!important;flex:1;min-width:0;font-size:16px;padding:6px 8px 6px 62px;min-height:64px;}
 #s-path.pt .pt-row2 #hDay span{display:none;} #s-path.pt .pt-row2 .pt-ic{transform:translateY(-50%) scale(.82);transform-origin:left center;left:4px;}
 #s-path.pt .hud .pill.s,#s-path.pt .hud .pill.gem{display:none!important;} /* gemas y estrellas solo en la Casa y la Sala de Juegos (dueño 29/11) */ #s-path.pt .hud{gap:10px;padding-left:12px;padding-right:12px;} #s-path.pt .hud .pill{font-size:17px;height:42px;padding:0 12px;} #s-path.pt .hud .pill.ach-pill,#s-path.pt .hud .pill[aria-label="Voz"]{flex:1 1 0;font-size:22px;}
-.tr-ov{z-index:55;} .tr-room{max-width:440px;max-height:90vh;overflow-y:auto;background:linear-gradient(180deg,#3B2A7A,#6C4BD6 40%,#9B6BE8);color:#fff;border:4px solid #F5C542;box-shadow:0 0 0 4px #7A4AD8,0 16px 40px rgba(0,0,0,.4);}
-.tr-room h2{color:#FFE08A;font-size:28px;text-shadow:0 3px 0 rgba(0,0,0,.25);margin:0;} .tr-sub{margin:0;font-size:14px;font-weight:700;color:#EDE4FF;} .tr-sub b{background:#fff;border-radius:8px;padding:0 4px;}
-.tr-room .wk-h{color:#FFE08A;} .tr-room .wk{background:rgba(255,255,255,.95);}
+.tr-ov{z-index:55;} .tr-room{max-width:440px;max-height:90vh;overflow-y:auto;background:linear-gradient(180deg,#14284F,#1F3E7A 45%,#2C5AA0);color:#fff;border:4px solid #F5C542;box-shadow:0 0 0 4px #0E1C3A,0 16px 40px rgba(0,0,0,.4);}
+.tr-room h2{color:#FFE08A;font-size:28px;text-shadow:0 3px 0 rgba(0,0,0,.25);margin:0;} .tr-sub{margin:0;font-size:16px;font-weight:800;color:#fff;text-align:center;line-height:1.7;} .tr-sub b{display:inline-block;background:#fff;border-radius:8px;padding:0 6px;line-height:1.4;}
+.tr-room .wk-h{color:#FFE08A;text-align:center;} .tr-room .wk-h small{display:block;color:#fff;font-size:14px;margin:2px 0 0;opacity:.9;} .tr-room .wk{background:rgba(255,255,255,.95);}
 .tr-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 0;}
-.tr-it{position:relative;border:none;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border-bottom:7px solid #8B5A2B;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2);padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font-family:inherit;cursor:pointer;}
+.tr-it{position:relative;border:none;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border-bottom:7px solid #B8862E;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2);padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font-family:inherit;cursor:pointer;}
 .tr-it span{font-weight:900;font-size:14px;line-height:1.1;text-align:center;} .tr-it small{font-weight:900;font-size:12px;color:#FFE08A;} .tr-it em{font-style:normal;font-weight:900;font-size:12px;color:#EDE4FF;}
 .tr-it.lock .tr-cup{filter:grayscale(1) brightness(.6);opacity:.55;}
 .tr-cup{position:relative;width:74px;height:74px;display:flex;align-items:center;justify-content:center;} .tr-cup img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35));}
@@ -2820,7 +2820,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v147';
+var APP_VER='29/11 · v148';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
