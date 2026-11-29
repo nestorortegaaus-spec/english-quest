@@ -19,7 +19,7 @@ function token(){ var c=st(), now=Date.now();
   .then(function(j){ c={id:j.idToken,rt:j.refreshToken,uid:j.localId,exp:now+(+j.expiresIn)*1000}; put(c); return c; }); }
 function payload(){ var d=JSON.parse(JSON.stringify(S||{})); d.name='Exploradora'; /* nunca el nombre real */
  return JSON.stringify(d); }
-function sync(force){ if(busy||!window.S||!S.name||!navigator.onLine)return; var data=payload(); if(!force&&data===last)return; busy=true;
+function sync(force){ if(window.TEST_SNAP||busy||!window.S||!S.name||!navigator.onLine)return; var data=payload(); if(!force&&data===last)return; busy=true;
  token().then(function(c){
   var url='https://firestore.googleapis.com/v1/projects/'+CFG.projectId+'/databases/(default)/documents/progress/'+c.uid;
   var body={fields:{data:{stringValue:data},t:{timestampValue:new Date().toISOString()},ver:{stringValue:String(window.APP_VER||'')},

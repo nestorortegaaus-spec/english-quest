@@ -1319,6 +1319,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .ce-ready::after{content:'¡Rendí!';position:absolute;top:-10px;right:-8px;background:#FF4D6D;color:#fff;font-size:11px;font-weight:900;font-family:'EQ Nunito',sans-serif;border-radius:10px;padding:1px 6px;border:2px solid #fff;animation:abwig 1.6s ease-in-out infinite;}
 .ce-note img{width:130px;margin:0 auto;animation:hrpop .6s ease;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));}
 #s-game.gd{background:#2A1660!important;} #s-game.gd #gameHost{padding:0;max-width:none!important;width:100%!important;}
+.pa-tgames{display:flex;flex-wrap:wrap;gap:6px;} .pa-tgames .pa-pin{flex:1 1 45%;margin:0;}
 .gd-wrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding-top:2px;}
 .gd-board{position:relative;touch-action:none;} .gd-board canvas{display:block;}
 .gd-hud{position:absolute;top:4px;left:4px;right:4px;display:flex;gap:4px;align-items:center;} .gd-hud .mz-pill{height:34px;font-size:15px;padding:0 6px;border-width:2px;} .gd-hud .mz-pill img{height:24px;} .gd-hud span{display:flex;white-space:nowrap;} .gd-hud em{font-style:normal;font-size:14px;} .gd-hud em.off{opacity:.25;filter:grayscale(1);}
@@ -1891,7 +1892,7 @@ function wordsOf(u){var us=Array.isArray(u)?u:[u],out=[];us.forEach(function(i){
 /* ===== STATE ===== */
 var S={name:'',prog:0,stars:0,gems:0,world:1};
 function load(){try{var r=localStorage.getItem('englishQuest');if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}}
-function save(){try{localStorage.setItem('englishQuest',JSON.stringify(S));}catch(e){}}
+function save(){if(TEST_SNAP)return;try{localStorage.setItem('englishQuest',JSON.stringify(S));}catch(e){}}
 load();
 if(!S.world)S.world=1;
 var NODES=buildWorld(S.world);
@@ -1900,7 +1901,7 @@ S.mig1=1;
 if(S.prog>=NODES.length){S.world++;S.prog=0;NODES=buildWorld(S.world);save();}
 var NEW_WORLD=false;
 
-function show(id){try{micStop();}catch(e){} document.body.classList.toggle('mgon',id==='s-game'); if(id!=='s-game')musicStop(); try{if(checkRest(id))return;}catch(e){} if(id==='s-reward'){ try{ var rw=document.getElementById('s-reward'); S.mgBg=((S.mgBg||0)+1)%MG_BGS.length; rw.style.backgroundImage='url(img/ui/'+MG_BGS[S.mgBg]+'.webp)'; }catch(e){} setTimeout(function(){var r=document.getElementById('s-reward');if(!r||!r.classList.contains('on'))return;var o=r.querySelector('.rew-buddy');if(!o){o=document.createElement('img');o.className='rew-buddy';r.appendChild(o);}o.src=(buddyId()==='fox'?'img/guide/fox_cheer.webp':buddyImg('happy'));o.classList.remove('go');void o.offsetWidth;o.classList.add('go');},30);} if(id==='s-game'){NSTREAK=0;NARR_T=0;NARR_START=Date.now();narr('start',1200);}document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});document.getElementById(id).classList.add('on');}
+function show(id){if(TEST_SNAP&&id!=='s-game'&&id!=='s-reward'){endTest();id='s-parents';try{renderParents();}catch(e){}}try{micStop();}catch(e){} document.body.classList.toggle('mgon',id==='s-game'); if(id!=='s-game')musicStop(); try{if(checkRest(id))return;}catch(e){} if(id==='s-reward'){ try{ var rw=document.getElementById('s-reward'); S.mgBg=((S.mgBg||0)+1)%MG_BGS.length; rw.style.backgroundImage='url(img/ui/'+MG_BGS[S.mgBg]+'.webp)'; }catch(e){} setTimeout(function(){var r=document.getElementById('s-reward');if(!r||!r.classList.contains('on'))return;var o=r.querySelector('.rew-buddy');if(!o){o=document.createElement('img');o.className='rew-buddy';r.appendChild(o);}o.src=(buddyId()==='fox'?'img/guide/fox_cheer.webp':buddyImg('happy'));o.classList.remove('go');void o.offsetWidth;o.classList.add('go');},30);} if(id==='s-game'){NSTREAK=0;NARR_T=0;NARR_START=Date.now();narr('start',1200);}document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});document.getElementById(id).classList.add('on');}
 function lvl(){return Math.floor((S.stars+(S.spent||0))/9)+1;}
 
 function startGame(){var n=document.getElementById('nameIn').value.trim();S.name=n||'Explorador';save();unlockSpeech();sTap();renderPath();show('s-path');}
@@ -2762,6 +2763,12 @@ function pinPad(title,sub,onPin){ var val='';
   if(k==='⌫')val=val.slice(0,-1); else if(k==='✓'){send();return;} else if(val.length<4){ val+=k; if(val.length===4){upd();setTimeout(send,150);return;} } upd(); }; });
  upd(); }
 function askPin(title,ok){ pinPad(title,'Escribí la clave de padres',function(v,done){ pinHash(v,function(hh){ var good=hh&&hh===(S.pinH||PIN_H0); done(good); if(good)ok(); }); }); }
+/* 🧪 MODO PRUEBA DE PADRES: jugar cualquier juego de la Sala sin tocar el avance de la nena.
+   Se guarda una copia de S, save() no escribe nada y la nube no sube; al salir del juego S vuelve exacto a la copia. */
+var TEST_SNAP=null;
+function testGame(id){ sTap(); TEST_SNAP=JSON.stringify(S); if(!S.carts)S.carts=[]; if(S.carts.indexOf(id)<0)S.carts.push(id); S.crys=Math.max(S.crys||0,crysMax()); S.arcadeOff=false;
+ toast('🧪 Modo prueba: nada se guarda. Al salir volvés al panel.'); playCart(id); }
+function endTest(){ if(!TEST_SNAP)return; var snap=JSON.parse(TEST_SNAP); TEST_SNAP=null; Object.keys(S).forEach(function(k){ delete S[k]; }); Object.assign(S,snap); ARCADE_RET=false; try{ GAME.stop(); }catch(e){} save(); toast('🧪 Fin de la prueba: todo quedó como estaba'); }
 function openParentsGate(){ sTap(); askPin('Panel para padres',function(){ renderParents(); show('s-parents'); }); }
 function changePin(){ pinPad('Clave nueva','Elegí una clave de 4 números',function(v1,done1){ done1(true);
  setTimeout(function(){ pinPad('Repetí la clave','Escribila otra vez para confirmar',function(v2,done2){ if(v1!==v2){done2(false);return;} done2(true); pinHash(v1,function(hh){ if(hh){S.pinH=hh;save();toast('🔒 Clave cambiada');} }); }); },250); }); }
@@ -2868,13 +2875,14 @@ function renderParents(){
   +'<div class="pa-note">'+(sessMin()>0?'El descanso también aparece antes si nota que está cansada (muchos errores seguidos).':'Descansos apagados: no aparece el descanso de 5 min (ni siquiera si nota cansancio).')+' La Sala de Juegos se abre después de 2 paradas del día. Hoy tiene '+(S.crys||0)+' 🔮.</div></div>';
  out+='<div class="pa-card"><div class="pa-h">Clave de padres</div><div class="pa-note" style="margin:0 0 10px">Se pide para entrar a este panel y para dar más tiempo de juego.</div><button class="pa-pin" onclick="changePin()">🔒 Cambiar clave</button></div>';
  out+='<div class="pa-card"><div class="pa-h">🔮 Cristales para probar</div><div class="pa-note" style="margin:0 0 10px">Llena los cristales de la Sala de Juegos (hasta el máximo de '+crysMax()+') para probar los juegos.</div><button class="btn teal" onclick="S.crys=crysMax();save();toast(\'🔮 ¡Cristales llenos! (\'+S.crys+\')\');renderParents();">🔮 Llenar cristales</button></div>';
+ out+='<div class="pa-card"><div class="pa-h">🧪 Probar juegos de la Sala</div><div class="pa-note" style="margin:0 0 10px">Jugá cualquier juego (aunque no esté comprado) sin gastar cristales ni cambiar su avance, niveles o palabras. Al salir del juego todo vuelve a como estaba.</div><div class="pa-tgames">'+CARTS.filter(function(c){return !c.soon;}).map(function(c){ return '<button class="pa-pin" onclick="testGame(\''+c.id+'\')">'+c.e+' '+c.n+'</button>'; }).join('')+'</div></div>';
  out+='<div class="pa-card"><div class="pa-h">🧪 Probar el álbum</div><div class="pa-note" style="margin:0 0 10px">Abre un sobre de prueba con 3 figuritas para probar pegarlas arrastrando. Al cerrar el álbum se deshace todo.</div><button class="btn teal" onclick="albumDemo()">🎁 Abrir sobre de prueba</button></div>';
  out+='<div class="pa-card pa-danger"><div class="pa-h">Avance guardado</div><div class="pa-note" style="margin:0 0 10px">Todo se guarda solo en este teléfono.</div><button class="pa-reset" onclick="if(confirm(\'¿Empezar de cero? Se borra todo el avance.\')){try{localStorage.removeItem(\'englishQuest\');}catch(e){}location.reload();}">Empezar de cero</button></div>';
  out+='<div class="pa-card"><div class="pa-h">Versión de la app</div><div class="pa-note" style="margin:0 0 10px">Tenés la versión <b>'+APP_VER+'</b>. Si no ves los últimos cambios, tocá el botón: baja la versión nueva (no borra el avance).</div><button class="pa-pin" onclick="forceUpdate()">🔄 Buscar actualización</button></div>';
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v173';
+var APP_VER='29/11 · v174';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -2897,7 +2905,7 @@ var CRYS_GAINED=0;
 function crysMax(){return S.crysMax||5;}
 function addCrys(n){var before=S.crys||0;S.crys=Math.min(crysMax(),before+n);CRYS_GAINED+=S.crys-before;}
 function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.classList.add('out');},1800);setTimeout(function(){t.remove();},2300);}
-function openArcade(){ sTap(); if(todayCount()<2){ toast('🧠 Primero aprendé un poquito: completá '+(2-todayCount())+' parada'+(2-todayCount()>1?'s':'')+' del camino hoy y se abre la Sala'); return; } if(S.arcadeOff){alert('La Sala de Juegos está apagada desde el panel para padres.');return;} renderArcade(); show('s-arcade'); }
+function openArcade(){ sTap(); if(TEST_SNAP){ show('s-parents'); return; } if(todayCount()<2){ toast('🧠 Primero aprendé un poquito: completá '+(2-todayCount())+' parada'+(2-todayCount()>1?'s':'')+' del camino hoy y se abre la Sala'); return; } if(S.arcadeOff){alert('La Sala de Juegos está apagada desde el panel para padres.');return;} renderArcade(); show('s-arcade'); }
 var CART_ART={kart:{img:'cover_kart',c:'linear-gradient(160deg,#FF6FB0,#9B5CF0)'},buggy:{img:'cover_buggy',c:'linear-gradient(160deg,#54C6FF,#2E86E8)'},run:{img:'cover_run',c:'linear-gradient(160deg,#B884FF,#7D52E6)'},dino:{img:'cover_dino',c:'linear-gradient(160deg,#5FE08A,#22B35E)'},bricks:{img:'cover_bricks_v2',c:'linear-gradient(160deg,#5B6CFF,#2A2A86)'},maze:{img:'cover_maze',c:'linear-gradient(160deg,#FF4FAE,#26D3D3)'},guard:{img:'cover_guard',c:'linear-gradient(160deg,#9B5CF0,#3B2A8A)'},
  snow:{bg:'kart_bg_snow.jpg',t:'rgba(80,150,230,.55)'},space:{bg:'kart_bg_space.jpg',t:'rgba(150,90,200,.55)'}};
 function renderArcade(){
@@ -4694,7 +4702,7 @@ if('serviceWorker' in navigator){
 <script src="food.js?v=14"></script>
 <script src="album.js?v=19"></script>
 <script src="petlove.js?v=1"></script>
-<script src="cloudsync.js?v=1"></script>
+<script src="cloudsync.js?v=2"></script>
 <script src="weekly.js?v=6"></script>
 <script src="maze.js?v=2"></script>
 <script src="guard.js?v=1"></script>
