@@ -6,27 +6,29 @@ function nWords(){ var h=S.hist||{}; return Object.keys(h).filter(function(k){re
 function nMaster(){ var h=S.hist||{}; return Object.keys(h).filter(function(k){return h[k][0]>=3&&h[k][1]===0;}).length; }
 function nCups(){ var c=(S.kart&&S.kart.cup)||{}; return Object.keys(c).filter(function(k){return c[k]<=3;}).length; }
 function nFriends(){ try{ return (S.home.own||[]).length+((S.home.grads||[]).length); }catch(e){ return 1; } }
+/* 🏆 VITRINA DE TROFEOS (rediseño 29/11, pedido del dueño): pocos trofeos, importantes y fáciles de entender.
+   Cada trofeo SUBE DE CATEGORÍA: bronce → plata → oro → diamante. El premio en gemas se da al subir.
+   Arte: img/troph/cup_<tier>.webp (copas de ChatGPT) y img/troph/room.webp (fondo); si no están, se dibuja con CSS. */
+function nMastered(){ var h=S.hist||{}; return Object.keys(h).filter(function(k){return h[k][0]>=3&&h[k][0]>=h[k][1]*2;}).length; }
+function nAlbum(){ var a=S.alb||{own:{}}; return Object.keys(a.own||{}).length; }
+function nGrads(){ try{ return (S.home.grads||[]).length; }catch(e){ return 0; } }
+var TIERS=[{k:'bronze',n:'Bronce',c:'#D08A4E'},{k:'silver',n:'Plata',c:'#A9B6C4'},{k:'gold',n:'Oro',c:'#F5B82E'},{k:'diamond',n:'Diamante',c:'#6FD3FF'}];
 var ACH=[
- {id:'w10',e:'🌱',n:'10 palabras',d:'¡Ya sabés 10 palabras en inglés!',g:20,v:nWords,t:10},
- {id:'w50',e:'🌿',n:'50 palabras',d:'¡Ya sabés 50 palabras en inglés!',g:40,v:nWords,t:50},
- {id:'w100',e:'🌳',n:'100 palabras',d:'¡Ya sabés 100 palabras en inglés!',g:80,v:nWords,t:100},
- {id:'w300',e:'🏞️',n:'300 palabras',d:'¡Ya sabés 300 palabras! ¡Un montón de inglés!',g:150,v:nWords,t:300},
- {id:'m25',e:'🧠',n:'Memoria de oro',d:'25 palabras perfectas (3 bien y ninguna mal)',g:60,v:nMaster,t:25},
- {id:'s3',e:'🔥',n:'3 días seguidos',d:'Cumpliste la meta 3 días seguidos',g:40,v:function(){return S.streak||0;},t:3},
- {id:'s10',e:'🔥',n:'10 días seguidos',d:'Cumpliste la meta 10 días seguidos',g:120,v:function(){return S.streak||0;},t:10},
- {id:'st100',e:'⭐',n:'100 estrellas',d:'Juntaste 100 estrellas en total',g:40,v:function(){return starsTotal();},t:100},
- {id:'st500',e:'🌟',n:'500 estrellas',d:'Juntaste 500 estrellas en total',g:120,v:function(){return starsTotal();},t:500},
- {id:'w2',e:'🗺️',n:'Exploradora',d:'Llegaste al Mundo 2',g:40,v:function(){return S.world||1;},t:2},
- {id:'w5',e:'🌌',n:'Viajera galáctica',d:'Llegaste a las Galaxias (Mundo 5)',g:150,v:function(){return S.world||1;},t:5},
- {id:'rev5',e:'🔁',n:'Repasadora',d:'Hiciste 5 repasos de palabras difíciles',g:60,v:function(){return S.revN||0;},t:5},
- {id:'day7',e:'📅',n:'Desafiante',d:'Hiciste 7 desafíos del día',g:60,v:function(){return S.dchN||0;},t:7}
+ {id:'words',e:'📚',n:'Palabras aprendidas',u:'palabras',d:'Palabras que ya sabés bien en inglés',v:nMastered,t:[100,400,900,1600],g:[40,80,150,300]},
+ {id:'worlds',e:'🌍',n:'Mundos completados',u:'mundos',d:'Mundos del camino que terminaste',v:function(){return Math.max(0,(S.world||1)-1);},t:[1,3,5,10],g:[40,80,150,300]},
+ {id:'streak',e:'🔥',n:'Días seguidos',u:'días',d:'Días seguidos cumpliendo la meta',v:function(){return Math.max(S.streak||0,S.bestStreak||0);},t:[7,30,60,100],g:[40,80,150,300]},
+ {id:'album',e:'🃏',n:'Álbum de figuritas',u:'figuritas',d:'Figuritas pegadas en tu álbum',v:nAlbum,t:[25,100,250,440],g:[40,80,150,300]},
+ {id:'friends',e:'🎓',n:'Amigos que crecieron',u:'amigos',d:'Mascotas que cuidaste hasta que se graduaron',v:nGrads,t:[1,3,6,10],g:[40,80,150,300]},
+ {id:'story',e:'📖',n:'La llave arcoíris',u:'capítulos',d:'Capítulos de la historia que leíste',v:function(){return ((S.ser&&S.ser.read)||[]).length;},t:[1,4,8,12],g:[30,60,100,200]}
 ];
+function tierOf(a){ var v=a.v(), t=-1; a.t.forEach(function(x,i){ if(v>=x)t=i; }); return t; }
+function cup(tier,big){ var T=TIERS[Math.max(0,tier)]; return '<span class="tr-cup'+(tier<0?' none':'')+(big?' big':'')+'" style="--tc:'+T.c+'"><img src="img/troph/cup_'+T.k+'.webp" alt="" onerror="this.remove()"><i>🏆</i></span>'; }
 window.ACH=ACH;
 var QUEUE=[], showing=false;
 function pop(){ if(showing||!QUEUE.length)return; var a=QUEUE.shift(); showing=true;
  var ov=document.createElement('div'); ov.className='pk-ov ach-ov';
- ov.innerHTML='<div class="pk-box ach-box"><div class="ach-medal">'+a.e+'</div><small>¡Nueva medalla!</small><h2>'+a.n+'</h2><p class="ach-learn">'+a.d+'</p><button class="btn teal">¡Genial!</button></div>';
- document.body.appendChild(ov); try{ sWin(); burst(120); sayBoth('New medal!','¡Nueva medalla! '+a.n); }catch(e){}
+ var T=TIERS[a._tier]; ov.innerHTML='<div class="pk-box ach-box tr-pop">'+cup(a._tier,1)+'<b class="tr-emb">'+a.e+'</b><small>¡Trofeo de '+T.n.toUpperCase()+'!</small><h2>'+a.n+'</h2><p class="ach-learn">'+a.v()+' '+a.u+' 🎉</p><div class="rewpill">💎 +'+a.g[a._tier]+'</div><button class="btn teal">¡Genial!</button></div>';
+ document.body.appendChild(ov); try{ sWin(); burst(120); say('New trophy!'); }catch(e){}
  ov.querySelector('.btn').onclick=function(){ ov.remove(); showing=false; try{sTap();}catch(e){} setTimeout(pop,250); }; }
 
 /* 📅 DESAFÍOS SEMANALES: 3 por semana (se renuevan cada lunes), elegidos de WCH según la semana. Cada uno da 💎30 una vez.
@@ -47,14 +49,18 @@ window.wkCheck=function(){ var s=wkState(), got=null; wkList().forEach(function(
   document.body.appendChild(ov); try{sWin();burst(120);sayBoth('Weekly challenge complete!','¡Desafío de la semana cumplido!');}catch(e){} ov.querySelector('.btn').onclick=function(){ov.remove();}; try{ var g=document.getElementById('hGems'); if(g)g.textContent=S.gems; }catch(e){} return true; } return false; };
 window.wkHTML=function(){ var s=wkState(), d=new Date(), left=(7-((d.getDay()+6)%7)); return '<div class="wk-h">📅 Desafíos de la semana <small>se renuevan en '+left+(left===1?' día':' días')+'</small></div><div class="wk-list">'+wkList().map(function(c){ var v=Math.min(c.t,wkVal(c)), ok=!!s.done[c.id];
   return '<div class="wk'+(ok?' ok':'')+'"><b>'+c.e+'</b><div><span>'+c.n+'</span><i><u style="width:'+Math.round(v/c.t*100)+'%"></u></i></div><em>'+(ok?'✓':v+'/'+c.t)+'</em></div>'; }).join('')+'</div>'; };
-window.checkAch=function(){ try{ var on=document.querySelector('.screen.on'); if(!on||on.id!=='s-path')return; /* solo en el camino, para no tapar juegos */ if(document.querySelector('.pk-ov'))return; if(window.wkCheck&&wkCheck())return; if(!S.ach)S.ach={}; var got=[];
-  ACH.forEach(function(a){ if(S.ach[a.id])return; if(a.v()>=a.t){ S.ach[a.id]=dkey(); S.gems+=a.g; got.push(a); } });
-  if(got.length){ save(); if(!QUEUE.length&&!showing){ QUEUE.push(got[0]); pop(); } /* una por visita: las demás ya quedan ganadas y se ven en Mis medallas */ try{ var g=document.getElementById('hGems'); if(g)g.textContent=S.gems; }catch(e){} } }catch(e){} };
-window.achGrid=function(){ if(!S.ach)S.ach={}; return '<div class="ach-grid">'+ACH.map(function(a){ var ok=!!S.ach[a.id], v=Math.min(a.t,a.v()), pc=Math.round(v/a.t*100);
-  return '<div class="ach'+(ok?' ok':'')+'" title="'+a.d+'"><b>'+a.e+'</b><span>'+a.n+'</span>'+(ok?'':'<i><u style="width:'+pc+'%"></u></i>')+'</div>'; }).join('')+'</div>'; };
-window.openAch=function(){ try{sTap();}catch(e){} var n=ACH.filter(function(a){return S.ach&&S.ach[a.id];}).length;
- var ov=document.createElement('div'); ov.className='pk-ov';
- ov.innerHTML='<div class="pk-box ach-list"><h2>🏆 Mis medallas</h2>'+wkHTML()+'<div class="wk-h">🏆 Medallas <small>'+n+' de '+ACH.length+'</small></div>'+achGrid()+'<button class="btn teal">Cerrar</button></div>';
- document.body.appendChild(ov); ov.querySelector('.btn').onclick=function(){ov.remove();}; ov.onclick=function(e){ if(e.target===ov)ov.remove(); }; };
+window.checkAch=function(){ try{ var on=document.querySelector('.screen.on'); if(!on||on.id!=='s-path')return; if(document.querySelector('.pk-ov'))return; if(window.wkCheck&&wkCheck())return;
+  if(!S.troph){ S.troph={}; ACH.forEach(function(a){ S.troph[a.id]=tierOf(a); }); save(); return; } /* primera vez: lo ya logrado queda sin gemas extra */
+  var got=null; ACH.forEach(function(a){ var t=tierOf(a), had=S.troph[a.id]==null?-1:S.troph[a.id]; if(!got&&t>had){ S.troph[a.id]=t; S.gems+=a.g[t]; a._tier=t; got=a; } });
+  if(got){ save(); if(!QUEUE.length&&!showing){ QUEUE.push(got); pop(); } } }catch(e){} };
+window.achGrid=function(){ if(!S.troph)S.troph={}; return '<div class="tr-shelf">'+ACH.map(function(a){ var t=S.troph[a.id]; t=t==null?tierOf(a):t; var v=a.v(), nx=a.t[t+1];
+  return '<button class="tr-it'+(t<0?' lock':'')+'" data-id="'+a.id+'">'+cup(t)+'<b class="tr-emb">'+a.e+'</b><span>'+a.n+'</span><small>'+(t>=0?TIERS[t].n:'Sin trofeo')+'</small>'
+   +(nx?'<i class="tr-bar"><u style="width:'+Math.min(100,Math.round(v/nx*100))+'%"></u></i><em>'+v+' / '+nx+'</em>':'<em>¡Máximo! 💎</em>')+'</button>'; }).join('')+'</div>'; };
+window.openAch=function(){ try{sTap();}catch(e){} var n=ACH.filter(function(a){ return (S.troph&&S.troph[a.id]>=0); }).length;
+ var ov=document.createElement('div'); ov.className='pk-ov tr-ov';
+ ov.innerHTML='<div class="pk-box tr-room"><h2>🏆 Mis trofeos</h2><p class="tr-sub">Cada trofeo sube de <b style="color:#D08A4E">bronce</b> a <b style="color:#8FA0B2">plata</b>, <b style="color:#E0A21A">oro</b> y <b style="color:#3BB8E8">diamante</b> 💎</p>'+achGrid()+wkHTML()+'<button class="btn teal" id="trX">Cerrar</button></div>';
+ document.body.appendChild(ov); ov.querySelector('#trX').onclick=function(){ov.remove();}; ov.onclick=function(e){ if(e.target===ov)ov.remove(); };
+ ov.querySelectorAll('.tr-it').forEach(function(b){ b.onclick=function(){ var a=ACH.find(function(x){return x.id===b.dataset.id;}), t=S.troph[a.id]; t=t==null?-1:t;
+  toast(a.e+' '+a.d+': '+a.v()+' '+a.u+'. '+(a.t[t+1]?'Próximo: '+TIERS[t+1].n+' con '+a.t[t+1]+' '+a.u:'¡Ya es de diamante!')); }; }); };
 setTimeout(function(){ try{checkAch();}catch(e){} },1500);
 })();

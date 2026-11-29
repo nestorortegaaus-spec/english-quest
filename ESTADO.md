@@ -538,3 +538,4 @@ le acepte la voz a la nena.
 - 🏠 Inicio: Desafío del día y La llave arcoíris comparten una fila (pt-row2) (v143). El dueño no quiere más filas en el inicio.
 - 🔝 Barra de arriba del inicio: 🎙️ sin la palabra Voz, pastillas más compactas para que el número de gemas se vea completo (v144).
 - 🔝 Inicio: sin gemas ni estrellas arriba (se ven en la Casa y la Sala de Juegos); quedan Nivel, 🏆, 🎓 y 🎙️ Voz más grandes (v145).
+- 🏆 Trofeos rediseñados (v146, ach.js): 6 trofeos que suben bronce→plata→oro→diamante: Palabras aprendidas (100/400/900/1600), Mundos completados (1/3/5/10), Días seguidos (7/30/60/100, S.bestStreak), Álbum (25/100/250/440), Amigos que crecieron (1/3/6/10), La llave arcoíris (1/4/8/12). Gemas al subir (40/80/150/300). Lo ya logrado al estrenar queda marcado sin gemas (S.troph). Arte pendiente: img/troph/cup_{bronze,silver,gold,diamond}.webp (hoy emoji 🏆 con brillo).
