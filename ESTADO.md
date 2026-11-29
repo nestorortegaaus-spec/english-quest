@@ -480,3 +480,6 @@ le acepte la voz a la nena.
   una canción DISTINTA por mundo (progresión, escala, tono, tempo, instrumentos, estilo vals/marcha/canción de cuna/saltarina/arpegio y
   melodía AABA generada con la semilla del mundo). Suena bajita solo en el camino, arranca al primer toque. Panel de padres: "🎵 Música
   del inicio" Prendida/Apagada (S.hmOff).
+- ✅ HECHO (29/11, pedido del dueño): 3 paisajes NUEVOS para la Carrera que se compran con anillos (RING_SCN): 🌋 Isla Volcán 300,
+  🍄 Bosque de Hongos 400, ☁️ Reino de las Nubes 500. Hechos con UNA sola imagen de ChatGPT (3 tiras de fondo + 12 decorados): las tiras
+  salieron nítidas (se guardan como webp con el cielo transparente arriba para fundirse con el cielo del juego). Decorados vo_*, mu_*, cl_*.

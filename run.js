@@ -28,7 +28,14 @@ var RSCN=[
  {id:'castle',n:'Reino del Castillo',bg:'bg_castle.jpg',hz:0.84,sky:'#0193FA',fog:0xB8E39A,road:'stone',ground:{base:'#6CC24A',a:'#5DB33E',b:'#7DD158',dots:['#FF8DC7','#FFFFFF','#FFE07A','#C9A0FF']},
   deco:[['ca_tower',2.4,.3],['ca_bush',1.5,.28],['ca_chest',1.2,.2],['ca_dragon',1.5,.2]]},
  {id:'night',stars:1,n:'Ciudad de Noche',bg:'bg_night.jpg',hz:0.84,sky:'#011588',fog:0x3A3F9A,road:'stone',ground:{base:'#3E9A4A',a:'#348A40',b:'#4AAA55',dots:['#FFE07A','#FF8DC7','#FFFFFF','#9FD8FF']},
-  deco:[['nt_tree',2.4,.34],['nt_lamp',1.1,.22,1],['nt_house',1.9,.22],['nt_cart',1.5,.2]]}
+  deco:[['nt_tree',2.4,.34],['nt_lamp',1.1,.22,1],['nt_house',1.9,.22],['nt_cart',1.5,.2]]},
+ /* 🆕 paisajes que se compran con anillos (28/11) */
+ {id:'volcano',n:'Isla Volcán',bg:'bg_volcano.webp',hz:0.95,sky:'#2E97F2',fog:0x8FD3E8,road:'adobe',ground:{base:'#E8C98A',a:'#DDBA74',b:'#F2D69E',dots:['#4A4A55','#FF7A2E','#7DD158','#FFFFFF']},
+  deco:[['vo_palm',2.6,.34],['vo_volcano',2.2,.22],['vo_rocks',1.3,.22],['vo_egg',1.1,.22]]},
+ {id:'mushroom',n:'Bosque de Hongos',bg:'bg_mushroom.webp',hz:0.95,sky:'#3FB5E8',fog:0x86C96A,road:'stone',ground:{base:'#5DB33E',a:'#4FA335',b:'#6CC24A',dots:['#FF4A6E','#B57BFF','#4FA3FF','#FFFFFF']},
+  deco:[['mu_red',2.0,.3],['mu_blue',1.6,.24],['mu_house',2.0,.24],['mu_stump',1.4,.22]]},
+ {id:'clouds',stars:1,n:'Reino de las Nubes',bg:'bg_clouds.webp',hz:0.95,sky:'#6A8EF8',fog:0xE8D8FF,road:'candy',ground:{base:'#F4ECFF',a:'#E8DCFF',b:'#FFFFFF',dots:['#FFD43B','#FF8DC7','#9FD8FF','#C9A0FF'],sparkle:1},
+  deco:[['cl_castle',2.2,.26],['cl_balloon',1.8,.24],['cl_rainbow',2.0,.26],['cl_star',1.2,.24,1]]}
 ];
 function loadScript(src,cb){ var s=document.createElement('script'); s.src=src; s.onload=cb; s.onerror=function(){ toast('No pude cargar el juego. Probá con internet.'); }; document.head.appendChild(s); }
 function runWords(){ var out=[], seen={}, maxU=UNITS.length;
@@ -47,7 +54,7 @@ function runner(){ var c=S.run&&S.run.ch; return c&&RUNNERS.indexOf(c)>=0&&runOw
    TIENDA DE ANILLOS por paisajes nuevos, estelas y gorros para el corredor. S.run = {rings, scnOwn:[ids], sel:'mix'|id, items:[ids], trail, hat} */
 /* los 12 paisajes que ya conocía son GRATIS (pedido del dueño); solo los paisajes NUEVOS que se agreguen se cobran con anillos:
    agregarlos acá con su precio, ej. volcano:300 */
-var RING_SCN={meadow:0,beach:0,snow:0,candy:0,jungle:0,desert:0,space:0,dino:0,sea:0,autumn:0,castle:0,night:0};
+var RING_SCN={meadow:0,beach:0,snow:0,candy:0,jungle:0,desert:0,space:0,dino:0,sea:0,autumn:0,castle:0,night:0,volcano:300,mushroom:400,clouds:500};
 var RUN_ITEMS=[
  {id:'tr_spark',k:'trail',e:'✨',n:'Brillitos',p:120},{id:'tr_heart',k:'trail',e:'💖',n:'Corazones',p:150},{id:'tr_flower',k:'trail',e:'🌸',n:'Flores',p:150},
  {id:'tr_bubble',k:'trail',e:'🫧',n:'Burbujas',p:150},{id:'tr_rainbow',k:'trail',e:'🌈',n:'Arcoíris',p:220},{id:'tr_fire',k:'trail',e:'🔥',n:'Fuego',p:250},
