@@ -5,7 +5,7 @@
    Si no aprueba, puede volver a intentar al día siguiente. Aprobado → diploma con su nombre para imprimir (S.certs).
    El nombre se usa solo en su celular para imprimir; no se sube a ningún lado. */
 (function(){
-var LV=[{k:'starter',n:'Starter',e:'🌱',w:150,c:'#57C4A6'},{k:'a1',n:'A1',e:'🥉',w:400,c:'#E0A36B'},{k:'a2',n:'A2',e:'🥈',w:900,c:'#8FA3B8'},{k:'b1',n:'B1',e:'🥇',w:1600,c:'#F5B82E'}];
+var LV=[{k:'starter',n:'Starter',e:'<img class="ce-ico" src="img/cert/starter.webp" alt="">',w:150,c:'#57C4A6'},{k:'a1',n:'A1',e:'<img class="ce-ico" src="img/cert/a1.webp" alt="">',w:400,c:'#E0A36B'},{k:'a2',n:'A2',e:'<img class="ce-ico" src="img/cert/a2.webp" alt="">',w:900,c:'#8FA3B8'},{k:'b1',n:'B1',e:'<img class="ce-ico" src="img/cert/b1.webp" alt="">',w:1600,c:'#F5B82E'}];
 var PASS=10, NQ=12;
 function mastered(){ var h=S.hist||{}, out=[], seen={};
  UNITS.forEach(function(u){ (u.w||[]).forEach(function(w){ var x=h[w.en]; if(!x||seen[w.en])return; if(x[0]>=3&&x[0]>=x[1]*2){ seen[w.en]=1; out.push(w); } }); }); return out; }
@@ -41,12 +41,19 @@ function exam(l){ var pool=shuffle(mastered()), qs=pool.slice(0,NQ), i=0, ok=0;
 /* 🖨️ diploma para imprimir */
 function diploma(l){ var c=st(), nm=(S.name||'').trim()||'Exploradora', m=c[l.k+'_w']||mastered().length;
  var ov=document.createElement('div'); ov.className='ce-print-ov';
- ov.innerHTML='<div class="ce-dip" style="--cc:'+l.c+'"><div class="ce-in"><div class="ce-stars">⭐ ⭐ ⭐</div><h1>Certificate of English</h1><h3>Certificado de inglés</h3>'
-  +'<p>This certifies that · Se certifica que</p><div class="ce-name">'+nm.replace(/[<>&]/g,'')+'</div>'
+ /* arte ChatGPT: img/cert/frame.jpg (marco A4 apaisado con el zorrito y el sello) + medalla del nivel en el sello */
+ ov.innerHTML='<div class="ce-dip2"><img class="ce-fr" src="img/cert/frame.jpg" alt="">'
+  +'<div class="ce-rib">Certificate of English</div>'
+  +'<div class="ce-body"><div class="ce-sub">Certificado de inglés</div><p>This certifies that · Se certifica que</p>'
+  +'<div class="ce-name">'+nm.replace(/[<>&]/g,'')+'</div>'
   +'<p>passed the <b>'+l.n+'</b> level of <b>English Quest</b></p><p class="ce-es">aprobó el nivel <b>'+l.n+'</b> de English Quest</p>'
-  +'<div class="ce-badge">'+l.e+'<span>'+l.n+'</span></div><div class="ce-foot"><div><b>'+c[l.k]+'</b><small>Fecha · Date</small></div><div><img src="img/guide/fox_cheer.webp" alt=""><small>Zorrito, tu guía</small></div><div><b>'+m+'</b><small>palabras dominadas</small></div></div></div></div>'
-  +'<div class="ce-btns"><button class="btn sun" id="cePr">🖨️ Imprimir</button><button class="btn ghost" id="ceX2">Cerrar</button></div>';
- document.body.appendChild(ov); ov.querySelector('#ceX2').onclick=function(){ ov.remove(); }; ov.querySelector('#cePr').onclick=function(){ document.body.classList.add('ce-printing'); setTimeout(function(){ window.print(); setTimeout(function(){document.body.classList.remove('ce-printing');},500); },100); }; }
+  +'<div class="ce-data"><div><b>'+c[l.k]+'</b><small>Fecha · Date</small></div><div><b>'+m+'</b><small>palabras dominadas · words</small></div></div></div>'
+  +'<img class="ce-med" src="img/cert/'+l.k+'.webp" alt=""><div class="ce-lv">'+l.n+'</div></div>'
+  +'<div class="ce-btns"><button class="btn sun" id="cePr">🖨️ Imprimir</button><button class="btn teal" id="cePdf">📄 Guardar PDF</button><button class="btn ghost" id="ceX2">Cerrar</button></div>'
+  +'<p class="ce-tip">Para el PDF: en la ventana que se abre elegí <b>"Guardar como PDF"</b> como impresora.</p>';
+ document.body.appendChild(ov); ov.querySelector('#ceX2').onclick=function(){ ov.remove(); };
+ function pr(){ var t=document.title; document.title='Certificado English Quest '+l.n; document.body.classList.add('ce-printing'); setTimeout(function(){ window.print(); setTimeout(function(){ document.body.classList.remove('ce-printing'); document.title=t; },600); },150); }
+ ov.querySelector('#cePr').onclick=pr; ov.querySelector('#cePdf').onclick=pr; }
 window.certDiploma=diploma;
 /* aviso cuando puede rendir un nivel nuevo (una vez por día) */
 setInterval(function(){ try{ var p=document.getElementById('s-path'); if(!p||!p.classList.contains('on')||document.querySelector('.pk-ov'))return; var nx=nextLv(); if(!nx)return; var c=st();

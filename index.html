@@ -1268,8 +1268,16 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .ce-name{font-size:clamp(24px,6.5vw,52px);color:#FF4D8A;border-bottom:3px solid var(--cc);padding:0 20px;margin:4px 0;} .ce-stars{color:#F5B82E;font-size:clamp(14px,3vw,22px);}
 .ce-badge{font-size:clamp(28px,7vw,54px);display:flex;align-items:center;gap:6px;margin:4px 0;} .ce-badge span{font-size:clamp(20px,5vw,40px);color:var(--cc);}
 .ce-foot{display:flex;justify-content:space-around;width:100%;align-items:flex-end;margin-top:8px;} .ce-foot div{display:flex;flex-direction:column;align-items:center;font-size:clamp(11px,2.4vw,16px);} .ce-foot small{color:#8C7BB8;border-top:2px solid #CCC;padding-top:2px;} .ce-foot img{height:clamp(40px,9vw,70px);}
-.ce-btns{display:flex;gap:10px;width:100%;max-width:420px;}
-@media print{ body.ce-printing>*:not(.ce-print-ov){display:none!important;} body.ce-printing .ce-print-ov{position:static;background:#fff;padding:0;} body.ce-printing .ce-btns{display:none;} body.ce-printing .ce-dip{box-shadow:none;max-width:none;} @page{size:A4 landscape;margin:10mm;} }
+.ce-ico{width:40px;height:auto;} .ce-tip{margin:0;font-size:13px;color:#6C5A98;font-weight:700;text-align:center;}
+.ce-dip2{position:relative;width:100%;max-width:900px;aspect-ratio:1474/1067;container-type:inline-size;font-family:'EQ Baloo',sans-serif;color:#2E2A5A;box-shadow:0 10px 30px rgba(0,0,0,.2);border-radius:2cqw;}
+.ce-fr{position:absolute;inset:0;width:100%;height:100%;}
+.ce-rib{position:absolute;left:30%;right:30%;top:5.2%;text-align:center;font-size:3.3cqw;font-weight:800;color:#7A4A00;text-shadow:0 .2cqw 0 rgba(255,255,255,.6);}
+.ce-body{position:absolute;left:22%;right:22%;top:21%;bottom:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.4cqw;}
+.ce-body p{margin:0;font-size:2.5cqw;} .ce-sub{font-size:3cqw;color:#8C7BB8;font-weight:800;} .ce-name{font-size:7.8cqw;color:#FF4D8A;border-bottom:.35cqw solid #9B6BE8;padding:0 3cqw;line-height:1.1;margin:.6cqw 0;}
+.ce-data{display:flex;gap:6cqw;margin-top:1.6cqw;} .ce-data div{display:flex;flex-direction:column;align-items:center;font-size:2.6cqw;} .ce-data small{font-size:1.7cqw;color:#8C7BB8;border-top:.2cqw solid #CCC;padding-top:.3cqw;}
+.ce-med{position:absolute;left:79.5%;top:58.5%;width:15%;filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.25));} .ce-lv{position:absolute;left:79.5%;width:15%;top:52%;text-align:center;font-size:2.6cqw;font-weight:800;color:#6C4BD6;}
+.ce-btns{display:flex;gap:10px;width:100%;max-width:520px;}
+@media print{ body.ce-printing>*:not(.ce-print-ov){display:none!important;} body.ce-printing .ce-print-ov{position:static;background:#fff;padding:0;} body.ce-printing .ce-btns{display:none;} body.ce-printing .ce-dip,body.ce-printing .ce-dip2{box-shadow:none;max-width:none;} body.ce-printing .ce-tip{display:none;} body.ce-printing .ce-dip2{width:277mm;} @page{size:A4 landscape;margin:10mm;} }
 .cr-entry{background:linear-gradient(135deg,#FF9A3C,#FFB21A)!important;}
 .cr-ov{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,#FFE3B8,#FFD0E6);overflow-y:auto;display:flex;justify-content:center;}
 .cr-box{width:100%;max-width:520px;padding:10px 12px 30px;display:flex;flex-direction:column;gap:10px;} .cr-top{display:flex;align-items:center;gap:10px;font-family:'EQ Baloo',sans-serif;font-size:22px;color:#7A3E00;} .cr-top b{flex:1;}
@@ -2814,7 +2822,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v140';
+var APP_VER='29/11 · v141';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4634,7 +4642,7 @@ if('serviceWorker' in navigator){
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=1"></script>
 <script src="weekly.js?v=1"></script>
-<script src="cert.js?v=1"></script>
+<script src="cert.js?v=2"></script>
 <script src="create.js?v=1"></script>
 <script src="bricks.js?v=10"></script>
 </body>
