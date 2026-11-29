@@ -522,3 +522,4 @@ le acepte la voz a la nena.
 - 📖 Álbum: prueba de 48 figuritas en UNA imagen (8x6, 1024x1536) salió bien para objetos simples → 30 páginas, 248 figuritas (v126). cutmulti.py ahora detecta filas/columnas por las franjas blancas (R=8 C=6).
 - 🏡 Casa: barra de arriba más compacta para que se vean completas las gemas y estrellas (hasta 6 cifras en 360 px) (v127).
 - 📖 Álbum: +48 figuritas (Muebles, Comidas, Verduras, Más Frutas, Las Decenas, guitarra y piano) → 35 páginas, 296 figuritas (v128).
+- 📖 Álbum ajustes (v129): figurita por aprender = acertar en 5 días distintos (antes 3); 1 sobre cada 3 paradas (antes 1 por parada); regalo inicial más estricto; página completa 💎50 + ⭐3 (antes 150+10). Canje rediseñado: 5 casilleros que se llenan con las repetidas ➜ sobre abierto, botón "¡Elegir mi figurita!", grilla con las figuritas y pantalla de "¡Nueva figurita!"; botón 🔁 muestra X/5.
