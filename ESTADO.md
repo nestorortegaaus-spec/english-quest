@@ -485,3 +485,4 @@ le acepte la voz a la nena.
   salieron nítidas (se guardan como webp con el cielo transparente arriba para fundirse con el cielo del juego). Decorados vo_*, mu_*, cl_*.
 - 🕹️ Sala de Juegos con música propia estilo videojuego retro (chiptune, onda cuadrada + arpegios + bombo 8-bit) a volumen máximo; se apaga al entrar a un juego y con el mismo interruptor de padres (v98).
 - 🎵 Música del inicio más relajada: tempo más lento, notas más espaciadas y suaves, y una melodía de 16 compases sin estribillo repetido (v99).
+- 🎓 Amigos sorpresa (los que llegan al graduarse uno): en la Casa ya no se ve ni se dice su nombre, solo la silueta con '🎓 ???' (v100).

@@ -2675,7 +2675,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v99';
+var APP_VER='29/11 · v100';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3044,7 +3044,7 @@ function renderHome(){
   if(buddyId()!==f.id)html+='<button class="hm-buddy2" onclick="setBuddy()">🎒 Llevar a '+f.n+' de aventura</button>';
  } else html+='<div class="hm-tip big">🥚 ¡Tocá el huevo para que nazca tu '+f.n+'!</div>';
  if(!HOME_SEL){ html+='<div class="hm-h2"><b>👥 Mis amigos</b><button onclick="sTap();var r=document.querySelector(\'.hm-row\');r.classList.toggle(\'all\');this.textContent=r.classList.contains(\'all\')?\'Ver menos ←\':\'Ver todos →\'">Ver todos →</button></div><div class="hm-row">'+FRIENDS.map(function(x){var own=h.own.indexOf(x.id)>=0, pp=own?h.pets[x.id]:null, alert=own&&(pp.stage===0||petMood(pp)!=='happy');
-   return '<button class="hm-fr'+(x.id===h.cur?' on':'')+(own?'':' lock')+'" onclick="homePick(\''+x.id+'\')">'+(alert?'<em>!</em>':'')+(own&&x.id===buddyId()?'<i class="hm-bag">🎒</i>':'')+(own&&pp.stage===0?'<div class="hm-mini"><b class="fe">🥚</b></div>':own&&petArt(x.id,pp.stage)?'<div class="hm-mini"><img src="'+petArt(x.id,pp.stage)+'_idle.webp" alt=""></div>':own?friendHTML(x,'hm-mini'):'<div class="hm-mini"><img src="'+(NEW_FRIENDS.indexOf(x)>=0?'img/pet/'+x.id+'_1_idle.webp':'img/friend_'+x.id+'.png')+'" alt=""></div>')+'<span>'+(own?x.n:x.ex?'🎓 '+x.n:x.p+' 💎')+'</span></button>';}).join('')+'</div>';
+   return '<button class="hm-fr'+(x.id===h.cur?' on':'')+(own?'':' lock')+'" onclick="homePick(\''+x.id+'\')">'+(alert?'<em>!</em>':'')+(own&&x.id===buddyId()?'<i class="hm-bag">🎒</i>':'')+(own&&pp.stage===0?'<div class="hm-mini"><b class="fe">🥚</b></div>':own&&petArt(x.id,pp.stage)?'<div class="hm-mini"><img src="'+petArt(x.id,pp.stage)+'_idle.webp" alt=""></div>':own?friendHTML(x,'hm-mini'):'<div class="hm-mini"><img src="'+(NEW_FRIENDS.indexOf(x)>=0?'img/pet/'+x.id+'_1_idle.webp':'img/friend_'+x.id+'.png')+'" alt=""></div>')+'<span>'+(own?x.n:x.ex?'🎓 ???':x.p+' 💎')+'</span></button>';}).join('')+'</div>';
   if(h.grads&&h.grads.length)html+='<div class="hm-h">🎓 Amigos que crecieron</div><div class="gr-wall">'+h.grads.map(function(g){return '<div class="gr-ph"><img src="'+gradImg(g.id)+'" alt=""><b>'+g.n+'</b><small>'+g.days+' días cuidado'+'</small></div>';}).join('')+'</div>'; }
  document.getElementById('hmBody').innerHTML=html;
 }
@@ -3246,7 +3246,7 @@ function petHatch(){ var p=pet(); if(!p||p.stage!==0)return; p.taps=(p.taps||0)+
  else homeSay(['Crack!','Crack, crack!','Almost!'][p.taps-1]); }
 function homePick(id){ if(HOME_BUSY)return; var h=hData(), x=friendById(id);
  if(h.own.indexOf(id)>=0){ h.cur=id; HOME_SEL=null; petTick(h.pets[id]); save(); sTap(); renderHome(); var p=h.pets[id]; homeSay(p.stage===0?'Tap the egg!':'Hi! I am '+x.en+'!'); return; }
- if(x.ex){ sTap(); toast('🎓 '+x.n+' es un amigo especial: llega como bebé cuando un amigo grande se gradúa'); say(x.en); return; }
+ if(x.ex){ sTap(); toast('🎓 ¡Amigo sorpresa! Llega como bebé cuando un amigo grande se gradúa'); return; /* sin nombre: es sorpresa */ }
  if(S.gems<x.p){ sBad(); toast('Te faltan '+(x.p-S.gems)+' 💎 para '+x.n); say(x.en); return; }
  if(!confirm('¿Adoptar a '+x.n+' por '+x.p+' 💎? '+(x.egg?'Llega como un huevito 🥚':'Llega como un bebé chiquito 🍼')))return;
  S.gems-=x.p; h.own.push(id); h.pets[id]={stage:x.egg?0:1,care:0,nd:{food:60,fun:60,clean:80,energy:80,love:60},t:Date.now(),poop:0}; h.cur=id; save(); sWin(); burst(160); renderHome(); if(x.egg)homeSay('Tap the egg!'); else {petAnim('a-hatch',1500); homeSay('Hello! I am a baby '+x.en+'!');} }
