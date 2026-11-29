@@ -2822,12 +2822,13 @@ function renderParents(){
   +paSeg('🕹️ Sala de Juegos (cristales 🔮 máximos)',[[3,'3'],[5,'5'],[8,'8'],['off','Apagada']],S.arcadeOff?'off':crysMax(),'paSetCrys')
   +'<div class="pa-note">'+(sessMin()>0?'El descanso también aparece antes si nota que está cansada (muchos errores seguidos).':'Descansos apagados: no aparece el descanso de 5 min (ni siquiera si nota cansancio).')+' La Sala de Juegos se abre después de 2 paradas del día. Hoy tiene '+(S.crys||0)+' 🔮.</div></div>';
  out+='<div class="pa-card"><div class="pa-h">Clave de padres</div><div class="pa-note" style="margin:0 0 10px">Se pide para entrar a este panel y para dar más tiempo de juego.</div><button class="pa-pin" onclick="changePin()">🔒 Cambiar clave</button></div>';
+ out+='<div class="pa-card"><div class="pa-h">🧪 Probar el álbum</div><div class="pa-note" style="margin:0 0 10px">Abre un sobre de prueba con 3 figuritas para probar pegarlas arrastrando. Al cerrar el álbum se deshace todo.</div><button class="btn teal" onclick="albumDemo()">🎁 Abrir sobre de prueba</button></div>';
  out+='<div class="pa-card pa-danger"><div class="pa-h">Avance guardado</div><div class="pa-note" style="margin:0 0 10px">Todo se guarda solo en este teléfono.</div><button class="pa-reset" onclick="if(confirm(\'¿Empezar de cero? Se borra todo el avance.\')){try{localStorage.removeItem(\'englishQuest\');}catch(e){}location.reload();}">Empezar de cero</button></div>';
  out+='<div class="pa-card"><div class="pa-h">Versión de la app</div><div class="pa-note" style="margin:0 0 10px">Tenés la versión <b>'+APP_VER+'</b>. Si no ves los últimos cambios, tocá el botón: baja la versión nueva (no borra el avance).</div><button class="pa-pin" onclick="forceUpdate()">🔄 Buscar actualización</button></div>';
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v152';
+var APP_VER='29/11 · v153';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4643,7 +4644,7 @@ if('serviceWorker' in navigator){
 </script>
 <script src="homemusic.js?v=6"></script>
 <script src="food.js?v=14"></script>
-<script src="album.js?v=17"></script>
+<script src="album.js?v=18"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=1"></script>
 <script src="weekly.js?v=6"></script>

@@ -116,7 +116,13 @@ function dragSetup(el){ var en=el.dataset.en, ghost=null, sx=0, sy=0, moved=fals
   if(!moved){ SEL=en; OV.querySelectorAll('.ab-ti').forEach(function(x){x.classList.remove('sel');}); el.classList.add('sel'); try{sTap();}catch(_){} toast('Ahora tocá el lugar con su palabra 👆'); return; }
   if(sl)tryPaste(en,sl); else { OV.querySelectorAll('.ab-slot.over').forEach(function(s){s.classList.remove('over');}); } }
  el.addEventListener('pointerup',end); el.addEventListener('pointercancel',function(){ if(ghost){ghost.remove();ghost=null;} el.classList.remove('lift'); }); }
-function close(){ if(OV){OV.remove();OV=null;} albBadge(); }
+function close(){ if(OV){OV.remove();OV=null;} if(DEMO){ S.alb=JSON.parse(DEMO); DEMO=null; try{save();}catch(e){} toast('🧪 Fin de la prueba: el álbum volvió a como estaba'); } albBadge(); }
+/* 🧪 PRUEBA PARA PADRES (panel de padres): arma un sobre de prueba con 3 figuritas que le faltan para probar pegar arrastrando.
+   Al cerrar el álbum todo vuelve a como estaba (no regala figuritas). */
+var DEMO=null;
+window.albumDemo=function(){ var a=A(); DEMO=JSON.stringify(a); var miss=allW().filter(function(w){ return !a.own[w.en]&&!inTray(w.en); }).slice(0,3);
+ if(!miss.length){ DEMO=null; toast('Ya tiene todas las figuritas 🎉'); return; } a.packQ.unshift(miss.map(function(w){return w.en;}));
+ window.openAlbum(); toast('🧪 Modo prueba: abrí el sobre 🎁 y pegá las figuritas. Al cerrar, se deshace.'); };
 function head(t){ var a=A(), rt=repTotal();
  return '<div class="ab-top"><button class="ab-x" id="abX">'+(VIEW==='page'?'←':'✕')+'</button><div class="ab-tt">'+t+'</div>'
   +'<button class="ab-pk'+(packN()?' has':'')+'" id="abPk"><img src="'+UI+'pack.webp" alt=""><span>'+packN()+'</span></button>'
