@@ -537,3 +537,4 @@ le acepte la voz a la nena.
 - 🗑️ Se sacó Mi historieta (no le gustó al dueño) (v142).
 - 🏠 Inicio: Desafío del día y La llave arcoíris comparten una fila (pt-row2) (v143). El dueño no quiere más filas en el inicio.
 - 🔝 Barra de arriba del inicio: 🎙️ sin la palabra Voz, pastillas más compactas para que el número de gemas se vea completo (v144).
+- 🔝 Inicio: sin gemas ni estrellas arriba (se ven en la Casa y la Sala de Juegos); quedan Nivel, 🏆, 🎓 y 🎙️ Voz más grandes (v145).

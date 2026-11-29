@@ -1280,7 +1280,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 @media print{ body.ce-printing>*:not(.ce-print-ov){display:none!important;} body.ce-printing .ce-print-ov{position:static;background:#fff;padding:0;} body.ce-printing .ce-btns{display:none;} body.ce-printing .ce-dip,body.ce-printing .ce-dip2{box-shadow:none;max-width:none;} body.ce-printing .ce-tip{display:none;} body.ce-printing .ce-dip2{width:277mm;} @page{size:A4 landscape;margin:10mm;} }
 #s-path.pt .pt-row2{display:flex;gap:10px;margin:0 14px 10px;} #s-path.pt .pt-row2 .pt-big{margin:0!important;flex:1;min-width:0;font-size:16px;padding:6px 8px 6px 62px;min-height:64px;}
 #s-path.pt .pt-row2 #hDay span{display:none;} #s-path.pt .pt-row2 .pt-ic{transform:translateY(-50%) scale(.82);transform-origin:left center;left:4px;}
-#s-path.pt .hud{gap:4px;padding-left:8px;padding-right:8px;} #s-path.pt .hud .pill{font-size:14px;padding:0 6px;} #s-path.pt .hud .pill.ach-pill,#s-path.pt .hud .pill[aria-label="Voz"]{flex:0 0 auto;padding:0 6px;} #s-path.pt .hud .pill.gem,#s-path.pt .hud .pill.s{flex:1 0 auto;} /* que entren completas las gemas */
+#s-path.pt .hud .pill.s,#s-path.pt .hud .pill.gem{display:none!important;} /* gemas y estrellas solo en la Casa y la Sala de Juegos (dueño 29/11) */ #s-path.pt .hud{gap:10px;padding-left:12px;padding-right:12px;} #s-path.pt .hud .pill{font-size:17px;height:42px;padding:0 12px;} #s-path.pt .hud .pill.ach-pill,#s-path.pt .hud .pill[aria-label="Voz"]{flex:1 1 0;font-size:22px;}
 </style>
 </head>
 <body>
@@ -1307,7 +1307,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
       <button class="pill s" onclick="openShop('star')" style="border:none;cursor:pointer;font-family:inherit;">⭐ <span id="hStars">0</span></button>
       <div class="pill g">🌱 Nv.<span id="hLvl">1</span></div><button class="pill ach-pill" onclick="openAch()" aria-label="Mis medallas">🏆</button><button class="pill ach-pill" onclick="openCerts()" aria-label="Mis certificados">🎓</button>
       <div class="grow"></div>
-      <button class="pill" onclick="openVoice()" style="cursor:pointer;border:none;color:#8C7BD6;font-family:inherit;" aria-label="Voz">🎙️</button>
+      <button class="pill" onclick="openVoice()" style="cursor:pointer;border:none;color:#8C7BD6;font-family:inherit;" aria-label="Voz">🎙️ <small style="font-size:15px">Voz</small></button>
       <button class="pill gem" onclick="openShop()">💎 <span id="hGems">0</span></button>
     </div>
     <div style="padding:0 14px 2px;color:var(--muted);font-weight:800;font-size:13px;" id="hHello">¡Hola!</div>
@@ -2808,7 +2808,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v144';
+var APP_VER='29/11 · v145';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
