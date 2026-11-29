@@ -1318,7 +1318,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .ce-ready{position:relative;background:linear-gradient(180deg,#FFF3C4,#FFD84A)!important;animation:ceGlow 1.4s ease-in-out infinite;} @keyframes ceGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,200,40,.8),0 3px 8px rgba(40,90,150,.18)}50%{box-shadow:0 0 0 8px rgba(255,200,40,0),0 0 18px rgba(255,200,40,.9)}}
 .ce-ready::after{content:'¡Rendí!';position:absolute;top:-10px;right:-8px;background:#FF4D6D;color:#fff;font-size:11px;font-weight:900;font-family:'EQ Nunito',sans-serif;border-radius:10px;padding:1px 6px;border:2px solid #fff;animation:abwig 1.6s ease-in-out infinite;}
 .ce-note img{width:130px;margin:0 auto;animation:hrpop .6s ease;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));}
-#s-game.gd{background:#2A1660!important;} #s-game.gd #gameHost{padding:0;max-width:none!important;width:100%!important;}
+#s-game.gd{background:#2A1660!important;} #s-game.gd>.hud{display:none!important;} #s-game.gd #gameHost{position:absolute!important;left:0;right:0;top:0;bottom:0;margin:0!important;overflow:hidden;display:block!important;} #s-game.gd .gd-wrap{width:100%;} #s-game.gd .gd-wrap{padding-top:env(safe-area-inset-top,0px);} #s-game.gd .mg-guide{display:none!important;} #s-game.gd #gameHost{padding:0;max-width:none!important;width:100%!important;}
 .pa-per{width:100%;border-collapse:collapse;font-size:14px;} .pa-per th{text-align:left;font-weight:800;color:#3B4A44;padding:7px 4px;} .pa-per th small{display:block;font-weight:600;font-size:11px;color:#8A9A93;}
 .pa-per td{text-align:center;font-weight:900;color:#2F6B55;padding:7px 2px;font-size:15px;white-space:nowrap;} .pa-per thead td{font-size:12px;color:#8A9A93;font-weight:800;} .pa-per tbody tr{border-top:1px solid #E6EFEA;}
 .pa-tots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;} .pa-tots div{background:#F3F8F5;border-radius:14px;padding:10px;text-align:center;} .pa-tots b{display:block;font-size:20px;color:#2F6B55;} .pa-tots span{font-size:12px;color:#6B7D76;font-weight:700;}
@@ -2915,7 +2915,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v179';
+var APP_VER='29/11 · v180';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4741,7 +4741,7 @@ if('serviceWorker' in navigator){
 <script src="cloudsync.js?v=2"></script>
 <script src="weekly.js?v=6"></script>
 <script src="maze.js?v=2"></script>
-<script src="guard.js?v=5"></script>
+<script src="guard.js?v=6"></script>
 <script src="cert.js?v=5"></script>
 <script src="bricks.js?v=22"></script>
 </body>

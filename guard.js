@@ -91,7 +91,7 @@ window.startGuard=function(){ var G=st(); ARCADE_RET=true; GAME.stop(); show('s-
  var badges=SPL.map(function(s,i){ return '<b class="gd-bd" id="gdB'+i+'" style="left:'+(s.cx/PW*100)+'%;top:'+(BADGE_Y/PH*100)+'%"></b><i class="gd-off" id="gdO'+i+'" style="left:'+(s.x0/PW*100)+'%;top:'+(SPY0/PH*100)+'%;width:'+((s.x1-s.x0)/PW*100)+'%;height:'+((SPY1-SPY0-20)/PH*100)+'%"></i><i class="gd-glow sq" id="gdS'+i+'" style="left:'+(s.x0/PW*100)+'%;top:'+(SPY0/PH*100)+'%;width:'+((s.x1-s.x0)/PW*100)+'%;height:'+((SPY1-SPY0-20)/PH*100)+'%"></i>'; }).join('');
  var arrows=DIRS.map(function(d){ var a=ARW[d]; return '<i class="gd-glow sq" id="gdA'+d+'" style="left:'+(a[0]/PW*100)+'%;top:'+(a[1]/PH*100)+'%;width:'+(a[2]/PW*100)+'%;height:'+(a[3]/PH*100)+'%"></i>'; }).join('');
  host.innerHTML='<div class="gd-wrap" id="gdWrap"><div class="gd-board" id="gdBoard"><canvas id="gdCv"></canvas>'
-  +'<div class="gd-hud"><div class="mz-pill"><img src="'+IMG+'fox_d.webp" alt=""><span id="gdHp"></span></div><div class="mz-pill"><img src="'+IMG+'crystal.webp" alt=""><span id="gdCr"></span></div><div style="flex:1" id="gdBarW"></div><div class="mz-pill" id="gdLeftP"><img src="'+IMG+WD0.en+'_d.webp" alt=""><b id="gdLeft"></b></div><button class="mz-pill gd-pause" id="gdPause">❚❚</button></div>'
+  +'<div class="gd-hud"><div class="mz-pill"><img src="'+IMG+'fox_d.webp" alt=""><span id="gdHp"></span></div><div class="mz-pill"><img src="'+IMG+'crystal.webp" alt=""><span id="gdCr"></span></div><div style="flex:1" id="gdBarW"></div><div class="mz-pill" id="gdLeftP"><img src="'+IMG+WD0.en+'_d.webp" alt=""><b id="gdLeft"></b></div><button class="mz-pill gd-pause" id="gdPause">❚❚</button><button class="mz-pill gd-pause" onclick="exitGame()">✕</button></div>'
   +'<div class="mz-word gd-word" id="gdWord"></div><div class="gd-mis" id="gdMis"></div><div class="gd-say" id="gdSay"><b></b><small></small></div></div>'
   +'<div class="gd-pad" id="gdPad"><img src="'+IMG+'pad3.webp" alt="" draggable="false">'+arrows
   +'<i class="gd-glow rd" id="gdM" style="left:'+((MAG.x-138)/PW*100)+'%;top:'+((MAG.y-138)/PH*100)+'%;width:'+(276/PW*100)+'%;height:'+(276/PH*100)+'%"></i>'+badges+'</div></div>';
@@ -100,9 +100,11 @@ window.startGuard=function(){ var G=st(); ARCADE_RET=true; GAME.stop(); show('s-
 function play(level){
  var M=makeMap(level,(Date.now()%100000)+level*7919);
  var wrap=document.getElementById('gdWrap'), board=document.getElementById('gdBoard'), cv=document.getElementById('gdCv'), c=cv.getContext('2d'), pad=document.getElementById('gdPad');
- var hb=document.querySelector('#s-game .hud'), top=hb?hb.getBoundingClientRect().bottom+4:70, availH=window.innerHeight-top-8;
+ var top=0, availH=window.innerHeight-top-8;
  var W=Math.floor(Math.min(window.innerWidth,560,availH/(SRC_H/BW+PH/PW)));
- var H=Math.round(W*SRC_H/BW), sc=W/BW, DPR=Math.min(2,window.devicePixelRatio||1);
+ /* sin barra de título: si sobra alto, se muestra más del paisaje de abajo del tablero (hasta el final de la imagen) */
+ var srcH=Math.max(SRC_H,Math.min(1448,Math.floor((availH-W*PH/PW)/(W/BW))));
+ var H=Math.round(W*srcH/BW), sc=W/BW, DPR=Math.min(2,window.devicePixelRatio||1);
  cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; board.style.width=W+'px'; board.style.height=H+'px'; pad.style.width=W+'px'; c.setTransform(DPR,0,0,DPR,0,0);
  var WD=worldOf(level), X0=WD.g[0]*sc, Y0=WD.g[1]*sc, CW=WD.g[2]/13*sc, CH=WD.g[3]/11*sc, cyc=Math.floor((level-1)/25), wIdx=Math.floor((level-1)/5);
  var AGGRO=Math.min(0.85,0.45+0.08*wIdx);
@@ -287,7 +289,7 @@ function play(level){
  function spr(n,x,y,wc,opt){ var i=im(n); if(!i.complete||!i.naturalWidth)return; var w=CW*wc, h=w*i.naturalHeight/i.naturalWidth, px=cx(x), py=by(y)+(opt&&opt.dy||0);
   c.drawImage(i,px-w/2,py-h,w,h); }
  function bspr(b){ return b.t==='candy'?WD.soft:b.t==='brick'?(b.cr?WD.hardcr:WD.hard):b.t==='stone'?WD.solid:b.t==='rock'?WD.rock:WD.bush; }
- function draw(t){ c.clearRect(0,0,W,H); var bi=im(WD.board); if(bi.complete&&bi.naturalWidth)c.drawImage(bi,0,0,BW,SRC_H,0,0,W,H);
+ function draw(t){ c.clearRect(0,0,W,H); var bi=im(WD.board); if(bi.complete&&bi.naturalWidth)c.drawImage(bi,0,0,BW,srcH,0,0,W,H);
   var L=[];
   for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){ var b=M[y][x]; if(b&&b.t!=='bush')L.push({y:y,f:(function(b,x,y){ return function(){ spr(bspr(b),x,y,b.t==='rock'&&WD.k==='meadow'?0.85:1.05); }; })(b,x,y)}); }
   L.push({y:CRY.y,f:function(){ var s=1.45+0.04*Math.sin(t/300); spr('crystal',CRY.x,CRY.y+0.35,s); if(shieldT>0){ c.globalAlpha=0.55+0.2*Math.sin(t/120); spr('shield',CRY.x,CRY.y+0.4,1.9); c.globalAlpha=1; } }});
@@ -339,7 +341,7 @@ function play(level){
    answer:[B.q,'Respondé la pregunta armando la respuesta: '+(B.qes||'')],
    listen:['Listen and build the sentence!','Escuchá la frase y armala. Tocá arriba para escucharla otra vez.']}[B.type];
   setTimeout(function(){ crySay(intro[0],intro[1],5500); },500); if(B.type==='listen')setTimeout(function(){ sayEN(B.full,0.8); },3200); if(B.type==='spell')setTimeout(function(){ sayEN(B.full,0.8); },3400); }
- else { if(WELCOME)setTimeout(function(){ crySay('Welcome to the '+WD.n+'!','¡Bienvenida a '+WD.es+'!',3800); },400); word=WL.length?WL[0]:{en:'star',es:'estrella'}; wi=1; li=0; drawWord(); setTimeout(function(){ crySay(misTxt(),misDef().es.replace('{n}',MIS.n),5000); },WELCOME?4300:500); setTimeout(function(){ if(!over&&word&&li===0)sayEN(word.en,0.85); },5200); }
+ else { if(WELCOME)setTimeout(function(){ crySay('Welcome to the '+WD.n+'!',('¡Bienvenida a '+WD.es+'!').replace('a el ','al '),3800); },400); word=WL.length?WL[0]:{en:'star',es:'estrella'}; wi=1; li=0; drawWord(); setTimeout(function(){ crySay(misTxt(),misDef().es.replace('{n}',MIS.n),5000); },WELCOME?4300:500); setTimeout(function(){ if(!over&&word&&li===0)sayEN(word.en,0.85); },5200); }
  GAME.on=true; GAME.raf=requestAnimationFrame(loop);
  window.__gd={P:P,GO:GO,M:M,sp:sp,cast:cast,fire:fire,B:function(){return B;},MIS:function(){return MIS;},items:function(){return ITEMS;},state:function(){ return {hp:hp,cry:cry,killed:killed,total:total,pts:pts,li:li,word:word&&word.en,golems:GO.length,items:ITEMS.length}; },kill:function(){ GO.slice().forEach(hurtGolem); }};
 }
