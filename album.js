@@ -59,7 +59,10 @@ function learned(w){ var a=S.alb||{pg:{}}, p=(a.pg||{})[w.en]; return !!(p&&p[0]
 var PACK_N=3;
 function queueLearned(){ var a=S.alb; if(!a)return 0; var made=0, inQ=function(en){ return a.ready.indexOf(en)>=0||a.packQ.some(function(pk){return pk.indexOf(en)>=0;}); };
  allW().forEach(function(w){ if(learned(w)&&!a.own[w.en]&&!inTray(w.en)&&!inQ(w.en))a.ready.push(w.en); });
- while(a.ready.length>=PACK_N){ a.packQ.push(a.ready.splice(0,PACK_N)); made++; } return made; }
+ while(a.ready.length>=PACK_N){ a.packQ.push(a.ready.splice(0,PACK_N)); made++; }
+ /* si ya no quedan palabras por aprender, las 1 o 2 que sobran salen igual en un último sobre (así el álbum se puede completar) */
+ if(a.ready.length&&allW().every(function(w){ return a.own[w.en]||inTray(w.en)||inQ(w.en); })){ a.packQ.push(a.ready.splice(0)); made++; }
+ return made; }
 function packN(){ var a=S.alb; return a?a.packQ.length:0; }
 function count(){ var a=S.alb||{own:{}}; return allW().filter(function(w){return a.own[w.en];}).length; }
 function pageCount(P){ var a=S.alb||{own:{}}; return P.w.filter(function(w){return a.own[w.en];}).length; }

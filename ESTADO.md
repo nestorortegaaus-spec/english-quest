@@ -546,3 +546,4 @@ le acepte la voz a la nena.
 - 🏆 Sala de trofeos con arte ChatGPT (v152): fondo img/troph/room.webp, cinta del título, pedestales con el nombre en la placa, copas bronce/plata/oro/diamante con el emblema en el círculo, copa con candado si no lo ganó, desafíos semanales en el cartel de madera.
 - 🧪 Panel de padres: "Abrir sobre de prueba" (albumDemo) para probar pegar figuritas; al cerrar el álbum se restaura S.alb (v153).
 - 🔇 Sin música en el inicio; solo suena la canción gamer en la Sala de Juegos (v154).
+- 🃏 Álbum: si no quedan palabras por aprender, las 1-2 figuritas sobrantes salen en un último sobre (440 = 146 sobres de 3 + 1 de 2) para que se pueda completar (v155).
