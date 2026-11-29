@@ -64,7 +64,7 @@ window.startBricksArcade=function(){ var B=st(); ARCADE_RET=true; GAME.stop(); s
    +'<button class="btn teal bk-go" id="bkGo">¡Jugar el nivel '+lv+'! · 1 🔮</button>'
    +'<div class="bk-sh"><div class="bk-sh-h">⚡ Poderes <small>Tenés 💎 '+(S.gems||0)+' · tocá para comprar</small></div><div class="bk-sh-g">'
    +POW.map(function(p){ var n=B.inv[p.id]||0; return '<button class="bk-pw'+((S.gems||0)<p.p?' poor':'')+'" data-id="'+p.id+'" style="--c:'+p.c+'"><b>'+p.e+'</b><span>'+p.n+'</span><small>'+p.d+'</small><em>💎 '+p.p+'</em>'+(n?'<i>'+n+'</i>':'')+'</button>'; }).join('')
-   +'</div><div class="bk-tip">🔤 Rompé los <b>ladrillos dorados</b>: sueltan letras. ¡Atrapalas para armar la palabra del dibujo y ganá un poder! ✨</div></div>'
+   +'</div></div>'
    +'<div class="bk-spd"><div class="bk-spd-h">🕹️ Velocidad de las flechas ⬅️ ➡️ <b id="bkSpdV">'+(B.spd||6)+'</b></div><div class="bk-spd-r"><span>🐢</span><div class="bk-spd-t"><input type="range" id="bkSpd" min="1" max="10" step="1" value="'+(B.spd||6)+'"><i style="left:'+((5-1)/9*100)+'%" title="referencia"></i><small style="left:'+((5-1)/9*100)+'%">antes</small></div><span>🐇</span></div></div>'
    +'</div>';
   host.querySelectorAll('.bk-pw').forEach(function(b){ b.onclick=function(){ var p=powById(b.dataset.id);

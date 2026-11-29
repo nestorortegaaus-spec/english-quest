@@ -112,7 +112,6 @@ window.startRun=function(){
  var ch=runner(), mates=FRIENDS.filter(function(f){return RUNNERS.indexOf(f.id)>=0&&runOwned(f.id);}); if(mates.length<2)mates=[];
  host.innerHTML='<div class="rn-start"><div class="gs-cover" style="background-image:url(img/ui/cover_run.webp)"><h2>Magic Run</h2></div><img id="rnHero" src="'+IMG+ch+'_run1.webp" alt="">'
   +(mates.length?'<div class="rn-mates">'+mates.map(function(f){ var own=runOwned(f.id); return '<button class="rn-mate'+(own?'':' lock')+(f.id===ch?' on':'')+'" data-id="'+f.id+'"><img src="'+IMG+f.id+'_run1.webp" alt=""><span>'+f.n+'</span></button>'; }).join('')+'</div>':'')
-  +'<div class="rn-howto"><span><b>👈 👉</b>deslizá para cambiar de carril</span><span><b>👆</b>deslizá hacia arriba para saltar</span><span><b>👇</b>deslizá hacia abajo para agacharte</span><span><b>🌸</b>pasá por la puerta de la palabra que escuchás</span></div>'
   +(S.run.best?'<div class="rn-best">🏆 Tu récord: '+S.run.best+' m</div>':'')
   +'<button class="rs-open" id="rsOpen">'+ringImg()+'<span><b>'+S.run.rings+' anillos</b><small>Tienda: paisajes, estelas y gorros · '+(S.run.sel==='mix'?'🔀 Paisaje sorpresa':'🏞️ '+((RSCN.find(function(s){return s.id===S.run.sel;})||{}).n||''))+'</small></span><i>›</i></button>'
   +'<button class="btn teal" id="rnGo">¡A correr! · 1 🔮</button><button class="btn ghost" onclick="openArcade()">← Volver</button></div>';
@@ -142,7 +141,7 @@ function play(host){
   if(!GAME.on)return;
   S.crys--; save(); gScore('🔮'+S.crys); document.getElementById('gTitle').textContent=((friendById(RN)||{}).e||'🦊')+' Magic Run · '+SC.n;
   host.innerHTML='<div class="rn-wrap" id="rnW"><div class="rn-hud"><span id="rnHp">❤️❤️❤️</span><span id="rnSt">'+ringImg()+' 0</span><span id="rnM">0 m</span></div>'
-   +'<div class="rn-spd" id="rnSpd"></div><div class="rn-hitfx" id="rnHit"></div><div class="rn-pw" id="rnPw"></div><div class="rn-ask" id="rnAsk"></div><div class="rn-big" id="rnBig"></div><div class="rn-tip" id="rnTip">👈 👉 deslizá · 👆 saltá · 👇 agachate</div></div>';
+   +'<div class="rn-spd" id="rnSpd"></div><div class="rn-hitfx" id="rnHit"></div><div class="rn-pw" id="rnPw"></div><div class="rn-ask" id="rnAsk"></div><div class="rn-big" id="rnBig"></div></div>';
   var wrap=document.getElementById('rnW'), W=wrap.clientWidth||360, H=wrap.clientHeight||600;
   var R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'}); R.setClearColor(0x000000,0); R.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); R.setSize(W,H); R.outputEncoding=T.sRGBEncoding;
   wrap.insertBefore(R.domElement,wrap.firstChild);
