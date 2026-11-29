@@ -491,3 +491,7 @@ le acepte la voz a la nena.
 - ⏱️ Límite de tiempo por día: nuevas opciones 2:30 h, 3:30 h y 4:30 h (además de 30/45/60/90 min y sin límite) (v103).
 - 🎓 5 amigos sorpresa nuevos para la graduación (de 10 pedidos): Osito, Alpaca, Ardillita, Hipopótamo y Cervatillo, con 3 etapas x 4 poses, frases y comidas favoritas. (v104).
 - 🎓 Los otros 5 amigos sorpresa: Mapachito, Perezoso, Erizo, Panda Rojo y Nutria. Ya hay 10 nuevos para la graduación (v105).
+- 🏡 Casa de Amigos, nuevas reglas (v106):
+  - Crecen SOLO con el tiempo: 4 días bebé + 4 días chiquito (GROW_AT); tocar más no acelera. Grande 7 días → puede despedirse.
+  - Despedida: 💎 400 + ⭐ 40 + medalla, postales y queda en el álbum. Solo la PRIMERA despedida de cada personaje trae un amigo sorpresa (ex) nuevo; después no llega nadie, solo se libera el lugar.
+  - Máximo 5 amigos a la vez (MAX_PETS). Casa vacía = pantalla "La Casa está vacía"; en los juegos acompaña el Zorrito por defecto.
