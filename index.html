@@ -2664,7 +2664,7 @@ function renderParents(){
  // ajustes
  out+='<div class="pa-card"><div class="pa-h">Ajustes</div>'
   +paSeg('🎯 Meta diaria (paradas)',[[3,'3'],[5,'5'],[8,'8'],[10,'10']],DAILY_GOAL,'paSetGoal')
-  +paSeg('⏱️ Límite de tiempo por día',[[30,'30 min'],[45,'45'],[60,'60'],[90,'90'],[0,'Sin límite']],L,'paSetLimit')
+  +paSeg('⏱️ Límite de tiempo por día',[[30,'30 min'],[45,'45'],[60,'60'],[90,'90'],[150,'2:30 h'],[210,'3:30 h'],[270,'4:30 h'],[0,'Sin límite']],L,'paSetLimit')
   +paSeg('☕ Descanso de 5 min cada',[[10,'10 min'],[15,'15'],[20,'20'],[25,'25'],[30,'30'],[40,'40'],[45,'45'],[60,'60'],[0,'Sin descanso']],sessMin(),'paSetSess')
   +paSeg('🎵 Música (inicio y Sala de Juegos)',[['on','Prendida'],['off','Apagada']],S.hmOff?'off':'on','paSetHm')
   +paSeg('🕹️ Sala de Juegos (cristales 🔮 máximos)',[[3,'3'],[5,'5'],[8,'8'],['off','Apagada']],S.arcadeOff?'off':crysMax(),'paSetCrys')
@@ -2675,7 +2675,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v102';
+var APP_VER='29/11 · v103';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
