@@ -518,3 +518,4 @@ le acepte la voz a la nena.
 - 💕 Caricias en la Casa (petlove.js): cada mascota tiene 798 a 1134 frases distintas al tocarla (reacción + sonido de su animal × frases de cariño + sus frases propias de PET_CHAT); rotan sin repetir hasta decirlas todas (S.loveIx) (v122).
 - 📖 Álbum: +48 figuritas (Naturaleza, Emociones, Deportes, Zoológico, Frutas y Verduras, Lugares, Más Acciones) → 19 páginas, 144 figuritas (v123).
 - 📖 Álbum: +32 figuritas (Más Acciones, Profesiones, Juguetes, Bichitos y el chanchito de La Granja) → 23 páginas, 176 figuritas (v124). Falta la hoja de La Granja y El Mar.
+- 📖 Álbum: +24 figuritas con el formato nuevo de 24 por imagen (6x4, 1024x1536; recortar con R=6 C=4 cutmulti.py) → 25 páginas, 200 figuritas (v125).
