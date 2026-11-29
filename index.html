@@ -1270,6 +1270,24 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .ce-foot{display:flex;justify-content:space-around;width:100%;align-items:flex-end;margin-top:8px;} .ce-foot div{display:flex;flex-direction:column;align-items:center;font-size:clamp(11px,2.4vw,16px);} .ce-foot small{color:#8C7BB8;border-top:2px solid #CCC;padding-top:2px;} .ce-foot img{height:clamp(40px,9vw,70px);}
 .ce-btns{display:flex;gap:10px;width:100%;max-width:420px;}
 @media print{ body.ce-printing>*:not(.ce-print-ov){display:none!important;} body.ce-printing .ce-print-ov{position:static;background:#fff;padding:0;} body.ce-printing .ce-btns{display:none;} body.ce-printing .ce-dip{box-shadow:none;max-width:none;} @page{size:A4 landscape;margin:10mm;} }
+.cr-entry{background:linear-gradient(135deg,#FF9A3C,#FFB21A)!important;}
+.cr-ov{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,#FFE3B8,#FFD0E6);overflow-y:auto;display:flex;justify-content:center;}
+.cr-box{width:100%;max-width:520px;padding:10px 12px 30px;display:flex;flex-direction:column;gap:10px;} .cr-top{display:flex;align-items:center;gap:10px;font-family:'EQ Baloo',sans-serif;font-size:22px;color:#7A3E00;} .cr-top b{flex:1;}
+.cr-x,.cr-play{border:none;background:#fff;border-radius:50%;width:44px;height:44px;font-size:20px;font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer;flex:none;}
+.cr-new{font-size:18px;} .cr-empty{text-align:center;font-weight:800;color:#9A6A3A;} .cr-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;} .cr-g{border:none;padding:0;background:none;cursor:pointer;}
+.cr-bgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;} .cr-bg{aspect-ratio:3/4;border:3px solid #fff;border-radius:14px;background-size:cover;background-position:center 60%;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.15);}
+.cr-stage{position:relative;width:100%;aspect-ratio:3/3.4;border-radius:18px;background-size:cover;background-position:center 62%;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 18px rgba(120,60,0,.25);touch-action:none;}
+.cr-stage.mini{border-width:2px;pointer-events:none;} .cr-stage.mini .cr-bub{font-size:8px;padding:2px 4px;}
+.cr-it{position:absolute;transform:translate(-50%,0);touch-action:none;cursor:grab;} .cr-it img{width:100%;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25));pointer-events:none;}
+.cr-it.sel{outline:3px dashed #FF7A00;outline-offset:3px;border-radius:10px;} .cr-it.talk{animation:hrpop .5s ease;}
+.cr-bub{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;border-radius:14px;padding:5px 9px;font-weight:900;font-size:14px;color:#22325A;white-space:normal;width:max-content;max-width:180px;text-align:center;box-shadow:0 3px 6px rgba(0,0,0,.2);}
+.cr-bub.down{bottom:auto;top:100%;}
+.cr-tools{display:flex;gap:6px;} .cr-tools button{flex:1;border:none;background:#fff;border-radius:12px;padding:10px 2px;font-size:16px;font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.12);cursor:pointer;font-family:inherit;} .cr-tools #crTalk{flex:2;background:#FFF3C4;}
+.cr-hint{background:#fff;border-radius:12px;padding:8px 10px;font-weight:800;color:#9A6A3A;font-size:14px;text-align:center;}
+.cr-tray{background:#fff;border-radius:16px;padding:8px;} .cr-tray small{font-weight:900;color:#9A6A3A;} .cr-tray>div{display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px;}
+.cr-add{flex:none;width:64px;height:64px;border:2px solid #FFE0B0;border-radius:12px;background:#FFF8EE;padding:4px;cursor:pointer;} .cr-add img{width:100%;height:100%;object-fit:contain;}
+.cr-say{max-height:86vh;} .cr-pats,.cr-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:46vh;overflow-y:auto;} .cr-pats button,.cr-opts button{border:none;background:#F3EEFF;border-radius:12px;padding:8px;font-weight:800;font-size:14px;color:#3A2A6E;cursor:pointer;font-family:inherit;}
+.cr-opts button i{display:block;font-style:normal;font-size:26px;} .cr-free{display:flex;gap:6px;} .cr-free input{flex:1;border:2px solid #E2D8F5;border-radius:12px;padding:8px;font-size:16px;font-family:inherit;} .cr-free .btn{width:auto;padding:8px 14px;}
 </style>
 </head>
 <body>
@@ -1303,6 +1321,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
     <div class="dl" id="hDaily"></div>
     <button class="ar-entry dc-entry pt-big" id="hDay" onclick="openDaily()"><em class="pt-ic pt-cal"><img src="img/ui/ic_cal.webp" alt=""><small id="hCalM">JUL</small><big id="hCalD">17</big></em><b>Desafío del día</b><span>3 palabras nuevas <q>💎 25</q></span></button>
     <button class="ar-entry dc-entry pt-big wk-entry" onclick="openSerial()"><em class="pt-ic wk-ic">📖</em><b>La llave arcoíris</b><span>Un capítulo nuevo cada semana</span></button>
+    <button class="ar-entry dc-entry pt-big cr-entry" onclick="openCreate()"><em class="pt-ic wk-ic">🎨</em><b>Mi historieta</b><span>Creá escenas en inglés</span></button>
     <div class="hm-entries"><button class="ar-entry hm-entry pt-sq" id="hHome" onclick="openHome()"><em class="pt-ic"><img src="img/ui/ic_house.webp" alt=""></em><b>Casa de Amigos</b></button><button class="ar-entry pt-sq" id="hArc" onclick="openArcade()"><em class="pt-ic"><img src="img/ui/ic_pad.webp" alt=""></em><b>Sala de Juegos</b><span>🔮 <i id="hCrys">0</i></span></button></div>
     <div class="path-scroll" id="pathScroll"><div id="pathNodes"></div></div>
   </section>
@@ -2795,7 +2814,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v139';
+var APP_VER='29/11 · v140';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4616,6 +4635,7 @@ if('serviceWorker' in navigator){
 <script src="cloudsync.js?v=1"></script>
 <script src="weekly.js?v=1"></script>
 <script src="cert.js?v=1"></script>
+<script src="create.js?v=1"></script>
 <script src="bricks.js?v=10"></script>
 </body>
 </html>
