@@ -548,3 +548,4 @@ le acepte la voz a la nena.
 - 🔇 Sin música en el inicio; solo suena la canción gamer en la Sala de Juegos (v154).
 - 🃏 Álbum: si no quedan palabras por aprender, las 1-2 figuritas sobrantes salen en un último sobre (440 = 146 sobres de 3 + 1 de 2) para que se pueda completar (v155).
 - 🎉 Ceremonia al aprobar un certificado (v156, ceremony() en cert.js): rayos dorados girando, medalla del nivel que entra girando, confeti, zorrito, "Congratulations, [nombre]!" con voz, y el diploma entra con animación al tocar "Recibir mi diploma".
+- 🔔 Certificados (v157): cuando puede rendir, el botón 🎓 del inicio brilla en dorado con globito "¡Rendí!", y 1 vez por día aparece una ventana con la medalla del nivel y "📝 Rendir ahora" / "Más tarde".

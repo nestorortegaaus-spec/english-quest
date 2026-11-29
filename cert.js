@@ -68,7 +68,14 @@ function ceremony(l,ok,n){ var nm=((S.name||'').trim().split(' ')[0]||'Explorado
  document.body.appendChild(ov); try{ sWin(); burst(220); setTimeout(function(){ say('Congratulations, '+nm+'!',0.85); },700); }catch(e){}
  ov.querySelector('#cerGo').onclick=function(){ try{sTap();}catch(e){} ov.classList.add('out'); setTimeout(function(){ ov.remove(); diploma(l); var d=document.querySelector('.ce-dip2'); if(d)d.classList.add('ce-enter'); },350); }; }
 window.certDiploma=diploma; window.certCeremony=ceremony;
-/* aviso cuando puede rendir un nivel nuevo (una vez por día) */
-setInterval(function(){ try{ var p=document.getElementById('s-path'); if(!p||!p.classList.contains('on')||document.querySelector('.pk-ov'))return; var nx=nextLv(); if(!nx)return; var c=st();
- if(c.n_===dkey()||c['f_'+nx.k]===dkey())return; if(mastered().length<nx.w)return; c.n_=dkey(); try{save();}catch(e){} toast('🎓 ¡Ya podés rendir el examen del nivel '+nx.n+'! Tocá 🎓 arriba'); }catch(e){} },9000);
+/* 🔔 AVISO EN EL INICIO cuando puede rendir: el botón 🎓 brilla con un globito "¡Rendí!" y, una vez por día,
+   aparece una ventana con la medalla del nivel y el botón "📝 Rendir ahora" */
+function examReady(){ var nx=nextLv(); if(!nx)return null; var c=st(); if(c['f_'+nx.k]===dkey())return null; return mastered().length>=nx.w?nx:null; }
+function glow(){ var b=document.querySelector('#s-path .hud button[aria-label="Mis certificados"]'); if(!b)return; var r=examReady(); b.classList.toggle('ce-ready',!!r); }
+function notice(){ var p=document.getElementById('s-path'); if(!p||!p.classList.contains('on')||document.querySelector('.pk-ov,.cer-ov'))return; var nx=examReady(); if(!nx)return; var c=st(); if(c.n_===dkey())return; c.n_=dkey(); try{save();}catch(e){}
+ var ov=document.createElement('div'); ov.className='pk-ov';
+ ov.innerHTML='<div class="pk-box ce-note"><img src="img/cert/'+nx.k+'.webp" alt=""><h2>🎓 ¡Podés ganar tu certificado!</h2><p>Ya sabés <b>'+mastered().length+' palabras</b>. Rendí el examen del <b>nivel '+nx.n+'</b> y ganá tu diploma para imprimir.</p><button class="btn sun" id="ceNGo">📝 Rendir ahora</button><button class="btn ghost" id="ceNL">Más tarde</button></div>';
+ document.body.appendChild(ov); try{sWin();burst(80);}catch(e){}
+ ov.querySelector('#ceNL').onclick=function(){ ov.remove(); }; ov.querySelector('#ceNGo').onclick=function(){ ov.remove(); exam(nx); }; }
+setInterval(function(){ try{ glow(); notice(); }catch(e){} },4000);
 })();

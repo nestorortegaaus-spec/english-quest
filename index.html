@@ -1315,6 +1315,9 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .cer-fox{position:absolute;left:2%;bottom:11%;width:min(30vw,140px);animation:hmhappy 1.2s ease-in-out infinite;}
 .cer-btn{position:absolute;left:8%;right:8%;bottom:3.5%;height:60px;border:none;border-radius:22px;background:linear-gradient(180deg,#FFD84A,#F5B82E);box-shadow:0 5px 0 #B07A00;color:#6B3E00;font-family:'EQ Baloo',sans-serif;font-size:22px;font-weight:800;cursor:pointer;animation:abwig 2s ease-in-out 1.5s infinite;}
 .ce-dip2.ce-enter{animation:ceEnter .8s cubic-bezier(.2,1.2,.4,1);} @keyframes ceEnter{0%{transform:translateY(80%) scale(.6) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+.ce-ready{position:relative;background:linear-gradient(180deg,#FFF3C4,#FFD84A)!important;animation:ceGlow 1.4s ease-in-out infinite;} @keyframes ceGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,200,40,.8),0 3px 8px rgba(40,90,150,.18)}50%{box-shadow:0 0 0 8px rgba(255,200,40,0),0 0 18px rgba(255,200,40,.9)}}
+.ce-ready::after{content:'¡Rendí!';position:absolute;top:-10px;right:-8px;background:#FF4D6D;color:#fff;font-size:11px;font-weight:900;font-family:'EQ Nunito',sans-serif;border-radius:10px;padding:1px 6px;border:2px solid #fff;animation:abwig 1.6s ease-in-out infinite;}
+.ce-note img{width:130px;margin:0 auto;animation:hrpop .6s ease;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));}
 </style>
 </head>
 <body>
@@ -2843,7 +2846,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v156';
+var APP_VER='29/11 · v157';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4663,7 +4666,7 @@ if('serviceWorker' in navigator){
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=1"></script>
 <script src="weekly.js?v=6"></script>
-<script src="cert.js?v=3"></script>
+<script src="cert.js?v=4"></script>
 <script src="bricks.js?v=10"></script>
 </body>
 </html>
