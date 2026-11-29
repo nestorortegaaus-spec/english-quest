@@ -552,3 +552,4 @@ le acepte la voz a la nena.
 - 🧱 Brick Breaker: la paleta va más arriba (padY = H - max(120, 17% de H)) para que el dedo quede debajo sin taparla; se controla tocando en cualquier parte (v158).
 - 🧱 Brick Breaker: botones ⬅️ ➡️ dibujados en la franja de abajo (uno en cada extremo); mantener apretado mueve la paleta; se iluminan en amarillo al apretar; también se puede seguir moviendo con el dedo (multitouch) (v159).
 - 🧱 Brick Breaker: paleta más arriba todavía (H - max(170, 25% de H)); los botones quedan más grandes en la franja de abajo (v161).
+- 🧱 Brick Breaker: el menú ya no deja elegir nivel; muestra y juega siempre el nivel actual (el más alto alcanzado). Sin "Tu mejor nivel" (v162).
