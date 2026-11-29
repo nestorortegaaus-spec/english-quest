@@ -1308,7 +1308,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 <script src="games4.js?v=3"></script>
 <script src="games5.js?v=2"></script>
 <script src="games6.js?v=1"></script>
-<script src="pets.js?v=13"></script>
+<script src="pets.js?v=14"></script>
 <script src="balance.js?v=2"></script>
 <script src="brk.js?v=4"></script>
 <script>
@@ -2675,7 +2675,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v104';
+var APP_VER='29/11 · v105';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -2978,7 +2978,7 @@ function petScale(p){ return p.stage===0?STAGES[0].sc:Math.round((0.55+0.45*Math
 function petStage(p){ for(var i=3;i>=1;i--)if(p.care>=STAGE_AT[i])return i; return 1; }
 function friendById(id){return FRIENDS.find(function(f){return f.id===id;})||FRIENDS[0];}
 /* ===== POSES (arte por etapa): img/pet/<id>_<etapa>_<pose>.png  poses: idle, closed, open, happy ===== */
-var POSE_SETS={bear:{1:1,2:1,3:1},alpaca:{1:1,2:1,3:1},squirrel:{1:1,2:1,3:1},hippo:{1:1,2:1,3:1},deer:{1:1,2:1,3:1},koala:{1:1,2:1,3:1},lion:{1:1,2:1,3:1},turtle:{1:1,2:1,3:1},owl:{1:1,2:1,3:1},hamster:{1:1,2:1,3:1},frog:{1:1,2:1,3:1},monkey:{1:1,2:1,3:1},tiger:{1:1,2:1,3:1},elephant:{1:1,2:1,3:1},giraffe:{1:1,2:1,3:1},seal:{1:1,2:1,3:1},kitty:{1:1,2:1,3:1},fox:{1:1,2:1,3:1},puppy:{1:1,2:1,3:1},bunny:{1:1,2:1,3:1},penguin:{1:1,2:1,3:1},panda:{1:1,2:1,3:1},unicorn:{1:1,2:1,3:1},dragon:{1:1,2:1,3:1}}; /* ej: kitty:{1:1} cuando existe img/pet/kitty_1_idle.png ... */
+var POSE_SETS={raccoon:{1:1,2:1,3:1},sloth:{1:1,2:1,3:1},hedgehog:{1:1,2:1,3:1},redpanda:{1:1,2:1,3:1},otter:{1:1,2:1,3:1},bear:{1:1,2:1,3:1},alpaca:{1:1,2:1,3:1},squirrel:{1:1,2:1,3:1},hippo:{1:1,2:1,3:1},deer:{1:1,2:1,3:1},koala:{1:1,2:1,3:1},lion:{1:1,2:1,3:1},turtle:{1:1,2:1,3:1},owl:{1:1,2:1,3:1},hamster:{1:1,2:1,3:1},frog:{1:1,2:1,3:1},monkey:{1:1,2:1,3:1},tiger:{1:1,2:1,3:1},elephant:{1:1,2:1,3:1},giraffe:{1:1,2:1,3:1},seal:{1:1,2:1,3:1},kitty:{1:1,2:1,3:1},fox:{1:1,2:1,3:1},puppy:{1:1,2:1,3:1},bunny:{1:1,2:1,3:1},penguin:{1:1,2:1,3:1},panda:{1:1,2:1,3:1},unicorn:{1:1,2:1,3:1},dragon:{1:1,2:1,3:1}}; /* ej: kitty:{1:1} cuando existe img/pet/kitty_1_idle.png ... */
 /* 🆕 AMIGOS NUEVOS (pedido del dueño): se suman a FRIENDS recién cuando tienen sus 3 etapas dibujadas (POSE_SETS).
    ex:1 = EXCLUSIVO: no se compra, solo llega como bebé cuando un amigo grande se gradúa. Los demás se compran en la Casa. */
 var NEW_FRIENDS=[
@@ -2988,7 +2988,9 @@ var NEW_FRIENDS=[
  {id:'monkey',n:'Monito',en:'monkey',e:'🐵',p:2500},{id:'tiger',n:'Tigrecito',en:'tiger cub',e:'🐯',p:3000},
  {id:'elephant',n:'Elefantito',en:'elephant',e:'🐘',p:2500},{id:'giraffe',n:'Jirafita',en:'giraffe',e:'🦒',p:3000},{id:'seal',n:'Focuita',en:'seal',e:'🦭',p:3500},
  {id:'bear',n:'Osito',en:'bear cub',e:'🐻',p:0,ex:1},{id:'alpaca',n:'Alpaca',en:'alpaca',e:'🦙',p:0,ex:1},{id:'squirrel',n:'Ardillita',en:'squirrel',e:'🐿️',p:0,ex:1},
- {id:'hippo',n:'Hipopótamo',en:'hippo',e:'🦛',p:0,ex:1},{id:'deer',n:'Cervatillo',en:'fawn',e:'🦌',p:0,ex:1}
+ {id:'hippo',n:'Hipopótamo',en:'hippo',e:'🦛',p:0,ex:1},{id:'deer',n:'Cervatillo',en:'fawn',e:'🦌',p:0,ex:1},
+ {id:'raccoon',n:'Mapachito',en:'raccoon',e:'🦝',p:0,ex:1},{id:'sloth',n:'Perezoso',en:'sloth',e:'🦥',p:0,ex:1},{id:'hedgehog',n:'Erizo',en:'hedgehog',e:'🦔',p:0,ex:1},
+ {id:'redpanda',n:'Panda Rojo',en:'red panda',e:'🐼',p:0,ex:1},{id:'otter',n:'Nutria',en:'otter',e:'🦦',p:0,ex:1}
 ];
 NEW_FRIENDS.forEach(function(f){ var P=POSE_SETS[f.id]; if(P&&P[1]&&P[2]&&P[3])FRIENDS.push(f); });
 var POSE_SC={1:[.74,.86],2:[.84,.95],3:[.95,1.02]};
@@ -4455,7 +4457,7 @@ if('serviceWorker' in navigator){
 }
 </script>
 <script src="homemusic.js?v=6"></script>
-<script src="food.js?v=13"></script>
+<script src="food.js?v=14"></script>
 <script src="bricks.js?v=9"></script>
 </body>
 </html>
