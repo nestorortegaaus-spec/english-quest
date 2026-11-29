@@ -502,3 +502,4 @@ le acepte la voz a la nena.
 - 🔊 Preguntas / ¿De quién es?: el parlante va al costado derecho del globo (centrado), ya no tapa la frase (v111).
 - 👀 Preguntas y ¿De quién es? (nivel 4+): botón "¿Qué dice? Ver en castellano" para la pregunta; al acertar (o tras 2 errores) se muestra sola la traducción, y abajo queda escrita la respuesta correcta con su traducción (v112).
 - 👂 Juegos de escuchar: al acertar (o tras 2 errores) aparece una tarjeta blanca con la palabra ESCRITA grande + dibujo + traducción chica, y se repite el audio en inglés (hearReveal). Escuchá y tocá: 2,6 s para leerla; Bingo también. Los textos de respuesta (rv-fb) ahora van en recuadro blanco. 🔇 Se sacó la traducción HABLADA en castellano de las palabras/respuestas en todos los juegos (llegaba tarde); quedan las voces del relator y los saludos (v113).
+- 🎨 Pintá: después de acertar espera a que termine la frase "Great! The … is …!" antes de pasar a la siguiente (antes la cortaba) (v114).

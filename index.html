@@ -2683,7 +2683,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v113';
+var APP_VER='29/11 · v114';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3577,8 +3577,10 @@ function startPaint(u,lv){
    if(!sel){document.getElementById('ptTxt').textContent='Primero elegí un color 👇';say(tcol.en);return;}
    if(o!==target){miss=true;sBad();b.classList.add('no');setTimeout(function(){b.classList.remove('no');},350);say('This is the '+o.en);return;}
    if(sel!==tcol){miss=true;sBad();say('That is '+sel.en+'. Find '+tcol.en+'!');return;}
-   o.done=true;b.style.color=tcol.c;b.classList.add('painted');ptSeen('c',tcol.en);if(tcol.en==='white')b.classList.add('wh');if(!miss)firstOk++;r++;sGood();burst(14);say('Great! The '+o.en+' is '+tcol.en+'!');gScore(r+'/'+R);
-   GAME.timer=setTimeout(next,1500); };
+   o.done=true;b.style.color=tcol.c;b.classList.add('painted');ptSeen('c',tcol.en);if(tcol.en==='white')b.classList.add('wh');if(!miss)firstOk++;r++;sGood();burst(14);gScore(r+'/'+R);
+   /* espera a que TERMINE de decir la frase antes de pasar a la siguiente (antes la cortaba a la mitad) */
+   var went=false; function go(){ if(went)return; went=true; clearTimeout(GAME.timer); GAME.timer=setTimeout(next,450); }
+   say('Great! The '+o.en+' is '+tcol.en+'!',0,go); GAME.timer=setTimeout(go,5000); };
   board.appendChild(b);});
  cols.forEach(function(c){var b=document.createElement('button');b.className='pt-col';b.innerHTML='<i style="background:'+c.c+'"></i>'+(hideTxt?'':'<small>'+c.en+'</small>');
   b.onclick=function(){sel=c;Array.prototype.forEach.call(pal.children,function(x){x.classList.remove('on');});b.classList.add('on');tone(600,.05,'sine',.12,0);if(!hideTxt)say(c.en);};
