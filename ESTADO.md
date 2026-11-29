@@ -510,3 +510,4 @@ le acepte la voz a la nena.
   - Primera vez: regala las figuritas de palabras ya dominadas (sin gemas) y 2 sobres.
   - Arte ChatGPT: ALB_ART[en] e ALB_UI en album.js (pendiente: recortar las hojas). El álbum viejo de la tienda (S.stk) quedó oculto.
 - 💬 Charla con la mascota: +100 preguntas nuevas (118 en total: 35 nivel 1, 35 nivel 2, 30 nivel 3 nuevas) y rotación con mazo (S.chatDeck): no repite ninguna hasta pasar por todas las de su nivel (v116).
+- 🎤 Micrófono: el reconocedor escribe números en cifras ("100", "3:30", "1st", "1.000.000"); ahora speechNorm() pasa todo a palabras antes de comparar (también "a hundred"="one hundred", guiones, o'clock) (v117).
