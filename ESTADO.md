@@ -489,3 +489,4 @@ le acepte la voz a la nena.
 - 🕹️ Canción de la Sala de Juegos más lenta y relajada (misma melodía gamer, arpegio y bombo más suaves) (v101).
 - 🎵 Canciones de los mundos aún más relajadas (más lentas, acompañamiento más espaciado). 🕹️ La canción gamer de la Sala de Juegos cambia cada semana de uso (S.arcT0; semana 0 = la original) (v102).
 - ⏱️ Límite de tiempo por día: nuevas opciones 2:30 h, 3:30 h y 4:30 h (además de 30/45/60/90 min y sin límite) (v103).
+- 🎓 5 amigos sorpresa nuevos para la graduación (de 10 pedidos): Osito, Alpaca, Ardillita, Hipopótamo y Cervatillo, con 3 etapas x 4 poses, frases y comidas favoritas. Faltan: erizo, mapache, perezoso, panda rojo, nutria (v104).
