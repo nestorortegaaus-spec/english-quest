@@ -2103,7 +2103,7 @@ function openStory(si){
 }
 function enterStory(){ show('s-story'); renderStoryPage(); }
 /* escena armada: fondo del mundo + amigos (poses) + objetos animados */
-function storyScene(sc){ var h='<div class="ss'+(sc.night?' night':'')+'"><img class="ss-bg" src="img/world_'+sc.bg+'.jpg" alt="" style="object-position:50% '+(sc.y!=null?sc.y:62)+'%">';
+function storyScene(sc){ var h='<div class="ss'+(sc.night?' night':'')+'"><img class="ss-bg" src="'+(sc.art&&window.STORY_ART&&STORY_ART[sc.art]?'img/story/'+sc.art+'.webp':'img/world_'+sc.bg+'.jpg')+'" alt="" style="object-position:50% '+(sc.y!=null?sc.y:62)+'%">';
  if(sc.fx==='snow'){ for(var i=0;i<14;i++)h+='<i class="ss-snow" style="left:'+((i*37)%100)+'%;animation-delay:-'+(i*0.7)+'s;animation-duration:'+(5+i%4)+'s">❄</i>'; }
  (sc.p||[]).forEach(function(q,i){ h+='<span class="ss-p '+(q[4]||'')+'" style="left:'+q[1]+'%;top:'+q[2]+'%;font-size:'+q[3]+'cqh;animation-delay:'+(i*0.25)+'s">'+q[0]+'</span>'; });
  (sc.c||[]).forEach(function(c,i){ var fid=(ST&&ST.map&&ST.map[c[0]])||c[0], pp=S.home&&S.home.pets&&S.home.pets[fid], stg=pp&&pp.stage>0&&POSE_SETS[fid]&&POSE_SETS[fid][pp.stage]?pp.stage:c[1]; c=[fid,stg].concat(c.slice(2)); var key=c[0]+'_'+c[1], src='img/pet/'+key+'_'+(c[2]||'idle')+'.webp', d=ACC_DIM[key]||[1,1];
@@ -2820,7 +2820,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v146';
+var APP_VER='29/11 · v147';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4639,7 +4639,7 @@ if('serviceWorker' in navigator){
 <script src="album.js?v=17"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=1"></script>
-<script src="weekly.js?v=1"></script>
+<script src="weekly.js?v=3"></script>
 <script src="cert.js?v=2"></script>
 <script src="bricks.js?v=10"></script>
 </body>
