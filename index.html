@@ -1173,6 +1173,51 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 #s-shop .sh-item span{margin-top:3px;font-size:18px;color:#24345C;} #s-shop .sh-item.on span{color:#1E9A7C;font-size:15px;}
 #s-shop .sh-item.on{border-color:#2FCB72;background:#EFFCF4;} #s-shop .sh-item.sel{border-color:#FFB21A;}
 .acc3d{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;display:inline-block;}
+
+/* 📖 ÁLBUM DE FIGURITAS */
+.hm-albb{position:relative;border:none;background:linear-gradient(160deg,#9B6BE8,#6C4BD6);color:#fff;font-size:24px;width:48px;height:48px;border-radius:16px;box-shadow:0 4px 0 #4E33A8;cursor:pointer;margin-right:6px;flex:none;}
+.hm-albb i{position:absolute;top:-6px;right:-6px;background:#FF5A5A;color:#fff;font-style:normal;font-weight:900;font-size:12px;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px;}
+.ab-ov{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,#6C4BD6,#9B6BE8 40%,#FFD6EC);display:flex;justify-content:center;overflow-y:auto;}
+.ab-box{width:100%;max-width:520px;padding:10px 12px 30px;display:flex;flex-direction:column;gap:12px;}
+.ab-top{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:3;padding:4px 0;}
+.ab-x{border:none;background:#fff;border-radius:50%;width:44px;height:44px;font-size:20px;font-weight:900;color:#6C4BD6;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer;flex:none;}
+.ab-tt{flex:1;color:#fff;font-family:'EQ Baloo',sans-serif;font-weight:800;font-size:22px;text-shadow:0 2px 0 rgba(0,0,0,.15);line-height:1.1;} .ab-tt small{font-size:15px;opacity:.85;}
+.ab-pk,.ab-rp{position:relative;border:none;background:#fff;border-radius:14px;height:44px;min-width:56px;font-size:22px;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer;display:flex;align-items:center;gap:3px;padding:0 8px;}
+.ab-pk span,.ab-rp span{font-weight:900;font-size:15px;color:#6C4BD6;} .ab-pk.has{animation:alwig 1.6s ease-in-out infinite;background:#FFF3C4;}
+@keyframes alwig{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-8deg)}90%{transform:rotate(8deg)}95%{transform:rotate(-4deg)}}
+.ab-cover{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFE9A8,#FFC9E6);border:4px solid #fff;border-radius:22px;padding:12px;box-shadow:0 8px 18px rgba(60,30,120,.25);}
+.ab-cover img{width:110px;border-radius:12px;} .ab-cv-emo{font-size:42px;} .ab-cv-t{flex:1;font-weight:800;color:#4E33A8;font-size:15px;} .ab-cv-t b{font-size:30px;font-family:'EQ Baloo',sans-serif;} .ab-cv-t small{display:block;color:#7A6AA8;font-size:12px;margin-top:4px;}
+.ab-bar{height:12px;background:rgba(255,255,255,.8);border-radius:8px;overflow:hidden;margin-top:4px;} .ab-bar i{display:block;height:100%;background:linear-gradient(90deg,#FFB21A,#FF7AB6);border-radius:8px;}
+.ab-pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+.ab-pg{position:relative;overflow:hidden;border:none;background:#FFFDF6;border-radius:16px;padding:10px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 4px 0 rgba(60,30,120,.25);cursor:pointer;font-family:inherit;}
+.ab-pg-e{font-size:32px;line-height:1.1;} .ab-pg b{font-size:12px;color:#3A2A6E;line-height:1.1;text-align:center;} .ab-pg small{font-size:11px;font-weight:800;color:#8C7BB8;}
+.ab-pg em{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,#FFB21A,#FF7AB6);} .ab-pg.lock{background:rgba(255,255,255,.55);} .ab-pg.lock .ab-pg-e{filter:grayscale(1);opacity:.6;}
+.ab-pg.done{background:linear-gradient(160deg,#FFF6CF,#FFE08A);} .ab-rib{position:absolute;top:2px;right:4px;font-style:normal;font-size:18px;}
+.ab-paper{background:#FFFBEF;border-radius:22px;padding:14px 10px;box-shadow:0 10px 22px rgba(60,30,120,.3);background-image:radial-gradient(rgba(155,107,232,.12) 1.5px,transparent 1.6px);background-size:22px 22px;}
+.ab-paper.done{box-shadow:0 0 0 5px #FFD36B,0 10px 22px rgba(60,30,120,.3);} .ab-done{text-align:center;font-weight:900;color:#B07A00;font-size:18px;margin-bottom:8px;}
+.ab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.ab-slot{border:3px dashed #D9CFEE;background:rgba(255,255,255,.6);border-radius:16px;aspect-ratio:3/4;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-family:inherit;}
+.ab-sil{font-size:40px;filter:brightness(0);opacity:.12;} .ab-num{position:absolute;bottom:6px;font-weight:900;color:#C2B6DE;font-size:14px;}
+.ab-slot.got{border:none;background:none;} .ab-slot.pop .ab-st{animation:hrpop .4s ease;}
+.ab-st{position:relative;overflow:hidden;width:100%;height:100%;border-radius:14px;background:#fff;border:4px solid transparent;background-image:linear-gradient(#fff,#fff),linear-gradient(160deg,#4A9BEF,#9B6BE8);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 4px 8px rgba(60,30,120,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transform:rotate(-1.5deg);}
+.ab-slot:nth-child(even) .ab-st{transform:rotate(1.5deg);}
+.ab-pic{flex:1;display:flex;align-items:center;justify-content:center;width:100%;} .ab-pic img{max-width:88%;max-height:88%;} .ab-emo{font-size:44px;line-height:1;}
+.ab-w{font-family:'EQ Baloo',sans-serif;font-weight:800;color:#1F3E86;font-size:15px;padding-bottom:4px;line-height:1;text-align:center;}
+.ab-st.shiny{background-image:linear-gradient(135deg,#FFF6D8,#FFE3F5 40%,#E1F3FF 70%,#FFF6D8),linear-gradient(135deg,#FFD36B,#FF7AB6,#7FC4F2,#B6F2A0,#FFD36B);background-size:100% 100%,300% 300%;animation:alholo 3s linear infinite;}
+@keyframes alholo{0%{background-position:0 0,0% 50%}100%{background-position:0 0,300% 50%}}
+.ab-glint{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%);animation:alglint 2.4s ease-in-out infinite;pointer-events:none;}
+@keyframes alglint{0%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+.ab-nav{display:flex;gap:8px;margin-top:12px;} .ab-nav .btn{flex:1;}
+.ab-pack{position:fixed;inset:0;z-index:61;background:rgba(40,20,90,.72);display:flex;align-items:center;justify-content:center;padding:16px;}
+.ab-pack-in{background:#fff;border-radius:24px;padding:18px;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
+.ab-env{font-size:110px;cursor:pointer;display:flex;flex-direction:column;align-items:center;animation:alwig 1.4s ease-in-out infinite;} .ab-env img{width:170px;} .ab-env small{font-size:15px;font-weight:900;color:#6C4BD6;}
+.ab-env.open{display:none;} .ab-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;}
+.ab-card{aspect-ratio:3/4;position:relative;animation:alflip .6s ease;} .ab-card .ab-st{transform:none;}
+.ab-tag{position:absolute;left:50%;top:-10px;transform:translateX(-50%);background:#FF5A8A;color:#fff;font-weight:900;font-size:11px;border-radius:10px;padding:2px 8px;white-space:nowrap;z-index:2;} .ab-card.rep .ab-tag{background:#9AA3AE;}
+@keyframes alflip{0%{transform:rotateY(90deg) scale(.6)}100%{transform:rotateY(0) scale(1)}}
+.ab-pack-in.tr h2{margin:0;color:#4E33A8;} .ab-tr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:50vh;overflow-y:auto;width:100%;}
+.ab-tr{border:none;background:#F3EEFF;border-radius:14px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:inherit;} .ab-tr span{font-size:30px;} .ab-tr small{font-size:11px;font-weight:800;color:#6C4BD6;}
+.ab-tr-no{font-weight:800;color:#8C7BB8;}
 </style>
 </head>
 <body>
@@ -1236,7 +1281,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 
   <!-- CASA DE AMIGOS -->
   <section class="screen rd" id="s-home">
-    <div class="rd-top hm-top"><button class="rd-home" onclick="sTap();renderPath();show('s-path')" aria-label="Volver al camino">🏠</button><div class="rd-title two"><span class="rd-tic">🐾</span>Casa de<br>Amigos</div><div class="rd-sp"></div><div class="rd-pill">⭐ <span id="hmStars">0</span></div><div class="rd-pill">💎 <span id="hmGems">0</span></div></div>
+    <div class="rd-top hm-top"><button class="rd-home" onclick="sTap();renderPath();show('s-path')" aria-label="Volver al camino">🏠</button><div class="rd-title two"><span class="rd-tic">🐾</span>Casa de<br>Amigos</div><div class="rd-sp"></div><button class="hm-albb" onclick="openAlbum()" aria-label="Álbum de figuritas">📖<i id="hmAlbN" style="display:none">0</i></button><div class="rd-pill">⭐ <span id="hmStars">0</span></div><div class="rd-pill">💎 <span id="hmGems">0</span></div></div>
     <div class="hm-body" id="hmBody"></div>
   </section>
 
@@ -1245,13 +1290,13 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
     <div class="ar-scene"></div>
     <div class="rd-top"><button class="rd-home" onclick="sTap();renderPath();show('s-path')" aria-label="Volver al camino">🏠</button><div class="ar-prof" id="arProf"></div><div class="rd-sp"></div><div class="rd-pill">⭐ <span id="arStars">0</span></div><div class="rd-pill">💎 <span id="arGems">0</span></div></div>
     <div class="ar-body" id="arBody"></div>
-    <nav class="rd-nav"><button class="on" onclick="sTap()"><i>🎮</i>Juegos</button><button onclick="openHome()"><i>🐾</i>Casa</button><button onclick="openShop('fox')"><i>🏪</i>Tienda</button><button onclick="openShop('alb')"><i>📒</i>Colección</button></nav>
+    <nav class="rd-nav"><button class="on" onclick="sTap()"><i>🎮</i>Juegos</button><button onclick="openHome()"><i>🐾</i>Casa</button><button onclick="openShop('fox')"><i>🏪</i>Tienda</button><button onclick="openAlbum()"><i>📒</i>Colección</button></nav>
   </section>
 
   <!-- SHOP -->
   <section class="screen rd" id="s-shop">
     <div class="rd-top"><button class="rd-home" onclick="closeShop()" aria-label="Volver al camino">🏠</button><div class="rd-title sh-ttl"><span class="sh-awn"></span>Tienda</div><div class="rd-sp"></div><div class="rd-pill">⭐ <span id="shStars">0</span></div><div class="rd-pill">💎 <span id="shGems">0</span></div></div>
-    <div class="sh-tabs"><button class="sh-tab" id="shTabFox" onclick="SHOP_TAB='fox';SHOP_SEL=null;sTap();renderShop()">👕 Ropa</button><button class="sh-tab" id="shTabStar" onclick="SHOP_TAB='star';SHOP_SEL=null;sTap();renderShop()">⭐ Estrellas</button><button class="sh-tab" id="shTabAlb" onclick="SHOP_TAB='alb';sTap();renderShop()">📒 Álbum</button></div>
+    <div class="sh-tabs"><button class="sh-tab" id="shTabFox" onclick="SHOP_TAB='fox';SHOP_SEL=null;sTap();renderShop()">👕 Ropa</button><button class="sh-tab" id="shTabStar" onclick="SHOP_TAB='star';SHOP_SEL=null;sTap();renderShop()">⭐ Estrellas</button><button class="sh-tab" id="shTabAlb" style="display:none" onclick="SHOP_TAB='alb';sTap();renderShop()">📒 Álbum</button></div>
     <div class="sh-body" id="shBody"></div>
   </section>
 
@@ -2683,7 +2728,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='29/11 · v114';
+var APP_VER='29/11 · v115';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4499,6 +4544,7 @@ if('serviceWorker' in navigator){
 </script>
 <script src="homemusic.js?v=6"></script>
 <script src="food.js?v=14"></script>
+<script src="album.js?v=1"></script>
 <script src="bricks.js?v=10"></script>
 </body>
 </html>

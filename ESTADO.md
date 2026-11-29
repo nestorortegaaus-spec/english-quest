@@ -503,3 +503,9 @@ le acepte la voz a la nena.
 - 👀 Preguntas y ¿De quién es? (nivel 4+): botón "¿Qué dice? Ver en castellano" para la pregunta; al acertar (o tras 2 errores) se muestra sola la traducción, y abajo queda escrita la respuesta correcta con su traducción (v112).
 - 👂 Juegos de escuchar: al acertar (o tras 2 errores) aparece una tarjeta blanca con la palabra ESCRITA grande + dibujo + traducción chica, y se repite el audio en inglés (hearReveal). Escuchá y tocá: 2,6 s para leerla; Bingo también. Los textos de respuesta (rv-fb) ahora van en recuadro blanco. 🔇 Se sacó la traducción HABLADA en castellano de las palabras/respuestas en todos los juegos (llegaba tarde); quedan las voces del relator y los saludos (v113).
 - 🎨 Pintá: después de acertar espera a que termine la frase "Great! The … is …!" antes de pasar a la siguiente (antes la cortaba) (v114).
+- 📖 ÁLBUM DE FIGURITAS (album.js, botón 📖 en la barra de la Casa; también el botón 📒 de la Sala de Juegos) (v115):
+  - 1 página por tema con palabras dibujables (178 páginas, ~1190 figuritas). Páginas bloqueadas hasta practicar ese tema.
+  - Figurita: acertar la palabra en 3 días distintos, o por sobres (1 sobre por parada del camino; 3 figuritas de palabras ya practicadas).
+  - Repetidas: 5 = 1 figurita faltante a elección. Premios: página completa 💎150+⭐10 · 1/3 de página = 1 sobre · cada 50 figuritas 💎200+medalla · brillante 1 de cada 10 (efecto holográfico CSS).
+  - Primera vez: regala las figuritas de palabras ya dominadas (sin gemas) y 2 sobres.
+  - Arte ChatGPT: ALB_ART[en] e ALB_UI en album.js (pendiente: recortar las hojas). El álbum viejo de la tienda (S.stk) quedó oculto.
