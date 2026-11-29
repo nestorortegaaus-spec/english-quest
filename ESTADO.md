@@ -515,3 +515,4 @@ le acepte la voz a la nena.
 - 📖 Álbum: +32 figuritas (Colores, Números, Familia, El Cuerpo) → 6 páginas, 48 figuritas (v119). Hojas con varios objetos por celda (números): recortar con scratchpad cutmulti.py.
 - 🏁 Carrera mágica: accesorios con anillos al triple de precio (360 a 1050 💍); paisajes igual; lo ya comprado se mantiene (v120).
 - 📖 Álbum: +48 figuritas (Acciones, Mi Casa, Ropa, Escuela, Clima, Transporte) → 12 páginas, 96 figuritas (v121).
+- 💕 Caricias en la Casa (petlove.js): cada mascota tiene 798 a 1134 frases distintas al tocarla (reacción + sonido de su animal × frases de cariño + sus frases propias de PET_CHAT); rotan sin repetir hasta decirlas todas (S.loveIx) (v122).
