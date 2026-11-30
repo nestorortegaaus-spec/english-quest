@@ -1359,6 +1359,16 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 #s-game.arc>.hud{position:absolute;top:0;left:0;z-index:40;padding:6px;pointer-events:none;background:none;} #s-game.arc>.hud>*:not(.lx){display:none!important;}
 #s-game.arc>.hud .lx{pointer-events:auto;width:34px;height:34px;font-size:16px;background:rgba(255,255,255,.85);box-shadow:0 2px 6px rgba(0,0,0,.25);}
 #s-game.arc .rn-hud{left:48px;} #s-game.arc .kq-hud{left:50px;} #s-game.arc .mz-hud{padding-left:40px;box-sizing:border-box;}
+#s-game.lp{background:linear-gradient(180deg,#1B2A7A,#3A1F8A)!important;} #s-game.lp #gameHost{padding:0;max-width:none!important;width:100%!important;}
+.lp-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:46px 6px 8px;box-sizing:border-box;min-height:calc(100vh - 10px);}
+.lp-top{display:flex;gap:6px;justify-content:center;} .lp-pill{background:rgba(40,20,90,.85);color:#fff;border:2px solid #B89BFF;border-radius:16px;padding:1px 10px;font:800 15px 'EQ Baloo',sans-serif;}
+.lp-goal{display:flex;gap:5px;align-items:center;background:#fff;border-radius:18px;padding:5px 8px;box-shadow:0 4px 0 #9F7BE0;} .lp-pic{width:44px;height:44px;border-radius:12px;background:#FFF3D6;display:flex;align-items:center;justify-content:center;} .lp-pic img{width:40px;height:40px;object-fit:contain;}
+.lp-goal b{width:34px;height:40px;border-radius:10px;background:#F3E8FF;border:2px dashed #B89BFF;display:flex;align-items:center;justify-content:center;font:900 24px 'EQ Baloo',sans-serif;color:#7A3E00;} .lp-goal b.on{background:linear-gradient(180deg,#FFE680,#F5B82E);border:none;box-shadow:0 3px 0 #B07A00;} .lp-goal b.nx{border-color:#F5B82E;animation:ceGlow 1.2s ease-in-out infinite;}
+.lp-spk{border:none;background:#EDE3FF;border-radius:12px;font-size:20px;width:40px;height:40px;cursor:pointer;}
+.lp-stage{position:relative;touch-action:none;} .lp-stage canvas{display:block;border-radius:14px;touch-action:none;}
+.lp-say{position:absolute;left:28%;top:2%;background:#fff;border-radius:14px;padding:4px 10px;font:800 15px 'EQ Baloo',sans-serif;color:#4A1E72;box-shadow:0 3px 0 rgba(0,0,0,.2);opacity:0;transition:opacity .2s;pointer-events:none;} .lp-say.on{opacity:1;}
+.lp-boost{display:flex;gap:14px;} .lp-boost button{position:relative;width:62px;height:62px;border-radius:18px;border:3px solid #fff;background:linear-gradient(180deg,#B884FF,#7D52E6);box-shadow:0 5px 0 #4A2A9A;font-size:28px;cursor:pointer;}
+.lp-boost button i{position:absolute;right:-6px;bottom:-6px;background:#fff;border-radius:10px;font:900 12px/18px 'EQ Baloo',sans-serif;min-width:18px;color:#333;font-style:normal;} .lp-boost button.on{background:linear-gradient(180deg,#FFE680,#F5B82E);} .lp-boost button.off{opacity:.45;}
 #s-game.gd{background:#2A1660!important;} #s-game.gd>.hud{display:none!important;} #s-game.gd #gameHost{position:absolute!important;left:0;right:0;top:0;bottom:0;margin:0!important;overflow:hidden;display:block!important;} #s-game.gd .gd-wrap{width:100%;} #s-game.gd .gd-wrap{padding-top:env(safe-area-inset-top,0px);} #s-game.gd .mg-guide{display:none!important;} #s-game.gd #gameHost{padding:0;max-width:none!important;width:100%!important;}
 .pa-per{width:100%;border-collapse:collapse;font-size:14px;} .pa-per th{text-align:left;font-weight:800;color:#3B4A44;padding:7px 4px;} .pa-per th small{display:block;font-weight:600;font-size:11px;color:#8A9A93;}
 .pa-per td{text-align:center;font-weight:900;color:#2F6B55;padding:7px 2px;font-size:15px;white-space:nowrap;} .pa-per thead td{font-size:12px;color:#8A9A93;font-weight:800;} .pa-per tbody tr{border-top:1px solid #E6EFEA;}
@@ -2880,8 +2890,8 @@ function paSetCrys(n){ if(n==='off'){S.arcadeOff=true;} else {S.crysMax=n;S.arca
 /* 👨‍👩‍👧 PANEL PARA PADRES (rehecho 29/11): lo importante arriba — nivel por certificados, palabras y frases aprendidas
    y tiempo de juego en 7/15/30 días; después hoy, actividad, temas y palabras a practicar. Ajustes iguales.
    Al final, la ZONA DE PRUEBAS: probar juegos y lo último que se agregó sin tocar su avance (modo prueba). */
-var PA_LATEST={n:'Mundos de Magic Guardians',e:'🛡️',d:'5 mundos nuevos con su jefe: Hielo, Arena, Volcán y Bosque nocturno (elegí abajo)',go:function(){ testGame('guard',function(){ S.guard={lv:6,best:0}; }); }};
-var PA_GUARD=[['❄️ Hielo',6],['👑 Rey de las Nieves',10],['🏖️ Arena',11],['🦀 Cangrejo Rey',15],['🌋 Volcán',16],['🐉 Dragón de Lava',20],['🌙 Bosque nocturno',21],['🦉 Búho Brujo',25],['🗿 Gólem Gigante',5]];
+var PA_LATEST={n:'Letter Pop',e:'✨',d:'Juego nuevo de combinar piezas mágicas y armar palabras en inglés',go:function(){ testGame('lp'); }};
+var PA_LP=1; var PA_GUARD=[['❄️ Hielo',6],['👑 Rey de las Nieves',10],['🏖️ Arena',11],['🦀 Cangrejo Rey',15],['🌋 Volcán',16],['🐉 Dragón de Lava',20],['🌙 Bosque nocturno',21],['🦉 Búho Brujo',25],['🗿 Gólem Gigante',5]];
 function paPeriods(){ var P=[7,15,30], r=P.map(function(){ return {sec:0,days:0,stops:0,ok:0,n:0,newW:0,learn:0,phr:0,phrL:0}; }), lim={};
  P.forEach(function(n,j){ var d=new Date(); d.setDate(d.getDate()-(n-1)); lim[j]=dkey(d); });
  for(var i=0;i<30;i++){ var d=new Date(); d.setDate(d.getDate()-i); var k=dkey(d), l=S.dlog&&S.dlog[k], st=(S.days&&S.days[k])||0, ph=(S.phrD&&S.phrD[k])||0;
@@ -2979,7 +2989,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='30/11 · v202';
+var APP_VER='30/11 · v203';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -2996,6 +3006,7 @@ var CARTS=[
  {id:'dino',hide:1,n:'Dino Adventure',e:'🦖',p:3000,d:'Explorá islas 3D: juntá gemas, encontrá huevos y aprendé palabras'},
  {id:'bricks',n:'Brick Breaker',e:'🧱',p:3500,d:'Rompé los ladrillos con la pelota y aprendé las palabras que esconden'},
  {id:'maze',n:'Maze Quest',e:'🦊',p:3000,d:'Comé las gemas, juntá las letras de la palabra y escapá de las nubecitas'},
+ {id:'lp',n:'Letter Pop',e:'✨',p:1000,d:'Combiná piezas mágicas y armá palabras en inglés con sus letras'},
  {id:'guard',n:'Magic Guardians',e:'🛡️',p:1000,d:'Defendé el cristal mágico de los gólems y juntá las letras de la palabra'}
 ];
 var CRYS_GAINED=0;
@@ -3003,7 +3014,7 @@ function crysMax(){return S.crysMax||5;}
 function addCrys(n){var before=S.crys||0;S.crys=Math.min(crysMax(),before+n);CRYS_GAINED+=S.crys-before;}
 function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.classList.add('out');},1800);setTimeout(function(){t.remove();},2300);}
 function openArcade(){ sTap(); if(TEST_SNAP){ show('s-parents'); return; } if(todayCount()<2){ toast('🧠 Primero aprendé un poquito: completá '+(2-todayCount())+' parada'+(2-todayCount()>1?'s':'')+' del camino hoy y se abre la Sala'); return; } if(S.arcadeOff){alert('La Sala de Juegos está apagada desde el panel para padres.');return;} renderArcade(); show('s-arcade'); }
-var CART_ART={kart:{img:'cover_kart',c:'linear-gradient(160deg,#FF6FB0,#9B5CF0)'},buggy:{img:'cover_buggy',c:'linear-gradient(160deg,#54C6FF,#2E86E8)'},run:{img:'cover_run',c:'linear-gradient(160deg,#B884FF,#7D52E6)'},dino:{img:'cover_dino',c:'linear-gradient(160deg,#5FE08A,#22B35E)'},bricks:{img:'cover_bricks_v2',c:'linear-gradient(160deg,#5B6CFF,#2A2A86)'},maze:{img:'cover_maze',c:'linear-gradient(160deg,#FF4FAE,#26D3D3)'},guard:{img:'cover_guard',c:'linear-gradient(160deg,#9B5CF0,#3B2A8A)'},
+var CART_ART={kart:{img:'cover_kart',c:'linear-gradient(160deg,#FF6FB0,#9B5CF0)'},buggy:{img:'cover_buggy',c:'linear-gradient(160deg,#54C6FF,#2E86E8)'},run:{img:'cover_run',c:'linear-gradient(160deg,#B884FF,#7D52E6)'},dino:{img:'cover_dino',c:'linear-gradient(160deg,#5FE08A,#22B35E)'},bricks:{img:'cover_bricks_v2',c:'linear-gradient(160deg,#5B6CFF,#2A2A86)'},maze:{img:'cover_maze',c:'linear-gradient(160deg,#FF4FAE,#26D3D3)'},lp:{img:'cover_lp',c:'linear-gradient(160deg,#3B5BD9,#7D3FD0)'},guard:{img:'cover_guard',c:'linear-gradient(160deg,#9B5CF0,#3B2A8A)'},
  snow:{bg:'kart_bg_snow.jpg',t:'rgba(80,150,230,.55)'},space:{bg:'kart_bg_space.jpg',t:'rgba(150,90,200,.55)'}};
 function renderArcade(){
  if(!S.carts)S.carts=[];
@@ -3023,7 +3034,7 @@ function renderArcade(){
 function buyCart(id){var c=CARTS.find(function(x){return x.id===id;}); if(!c)return; if(S.gems<c.p){ sBad(); toast('🔒 Te faltan '+(c.p-S.gems)+' 💎 para '+c.n+'. ¡Jugá y estudiá para juntar más!'); return; }
  if(!confirm('¿Comprar '+c.n+' por '+c.p+' 💎?'))return; S.gems-=c.p; S.carts.push(id); if(!S.crys)addCrys(2); save(); sWin(); burst(160); renderArcade(); toast('¡'+c.n+' es tuyo! 🎉'); }
 var ARCADE_RET=false;
-function playCart(id){ if((S.crys||0)<1){sBad();toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!');return;} ARCADE_RET=true; if(id==='kart')startKart(); else if(id==='run'&&window.startRun)startRun(); else if(id==='buggy'&&window.startBuggy)startBuggy(); else if(id==='dino'&&window.startDino)startDino(); else if(id==='bricks')startBricksArcade(); else if(id==='maze'&&window.startMaze)startMaze(); else if(id==='guard'&&window.startGuard)startGuard(); }
+function playCart(id){ if((S.crys||0)<1){sBad();toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!');return;} ARCADE_RET=true; if(id==='kart')startKart(); else if(id==='run'&&window.startRun)startRun(); else if(id==='buggy'&&window.startBuggy)startBuggy(); else if(id==='dino'&&window.startDino)startDino(); else if(id==='bricks')startBricksArcade(); else if(id==='maze'&&window.startMaze)startMaze(); else if(id==='guard'&&window.startGuard)startGuard(); else if(id==='lp'&&window.startLP)startLP(); }
 /* 🧱 LADRILLOS MÁGICOS: ahora es un juego propio en bricks.js (startBricksArcade) */
 
 /* ===== 🏎️ KART QUEST (pseudo-3D) ===== */
@@ -3614,7 +3625,7 @@ var MG_HELLO={'De quién es':['Which animal is it?','¿Qué animal es?'],'La moc
 var MG_ON=false, MG_T=0;
 /* fondos de los minijuegos: rotan en cada juego (arte ChatGPT en img/ui/) */
 var MG_BGS=['game_bg','game_bg_beach','game_bg_space','game_bg_autumn','game_bg_sea','game_bg_snow','game_bg_city','game_bg_candy'];
-function mgSetup(title){ var sc=document.getElementById('s-game'); if(!sc)return; sc.classList.add('mg'); sc.classList.remove('bk'); sc.classList.remove('mz'); sc.classList.remove('gd'); document.body.classList.remove('bk-narr-top');
+function mgSetup(title){ var sc=document.getElementById('s-game'); if(!sc)return; sc.classList.add('mg'); sc.classList.remove('bk'); sc.classList.remove('mz'); sc.classList.remove('gd'); sc.classList.remove('lp'); document.body.classList.remove('bk-narr-top');
  S.mgBg=((S.mgBg||0)+1)%MG_BGS.length; sc.style.backgroundImage='url(img/ui/'+MG_BGS[S.mgBg]+'.webp)'; var key=MG_GUIDE.find(function(k){return title.indexOf(k)>=0;});
  MG_ON=!!key; sc.classList.toggle('mg-g',MG_ON); var w=document.getElementById('gProgW'); if(w)w.classList.remove('on');
  if(MG_ON){ var hi=MG_HELLO[key]||['Let\'s go!','¡Vamos!']; mgGuide('wave',hi[0],hi[1],3200); } }
@@ -4805,6 +4816,7 @@ if('serviceWorker' in navigator){
 <script src="cloudsync.js?v=4"></script>
 <script src="weekly.js?v=6"></script>
 <script src="maze.js?v=8"></script>
+<script src="lp.js?v=2"></script>
 <script src="guard.js?v=6"></script>
 <script src="cert.js?v=5"></script>
 <script src="bricks.js?v=24"></script>
