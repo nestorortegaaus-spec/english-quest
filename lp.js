@@ -14,7 +14,7 @@ var T6=SETS[0];
 var PCOL={star:'#FFD23F',moon:'#7FD8FF',ruby:'#FF3B5C',emerald:'#3FD86B',amethyst:'#C86BFF',drop:'#3FA9F5',planet:'#FFA53F',heart:'#FF4FAE',sun:'#FFB020',cloud:'#E6F2FF',rainbow:'#FF7AD9',mushroom:'#FF4B4B',bolt:'#FFE23F',
  clover:'#4FD06B',crown:'#B36BFF',shell:'#FF9AC8',snowflake:'#CFEFFF',pumpkin:'#FF8A2A',key:'#FFC83D',apple:'#FF3B3B',butterfly:'#3FB5FF',flower:'#FF6FC2',fish:'#3FE0D0',acorn:'#B9733A',bell:'#FFC83D',
  potion:'#E04FD8',feather:'#D8E8FF',flame:'#FF6A2A',leaf:'#4FD06B',coin:'#FFC83D',orb:'#FFFFFF'};
-var CACHE={}; function im(n){ if(!CACHE[n]){ CACHE[n]=new Image(); CACHE[n].src=IMG+n+'.webp'; } return CACHE[n]; }
+var CACHE={}; function im(n){ if(!CACHE[n]){ var i=new Image(); i.onerror=function(){ if(!i._r){ i._r=1; setTimeout(function(){ i.src=IMG+n+'.webp?r='+Date.now(); },300); } }; i.src=IMG+n+'.webp'; CACHE[n]=i; } return CACHE[n]; }
 [].concat.apply([],SETS).concat(EXTRA,['orb','bg']).forEach(im);
 var N=7;
 function st(){ if(!S.lp)S.lp={lv:1,best:0}; return S.lp; }
@@ -48,7 +48,7 @@ function play(level){
   if(word&&li<word.en.length&&Math.random()<0.28)return word.en[li].toUpperCase();
   if(word&&Math.random()<0.35)return word.en[(Math.random()*word.en.length)|0].toUpperCase();
   return 'AEIOUSTRNLCDMBPGH'[(Math.random()*17)|0]; }
- function mk(t){ return {t:t||rndT(),l:rndL(),sp:null,y:0,vy:0,pop:0}; }
+ function mk(t){ var sp=(!t&&Math.random()<0.045)?(Math.random()<0.5?'row':'col'):null; return {t:t||rndT(),l:rndL(),sp:sp,y:0,vy:0,pop:0}; } /* ⚡ a veces cae una pieza especial (rompe fila o columna) */
  function at(r,cc){ return (r>=0&&r<R&&cc>=0&&cc<N)?B[r][cc]:null; }
  function fill(){ for(var r=0;r<R;r++){ B[r]=[]; for(var cc=0;cc<N;cc++){ var p; do{ p=mk(); }while((cc>=2&&B[r][cc-1].t===p.t&&B[r][cc-2].t===p.t)||(r>=2&&B[r-1][cc].t===p.t&&B[r-2][cc].t===p.t)); B[r][cc]=p; } } }
  /* buscar grupos */
@@ -147,9 +147,13 @@ function play(level){
    if(q.sp){ c.save(); c.shadowColor='#FFF6B0'; c.shadowBlur=14+6*Math.sin(t/120); }
    if(sel&&sel[0]===r2&&sel[1]===c2){ c.save(); c.strokeStyle='#fff'; c.lineWidth=3; rr(BX+c2*CW+3,BY+r2*CH+3,CW-6,CH-6,CW*0.18); c.stroke(); c.restore(); s*=1.06; }
    var sx=1, sy=1; if(q.land>0){ var lk=Math.sin((1-q.land/0.28)*Math.PI*2)*q.land/0.28; sx=1+0.16*lk; sy=1-0.16*lk; } if(q.pulse>0){ var pk=1+0.22*Math.sin((0.18-q.pulse)/0.18*Math.PI); sx*=pk; sy*=pk; c.save(); c.shadowColor=PCOL[q.t]||'#fff'; c.shadowBlur=18; }
+   if(q.sp){ c.save(); c.shadowBlur=0; var pc=PCOL[q.t]||'#fff', pr2=CW*(0.5+0.04*Math.sin(t/140)); var rg=c.createRadialGradient(cx,cy,CW*0.1,cx,cy,pr2); rg.addColorStop(0,'rgba(255,255,255,.95)'); rg.addColorStop(0.45,pc); rg.addColorStop(1,'rgba(255,255,255,0)'); c.globalAlpha=0.8; c.fillStyle=rg; c.beginPath(); c.arc(cx,cy,pr2,0,7); c.fill(); c.globalAlpha=1;
+    c.translate(cx,cy); c.rotate(t/500); c.fillStyle='#FFFFFF'; for(var sk=0;sk<6;sk++){ var sa=sk/6*Math.PI*2, sr=CW*0.44; c.beginPath(); c.arc(Math.cos(sa)*sr,Math.sin(sa)*sr,2.2+1.2*Math.sin(t/120+sk),0,7); c.fill(); } c.restore(); sx*=1.08+0.05*Math.sin(t/160); sy*=1.08+0.05*Math.sin(t/160); }
    if(img.complete&&img.naturalWidth){ var ih=s*img.naturalHeight/img.naturalWidth; c.drawImage(img,cx-s*sx/2,cy-ih*sy/2+(ih*(1-sy))*0.5,s*sx,ih*sy); }
+   else { /* si la imagen todavía no cargó, igual se ve la pieza (el tablero nunca queda vacío) */ c.fillStyle=PCOL[q.t]||'#fff'; c.beginPath(); c.arc(cx,cy,s*0.38,0,7); c.fill(); c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=3; c.stroke(); }
    if(q.pulse>0)c.restore();
-   if(q.sp){ c.restore(); c.fillStyle='rgba(255,255,255,.85)'; if(q.sp==='row')c.fillRect(cx-s*0.45,cy-2,s*0.9,4); else c.fillRect(cx-2,cy-s*0.45,4,s*0.9); }
+   if(q.sp){ c.restore(); /* flechas dobles que muestran hacia dónde rompe */ c.save(); c.translate(cx,cy); if(q.sp==='col')c.rotate(Math.PI/2); var ao=CW*0.36+Math.sin(t/120)*2; c.fillStyle='#FFFFFF'; c.strokeStyle='#7A3E00'; c.lineWidth=2;
+    [1,-1].forEach(function(dd){ c.beginPath(); c.moveTo(dd*(ao+7),0); c.lineTo(dd*(ao-3),-7); c.lineTo(dd*(ao-3),7); c.closePath(); c.fill(); c.stroke(); }); c.restore(); }
  }
   c.restore();
   /* haz de la pieza rayo */
