@@ -1361,6 +1361,9 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 #s-game.arc .rn-hud{left:48px;} #s-game.arc .kq-hud{left:50px;} #s-game.arc .mz-hud{padding-left:40px;box-sizing:border-box;}
 #s-game.lp{background:linear-gradient(180deg,#1B2A7A,#3A1F8A)!important;} #s-game.lp #gameHost{padding:0;max-width:none!important;width:100%!important;}
 .lp-wrap{position:absolute;inset:0;overflow:hidden;}
+.lp-pw{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:18px;z-index:4;} .lp-pw button{width:72px;height:72px;border-radius:50%;border:4px solid #E9A93A;background:radial-gradient(circle at 40% 35%,#8A5CF0,#3B1F8A);box-shadow:0 5px 0 #8A5600,0 6px 14px rgba(0,0,0,.4);padding:0;opacity:.5;}
+.lp-pw button.has{opacity:1;animation:lpPwIn .4s ease-out;} .lp-pw button img{width:100%;height:100%;border-radius:50%;} .lp-pw button.sel{transform:scale(1.15);box-shadow:0 0 0 4px #fff,0 0 24px 8px #FFE45C;animation:ceGlow 1s infinite;}
+@keyframes lpPwIn{from{transform:scale(.3)}to{transform:none}} .lp-chg{position:absolute;left:50%;transform:translateX(-50%);bottom:-8px;width:200px;height:7px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden;} .lp-chg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFE45C,#FF7AD9);transition:width .3s;}
 .lp-card-ov{position:absolute;inset:0;z-index:8;background:rgba(20,10,60,.55);display:flex;align-items:center;justify-content:center;animation:lpDim .3s ease-out;} .lp-card-ov.fade{animation:lpUndim .5s ease-in forwards;}
 @keyframes lpDim{from{background:rgba(20,10,60,0)}} @keyframes lpUndim{to{background:rgba(20,10,60,0)}}
 .lp-card{position:relative;width:min(78vw,300px);background:linear-gradient(180deg,#fff,#F4ECFF);border-radius:30px;border:5px solid #FFD34D;box-shadow:0 0 0 6px rgba(255,211,77,.35),0 18px 40px rgba(0,0,0,.45);text-align:center;padding:78px 10px 14px;margin-top:40px;font-family:'EQ Baloo',sans-serif;}
@@ -1378,7 +1381,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .lp-goal b{width:34px;height:40px;border-radius:10px;background:#F3E8FF;border:2px dashed #B89BFF;display:flex;align-items:center;justify-content:center;font:900 24px 'EQ Baloo',sans-serif;color:#7A3E00;} .lp-goal b.on{background:linear-gradient(180deg,#FFE680,#F5B82E);border:none;box-shadow:0 3px 0 #B07A00;} .lp-goal b.nx{border-color:#F5B82E;animation:ceGlow 1.2s ease-in-out infinite;}
 .lp-spk{border:none;background:#EDE3FF;border-radius:12px;font-size:20px;width:40px;height:40px;cursor:pointer;}
 .lp-stage{position:relative;touch-action:none;} .lp-stage canvas{display:block;border-radius:14px;touch-action:none;}
-.lp-say{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:4;white-space:nowrap;background:#fff;border-radius:14px;padding:4px 10px;font:800 15px 'EQ Baloo',sans-serif;color:#4A1E72;box-shadow:0 3px 0 rgba(0,0,0,.2);opacity:0;transition:opacity .2s;pointer-events:none;} .lp-say.on{opacity:1;}
+.lp-say{position:fixed;left:50%;transform:translateX(-50%);bottom:112px;z-index:4;white-space:nowrap;background:#fff;border-radius:14px;padding:4px 10px;font:800 15px 'EQ Baloo',sans-serif;color:#4A1E72;box-shadow:0 3px 0 rgba(0,0,0,.2);opacity:0;transition:opacity .2s;pointer-events:none;} .lp-say.on{opacity:1;}
 .lp-boost{display:flex;gap:14px;} .lp-boost button{position:relative;width:62px;height:62px;border-radius:18px;border:3px solid #fff;background:linear-gradient(180deg,#B884FF,#7D52E6);box-shadow:0 5px 0 #4A2A9A;font-size:28px;cursor:pointer;}
 .lp-boost button i{position:absolute;right:-6px;bottom:-6px;background:#fff;border-radius:10px;font:900 12px/18px 'EQ Baloo',sans-serif;min-width:18px;color:#333;font-style:normal;} .lp-boost button.on{background:linear-gradient(180deg,#FFE680,#F5B82E);} .lp-boost button.off{opacity:.45;}
 #s-game.gd{background:#2A1660!important;} #s-game.gd>.hud{display:none!important;} #s-game.gd #gameHost{position:absolute!important;left:0;right:0;top:0;bottom:0;margin:0!important;overflow:hidden;display:block!important;} #s-game.gd .gd-wrap{width:100%;} #s-game.gd .gd-wrap{padding-top:env(safe-area-inset-top,0px);} #s-game.gd .mg-guide{display:none!important;} #s-game.gd #gameHost{padding:0;max-width:none!important;width:100%!important;}
@@ -3008,7 +3011,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='30/11 · v235';
+var APP_VER='30/11 · v236';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4837,7 +4840,7 @@ if('serviceWorker' in navigator){
 <script src="cloudsync.js?v=4"></script>
 <script src="weekly.js?v=7"></script>
 <script src="maze.js?v=8"></script>
-<script src="lp.js?v=33"></script>
+<script src="lp.js?v=40"></script>
 <script src="guard.js?v=8"></script>
 <script src="cert.js?v=5"></script>
 <script src="bricks.js?v=24"></script>
