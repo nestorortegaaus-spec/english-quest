@@ -74,7 +74,7 @@ function play(level){
  function clearSet(set,make){ var got=[], seen={}, again=true;
   /* ⚡ las piezas especiales que caen en la combinación disparan su poder (y encadenan otras especiales que alcancen) */
   while(again){ again=false; Object.keys(set).forEach(function(k){ if(seen[k])return; seen[k]=1; var p=k.split(','), r=+p[0], cc=+p[1], q=B[r][cc]; if(!q||(make&&make[k]))return;
-   if(q.sp==='row'||q.sp==='col'){ var sp=q.sp; q.sp=null; BEAM.push({sp:sp,r:r,c:cc,life:0.45}); shakeT=Math.max(shakeT,0.3); COMBO={t:sp==='row'?'Zap! ↔':'Zap! ↕',life:1};
+   if(q.sp==='row'||q.sp==='col'){ var sp=q.sp; q.sp=null; BEAM.push({sp:sp,r:r,c:cc,life:0.45}); shakeT=Math.max(shakeT,0.3); COMBO={t:'Zap!',life:1};
     try{ tone(1200,.12,'sawtooth',.05,0); tone(1600,.1,'triangle',.05,.05); say('Zap!'); }catch(e){}
     for(var i=0;i<(sp==='row'?N:R);i++){ var kk=sp==='row'?r+','+i:i+','+cc; if(!set[kk]){ set[kk]=1; again=true; } } } }); }
   Object.keys(set).forEach(function(k){ var p=k.split(','), r=+p[0], cc=+p[1], q=B[r][cc]; if(!q)return; if(make&&make[k])return;
@@ -155,8 +155,7 @@ function play(level){
    if(img.complete&&img.naturalWidth){ var ih=s*img.naturalHeight/img.naturalWidth; c.drawImage(img,cx-s*sx/2,cy-ih*sy/2+(ih*(1-sy))*0.5,s*sx,ih*sy); }
    else { /* si la imagen todavía no cargó, igual se ve la pieza (el tablero nunca queda vacío) */ c.fillStyle=PCOL[q.t]||'#fff'; c.beginPath(); c.arc(cx,cy,s*0.38,0,7); c.fill(); c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=3; c.stroke(); }
    if(q.pulse>0)c.restore();
-   if(q.sp){ c.restore(); /* flechas dobles que muestran hacia dónde rompe */ c.save(); c.translate(cx,cy); if(q.sp==='col')c.rotate(Math.PI/2); var ao=CW*0.36+Math.sin(t/120)*2; c.fillStyle='#FFFFFF'; c.strokeStyle='#7A3E00'; c.lineWidth=2;
-    [1,-1].forEach(function(dd){ c.beginPath(); c.moveTo(dd*(ao+7),0); c.lineTo(dd*(ao-3),-7); c.lineTo(dd*(ao-3),7); c.closePath(); c.fill(); c.stroke(); }); c.restore(); }
+   if(q.sp){ c.restore(); /* sin flechas (dueño 30/11): destellos que titilan sobre la pieza */ for(var tw2=0;tw2<3;tw2++){ var ph=(t/600+tw2*0.33)%1, tx=cx+Math.cos(tw2*2.1+1)*CW*0.28, ty=cy+Math.sin(tw2*2.1+1)*CH*0.28, ts=CW*0.13*Math.sin(ph*Math.PI); if(ts<=0)continue; c.save(); c.translate(tx,ty); c.rotate(t/400); c.fillStyle='#FFFFFF'; c.shadowColor='#FFFFFF'; c.shadowBlur=8; c.beginPath(); for(var k3=0;k3<8;k3++){ var a3=k3/8*Math.PI*2, r4=k3%2?ts*0.3:ts; c.lineTo(Math.cos(a3)*r4,Math.sin(a3)*r4); } c.closePath(); c.fill(); c.restore(); } }
  }
   c.restore();
   /* haz de la pieza rayo */
