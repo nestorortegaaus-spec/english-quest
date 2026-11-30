@@ -33,7 +33,7 @@ var ALB_HAS=('dog cat bird fish horse cow lion rabbit apple banana bread milk eg
  +'twenty_one twenty_five thirty_three thirty_eight forty_six fifty_two sixty_four seventy_seven eighty_five ninety_nine math science art history geography homework '
  +'test crayon calculator pen medicine bandage toothbrush soap shower vaccine wheelchair germ '
  +'helicopter ambulance fire_truck police_car motorcycle scooter tractor ship canoe traffic_light telescope ufo galaxy shooting_star comet planet earth satellite space lightning tornado fog umbrella snowman '
- +'thermometer storm ice sunrise wave ice_cream chocolate candy lollipop cupcake pie pudding birthday_cake cookie_jar shaved_ice party gift candle confetti pi_ata invitation clown magic costume').split(' ');
+ +'thermometer storm ice sunrise wave ice_cream chocolate candy lollipop cupcake pie pudding birthday_cake cookie_jar shaved_ice party gift candle confetti pi_ata invitation clown magic costume clover coin bell feather acorn crystal_ball').split(' ');
 var UI='img/alb/ui_';
 function slug(en){ return String(en).toLowerCase().replace(/[^a-z0-9]+/g,'_'); }
 function hasArt(w){ return ALB_HAS.indexOf(slug(w.en))>=0; }
