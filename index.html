@@ -1360,7 +1360,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 #s-game.arc>.hud .lx{pointer-events:auto;width:34px;height:34px;font-size:16px;background:rgba(255,255,255,.85);box-shadow:0 2px 6px rgba(0,0,0,.25);}
 #s-game.arc .rn-hud{left:48px;} #s-game.arc .kq-hud{left:50px;} #s-game.arc .mz-hud{padding-left:40px;box-sizing:border-box;}
 #s-game.lp{background:linear-gradient(180deg,#1B2A7A,#3A1F8A)!important;} #s-game.lp #gameHost{padding:0;max-width:none!important;width:100%!important;}
-.lp-wrap{position:absolute;inset:0;overflow:hidden;} .lp-wrap .lp-stage{position:absolute;left:0;top:0;z-index:1;} .lp-wrap .lp-top{position:absolute;top:8px;left:48px;right:8px;z-index:3;} .lp-wrap .lp-goal{position:absolute;top:48px;left:50%;transform:translateX(-50%);z-index:3;}
+.lp-wrap{position:absolute;inset:0;overflow:hidden;} .lp-wrap .lp-stage{position:absolute;left:0;top:0;z-index:1;} .lp-wrap .lp-top{display:none!important;} .lp-wrap .lp-goal{position:absolute;top:6px;left:calc(50% + 18px);transform:translateX(-50%);z-index:3;}
 #s-game.lp>.hud,#s-game.lp .mg-guide{} #s-game.lp #gameHost{position:absolute!important;inset:0;margin:0!important;}
 .lp-top{display:flex;gap:6px;justify-content:center;} .lp-pill{background:rgba(40,20,90,.85);color:#fff;border:2px solid #B89BFF;border-radius:16px;padding:1px 10px;font:800 15px 'EQ Baloo',sans-serif;}
 .lp-goal{display:flex;gap:5px;align-items:center;background:#fff;border-radius:18px;padding:5px 8px;box-shadow:0 4px 0 #9F7BE0;} .lp-pic{width:44px;height:44px;border-radius:12px;background:#FFF3D6;display:flex;align-items:center;justify-content:center;} .lp-pic img{width:40px;height:40px;object-fit:contain;}
@@ -2993,7 +2993,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='30/11 · v223';
+var APP_VER='30/11 · v225';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4822,7 +4822,7 @@ if('serviceWorker' in navigator){
 <script src="cloudsync.js?v=4"></script>
 <script src="weekly.js?v=7"></script>
 <script src="maze.js?v=8"></script>
-<script src="lp.js?v=30"></script>
+<script src="lp.js?v=32"></script>
 <script src="guard.js?v=8"></script>
 <script src="cert.js?v=5"></script>
 <script src="bricks.js?v=24"></script>
