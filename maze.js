@@ -79,7 +79,11 @@ function play(level,head){
  /* 🦊 solo camina mientras hay una dirección apretada (flecha, palanca, tecla o dedo en el tablero) — dueño 30/11 */
  var HOLD={}; function held(){ var d=null; for(var k in HOLD)if(HOLD[k])d=HOLD[k]; return d; }
  var SEC=null; /* dirección secundaria de la palanca (diagonal): si la principal está tapada, prueba esta */
- function choosePlayer(e){ var h=held(); if(!h){ e.dir=''; return; } e.want=h; if(open(e.x+D[h][0],e.y+D[h][1]))e.dir=h; else if(HOLD.joy&&SEC&&open(e.x+D[SEC][0],e.y+D[SEC][1]))e.dir=SEC; else if(!(e.dir&&open(e.x+D[e.dir][0],e.y+D[e.dir][1])))e.dir=''; }
+ function choosePlayer(e){ var h=held(); if(!h){ e.dir=''; return; } e.want=h; if(open(e.x+D[h][0],e.y+D[h][1]))e.dir=h; else if(HOLD.joy&&SEC&&open(e.x+D[SEC][0],e.y+D[SEC][1]))e.dir=SEC; else if(e.dir&&open(e.x+D[e.dir][0],e.y+D[e.dir][1])){} /* 1) giro anotado: sigue derecho hasta que se abra el pasillo pedido */
+  else if(LASTD.d&&LASTD.d!==OPP[h]&&performance.now()-LASTD.t<650&&open(e.x+D[LASTD.d][0],e.y+D[LASTD.d][1]))e.dir=LASTD.d; /* 2) gracia: recuerda hacia dónde venía al cambiar de flecha */
+  else e.dir='';
+  if(e.dir){ LASTD.d=e.dir; LASTD.t=performance.now(); } }
+ var LASTD={d:'',t:0};
  /* 🎯 ayuda en las esquinas: si quiere doblar y está cerca del cruce, lo acomoda y dobla (no hace falta precisión) */
  function corner(){ var h=held(); if(!h||!P.dir||h===P.dir)return; var cx=Math.round(P.x), cy=Math.round(P.y); if(OPP[P.dir]===h){ P.dir=h; return; }
   var tryD=[h]; if(HOLD.joy&&SEC&&SEC!==P.dir&&SEC!==OPP[P.dir])tryD.push(SEC);
@@ -164,9 +168,12 @@ function play(level,head){
      if(power>0){ c.save(); c.shadowColor='hsl('+(t/5%360)+',90%,60%)'; c.shadowBlur=16; } c.drawImage(bi,hx-bs/2,hy+cell*0.5-bh+(moving?-Math.abs(Math.sin(t/80))*2:0),bs,bh); if(power>0)c.restore(); } }
    else { c.save(); c.translate(hx,hy); if(fc==='l')c.scale(-1,1); var lean=fc==='u'?-0.28:fc==='d'?0.28:0; if(fc==='l')lean=-lean; c.rotate(lean+(moving?Math.sin(t/70)*0.06:0));
    c.drawImage(im(head+(moving&&chomp?'_o':'_c')),-hs/2,-hs/2,hs,hs); c.restore(); } if(power>0)c.restore(); }
+  /* 3) flechita guía: muestra el giro anotado sobre el zorrito */
+  var qd=held(); if(qd&&P.dir&&qd!==P.dir&&OPP[P.dir]!==qd){ var ax=(P.x+.5)*cell+D[qd][0]*cell*0.75, ay=(P.y+.5)*cell+D[qd][1]*cell*0.75-(D[qd][1]?0:cell*0.1), ang={r:0,d:Math.PI/2,l:Math.PI,u:-Math.PI/2}[qd], pz=cell*(0.32+0.05*Math.sin(t/90));
+   c.save(); c.translate(ax,ay); c.rotate(ang); c.beginPath(); c.moveTo(pz,0); c.lineTo(-pz*0.7,-pz*0.85); c.lineTo(-pz*0.7,pz*0.85); c.closePath(); c.fillStyle='#FFE45C'; c.strokeStyle='#7A3E00'; c.lineWidth=2.5; c.shadowColor='rgba(255,220,80,.9)'; c.shadowBlur=8; c.fill(); c.stroke(); c.restore(); }
   if(msgT>0){ c.save(); c.font='900 '+Math.round(cell*0.9)+'px "EQ Baloo",sans-serif'; c.textAlign='center'; c.lineWidth=5; c.strokeStyle='#4A1E72'; c.fillStyle='#FFE08A'; c.globalAlpha=Math.min(1,msgT); c.strokeText(msg,C*cell/2,R*cell*0.45); c.fillText(msg,C*cell/2,R*cell*0.45); c.restore(); } }
  function loop(t){ if(!GAME.on)return; var dt=Math.min(0.05,(t-last)/1000); last=t;
-  if(!over&&!paused){ corner(); if(turbo>0)turbo-=dt; if(turboCd>0){ turboCd-=dt; if(turboCd<=0)starHud(); } P.sp=turbo>0?6.2:3.7; step(P,dt,choosePlayer);
+  if(!over&&!paused){ corner(); if(P.dir){ LASTD.d=P.dir; LASTD.t=performance.now(); } if(turbo>0)turbo-=dt; if(turboCd>0){ turboCd-=dt; if(turboCd<=0)starHud(); } P.sp=turbo>0?6.2:3.7; step(P,dt,choosePlayer);
    SH.forEach(function(s){ if(s.wait>0){ s.wait-=dt; return; } var sp=s.sp; if(power>0&&!s.dead)s.sp=sp*0.6; if(s.dead)s.sp=sp*1.8; step(s,dt,chooseShadow); s.sp=sp; });
    eat(); hit(); if(power>0)power=Math.max(0,power-dt); if(flash>0)flash=Math.max(0,flash-dt); if(msgT>0)msgT-=dt;
    fruitT+=dt; if(!fruit&&fruitT>14){ fruitT=0; var p=free(); fruit={x:p[0],y:p[1],f:FRUIT[(Math.random()*FRUIT.length)|0],life:9}; } if(fruit){ fruit.life-=dt; if(fruit.life<=0)fruit=null; } }
