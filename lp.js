@@ -10,6 +10,12 @@ var SETS=[['star','moon','ruby','emerald','amethyst','drop'],['heart','sun','clo
  ['mushroom','bolt','shell','pumpkin','feather','potion'],['flame','key','acorn','rainbow','drop','leaf'],['coin','heart','planet','moon','emerald','potion'],['sun','butterfly','crown','apple','fish','snowflake']];
 SETS.splice(1,0,['book','potion2','cball','lantern','hat','staff']); SETS.splice(3,0,['bluestar','moon2','gemsq','triangle','rstar','dice']); SETS.splice(5,0,['pinwheel','hourglass','magnet','sunmoon','butterfly2','brush']);
 SETS.push(['book','lantern','bluestar','pinwheel','rstar','gemsq'],['hat','cball','triangle','hourglass','butterfly2','staff']); /* 🧙 objetos mágicos (dueño 30/11: nada de golosinas) */
+/* 🎨 CONTRASTE (dueño 30/11: las piezas se confundían): cada pieza va sobre una BALDOSA de color y en cada pantalla
+   las baldosas son todas de colores distintos. Se elige el color más parecido al dibujo (HUE = tono medido de cada imagen). */
+var HUE={"acorn":23,"amethyst":287,"apple":6,"bell":14,"bluestar":200,"bolt":50,"book":339,"brush":319,"butterfly":198,"butterfly2":10,"cball":296,"cloud":-1,"clover":97,"coin":45,"crown":343,"dice":310,"drop":198,"emerald":110,"feather":-1,"fish":179,"flame":26,"flower":336,"gemsq":206,"hat":291,"heart":323,"hourglass":356,"key":34,"lantern":23,"leaf":94,"magnet":284,"moon":193,"moon2":274,"mushroom":6,"pinwheel":340,"planet":37,"potion":318,"potion2":286,"pumpkin":35,"rainbow":358,"rstar":299,"ruby":346,"shell":329,"snowflake":-1,"staff":311,"star":44,"sun":39,"sunmoon":96,"triangle":29};
+var TPAL=[[0,'#FF4B5C','#B8202F'],[30,'#FF9A2E','#C2600A'],[52,'#FFD93D','#C79A06'],[130,'#3FCF6B','#178A3C'],[205,'#3FA9F5','#1468B8'],[275,'#A066FF','#6430C8'],[322,'#FF6FC8','#C2358C'],[-1,'#F4F7FF','#9AA6C8']];
+function tileCols(set){ var used={}, out={}; set.slice().sort(function(a,b){ return (HUE[a]<0)-(HUE[b]<0); }).forEach(function(n){ var h=HUE[n]==null?-1:HUE[n], best=-1, bd=1e9;
+  TPAL.forEach(function(p,i){ if(used[i])return; var d=h<0?(p[0]<0?0:500):p[0]<0?400:Math.min(Math.abs(p[0]-h),360-Math.abs(p[0]-h)); if(d<bd){ bd=d; best=i; } }); used[best]=1; out[n]=TPAL[best]; }); return out; }
 var EXTRA=['planet','coin','acorn','cloud','bell','star','key','magnet','dice','sunmoon'];
 var BGS=['bg','bg/a0','bg/a1','bg/a2','bg/a3','bg/a4','bg/a5','bg/a6','bg/a7','bg/b0','bg/b2','bg/b3','bg/b4','bg/b5','bg/b6','bg/b7']; /* un escenario distinto por nivel */
 /* ⚡ poderes de la botonera (íconos del dueño en img/lp/fx/pw_*): se cargan con combinaciones y rotan al azar */
@@ -62,7 +68,7 @@ function play(level){
  N=CARDM?9:Math.max(5,Math.min(7,Math.floor((W-28)/(Math.min((W-28)/7,64)*1.3)))); /* piezas 30% más grandes (dueño 30/11) */ var CW=CARDM?Math.min((W-24)/9,(H-hudB-190)/9):Math.min((W-28)/N,84), CH=CW, R=CARDM?9:Math.max(6,Math.min(10,Math.floor((H-hudB-150)/CH))), BX=(W-CW*N)/2, BY=hudB+10+((H-hudB-(CARDM?180:140))-CH*R)/2;
  var BGN=BGS[(level-1)%BGS.length]; im(BGN); /* escenario de fondo a pantalla completa, uno distinto por nivel */
  var WL=words(level), wi=0, word=null, li=0, done=[], need=CARDM?Math.min(5,2+Math.floor(level/6)):Math.min(12,7+Math.floor(level/2)), moves=CARDM?30+need*11:20+need*5, pts=0, over=false, busy=false, ham=2, mix=2, hamOn=false;
- var FXI=[]; var WPOP=[]; var B=[], FX=[], fly=[], PT=[], BEAM=[], RAY=[], COMBO=null, shakeT=0, chain=0; T6=SETS[(level-1)%SETS.length].slice(); if(level>=8){ var ex=EXTRA.filter(function(x){ return T6.indexOf(x)<0; }); T6.push(ex[(level)%ex.length]); }
+ var FXI=[]; var WPOP=[]; var B=[], FX=[], fly=[], PT=[], BEAM=[], RAY=[], COMBO=null, shakeT=0, chain=0; T6=SETS[(level-1)%SETS.length].slice(); if(level>=8){ var ex=EXTRA.filter(function(x){ return T6.indexOf(x)<0; }); T6.push(ex[(level)%ex.length]); } var TCOL=tileCols(T6);
  /* 🗺️ diseño del nivel (dueño 30/11): formas de tablero, obstáculos y rueda giratoria; rota con los niveles */
  var SHAPE=CARDM?'none':['none','corners','diamond','pillars','none','islands','corners','hole'][(level-1)%8];
  var HOLE=[]; for(var hr=0;hr<R;hr++){ HOLE[hr]=[]; for(var hc=0;hc<N;hc++){ var hole=false, mc=(N-1)/2, mr=(R-1)/2;
@@ -279,7 +285,9 @@ function play(level){
    var fr=r2, fc=c2; if(SWP){ var k=Math.min(1,SWP.t/0.16); var st0=(SWP.a[0]===r2&&SWP.a[1]===c2)?SWP.b:(SWP.b[0]===r2&&SWP.b[1]===c2)?SWP.a:null; if(st0){ fr=st0[0]+(r2-st0[0])*k; fc=st0[1]+(c2-st0[1])*k; } }
    var cx=BX+(fc+0.5)*CW, cy=BY+(fr+0.5+q.y)*CH;
    if(q.card)continue;
-   var img=im(q.t==='special'?'sp_'+q.so:q.t), s=CW*(q.t==='orb'||q.t==='special'?1.0:q.block?0.96:0.94);
+   var img=im(q.t==='special'?'sp_'+q.so:q.t), s=CW*(q.t==='orb'||q.t==='special'?1.0:q.block?0.96:0.94), tc=!q.block&&!q.wild&&q.t!=='special'&&q.t!=='orb'&&TCOL[q.t];
+   if(tc){ var tx0=cx-CW*0.46, ty0=cy-CH*0.46, tws=CW*0.92, tg=c.createLinearGradient(0,ty0,0,ty0+tws); tg.addColorStop(0,tc[1]); tg.addColorStop(1,tc[2]); c.fillStyle=tg; rr(tx0,ty0,tws,tws,CW*0.2); c.fill();
+    c.strokeStyle='rgba(255,255,255,.75)'; c.lineWidth=Math.max(2,CW*0.05); rr(tx0+CW*0.04,ty0+CW*0.04,tws-CW*0.08,tws-CW*0.08,CW*0.16); c.stroke(); s=CW*0.8; }
    if(q.t==='special'){ c.save(); c.shadowColor='#FFF6B0'; c.shadowBlur=12+8*Math.sin(t/110); var ps=1+0.06*Math.sin(t/150); s*=ps; }
    if(q.sp){ c.save(); c.shadowColor='#FFF6B0'; c.shadowBlur=14+6*Math.sin(t/120); }
    if(sel&&sel[0]===r2&&sel[1]===c2){ c.save(); c.strokeStyle='#fff'; c.lineWidth=3; rr(BX+c2*CW+3,BY+r2*CH+3,CW-6,CH-6,CW*0.18); c.stroke(); c.restore(); s*=1.06; }
