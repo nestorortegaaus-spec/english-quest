@@ -8,7 +8,7 @@
        · SOBRES: cada parada del camino terminada (advance) da 1 sobre de 3 figuritas de palabras que ya practicó (S.hist).
    - REPETIDAS: 5 repetidas = 1 figurita que le falte, a elección (solo de temas que ya practicó). Las repetidas NO dan gemas.
    - PREMIOS (definidos con el dueño 29/11): página completa 💎150 + ⭐10 + medalla dorada · 1/3 de página = festejo + 1 sobre extra ·
-     cada 50 figuritas = 💎200 + medalla (página: 💎50 + ⭐3; aprender = 5 días; 1 sobre cada 3 paradas, ajustado 29/11) · ✨ brillante (marco dorado): 1 de cada 10 figuritas nuevas.
+     cada 50 figuritas = 💎100 + medalla (página: 💎20 + ⭐3; aprender = 5 días; 1 sobre cada 3 paradas, ajustado 29/11) · ✨ brillante (marco dorado): 1 de cada 10 figuritas nuevas.
    Estado: S.alb = {own:{en:1|2(brillante)}, rep:{en:n}, pg:{en:[días,día]}, packs:n, done:{unidad:1}, third:{unidad:1}, m50:n, v:2} */
 (function(){
 var ALB_HAS=('dog cat bird fish horse cow lion rabbit apple banana bread milk egg cheese water cake '
@@ -80,15 +80,15 @@ function give(w){ var a=A(); if(a.own[w.en]||inTray(w.en)){ a.rep[w.en]=(a.rep[w
 function paste(en){ var a=A(), t=a.tray.find(function(x){return x.en===en;}); if(!t)return; a.tray.splice(a.tray.indexOf(t),1); a.own[en]=t.sh?2:1; delete a.miss[en];
  var w=allW().find(function(x){return x.en===en;}); if(w)checkRewards(w); try{save();}catch(e){} }
 function pageOf(w){ var P=pages(); for(var i=0;i<P.length;i++)if(P[i].w.some(function(x){return x.en===w.en;}))return P[i]; return null; }
-var QUEUE=[], LEARN_DAYS=3, PAGE_GEMS=50, PAGE_STARS=3; /* ajustes del dueño 29/11: más días para aprenderla, menos sobres y 1/3 de gemas por página */
+var QUEUE=[], LEARN_DAYS=3, PAGE_GEMS=20, PAGE_STARS=3; /* 30/11: premios bajados (página 50→20, cada 50 figuritas 200→100) */ /* ajustes del dueño 29/11: más días para aprenderla, menos sobres y 1/3 de gemas por página */
 function checkRewards(w){ var a=A(), P=pageOf(w); if(!P)return; var c=pageCount(P);
  if(!a.third[P.u]&&c>=Math.ceil(P.w.length/3)&&c<P.w.length){ a.third[P.u]=1; QUEUE.push({t:'third',p:P}); }
  if(!a.done[P.u]&&c>=P.w.length){ a.done[P.u]=1; a.third[P.u]=1; S.gems=(S.gems||0)+PAGE_GEMS; S.stars=(S.stars||0)+PAGE_STARS; QUEUE.push({t:'page',p:P}); }
- var m=Math.floor(count()/50); if(m>(a.m50||0)){ a.m50=m; S.gems=(S.gems||0)+200; S.medals=(S.medals||0)+1; QUEUE.push({t:'m50',n:m*50}); } }
+ var m=Math.floor(count()/50); if(m>(a.m50||0)){ a.m50=m; S.gems=(S.gems||0)+100; S.medals=(S.medals||0)+1; QUEUE.push({t:'m50',n:m*50}); } }
 function flushQueue(){ if(!QUEUE.length)return; var x=QUEUE.shift(); try{save();}catch(e){}
  if(x.t==='third'){ try{sWin();burst(60);}catch(e){} toast('🎉 ¡Ya tenés 1/3 de la página "'+x.p.n+'"!'); if(QUEUE.length)setTimeout(flushQueue,2600); return; }
  var ov=document.createElement('div'); ov.className='ab-prize';
- ov.innerHTML='<div class="ab-prize-in"><img src="'+UI+(x.t==='page'?'badge':'chest')+'.webp" alt=""><h2>'+(x.t==='page'?'¡Página "'+x.p.n+'" completa!':'¡'+x.n+' figuritas!')+'</h2><div class="rewpill">'+(x.t==='page'?'💎 +'+PAGE_GEMS+' · ⭐ +'+PAGE_STARS:'💎 +200 · 🏅 Medalla')+'</div><button class="btn teal" id="abPrOk">¡Genial! 🎉</button></div>';
+ ov.innerHTML='<div class="ab-prize-in"><img src="'+UI+(x.t==='page'?'badge':'chest')+'.webp" alt=""><h2>'+(x.t==='page'?'¡Página "'+x.p.n+'" completa!':'¡'+x.n+' figuritas!')+'</h2><div class="rewpill">'+(x.t==='page'?'💎 +'+PAGE_GEMS+' · ⭐ +'+PAGE_STARS:'💎 +100 · 🏅 Medalla')+'</div><button class="btn teal" id="abPrOk">¡Genial! 🎉</button></div>';
  document.body.appendChild(ov); try{sWin();burst(160);}catch(e){} ov.querySelector('#abPrOk').onclick=function(){ ov.remove(); if(OV)draw(); setTimeout(flushQueue,300); }; }
 
 /* 🧠 APRENDER: acertar en 3 días distintos → figurita (si ya tiene dibujo) */
