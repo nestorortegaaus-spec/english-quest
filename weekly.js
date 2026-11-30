@@ -73,13 +73,13 @@ window.mgSetup=function(title){ var r=_mg.apply(this,arguments); try{ var sc=doc
 
 /* ---------- 🆕 aviso semanal en el camino ---------- */
 function notice(){ if(!S.name)return; var w=wk(); if(S.wkSeen===w)return; S.wkSeen=w; try{save();}catch(e){}
- var a=WEEK_ACC[w], bg=WEEK_BG_N[w], ch=SERIAL[w];
+ var a=WEEK_ACC[w], bg=WEEK_BG_N[w], ch=null; if(!a&&!bg)return;
  var ov=document.createElement('div'); ov.className='pk-ov';
  ov.innerHTML='<div class="pk-box"><h2>🆕 ¡Novedades de la semana!</h2><div class="wk-news">'
-  +(ch?'<div>📖 <b>Capítulo nuevo:</b> '+ch.t+'</div>':'')
+
   +(a?'<div>'+a[1]+' <b>Accesorio nuevo</b> en la tienda: '+a[3]+'</div>':'')
   +(bg?'<div>🏞️ <b>Paisaje nuevo</b> en los juegos: '+bg+'</div>':'')
-  +'</div>'+(ch?'<button class="btn teal" id="wkGo">📖 Leer el capítulo</button>':'')+'<button class="btn ghost" id="wkOk">¡Genial!</button></div>';
+  +'</div>'+'<button class="btn ghost" id="wkOk">¡Genial!</button></div>';
  document.body.appendChild(ov); try{sWin();burst(80);}catch(e){}
  ov.querySelector('#wkOk').onclick=function(){ ov.remove(); }; var g=ov.querySelector('#wkGo'); if(g)g.onclick=function(){ ov.remove(); openSerial(); }; }
 window.weeklyNotice=notice;
