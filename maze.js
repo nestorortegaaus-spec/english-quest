@@ -4,9 +4,11 @@
    Controles: cruz de 4 flechas abajo (toque) + deslizar el dedo + flechas del teclado.
    Laberinto nuevo en cada nivel (laberinto perfecto + algunos rodeos). No da gemas (regla: los arcade no dan gemas). */
 (function(){
+var BODY=['fox','kitty','puppy']; /* cuerpo entero caminando hacia donde va (arte ChatGPT 30/11): <pet>_b_{r,l,d,u}[o] */
 var IMG='img/maze/', HEADS=['fox','kitty','puppy','bunny','panda','bear','unicorn','penguin'];
 var CACHE={}, MZWANT=null;
 document.addEventListener('keydown',function(e){ var g=document.getElementById('s-game'); if(!MZWANT||!GAME.on||!g||!g.classList.contains('mz'))return; var m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key]; if(m){ MZWANT(m); e.preventDefault(); } }); function im(n){ if(!CACHE[n]){ CACHE[n]=new Image(); CACHE[n].src=IMG+n+'.webp'; } return CACHE[n]; }
+BODY.forEach(function(b){ ['r','l','d','u'].forEach(function(d){ im(b+'_b_'+d); im(b+'_b_'+d+'o'); }); });
 ['gem','power','coin','life','sh_grumpy','sh_sneaky','sh_sleepy','sh_scared','f_apple','f_grapes','f_banana','f_watermelon','tile','floor'].forEach(im);
 var FRUIT=[['f_apple','apple','manzana'],['f_grapes','grapes','uvas'],['f_banana','banana','banana'],['f_watermelon','watermelon','sandía']];
 function st(){ if(!S.maze)S.maze={lv:1,best:0}; return S.maze; }
@@ -138,8 +140,11 @@ function play(level,head){
   var hs=cell*1.12*(1+bump*0.12), hx=(P.x+.5)*cell, hy=(P.y+.5)*cell; bump=Math.max(0,bump-0.12);
   if(!(flash>0&&Math.floor(t/100)%2)){ if(power>0){ c.save(); c.shadowColor='hsl('+(t/5%360)+',90%,60%)'; c.shadowBlur=16; }
    /* el zorrito mira hacia donde va: se da vuelta a izquierda/derecha y se inclina al subir/bajar (hasta tener el arte de cuerpo entero) */
-   if(P.dir)P.face=P.dir; var fc=P.face||'r'; c.save(); c.translate(hx,hy); if(fc==='l')c.scale(-1,1); var lean=fc==='u'?-0.28:fc==='d'?0.28:0; if(fc==='l')lean=-lean; c.rotate(lean+(moving?Math.sin(t/70)*0.06:0));
-   c.drawImage(im(head+(moving&&chomp?'_o':'_c')),-hs/2,-hs/2,hs,hs); c.restore(); if(power>0)c.restore(); }
+   if(P.dir)P.face=P.dir; var fc=P.face||'r';
+   if(BODY.indexOf(head)>=0){ var bi=im(head+'_b_'+fc+(moving&&chomp?'o':'')), bs=cell*1.35*(1+bump*0.1); if(bi.complete&&bi.naturalWidth){ var bh=bs*bi.naturalHeight/bi.naturalWidth;
+     if(power>0){ c.save(); c.shadowColor='hsl('+(t/5%360)+',90%,60%)'; c.shadowBlur=16; } c.drawImage(bi,hx-bs/2,hy+cell*0.5-bh+(moving?-Math.abs(Math.sin(t/80))*2:0),bs,bh); if(power>0)c.restore(); } }
+   else { c.save(); c.translate(hx,hy); if(fc==='l')c.scale(-1,1); var lean=fc==='u'?-0.28:fc==='d'?0.28:0; if(fc==='l')lean=-lean; c.rotate(lean+(moving?Math.sin(t/70)*0.06:0));
+   c.drawImage(im(head+(moving&&chomp?'_o':'_c')),-hs/2,-hs/2,hs,hs); c.restore(); } if(power>0)c.restore(); }
   if(msgT>0){ c.save(); c.font='900 '+Math.round(cell*0.9)+'px "EQ Baloo",sans-serif'; c.textAlign='center'; c.lineWidth=5; c.strokeStyle='#4A1E72'; c.fillStyle='#FFE08A'; c.globalAlpha=Math.min(1,msgT); c.strokeText(msg,C*cell/2,R*cell*0.45); c.fillText(msg,C*cell/2,R*cell*0.45); c.restore(); } }
  function loop(t){ if(!GAME.on)return; var dt=Math.min(0.05,(t-last)/1000); last=t;
   if(!over&&!paused){ if(turbo>0)turbo-=dt; if(turboCd>0){ turboCd-=dt; if(turboCd<=0)starHud(); } P.sp=turbo>0?6.6:4.2; step(P,dt,choosePlayer);
