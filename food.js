@@ -28,7 +28,7 @@ window.eatItems=function(){ var h=hData(), pid=h.cur, P=pantry(), out=[];
  FREE.forEach(function(x){ out.push([x[0],x[1],'',0,0,null,0,false,x[2]]); });
  return out; };
 window.eatPickHTML=function(f){ var items=eatItems(), favs=FOODS.filter(function(x){return isFav(x,hData().cur);});
- return '<div class="hm-pick"><div class="hm-ph">🍎 Elegí en inglés y <b>arrastralo hasta '+f.n+'</b> 👆</div>'
+ return '<div class="hm-pick"><div class="hm-ph">🍎 Mantené apretado y <b>arrastralo hasta '+f.n+'</b> 👆</div>'
   +(favs.length?'<div class="fd-favs">💖 A '+f.n+' le encanta: '+favs.map(function(x){return x[1];}).join(' ')+'</div>':'')
   +'<div class="hm-items">'+items.map(function(it,i){ return '<button class="hm-it drag'+(it[7]?' fav':'')+'" data-i="'+i+'"><b>'+it[0]+'</b><span>'+it[1]+'</span><em class="'+(it[5]?'qty':'free')+'">'+(it[5]?'x'+it[6]:'Gratis')+'</em>'+(it[7]?'<i class="fd-heart">💖</i>':'')+'</button>'; }).join('')+'</div>'
   +'<button class="btn teal fd-shopb" onclick="openFoodShop()">🛒 Comprar más comida</button>'

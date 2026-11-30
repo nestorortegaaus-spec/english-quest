@@ -421,7 +421,7 @@ body.mic-on .screen.on{box-shadow:inset 0 0 0 7px #2FBF5B;transition:box-shadow 
 .hm-act i{position:absolute;top:4px;right:6px;font-style:normal;color:var(--teal-d);font-weight:900;}
 .hm-dress{margin-bottom:12px;}
 .hm-room{position:sticky!important;top:0;z-index:5;}
-.hm-it.drag{touch-action:none;user-select:none;-webkit-user-select:none;} .hm-it.lift{opacity:.35;transform:scale(.9);}
+.hm-it.drag{touch-action:pan-y;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;} .hm-it.lift{opacity:.35;transform:scale(.9);}
 .hm-ghost{position:fixed;z-index:9999;font-size:58px;line-height:1;pointer-events:none;transform:translate(-50%,-60%) scale(1.1);filter:drop-shadow(0 8px 8px rgba(0,0,0,.3));}
 .hm-ghost.hint{font-size:46px;}
 .hm-friend.drop{filter:drop-shadow(0 0 18px rgba(255,211,107,.95));}
@@ -3012,7 +3012,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='30/11 · v238';
+var APP_VER='30/11 · v239';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3386,7 +3386,7 @@ function renderHome(){
   +(p.stage>0&&p.stage<3?'<div class="hm-grow"><span>🌱 Crece en '+growLeft(p)+' · ¡cuidala todos los días!</span><b><i style="width:'+Math.min(100,Math.round((petAge(p)-GROW_AT[p.stage])/(GROW_AT[p.stage+1]-GROW_AT[p.stage])*100))+'%"></i></b></div>':p.stage===3?'<div class="hm-grow"><span>⭐ ¡Ya es grande! Seguí cuidándola ❤️</span></div>':'');
  if(HOME_SEL==='eat'&&window.eatPickHTML){ html+=eatPickHTML(f);
  } else if(HOME_SEL&&HACTS[HOME_SEL]){ var A=HACTS[HOME_SEL];
-  html+='<div class="hm-pick"><div class="hm-ph">'+A.b+' Elegí en inglés y <b>arrastralo hasta '+f.n+'</b> 👆</div><div class="hm-items">'+A.items.map(function(it,i){var pr=it[4]?it[4]+' 💎':it[3]?it[3]+' ⭐':'Gratis';var can=it[4]?S.gems>=it[4]:S.stars>=(it[3]||0);return '<button class="hm-it drag'+(can?'':' poor')+'" data-i="'+i+'"><b>'+it[0]+'</b><span>'+it[1]+'</span><em class="'+(it[3]||it[4]?'':'free')+'">'+pr+'</em></button>';}).join('')+'</div><button class="btn ghost" onclick="HOME_SEL=null;sTap();renderHome()">← Volver</button></div>';
+  html+='<div class="hm-pick"><div class="hm-ph">'+A.b+' Mantené apretado y <b>arrastralo hasta '+f.n+'</b> 👆</div><div class="hm-items">'+actItems(HOME_SEL).map(function(it,i){var pr=it[7]?'✔ Tuyo':it[4]?it[4]+' 💎':it[3]?it[3]+' ⭐':'Gratis';var can=it[4]?S.gems>=it[4]:S.stars>=(it[3]||0);return '<button class="hm-it drag'+(can?'':' poor')+'" data-i="'+i+'"><b>'+it[0]+'</b><span>'+it[1]+'</span><em class="'+(it[3]||it[4]?'':'free')+'">'+pr+'</em></button>';}).join('')+'</div>'+(window.toyShopBtn?toyShopBtn(HOME_SEL):'')+'<button class="btn ghost" onclick="HOME_SEL=null;sTap();renderHome()">← Volver</button></div>';
  } else if(p.stage>0) {
   var HEN={eat:'Eat',play:'Play',bath:'Wash',med:'Medicine',sleep:'Sleep'};
   html+='<div class="hm-acts">'+Object.keys(HACTS).map(function(k){var A=HACTS[k], v=A.need==='health'?(p.sick?15:100):p.nd[A.need];return '<button class="hm-act'+(done[k]?' done':'')+((A.need==='health'?p.sick:p.nd[A.need]<35)?' need':'')+'" onclick="homeAct(\''+k+'\')"><b>'+A.b+'</b><span>'+A.n+'</span><small>'+(HEN[k]||'')+'</small><u><i class="'+(v<35?'low':v<65?'mid':'')+'" style="width:'+v+'%"></i></u>'+(done[k]?'<i class="ok">✔</i>':'')+'</button>';}).join('')+'</div>';
@@ -3574,20 +3574,25 @@ function petScene(k,it,done){
   requestAnimationFrame(function(){ g.style.transition='left .9s ease-in-out, top .9s ease-in-out, opacity .3s .9s'; g.style.left=(b.left+b.width/2)+'px'; g.style.top=(b.top+b.height*.45)+'px'; g.style.opacity='0'; });
   setTimeout(function(){g.remove();},1400); toast('👆 Mantené apretado y arrastralo hasta tu amigo'); }
  document.addEventListener('pointerdown',function(e){ var el=e.target.closest&&e.target.closest('.hm-pick .hm-it.drag'); if(!el||HOME_BUSY)return;
-  D={el:el,i:+el.dataset.i,x:e.clientX,y:e.clientY,g:null,id:e.pointerId}; try{el.setPointerCapture(e.pointerId);}catch(_){}
+  D={el:el,i:+el.dataset.i,x:e.clientX,y:e.clientY,g:null,id:e.pointerId,armed:e.pointerType==='mouse'};
+  if(D.armed){ try{el.setPointerCapture(e.pointerId);}catch(_){} return; }
+  var d0=D; d0.tm=setTimeout(function(){ if(D!==d0)return; d0.armed=true; d0.el.classList.add('lift'); try{navigator.vibrate&&navigator.vibrate(15);}catch(_){} try{d0.el.setPointerCapture(d0.id);}catch(_){} },220);
  });
+ /* mientras está agarrado, el dedo no hace scroll */
+ document.addEventListener('touchmove',function(e){ if(D&&D.armed&&e.cancelable)e.preventDefault(); },{passive:false});
  document.addEventListener('pointermove',function(e){ if(!D||e.pointerId!==D.id)return;
-  if(!D.g){ if(Math.hypot(e.clientX-D.x,e.clientY-D.y)<8)return; if(D.el.classList.contains('poor')){D=null;return;}
+  if(!D.armed){ if(Math.hypot(e.clientX-D.x,e.clientY-D.y)>10){ clearTimeout(D.tm); D=null; } return; } /* deslizó sin mantener: es scroll */
+  if(!D.g){ if(Math.hypot(e.clientX-D.x,e.clientY-D.y)<8)return; if(D.el.classList.contains('poor')){D.el.classList.remove('lift');D=null;return;}
    D.g=document.createElement('div'); D.g.className='hm-ghost'; D.g.textContent=D.el.querySelector('b').textContent; document.body.appendChild(D.g); D.el.classList.add('lift');
    try{ var it=actItems(HOME_SEL)[D.i]; if(it)say(it[1]); }catch(_){} }
   e.preventDefault(); D.g.style.left=e.clientX+'px'; D.g.style.top=e.clientY+'px';
   var f=document.querySelector('.hm-friend'); if(f)f.classList.toggle('drop',over(e.clientX,e.clientY)); },{passive:false});
- function up(e){ if(!D||e.pointerId!==D.id)return; var d=D; D=null; var f=document.querySelector('.hm-friend'); if(f)f.classList.remove('drop'); d.el.classList.remove('lift');
+ function up(e){ if(!D||e.pointerId!==D.id)return; var d=D; D=null; clearTimeout(d.tm); var f=document.querySelector('.hm-friend'); if(f)f.classList.remove('drop'); d.el.classList.remove('lift');
   if(d.g){ d.g.remove(); if(over(e.clientX,e.clientY))homeGive(d.i); else { sTap(); } return; }
   if(d.el.classList.contains('poor')){ homeGive(d.i); return; } hint(d.el); }
- document.addEventListener('pointerup',up); document.addEventListener('pointercancel',function(e){ if(D&&D.g)D.g.remove(); if(D)D.el.classList.remove('lift'); D=null; });
+ document.addEventListener('pointerup',up); document.addEventListener('pointercancel',function(e){ if(D&&D.g)D.g.remove(); if(D){ clearTimeout(D.tm); D.el.classList.remove('lift'); } D=null; });
 })();
-function actItems(k){ return k==='eat'&&window.eatItems?eatItems():HACTS[k].items; }
+function actItems(k){ return k==='eat'&&window.eatItems?eatItems():window.toyItems?toyItems(k):HACTS[k].items; }
 function homeGive(i){ if(HOME_BUSY)return; var h=hData(), f=friendById(h.cur), p=pet(), k=HOME_SEL, A=HACTS[k], it=actItems(k)[i]; if(!it)return;
  var cs=it[3]||0, cg=it[4]||0;
  if(cg&&S.gems<cg){ sBad(); toast('Te faltan '+(cg-S.gems)+' 💎. ¡Jugá para juntar más!'); return; }
@@ -3596,7 +3601,7 @@ function homeGive(i){ if(HOME_BUSY)return; var h=hData(), f=friendById(h.cur), p
  if(k==='med'){ if(!h.done[f.id])h.done[f.id]={}; HOME_SEL=null; HOME_BUSY=true; p.sick=0; p.coldNow=0; p.nd.love=Math.min(100,p.nd.love+15); careUp(p,'med'); save(); renderHome();
    petScene('med',it,function(){ sGood(); burst(60); HOME_BUSY=false; renderHome(); }); return; }
  if(!h.done[f.id])h.done[f.id]={}; var first=!h.done[f.id][k]; h.done[f.id][k]=1; HOME_SEL=null; HOME_BUSY=true;
- p.nd[A.need]=Math.min(100,p.nd[A.need]+(k==='bath'?55:k==='sleep'?60:40)); if(k==='play'){p.nd.energy=Math.max(0,p.nd.energy-10);p.nd.love=Math.min(100,p.nd.love+10);} if(k==='eat'){ p.nd.love=Math.min(100,p.nd.love+5); if(window.eatUse)eatUse(it,p); }
+ p.nd[A.need]=Math.min(100,p.nd[A.need]+(k==='bath'?55:k==='sleep'?60:40)); if(k==='play'){p.nd.energy=Math.max(0,p.nd.energy-10);p.nd.love=Math.min(100,p.nd.love+10);} if(k==='eat'){ p.nd.love=Math.min(100,p.nd.love+5); if(window.eatUse)eatUse(it,p); } else if(window.toyUse)toyUse(it,p,k);
  careUp(p,k); save(); renderHome();
  petScene(k,it,function(){ sGood(); if(first)burst(30); HOME_BUSY=false; });
  if(Object.keys(h.done[f.id]).length===4&&h.gift!==dkey()){ h.gift=dkey(); S.gems+=15; save(); setTimeout(function(){toast('❤️ '+f.n+' está feliz: +15 💎 de regalo');sWin();burst(120);renderHome();},5600); } }
@@ -4835,7 +4840,8 @@ if('serviceWorker' in navigator){
 }
 </script>
 <script src="homemusic.js?v=7"></script>
-<script src="food.js?v=14"></script>
+<script src="food.js?v=15"></script>
+<script src="toys.js?v=1"></script>
 <script src="album.js?v=29"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=4"></script>
