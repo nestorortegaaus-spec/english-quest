@@ -41,7 +41,7 @@ function play(level){
  var DPR=Math.min(2,window.devicePixelRatio||1); cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; stage.style.width=W+'px'; stage.style.height=H+'px'; c.setTransform(DPR,0,0,DPR,0,0);
  var CW=Math.min((W-28)/N,64), CH=CW, R=Math.max(7,Math.min(11,Math.floor((H-hudB-56)/CH))), BX=(W-CW*N)/2, BY=hudB+10+((H-hudB-50)-CH*R)/2;
  var sc=Math.max(W/1199,H/1312)*1.0, IX=W/2-599*sc, IY=H/2-656*sc; /* escenario de fondo a pantalla completa; el tablero se dibuja con su marco */
- var WL=words(level), wi=0, word=null, li=0, done=[], need=Math.min(6,2+Math.ceil(level/2)), moves=14+need*4, pts=0, over=false, busy=false, ham=2, mix=2, hamOn=false;
+ var WL=words(level), wi=0, word=null, li=0, done=[], need=Math.min(10,5+Math.floor(level/2)), moves=20+need*5, pts=0, over=false, busy=false, ham=2, mix=2, hamOn=false;
  var B=[], FX=[], fly=[], PT=[], BEAM=[], RAY=[], COMBO=null, shakeT=0, chain=0; T6=SETS[(level-1)%SETS.length].slice(); if(level>=8){ var ex=EXTRA.filter(function(x){ return T6.indexOf(x)<0; }); T6.push(ex[(level)%ex.length]); }
  function rndT(){ return T6[(Math.random()*T6.length)|0]; }
  function rndL(){ /* la letra que falta aparece seguido; el resto, letras de la palabra o comunes */
