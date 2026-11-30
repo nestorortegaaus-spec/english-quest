@@ -323,6 +323,12 @@ body.mic-on .screen.on{box-shadow:inset 0 0 0 7px #2FBF5B;transition:box-shadow 
 .rn-hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none;} .rn-hud span{background:rgba(255,255,255,.9);border-radius:14px;padding:5px 11px;font-weight:900;font-size:17px;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.12);}
 .bg-pad{position:absolute;bottom:16px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.35);border:3px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.3);user-select:none;-webkit-user-select:none;touch-action:none;} .bg-pad.l{left:14px;} .bg-pad.r{right:14px;}
 .bg-pw{position:absolute;bottom:22px;left:50%;transform:translateX(-50%) scale(.7);width:92px;height:92px;border-radius:24px;border:4px solid #fff;background:rgba(255,255,255,.4);opacity:.35;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;padding:0;}
+.bg-gp{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:min(calc(100% - 6px),560px);aspect-ratio:1202/351;z-index:6;touch-action:none;user-select:none;-webkit-user-select:none;} .bg-gp>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.bg-gl{position:absolute;top:30%;width:10%;height:30%;border-radius:30%;background:rgba(255,255,255,.4);opacity:0;pointer-events:none;transition:opacity .08s;} .bg-gl.on{opacity:1;} #bgGl{left:6%;} #bgGr{left:17.6%;}
+.bg-ab{position:absolute;width:12.5%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;} .bg-ab.sh{left:73.2%;top:25.6%;} .bg-ab.pw{left:86.1%;top:25.6%;} .bg-ab.tb{left:70.7%;top:64.1%;} .bg-ab.at{left:84%;top:64.1%;}
+.bg-ab.off{background:rgba(25,10,60,.55);} .bg-ab.hit{background:rgba(255,255,255,.35);} .bg-ab em{position:absolute;right:-6%;bottom:-6%;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#2B2350;font:900 12px/20px 'EQ Baloo',sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px #2B2350;}
+.bg-ab.pw img{position:absolute;right:-18%;top:-22%;width:62%;height:62%;object-fit:contain;background:#fff;border-radius:50%;padding:3px;box-shadow:0 2px 6px rgba(0,0,0,.35);} .bg-ab.pw.on{animation:stPulse 1s ease-in-out infinite;}
+.bg-start .btn.teal{background:linear-gradient(180deg,#6BE05A,#2FAE2A)!important;box-shadow:0 6px 0 #1E7F1C!important;font-size:22px;} .bg-start .btn.teal:before{content:'▶ ';}
 .bg-fire{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:84px;height:84px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 40% 35%,#8FE3FF,#2E9BEA);box-shadow:0 6px 0 #1D6FB0,0 8px 16px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:38px;touch-action:none;user-select:none;-webkit-user-select:none;padding:0;}
 .bg-fire:active{transform:translateX(-50%) translateY(4px);box-shadow:0 2px 0 #1D6FB0;} .bg-fire.cd{animation:bgCd .55s linear;} @keyframes bgCd{0%{filter:brightness(.6)}100%{filter:none}}
 .bg-wrap .bg-pw{bottom:118px;}
@@ -1530,7 +1536,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 <script src="vocab.js?v=11"></script>
 <script src="picfix.js?v=2"></script>
 <script src="run.js?v=39" defer></script>
-<script src="buggy.js?v=18" defer></script>
+<script src="buggy.js?v=19" defer></script>
 <script src="chat.js?v=10"></script>
 <script src="simon.js?v=2"></script>
 <script src="dino.js?v=15"></script>
@@ -2948,7 +2954,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='30/11 · v190';
+var APP_VER='30/11 · v191';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
