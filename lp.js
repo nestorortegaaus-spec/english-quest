@@ -71,9 +71,12 @@ function play(level){
  var sayT=null; function bubble(t){ var el=document.getElementById('lpSay'); if(!el)return; el.innerHTML=t; el.classList.add('on'); clearTimeout(sayT); sayT=setTimeout(function(){ el.classList.remove('on'); },2200); }
  function hint(){ if(!word||li>=word.en.length)return; bubble('Match 3 to get the <b>'+word.en[li].toUpperCase()+'</b>!'); }
  /* resolver */
- function clearSet(set,make){ var got=[]; Object.keys(set).forEach(function(k){ var p=k.split(','), r=+p[0], cc=+p[1], q=B[r][cc]; if(!q)return;
-   if(q.sp==='row'||q.sp==='col'){ var sp=q.sp; q.sp=null; BEAM.push({sp:sp,r:r,c:cc,life:0.4}); shakeT=Math.max(shakeT,0.2); try{ tone(1200,.12,'sawtooth',.05,0); tone(1600,.1,'triangle',.05,.05); }catch(e){} for(var i=0;i<(sp==='row'?N:R);i++){ var kk=sp==='row'?r+','+i:i+','+cc; if(!set[kk]){ set[kk]=1; } } }
-  });
+ function clearSet(set,make){ var got=[], seen={}, again=true;
+  /* ⚡ las piezas especiales que caen en la combinación disparan su poder (y encadenan otras especiales que alcancen) */
+  while(again){ again=false; Object.keys(set).forEach(function(k){ if(seen[k])return; seen[k]=1; var p=k.split(','), r=+p[0], cc=+p[1], q=B[r][cc]; if(!q||(make&&make[k]))return;
+   if(q.sp==='row'||q.sp==='col'){ var sp=q.sp; q.sp=null; BEAM.push({sp:sp,r:r,c:cc,life:0.45}); shakeT=Math.max(shakeT,0.3); COMBO={t:sp==='row'?'Zap! ↔':'Zap! ↕',life:1};
+    try{ tone(1200,.12,'sawtooth',.05,0); tone(1600,.1,'triangle',.05,.05); say('Zap!'); }catch(e){}
+    for(var i=0;i<(sp==='row'?N:R);i++){ var kk=sp==='row'?r+','+i:i+','+cc; if(!set[kk]){ set[kk]=1; again=true; } } } }); }
   Object.keys(set).forEach(function(k){ var p=k.split(','), r=+p[0], cc=+p[1], q=B[r][cc]; if(!q)return; if(make&&make[k])return;
    FX.push({x:cc,y:r,t:q.t,life:0.35}); var col=PCOL[q.t]||'#fff';
    for(var j=0;j<11;j++){ var a=Math.random()*Math.PI*2, v=2.5+Math.random()*4; PT.push({x:cc+0.5,y:r+0.5,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,c:j%3?col:'#FFFFFF',life:0.5+Math.random()*0.3,s:0.07+Math.random()*0.07,star:j%4===0}); }
@@ -91,7 +94,7 @@ function play(level){
   runs.forEach(function(rn){ for(var i=0;i<rn.n;i++){ set[(rn.h?rn.r:rn.r+i)+','+(rn.h?rn.c+i:rn.c)]=1; } big=Math.max(big,rn.n);
    if(rn.n>=4){ /* pieza especial donde se hizo el movimiento (o en el medio) */ var pos=null; [swapA,swapB].forEach(function(s){ if(!s||pos)return; var inRun=rn.h?(s[0]===rn.r&&s[1]>=rn.c&&s[1]<rn.c+rn.n):(s[1]===rn.c&&s[0]>=rn.r&&s[0]<rn.r+rn.n); if(inRun)pos=s; });
     if(!pos)pos=rn.h?[rn.r,rn.c+(rn.n>>1)]:[rn.r+(rn.n>>1),rn.c]; var k=pos[0]+','+pos[1], q=B[pos[0]][pos[1]];
-    if(q&&!make[k]){ make[k]=1; if(rn.n>=5){ q.t='orb'; q.sp=null; } else q.sp=rn.h?'col':'row'; } } });
+    if(q&&q.sp){ /* ya era especial: dispara en vez de transformarse */ } else if(q&&!make[k]){ make[k]=1; if(rn.n>=5){ q.t='orb'; q.sp=null; } else q.sp=rn.h?'col':'row'; } } });
   var t0=at(runs[0].h?runs[0].r:runs[0].r,runs[0].h?runs[0].c:runs[0].c); var tname=t0?t0.t:'';
   chain++; Object.keys(set).forEach(function(k){ var p=k.split(','), q=B[+p[0]][+p[1]]; if(q)q.pulse=0.18; });
   try{ var base=520+Math.min(6,chain-1)*110; tone(base,.08,'triangle',.07,0); tone(base*1.25,.08,'triangle',.06,.06); if(big>=4)tone(base*1.5,.12,'sine',.06,.12); }catch(e){}
