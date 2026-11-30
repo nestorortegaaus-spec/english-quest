@@ -128,7 +128,7 @@ function play(host){
   var fin=spr('o_finish',HW*2+3); at(2,0,P0); fin.position.copy(P0);
 
   var dizzyTex=canvasTex(128,64,function(c){ c.font='40px sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText('💫',22,32); c.fillText('⭐',64,22); c.fillText('💫',106,32); });
-  var dustTex=canvasTex(64,64,function(c){ var g=c.createRadialGradient(32,32,2,32,32,30); g.addColorStop(0,'rgba(235,205,150,.9)'); g.addColorStop(1,'rgba(235,205,150,0)'); c.fillStyle=g; c.fillRect(0,0,64,64); });
+  var dustTex=canvasTex(64,64,function(c){ var g=c.createRadialGradient(32,32,2,32,32,30); g.addColorStop(0,'rgba(255,252,245,.95)'); g.addColorStop(0.5,'rgba(245,230,205,.6)'); g.addColorStop(1,'rgba(235,215,180,0)'); c.fillStyle=g; c.fillRect(0,0,64,64); });
   function dust(p,n){ for(var i=0;i<n;i++){ var s=new T.Sprite(new T.SpriteMaterial({map:dustTex,transparent:true,depthWrite:false})); s.scale.set(1.2,1.2,1); s.position.set(p.x+(Math.random()-.5)*1.5,p.y+0.4,p.z+(Math.random()-.5)*1.5); scene.add(s); fx.push({s:s,vx:(Math.random()-.5)*3,vy:1.5+Math.random()*2,vz:(Math.random()-.5)*3,life:0.8,grow:1}); } }
   /* --- corredores --- */
   var OWN=ownedFriends(); /* panda y conejita son amigos de la Casa: si todavía no los tiene, corre otro koala/león */
@@ -251,6 +251,8 @@ function play(host){
     r.s.material.rotation=r.spin>0?(1-r.spin/1.2)*Math.PI*2*(r.d>0?1:-1):(r.me?-steer*0.12:0);
     if(r.dz>0){ r.dz-=dt; r.dzS.position.set(r.s.position.x,r.s.position.y+r.s.scale.y+0.2,r.s.position.z); r.dzS.material.rotation=t*5; if(r.dz<=0)r.dzS.visible=false; }
     if(r.bub.visible){ r.bub.position.copy(r.s.position); r.bub.position.y-=0.3; }
+    /* polvo detrás de las ruedas mientras corre (dueño 30/11) */
+    r.dT=(r.dT||0)-dt; if(started&&r.sp>8&&r.dT<=0){ r.dT=r.me?(tbT>0?0.04:0.07):0.16; [-0.9,0.9].forEach(function(w){ at(r.t-1.1,r.d+w,V2); V2.y=0.05; dust(V2,1); var dd=fx[fx.length-1]; if(dd){ dd.s.scale.set(1.8,1.8,1); dd.vy*=0.5; } }); }
     if(r.me&&shS.visible)shS.position.set(r.s.position.x,r.s.position.y+0.4,r.s.position.z);
     /* cajas */
     rows.forEach(function(row){ if(row.done)return; if(Math.abs(wrapT(r.t)-row.t)<1.2||(oldT<row.t&&r.t>=row.t&&Math.abs(wrapT(r.t)-row.t)<3)){ row.boxes.forEach(function(b){ if(b.taken||Math.abs(b.d-r.d)>1.6)return;
