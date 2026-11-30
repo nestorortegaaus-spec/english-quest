@@ -1,4 +1,4 @@
-/* 🌀 PORTAL RUSH — rompecabezas de física para la Sala de Juegos (dueño 30/11, "opción A").
+/* 🫧 BUBBLE LAB (antes "Portal Rush") — rompecabezas de física para la Sala de Juegos (dueño 30/11, "opción A").
    Una burbuja mágica con tu amigo de la Casa adentro cae desde el tubo de arriba. Hay que poner RAMPAS, RESORTES
    y PROPULSORES en el tablero para que llegue al PORTAL, juntando las estrellas con las letras de la palabra en inglés.
    Todo táctil: tocá o arrastrá una herramienta de abajo hasta una casilla · tocá una puesta para darla vuelta ·
@@ -9,7 +9,7 @@
 (function(){
 var C=window.PRCORE, IMG='img/lp/', CACHE={};
 function im(n){ if(!CACHE[n]){ var i=new Image(); i.src=n.indexOf('/')>=0&&n.indexOf('img/')===0?n:IMG+n+'.webp'; CACHE[n]=i; } return CACHE[n]; }
-function st(){ if(!S.pr)S.pr={lv:1,best:0}; return S.pr; }
+function st(){ if(!S.lab)S.lab=S.pr&&S.pr.lv&&!S.pr.run?S.pr:{lv:1,best:0}; return S.lab; }
 function art(en){ try{ return window.albArt?albArt(en):''; }catch(e){ return ''; } }
 function lvData(lv){ var L=window.PR_LEVELS||[], n=L.length; if(!n)return null; var i=lv<=n?lv-1:5+((lv-1-5)%(n-5)); return L[i]; }
 var USED={};
@@ -19,9 +19,9 @@ function pickWord(len){ var out=[];
  var w=wa.length?wa[Math.floor(Math.random()*wa.length)]:{en:['cat','star','happy'][Math.max(0,Math.min(2,len-3))]||'cat',es:''}; USED[w.en]=1; return w; }
 var TN={ramp:['ramp','rampa'],spring:['spring','resorte'],boost:['booster','propulsor']};
 var RUN=0, WORDS=[];
-window.startPR=function(cont){ var G=st(); ARCADE_RET=true; GAME.stop(); show('s-game');
+window.startLab=function(cont){ var G=st(); ARCADE_RET=true; GAME.stop(); show('s-game');
  if(!cont){ if((S.crys||0)<1){ try{sBad();}catch(e){} toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!'); openArcade(); return; } S.crys--; save(); RUN=3; WORDS=[]; }
- try{ mgSetup('🌀 Portal Rush'); }catch(e){} var sc=document.getElementById('s-game'); sc.classList.add('lp'); sc.classList.remove('bk'); sc.classList.remove('mz');
+ try{ mgSetup('🫧 Bubble Lab'); }catch(e){} var sc=document.getElementById('s-game'); sc.classList.add('lp'); sc.classList.remove('bk'); sc.classList.remove('mz');
  document.getElementById('gameHost').innerHTML='<div class="lp-wrap" id="lpW"><div class="lp-goal" id="lpGoal"></div><div class="lp-stage" id="lpStage"><canvas id="lpCv"></canvas><div class="lp-say" id="lpSay"></div></div></div>';
  play(G.lv); };
 
@@ -156,9 +156,9 @@ function play(level){
   wrap.appendChild(el); var card=el.querySelector('.lp-card'); card.classList.add('in'); try{ sWin(); }catch(e){} setTimeout(function(){ try{ say(w.en,0.85); }catch(e){} },350);
   setTimeout(function(){ card.classList.remove('in'); card.classList.add('out'); el.classList.add('fade'); },2300); setTimeout(function(){ el.remove(); cb(); },2800); }
  function end(){ GAME.stop(); var b=document.getElementById('rewBody');
-  b.innerHTML='<div class="chest"><img src="img/lp/fx/portal.webp" alt="" style="width:120px"></div><h2>¡Pasaste 3 portales!</h2><p>Llegaste al nivel '+st().lv+' de Portal Rush.</p>'
+  b.innerHTML='<div class="chest"><img src="img/lp/fx/portal.webp" alt="" style="width:120px"></div><h2>¡Pasaste 3 portales!</h2><p>Llegaste al nivel '+st().lv+' de Bubble Lab.</p>'
    +'<div class="bk-words gd-words"><small>Words you found</small>'+WORDS.map(function(w2){ var a=art(w2.en); return '<button onclick="say(\''+w2.en+'\')">'+(a?'<b><img src="'+a+'" alt=""></b>':'')+'<span>'+w2.en+'</span><i>'+(w2.es||'')+'</i></button>'; }).join('')+'</div>'
-   +'<div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div><button class="btn teal" onclick="startPR()">Jugar 3 niveles más (1 🔮)</button><div style="height:8px"></div><button class="btn ghost" onclick="openArcade()">Volver a la Sala de Juegos</button>';
+   +'<div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div><button class="btn teal" onclick="startLab()">Jugar 3 niveles más (1 🔮)</button><div style="height:8px"></div><button class="btn ghost" onclick="openArcade()">Volver a la Sala de Juegos</button>';
   show('s-reward'); try{ sWin(); burst(140); }catch(e){} }
  window.__pr={geo:function(){ return {BX:BX,BY:BY,CS:CS,BTN:BTN}; },L:L,placed:placed,inv:inv,go:go,state:function(){ return {state:state,fails:fails,level:level,got:Object.keys(got).length,word:word.en}; },solve:function(){ placed.length=0; L.sol.forEach(function(s){ placed.push([s[0],s[1],s[2]]); }); }};
  GAME.stop(); GAME.on=true; GAME.raf=requestAnimationFrame(loop);
