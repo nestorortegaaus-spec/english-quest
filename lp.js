@@ -57,6 +57,9 @@ function play(level){
   for(var cc2=0;cc2<N;cc2++){ var s2=0; for(var r2=1;r2<=R;r2++){ if(r2<R&&at(r2,cc2)&&at(s2,cc2)&&at(r2,cc2).t===at(s2,cc2).t&&at(r2,cc2).t!=='orb')continue; if(r2-s2>=3)runs.push({h:0,r:s2,c:cc2,n:r2-s2}); s2=r2; } }
   return runs; }
  function anyMove(){ for(var r=0;r<R;r++)for(var cc=0;cc<N;cc++){ if(B[r][cc].t==='orb')return true; var ds=[[0,1],[1,0]]; for(var k=0;k<2;k++){ var r2=r+ds[k][0], c2=cc+ds[k][1]; if(!at(r2,c2))continue; sw(r,cc,r2,c2); var ok=findRuns().length>0; sw(r,cc,r2,c2); if(ok)return true; } } return false; }
+ /* 💡 pista: si pasan 15 s sin jugar, se iluminan las dos piezas a intercambiar */
+ var idleT=0, HINT=null;
+ function findMove(){ for(var r=0;r<R;r++)for(var cc=0;cc<N;cc++){ if(B[r][cc]&&B[r][cc].t==='orb')return [[r,cc],cc+1<N?[r,cc+1]:[r,cc-1]]; var ds=[[0,1],[1,0]]; for(var k=0;k<2;k++){ var r2=r+ds[k][0], c2=cc+ds[k][1]; if(!at(r2,c2)||!at(r,cc))continue; sw(r,cc,r2,c2); var ok=findRuns().length>0; sw(r,cc,r2,c2); if(ok)return [[r,cc],[r2,c2]]; } } return null; }
  function sw(a,b,c2,d){ var t=B[a][b]; B[a][b]=B[c2][d]; B[c2][d]=t; }
  /* palabra */
  function newWord(){ word=WL.length?WL[wi%WL.length]:{en:'star',es:'estrella',e:'⭐'}; wi++; li=0; drawGoal(); try{ say(word.en,0.85); }catch(e){} hint(); }
@@ -102,7 +105,7 @@ function play(level){
   try{ say('Rainbow power!'); sWin(); }catch(e){} COMBO={t:'Rainbow!',life:1.2}; shakeT=0.4; chain=1;
   setTimeout(function(){ LG=3; clearSet(set,null); setTimeout(function(){ gravity(); setTimeout(function(){ resolve(); },300); },220); },420); }
  /* jugar un intercambio */
- function trySwap(a,b){ if(busy||over)return; chain=0; var A=at(a[0],a[1]), Bq=at(b[0],b[1]); if(!A||!Bq)return; busy=true;
+ function trySwap(a,b){ if(busy||over)return; idleT=0; HINT=null; chain=0; var A=at(a[0],a[1]), Bq=at(b[0],b[1]); if(!A||!Bq)return; busy=true;
   if(A.t==='orb'||Bq.t==='orb'){ sw(a[0],a[1],b[0],b[1]); moves--; hud(); var pr=A.t==='orb'?b:a; var other=A.t==='orb'?Bq:A; anim(a,b,function(){ planetBlast(pr[0],pr[1],other); }); return; }
   sw(a[0],a[1],b[0],b[1]); if(findRuns().length){ moves--; hud(); anim(a,b,function(){ resolve(b,a); }); }
   else { anim(a,b,function(){ sw(a[0],a[1],b[0],b[1]); anim(a,b,function(){ busy=false; }); }); try{ tone(220,.08,'sine',.06,0); }catch(e){} } }
@@ -113,7 +116,7 @@ function play(level){
  /* toques: deslizar o tocar dos vecinas */
  var sel=null, down=null;
  function cellAt(ev){ var r=cv.getBoundingClientRect(), x=(ev.clientX-r.left-BX)/CW, y=(ev.clientY-r.top-BY)/CH; if(x<0||y<0||x>=N||y>=R)return null; return [y|0,x|0]; }
- cv.addEventListener('pointerdown',function(e){ var p=cellAt(e); if(!p||busy||over)return; e.preventDefault();
+ cv.addEventListener('pointerdown',function(e){ idleT=0; HINT=null; var p=cellAt(e); if(!p||busy||over)return; e.preventDefault();
   if(hamOn&&ham>0){ ham--; hamOn=false; busy=true; var s={}; s[p[0]+','+p[1]]=1; try{ tone(160,.1,'square',.08,0); }catch(_){} clearSet(s,null); hud(); setTimeout(function(){ gravity(); setTimeout(function(){ resolve(); },260); },220); return; }
   down={p:p,x:e.clientX,y:e.clientY}; });
  cv.addEventListener('pointermove',function(e){ if(!down)return; var dx=e.clientX-down.x, dy=e.clientY-down.y; if(Math.abs(dx)+Math.abs(dy)<CW*0.35)return;
@@ -162,12 +165,15 @@ function play(level){
   FX=FX.filter(function(f){ f.life-=dt; var k=1-f.life/0.35, s=CW*(0.8+k*0.6), img=im(f.t); c.globalAlpha=Math.max(0,f.life/0.35); if(img.complete)c.drawImage(img,BX+(f.x+0.5)*CW-s/2,BY+(f.y+0.5)*CH-s/2,s,s);
    c.fillStyle='rgba(255,255,255,'+(0.7*f.life/0.35)+')'; c.beginPath(); c.arc(BX+(f.x+0.5)*CW,BY+(f.y+0.5)*CH,CW*(0.25+k*0.55),0,7); c.fill();
    c.fillStyle='#fff'; for(var i=0;i<6;i++){ var a=i/6*Math.PI*2+k; c.beginPath(); c.arc(BX+(f.x+0.5)*CW+Math.cos(a)*k*CW*0.7,BY+(f.y+0.5)*CH+Math.sin(a)*k*CW*0.7,3,0,7); c.fill(); } c.globalAlpha=1; return f.life>0; });
+  if(HINT){ var hp=0.5+0.5*Math.sin(t/180); HINT.forEach(function(h){ c.save(); c.strokeStyle='rgba(255,240,120,'+(0.6+0.4*hp)+')'; c.lineWidth=4+3*hp; c.shadowColor='#FFE45C'; c.shadowBlur=18; rr(BX+h[1]*CW+3,BY+h[0]*CH+3,CW-6,CH-6,CW*0.2); c.stroke(); c.restore(); });
+   var a0=HINT[0], b0=HINT[1], mx=BX+((a0[1]+b0[1])/2+0.5)*CW, my=BY+((a0[0]+b0[0])/2+0.5)*CH, ang=Math.atan2(b0[0]-a0[0],b0[1]-a0[1]); c.save(); c.translate(mx,my); c.rotate(ang); c.translate(Math.sin(t/150)*4,0); c.beginPath(); c.moveTo(12,0); c.lineTo(-6,-10); c.lineTo(-6,10); c.closePath(); c.fillStyle='#FFE45C'; c.strokeStyle='#7A3E00'; c.lineWidth=2.5; c.fill(); c.stroke(); c.restore(); }
   c.restore();
   if(COMBO){ COMBO.life-=dt; var ck=1-COMBO.life/1.1, sz=W*(0.11+0.05*Math.min(1,ck*5)-0.0*ck); c.save(); c.globalAlpha=Math.min(1,COMBO.life*2.5); c.translate(W/2,BY+CH*R*0.45); c.rotate(-0.08); c.scale(1+0.3*Math.max(0,0.15-ck)/0.15,1+0.3*Math.max(0,0.15-ck)/0.15);
    c.font='900 '+Math.round(sz)+'px "EQ Baloo",sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.lineWidth=9; c.strokeStyle='#5A1FA0'; c.strokeText(COMBO.t,0,0); var gg=c.createLinearGradient(0,-sz/2,0,sz/2); gg.addColorStop(0,'#FFF6A8'); gg.addColorStop(1,'#FFB020'); c.fillStyle=gg; c.fillText(COMBO.t,0,0); c.restore(); if(COMBO.life<=0)COMBO=null; }
   fly=fly.filter(function(f){ f.life-=dt; var k=1-f.life/0.6, sx=BX+(f.x+0.5)*CW, sy=BY+(f.y+0.5)*CH, ty=-20; var x=sx+(W/2-sx)*k, y=sy+(ty-sy)*k-Math.sin(k*Math.PI)*60;
    c.font='900 '+Math.round(CW*0.5)+'px "EQ Baloo",sans-serif'; c.textAlign='center'; c.fillStyle='#FFE45C'; c.strokeStyle='#7A3E00'; c.lineWidth=5; c.strokeText(f.l,x,y); c.fillText(f.l,x,y); return f.life>0; }); }
  function loop(t){ if(!GAME.on)return; var dt=Math.min(0.05,(t-last)/1000); last=t;
+  if(!busy&&!over&&!SWP){ idleT+=dt; if(idleT>15&&!HINT){ HINT=findMove(); if(HINT)try{ tone(880,.08,'sine',.05,0); tone(1100,.08,'sine',.05,.1); }catch(e){} } } else if(busy)idleT=0;
   if(SWP){ SWP.t+=dt; if(SWP.t>=0.16){ var cb=SWP.cb; SWP=null; cb&&cb(); } }
   draw(t,dt); GAME.raf=requestAnimationFrame(loop); }
  fill(); while(!anyMove())fill(); hud(); newWord(); GAME.on=true; GAME.raf=requestAnimationFrame(loop);
