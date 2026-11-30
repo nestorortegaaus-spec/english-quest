@@ -7,7 +7,8 @@
 var BODY=['fox','kitty','puppy']; /* cuerpo entero caminando hacia donde va (arte ChatGPT 30/11): <pet>_b_{r,l,d,u}[o] */
 var IMG='img/maze/', HEADS=['fox','kitty','puppy','bunny','panda','bear','unicorn','penguin'];
 var CACHE={}, MZWANT=null;
-document.addEventListener('keydown',function(e){ var g=document.getElementById('s-game'); if(!MZWANT||!GAME.on||!g||!g.classList.contains('mz'))return; var m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key]; if(m){ MZWANT(m); e.preventDefault(); } }); function im(n){ if(!CACHE[n]){ CACHE[n]=new Image(); CACHE[n].src=IMG+n+'.webp'; } return CACHE[n]; }
+document.addEventListener('keydown',function(e){ var g=document.getElementById('s-game'); if(!MZWANT||!GAME.on||!g||!g.classList.contains('mz'))return; var m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key]; if(m){ MZWANT(m,'k'); e.preventDefault(); } });
+document.addEventListener('keyup',function(e){ if(!MZWANT)return; var m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key]; if(m)MZWANT(null,'k'); }); function im(n){ if(!CACHE[n]){ CACHE[n]=new Image(); CACHE[n].src=IMG+n+'.webp'; } return CACHE[n]; }
 BODY.forEach(function(b){ ['r','l','d','u'].forEach(function(d){ im(b+'_b_'+d); im(b+'_b_'+d+'o'); }); });
 ['gem','power','coin','life','sh_grumpy','sh_sneaky','sh_sleepy','sh_scared','f_apple','f_grapes','f_banana','f_watermelon','tile','floor'].forEach(im);
 var FRUIT=[['f_apple','apple','manzana'],['f_grapes','grapes','uvas'],['f_banana','banana','banana'],['f_watermelon','watermelon','sandía']];
@@ -34,14 +35,14 @@ window.startMaze=function(){ var M=st(); ARCADE_RET=true; GAME.stop(); show('s-g
  var host=document.getElementById('gameHost');
  host.innerHTML='<div class="mz-wrap"><div class="mz-hud"><div class="mz-pill"><img src="'+IMG+head+'_c.webp" alt=""><span id="mzLives"></span></div><div class="mz-pill"><img src="'+IMG+'coin.webp" alt=""><b id="mzPts">0</b></div></div>'
   +'<div class="mz-word" id="mzWord"></div><div class="mz-board" id="mzBoard"><canvas id="mzCv"></canvas></div>'
-  +'<div class="mz-gp" id="mzGp"><img src="'+IMG+'pad.webp" alt="" draggable="false"><i class="mz-gl" id="mzGu"></i><i class="mz-gl" id="mzGd"></i><i class="mz-gl" id="mzGl"></i><i class="mz-gl" id="mzGr"></i>'
-  +'<button class="mz-ab star" id="mzStar"><b id="mzStarN"></b></button><button class="mz-ab run" id="mzRun"></button></div></div>';
+  +'<div class="mz-gp" id="mzGp"><div class="mz-gpL" id="mzGpL"><img src="'+IMG+'pad_l.webp" alt="" draggable="false"><i class="mz-gl" id="mzGu"></i><i class="mz-gl" id="mzGd"></i><i class="mz-gl" id="mzGl"></i><i class="mz-gl" id="mzGr"></i><i class="mz-knob" id="mzKnob"></i></div>'
+  +'<div class="mz-gpR" id="mzGpR"><img src="'+IMG+'pad_r.webp" alt="" draggable="false"><button class="mz-ab star" id="mzStar"><b id="mzStarN"></b></button><button class="mz-ab run" id="mzRun"></button></div></div></div>';
  play(M.lv,head); };
 
 function play(level,head){
  var G=makeMaze(Date.now()%100000+level*7919), R=G.length, C=G[0].length;
  var board=document.getElementById('mzBoard'), cv=document.getElementById('mzCv'), c=cv.getContext('2d');
- var top=board.getBoundingClientRect().top, gpH=Math.min(window.innerWidth-8,520)*334/932, avail=window.innerHeight-top-gpH-18; /* lo que queda entre la palabra y la cruz */
+ var top=board.getBoundingClientRect().top, gpH=Math.min(window.innerWidth*0.55,270)*334/410, avail=window.innerHeight-top-gpH-18; /* lo que queda entre la palabra y la cruz */
  var bw=Math.min(window.innerWidth-12,520), bh=Math.max(240,avail), cell=Math.floor(Math.min(bw/C,bh/R));
  var DPR=Math.min(2,window.devicePixelRatio||1); cv.width=C*cell*DPR; cv.height=R*cell*DPR; cv.style.width=C*cell+'px'; cv.style.height=R*cell+'px'; board.style.height=(R*cell)+'px'; c.setTransform(DPR,0,0,DPR,0,0);
  /* paredes de caramelo pre-dibujadas */
@@ -75,7 +76,9 @@ function play(level,head){
   while(left>0){ if(atCenter(e)){ e.x=Math.round(e.x); e.y=Math.round(e.y); choose(e); if(!e.dir)return; var v=D[e.dir]; if(!open(e.x+v[0],e.y+v[1])){ e.dir=''; return; } }
    var v2=D[e.dir], tx=v2[0]?(v2[0]>0?Math.floor(e.x)+1:Math.ceil(e.x)-1):e.x, ty=v2[1]?(v2[1]>0?Math.floor(e.y)+1:Math.ceil(e.y)-1):e.y, dist=Math.abs(tx-e.x)+Math.abs(ty-e.y);
    if(dist<=left){ e.x=tx; e.y=ty; left-=dist; } else { e.x+=v2[0]*left; e.y+=v2[1]*left; left=0; } } }
- function choosePlayer(e){ if(e.want&&open(e.x+D[e.want][0],e.y+D[e.want][1])){ e.dir=e.want; } }
+ /* 🦊 solo camina mientras hay una dirección apretada (flecha, palanca, tecla o dedo en el tablero) — dueño 30/11 */
+ var HOLD={}; function held(){ var d=null; for(var k in HOLD)if(HOLD[k])d=HOLD[k]; return d; }
+ function choosePlayer(e){ var h=held(); if(!h){ e.dir=''; return; } e.want=h; if(open(e.x+D[h][0],e.y+D[h][1]))e.dir=h; else if(!(e.dir&&open(e.x+D[e.dir][0],e.y+D[e.dir][1])))e.dir=''; }
  function chooseShadow(s){ var dirs=['u','d','l','r'].filter(function(d){ return open(s.x+D[d][0],s.y+D[d][1])&&d!==OPP[s.dir]; }); if(!dirs.length)dirs=[OPP[s.dir]];
   var tx=P.x, ty=P.y; if(s.ai==='ahead'&&P.dir){ tx+=D[P.dir][0]*4; ty+=D[P.dir][1]*4; }
   if(power>0||s.dead){ var hx=s.dead?s.home[0]:tx, hy=s.dead?s.home[1]:ty, sign=s.dead?1:-1; dirs.sort(function(a,b){ return sign*(dd(s.x+D[a][0],s.y+D[a][1],hx,hy)-dd(s.x+D[b][0],s.y+D[b][1],hx,hy)); }); s.dir=dirs[0]; return; }
@@ -84,18 +87,26 @@ function play(level,head){
   dirs.sort(function(a,b){ return dd(s.x+D[a][0],s.y+D[a][1],tx,ty)-dd(s.x+D[b][0],s.y+D[b][1],tx,ty); }); s.dir=dirs[0]; }
  function dd(a,b,c2,d2){ return (a-c2)*(a-c2)+(b-d2)*(b-d2); }
  /* controles */
- function want(d){ P.want=d; if(P.dir&&OPP[P.dir]===d)P.dir=d; }
+ function want(d,src){ HOLD[src||'x']=d||null; if(!d)return; P.want=d; if(P.dir&&OPP[P.dir]===d)P.dir=d; }
  /* 🎮 gamepad (arte del dueño 29/11): cruceta + ⭐ estrella (asusta a las nubes, 2 por nivel) + 👟 turbo (2 s, recarga 5 s) */
  var gp=document.getElementById('mzGp'), stars=2, turbo=0, turboCd=0, gpT={};
- function gpZone(cx2,cy2){ var r=gp.getBoundingClientRect(), x=(cx2-r.left)/r.width*932, y=(cy2-r.top)/r.height*334;
-  var dx=x-220, dy=y-165; if(dx*dx+dy*dy<190*190){ if(Math.abs(dx)<22&&Math.abs(dy)<22)return null; return Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'); }
-  if((x-530)*(x-530)+(y-155)*(y-155)<115*115)return 'star'; if((x-743)*(x-743)+(y-155)*(y-155)<115*115)return 'run'; return null; }
- function gpGlow(){ var on={}; for(var k in gpT)on[gpT[k]]=1; ['u','d','l','r'].forEach(function(d){ document.getElementById('mzG'+d).classList.toggle('on',!!on[d]); }); }
- function gpAct(z){ if(!z)return; if(z==='star')return useStar(); if(z==='run')return useRun(); want(z); try{tone(520,.03,'sine',.06,0);}catch(_){} }
- gp.addEventListener('touchstart',function(e){ e.preventDefault(); [].forEach.call(e.changedTouches,function(t){ var z=gpZone(t.clientX,t.clientY); gpT[t.identifier]=z; gpAct(z); }); gpGlow(); },{passive:false});
- gp.addEventListener('touchmove',function(e){ e.preventDefault(); [].forEach.call(e.changedTouches,function(t){ var z=gpZone(t.clientX,t.clientY); if(z&&z.length===1&&z!==gpT[t.identifier]){ gpT[t.identifier]=z; want(z); } }); gpGlow(); },{passive:false});
- ['touchend','touchcancel'].forEach(function(n){ gp.addEventListener(n,function(e){ [].forEach.call(e.changedTouches,function(t){ delete gpT[t.identifier]; }); gpGlow(); }); });
- gp.addEventListener('mousedown',function(e){ var z=gpZone(e.clientX,e.clientY); gpT.m=z; gpAct(z); gpGlow(); }); gp.addEventListener('mouseup',function(){ delete gpT.m; gpGlow(); });
+ var gL=document.getElementById('mzGpL'), gR=document.getElementById('mzGpR'), knob=document.getElementById('mzKnob');
+ function lp(cx2,cy2){ var r=gL.getBoundingClientRect(); return {x:(cx2-r.left)/r.width*410,y:(cy2-r.top)/r.height*334,k:r.width/410}; }
+ function gpZone(cx2,cy2){ var q=lp(cx2,cy2), dx=q.x-220, dy=q.y-165; if(dx*dx+dy*dy<195*195){ if(dx*dx+dy*dy<55*55)return 'joy'; return Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'); }
+  var r=gR.getBoundingClientRect(), x=(cx2-r.left)/r.width*512+420, y=(cy2-r.top)/r.height*334;
+  if((x-530)*(x-530)+(y-155)*(y-155)<120*120)return 'star'; if((x-743)*(x-743)+(y-155)*(y-155)<120*120)return 'run'; return null; }
+ /* 🕹️ palanca del medio: arrastrarla elige la dirección (como el joystick de la play) */
+ var joyId=null; function joyMove(cx2,cy2){ var q=lp(cx2,cy2), dx=q.x-220, dy=q.y-165, m=Math.min(105,Math.hypot(dx,dy)), a=Math.atan2(dy,dx);
+  knob.style.transform='translate(calc(-50% + '+(Math.cos(a)*m*q.k)+'px),calc(-50% + '+(Math.sin(a)*m*q.k)+'px))';
+  var d=m<28?null:(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u')); if(d!==HOLD.joy){ want(d,'joy'); if(d)try{tone(520,.02,'sine',.05,0);}catch(_){} } gpGlow(); }
+ function joyEnd(){ joyId=null; knob.style.transform=''; knob.classList.remove('on'); want(null,'joy'); gpGlow(); }
+ function gpGlow(){ var on={}; for(var k in gpT)on[gpT[k]]=1; if(HOLD.joy)on[HOLD.joy]=1; ['u','d','l','r'].forEach(function(d){ document.getElementById('mzG'+d).classList.toggle('on',!!on[d]); }); }
+ function gpAct(z,id){ if(!z)return; if(z==='star')return useStar(); if(z==='run')return useRun(); want(z,'t'+id); try{tone(520,.03,'sine',.06,0);}catch(_){} }
+ gp.addEventListener('touchstart',function(e){ e.preventDefault(); [].forEach.call(e.changedTouches,function(t){ var z=gpZone(t.clientX,t.clientY); if(z==='joy'){ joyId=t.identifier; knob.classList.add('on'); joyMove(t.clientX,t.clientY); return; } gpT[t.identifier]=z; gpAct(z,t.identifier); }); gpGlow(); },{passive:false});
+ gp.addEventListener('touchmove',function(e){ e.preventDefault(); [].forEach.call(e.changedTouches,function(t){ if(t.identifier===joyId){ joyMove(t.clientX,t.clientY); return; } var z=gpZone(t.clientX,t.clientY); if(z&&z.length===1&&z!==gpT[t.identifier]){ gpT[t.identifier]=z; want(z,'t'+t.identifier); } }); gpGlow(); },{passive:false});
+ ['touchend','touchcancel'].forEach(function(n){ gp.addEventListener(n,function(e){ [].forEach.call(e.changedTouches,function(t){ if(t.identifier===joyId){ joyEnd(); return; } delete gpT[t.identifier]; want(null,'t'+t.identifier); }); gpGlow(); }); });
+ var mJoy=false; gp.addEventListener('mousedown',function(e){ var z=gpZone(e.clientX,e.clientY); if(z==='joy'){ mJoy=true; knob.classList.add('on'); joyMove(e.clientX,e.clientY); return; } gpT.m=z; gpAct(z,'m'); gpGlow(); });
+ window.addEventListener('mousemove',function(e){ if(mJoy)joyMove(e.clientX,e.clientY); }); window.addEventListener('mouseup',function(){ if(mJoy){ mJoy=false; joyEnd(); } if(gpT.m!==undefined){ delete gpT.m; want(null,'tm'); gpGlow(); } });
  function starHud(){ var n=document.getElementById('mzStarN'); if(n)n.textContent=stars; document.getElementById('mzStar').classList.toggle('off',stars<1); document.getElementById('mzRun').classList.toggle('off',turboCd>0); }
  function useStar(){ if(over||stars<1){ try{sBad();}catch(e){} return; } stars--; power=Math.max(power,4); SH.forEach(function(s){ s.dir=OPP[s.dir]||s.dir; }); try{ sWin(); }catch(e){} say('Star power!'); msg='★ Star!'; msgT=1; starHud(); }
  function useRun(){ if(over||turboCd>0)return; turbo=2.2; turboCd=5; try{ tone(660,.05,'square',.05,0); tone(990,.06,'square',.05,.05); }catch(e){} say('Run!'); starHud(); }
@@ -103,7 +114,8 @@ function play(level,head){
  [].forEach.call(document.querySelectorAll('.mz-pad button'),function(b){ var f=function(e){ e.preventDefault(); want(b.dataset.d); b.classList.add('on'); try{tone(520,.03,'sine',.06,0);}catch(_){} };
   b.addEventListener('touchstart',f,{passive:false}); b.addEventListener('mousedown',f); var u=function(){ b.classList.remove('on'); }; b.addEventListener('touchend',u); b.addEventListener('mouseup',u); b.addEventListener('mouseleave',u); });
  var sx=null, sy=null; board.addEventListener('touchstart',function(e){ var t=e.touches[0]; sx=t.clientX; sy=t.clientY; },{passive:true});
- board.addEventListener('touchmove',function(e){ if(sx==null)return; var t=e.touches[0], dx=t.clientX-sx, dy=t.clientY-sy; if(Math.abs(dx)+Math.abs(dy)<22)return; want(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u')); sx=t.clientX; sy=t.clientY; e.preventDefault(); },{passive:false});
+ board.addEventListener('touchmove',function(e){ if(sx==null)return; var t=e.touches[0], dx=t.clientX-sx, dy=t.clientY-sy; if(Math.abs(dx)+Math.abs(dy)<22)return; want(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'),'sw'); sx=t.clientX; sy=t.clientY; e.preventDefault(); },{passive:false});
+ board.addEventListener('touchend',function(){ sx=null; want(null,'sw'); });
  MZWANT=want;
  /* lógica */
  var chomp=0, chompT=0, bump=0, msg='', msgT=0, flash=0;
@@ -153,6 +165,6 @@ function play(level,head){
    fruitT+=dt; if(!fruit&&fruitT>14){ fruitT=0; var p=free(); fruit={x:p[0],y:p[1],f:FRUIT[(Math.random()*FRUIT.length)|0],life:9}; } if(fruit){ fruit.life-=dt; if(fruit.life<=0)fruit=null; } }
   draw(t); GAME.raf=requestAnimationFrame(loop); }
  resetPos(); hud(); newWord(); GAME.on=true; GAME.raf=requestAnimationFrame(loop);
- window.__mz={P:P,SH:SH,gems:function(){return nGems;},want:want,word:function(){return word;},li:function(){return li;},letter:function(){return letter;},pts:function(){return pts;}};
+ window.__mz={hold:HOLD,P:P,SH:SH,gems:function(){return nGems;},want:want,word:function(){return word;},li:function(){return li;},letter:function(){return letter;},pts:function(){return pts;}};
 }
 })();

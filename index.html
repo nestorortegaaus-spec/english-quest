@@ -1397,10 +1397,13 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .mz-word{display:flex;gap:4px;align-items:center;justify-content:center;min-height:40px;} .mz-pic{background:#fff;border-radius:12px;padding:0 8px;font-size:26px;margin-right:4px;box-shadow:0 3px 0 rgba(0,0,0,.2);}
 .mz-t{width:34px;height:36px;border-radius:9px;background:linear-gradient(180deg,#FFE680,#F5B82E);box-shadow:0 3px 0 #B07A00;display:flex;align-items:center;justify-content:center;font-family:'EQ Baloo',sans-serif;font-size:22px;color:#7A3E00;filter:saturate(.35) brightness(1.15);} .mz-t.on{filter:none;} .mz-t.nx{filter:none;animation:ceGlow 1.2s ease-in-out infinite;}
 .mz-board{position:relative;width:100%;flex:none;min-height:0;display:flex;justify-content:center;align-items:flex-start;touch-action:none;} .mz-board canvas{border-radius:16px;box-shadow:0 10px 20px rgba(0,0,0,.4);}
-.mz-gp{position:relative;width:min(calc(100vw - 8px),520px);aspect-ratio:932/334;flex:none;touch-action:none;user-select:none;-webkit-user-select:none;margin-top:10px;} .mz-gp>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
-.mz-gl{position:absolute;width:12%;height:30%;border-radius:22%;background:rgba(255,255,255,.35);opacity:0;transition:opacity .08s;pointer-events:none;} .mz-gl.on{opacity:1;}
-#mzGu{left:18%;top:3%;} #mzGd{left:18%;top:66%;} #mzGl{left:6%;top:34%;height:30%;} #mzGr{left:30.5%;top:34%;}
-.mz-ab{position:absolute;top:19%;width:21%;height:63%;border-radius:50%;border:none;background:none;padding:0;pointer-events:none;} .mz-ab.star{left:46.5%;} .mz-ab.run{left:69.3%;}
+.mz-gp{position:relative;width:100%;max-width:560px;height:min(46vw,230px);flex:none;touch-action:none;user-select:none;-webkit-user-select:none;margin-top:8px;}
+.mz-gpL,.mz-gpR{position:absolute;bottom:0;touch-action:none;} .mz-gpL{left:0;width:min(55vw,270px);aspect-ratio:410/334;} .mz-gpR{right:0;width:min(43vw,215px);aspect-ratio:512/334;}
+.mz-gpL>img,.mz-gpR>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.mz-gl{position:absolute;width:24%;height:30%;border-radius:22%;background:rgba(255,255,255,.35);opacity:0;transition:opacity .08s;pointer-events:none;} .mz-gl.on{opacity:1;}
+#mzGu{left:41.5%;top:4%;} #mzGd{left:41.5%;top:66%;} #mzGl{left:15%;top:34%;} #mzGr{left:68%;top:34%;}
+.mz-knob{position:absolute;left:53.7%;top:49.4%;width:24%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 38% 30%,#FFFFFF 0,#FFE9A8 14%,#F5B82E 55%,#C97F00 100%);box-shadow:0 5px 0 #8A5600,0 8px 14px rgba(0,0,0,.4);border:3px solid rgba(255,255,255,.85);pointer-events:none;transition:transform .06s;} .mz-knob.on{transition:none;}
+.mz-ab{position:absolute;top:19%;width:21%;height:63%;border-radius:50%;border:none;background:none;padding:0;pointer-events:none;} .mz-ab.star{left:4%;width:35%;height:54%;} .mz-ab.run{left:45.5%;width:35%;height:54%;}
 .mz-ab.off{background:rgba(25,10,60,.55);} .mz-ab b{position:absolute;right:0;bottom:0;min-width:24px;height:24px;border-radius:12px;background:#fff;color:#2B2350;font:900 14px/24px 'EQ Baloo',sans-serif;box-shadow:0 0 0 2px #2B2350;}
 .mz-pad{position:relative;width:174px;height:174px;flex:none;display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);}
 .mz-pad button{border:none;border-radius:18px;background:linear-gradient(180deg,#fff,#DCE6FF);box-shadow:0 6px 0 #7A8BC8,0 8px 14px rgba(0,0,0,.3);font-size:26px;color:#3B3A8A;cursor:pointer;touch-action:none;margin:3px;opacity:.95;}
@@ -2961,7 +2964,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='30/11 · v195';
+var APP_VER='30/11 · v196';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4786,7 +4789,7 @@ if('serviceWorker' in navigator){
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=2"></script>
 <script src="weekly.js?v=6"></script>
-<script src="maze.js?v=5"></script>
+<script src="maze.js?v=6"></script>
 <script src="guard.js?v=6"></script>
 <script src="cert.js?v=5"></script>
 <script src="bricks.js?v=24"></script>
