@@ -22,7 +22,7 @@ window.weekCheck=function(){ var w=wkKey(), n=practicedThisWeek(); if(n>=5&&S.wk
 window.weekDays=practicedThisWeek;
 /* 🎯 meta de ahorro */
 function goals(){ var out=[]; try{ var h=hData(); FRIENDS.forEach(function(f){ if(f.p>0&&h.own.indexOf(f.id)<0)out.push({k:'f:'+f.id,n:f.n,e:f.e,p:f.p,img:'img/friend_'+f.id+'.png'}); }); }catch(e){}
- (window.CARTS||[]).forEach(function(c){ if(!c.soon&&(S.carts||[]).indexOf(c.id)<0)out.push({k:'c:'+c.id,n:c.n,e:c.e,p:c.p,img:'img/ui/cover_'+(c.id==='run'?'run':c.id)+'.webp'}); });
+ (window.CARTS||[]).forEach(function(c){ if(!c.soon&&!c.hide&&(S.carts||[]).indexOf(c.id)<0)out.push({k:'c:'+c.id,n:c.n,e:c.e,p:c.p,img:'img/ui/cover_'+(c.id==='run'?'run':c.id)+'.webp'}); });
  return out.sort(function(a,b){return a.p-b.p;}); }
 function curGoal(){ var g=goals(), k=S.saveGoal; return g.find(function(x){return x.k===k;})||null; }
 window.saveGoalHTML=function(){ var g=curGoal(), all=goals(); if(!all.length)return '';

@@ -1542,7 +1542,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 <script src="games5.js?v=3"></script>
 <script src="games6.js?v=3"></script>
 <script src="pets.js?v=14"></script>
-<script src="balance.js?v=2"></script>
+<script src="balance.js?v=3"></script>
 <script src="brk.js?v=4"></script>
 <script>
 /* ===== FOX ===== */
@@ -2948,7 +2948,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='30/11 · v188';
+var APP_VER='30/11 · v189';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -2962,7 +2962,7 @@ var CARTS=[
  {id:'run',n:'Magic Run',e:'🦊',p:2000,d:'Corré, saltá y pasá por la puerta de la palabra en inglés'},
  {id:'snow',n:'Snow Rush',e:'🏂',p:900,d:'Próximamente',soon:true},
  {id:'space',n:'Star Pilot',e:'🚀',p:1600,d:'Próximamente',soon:true},
- {id:'dino',n:'Dino Adventure',e:'🦖',p:3000,d:'Explorá islas 3D: juntá gemas, encontrá huevos y aprendé palabras'},
+ {id:'dino',hide:1,n:'Dino Adventure',e:'🦖',p:3000,d:'Explorá islas 3D: juntá gemas, encontrá huevos y aprendé palabras'},
  {id:'bricks',n:'Brick Breaker',e:'🧱',p:3500,d:'Rompé los ladrillos con la pelota y aprendé las palabras que esconden'},
  {id:'maze',n:'Maze Quest',e:'🦊',p:3000,d:'Comé las gemas, juntá las letras de la palabra y escapá de las nubecitas'},
  {id:'guard',n:'Magic Guardians',e:'🛡️',p:3500,d:'Defendé el cristal mágico de los gólems y juntá las letras de la palabra'}
@@ -2980,7 +2980,7 @@ function renderArcade(){
  var lv=lvl(), lp=Math.round(((S.stars+(S.spent||0))%9)/9*100);
  document.getElementById('arProf').onclick=function(){openAch();}; document.getElementById('arProf').innerHTML='<div class="ar-av"><img src="'+buddyImg('idle')+'" alt=""></div><div class="ar-pn"><b>'+(S.name||'Yo')+'</b><small>Nivel '+lv+'</small><div class="ar-lv"><i style="width:'+lp+'%"></i></div></div>';
  var h='<div class="ar-ttl"><div class="ar-pad">🎮</div><div class="ar-cloud"><h1>Juegos</h1></div><div class="ar-rib">¡Aprendé inglés jugando!</div></div><div class="ar-grid">';
- CARTS.filter(function(c){return !c.soon;}).forEach(function(c){ var own=S.carts.indexOf(c.id)>=0, A=CART_ART[c.id]||{};
+ CARTS.filter(function(c){return !c.soon&&!c.hide;}).forEach(function(c){ var own=S.carts.indexOf(c.id)>=0, A=CART_ART[c.id]||{};
   h+='<button class="ar-card'+(own?'':' lock')+'" style="--c:'+(A.c||'#7FC4F2')+'" onclick="'+(own?'playCart(\''+c.id+'\')':'buyCart(\''+c.id+'\')')+'"><div class="ar-in'+(A.emo?' ar-emo':'')+'" style="'+(A.emo?'background:'+A.c:'background-image:url(img/ui/'+(A.img||'cover_kart')+'.webp)')+'">'+(A.emo?'<b class="ar-big">'+A.emo+'</b>':'')
    +(own?'':'<div class="ar-buy">🔒 '+c.p+' 💎'+(S.gems<c.p?'<small>te faltan '+(c.p-S.gems)+'</small>':'<small>¡Comprar!</small>')+'</div>')
    +'<div class="ar-nm">'+c.n+'</div></div></button>'; });
