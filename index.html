@@ -1360,7 +1360,18 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 #s-game.arc>.hud .lx{pointer-events:auto;width:34px;height:34px;font-size:16px;background:rgba(255,255,255,.85);box-shadow:0 2px 6px rgba(0,0,0,.25);}
 #s-game.arc .rn-hud{left:48px;} #s-game.arc .kq-hud{left:50px;} #s-game.arc .mz-hud{padding-left:40px;box-sizing:border-box;}
 #s-game.lp{background:linear-gradient(180deg,#1B2A7A,#3A1F8A)!important;} #s-game.lp #gameHost{padding:0;max-width:none!important;width:100%!important;}
-.lp-wrap{position:absolute;inset:0;overflow:hidden;} .lp-wrap .lp-stage{position:absolute;left:0;top:0;z-index:1;} .lp-wrap .lp-top{display:none!important;} .lp-wrap .lp-goal{position:absolute;top:6px;left:calc(50% + 18px);transform:translateX(-50%);z-index:3;}
+.lp-wrap{position:absolute;inset:0;overflow:hidden;}
+.lp-card-ov{position:absolute;inset:0;z-index:8;background:rgba(20,10,60,.55);display:flex;align-items:center;justify-content:center;animation:lpDim .3s ease-out;} .lp-card-ov.fade{animation:lpUndim .5s ease-in forwards;}
+@keyframes lpDim{from{background:rgba(20,10,60,0)}} @keyframes lpUndim{to{background:rgba(20,10,60,0)}}
+.lp-card{position:relative;width:min(78vw,300px);background:linear-gradient(180deg,#fff,#F4ECFF);border-radius:30px;border:5px solid #FFD34D;box-shadow:0 0 0 6px rgba(255,211,77,.35),0 18px 40px rgba(0,0,0,.45);text-align:center;padding:78px 10px 14px;margin-top:40px;font-family:'EQ Baloo',sans-serif;}
+.lp-card.in{animation:lpCardIn .4s cubic-bezier(.2,1.6,.4,1) both;} .lp-card.in::after{content:'';position:absolute;inset:-14px;border-radius:40px;box-shadow:0 0 50px 20px rgba(255,230,120,.9);animation:lpFlash .5s ease-out forwards;pointer-events:none;}
+@keyframes lpCardIn{from{transform:translate(var(--gx,0),var(--gy,-300px)) scale(.15);opacity:0}to{transform:none;opacity:1}} @keyframes lpFlash{from{opacity:1}to{opacity:0}}
+.lp-card.out{animation:lpCardOut .5s cubic-bezier(.6,-0.3,.8,.6) forwards;} @keyframes lpCardOut{0%{transform:none}25%{transform:scale(1.06)}100%{transform:translate(var(--gx,0),var(--gy,-300px)) scale(.12) rotate(-12deg);opacity:.2}}
+.lp-card-rib{position:absolute;top:-100px;left:50%;transform:translateX(-50%) rotate(-4deg);background:linear-gradient(180deg,#FF6FB0,#E0328A);color:#fff;font-weight:800;font-size:18px;border-radius:14px;padding:2px 14px;border:3px solid #fff;white-space:nowrap;z-index:2;}
+.lp-card-pic{position:absolute;left:50%;top:-74px;transform:translateX(-50%);width:140px;height:140px;background:#fff;border-radius:50%;border:5px solid #FFD34D;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.25);} .lp-card-pic img{width:110px;height:110px;object-fit:contain;}
+.lp-card-tiles{display:flex;gap:6px;justify-content:center;margin:2px 0 4px;} .lp-card-tiles b{width:46px;height:52px;border-radius:13px;background:linear-gradient(180deg,#FFE680,#F5B82E);box-shadow:0 4px 0 #B07A00;display:flex;align-items:center;justify-content:center;font-size:32px;color:#7A3E00;}
+.lp-card-en{font-size:44px;font-weight:800;color:#4A1E72;line-height:1;} .lp-card-es{font-size:21px;font-weight:700;color:#9A6AD0;}
+.lp-wrap .lp-goal.pop{animation:lpGoalPop .5s ease-out;} @keyframes lpGoalPop{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.18)}100%{transform:translateX(-50%) scale(1)}} .lp-wrap .lp-stage{position:absolute;left:0;top:0;z-index:1;} .lp-wrap .lp-top{display:none!important;} .lp-wrap .lp-goal{position:absolute;top:6px;left:calc(50% + 18px);transform:translateX(-50%);z-index:3;}
 #s-game.lp>.hud,#s-game.lp .mg-guide{} #s-game.lp #gameHost{position:absolute!important;inset:0;margin:0!important;}
 .lp-top{display:flex;gap:6px;justify-content:center;} .lp-pill{background:rgba(40,20,90,.85);color:#fff;border:2px solid #B89BFF;border-radius:16px;padding:1px 10px;font:800 15px 'EQ Baloo',sans-serif;}
 .lp-goal{display:flex;gap:5px;align-items:center;background:#fff;border-radius:18px;padding:5px 8px;box-shadow:0 4px 0 #9F7BE0;} .lp-pic{width:44px;height:44px;border-radius:12px;background:#FFF3D6;display:flex;align-items:center;justify-content:center;} .lp-pic img{width:40px;height:40px;object-fit:contain;}
@@ -2993,7 +3004,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='30/11 · v225';
+var APP_VER='30/11 · v226';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4822,7 +4833,7 @@ if('serviceWorker' in navigator){
 <script src="cloudsync.js?v=4"></script>
 <script src="weekly.js?v=7"></script>
 <script src="maze.js?v=8"></script>
-<script src="lp.js?v=32"></script>
+<script src="lp.js?v=33"></script>
 <script src="guard.js?v=8"></script>
 <script src="cert.js?v=5"></script>
 <script src="bricks.js?v=24"></script>
