@@ -65,9 +65,11 @@ function play(host){
   host.innerHTML='<div class="rn-wrap dn-wrap" id="dnW"><div class="rn-hud dn-hud"><span id="dnHp">❤️❤️❤️</span><span id="dnEgg">🥚 0/5</span><span id="dnGem">💎 0</span></div>'
    +'<div class="dn-mis" id="dnMis"></div><div class="dn-arrow" id="dnArr"><i>⬆</i><small id="dnArrL">🥚</small></div>'
    +'<div class="rn-big" id="dnBig"></div><div class="rn-hitfx" id="dnHit"></div>'
+   +'<div class="dn-pad" id="dnPad"><img src="'+DIMG+'pad.webp" alt="" draggable="false">'
    +'<div class="dn-joy" id="dnJoy"><div class="dn-knob" id="dnKnob"></div></div>'
-   +'<button class="dn-btn jump" id="dnJump"><span>⬆</span></button><button class="dn-btn dash" id="dnDash">💥</button><div class="dn-quiz" id="dnQ"></div></div>';
-  var wrap=document.getElementById('dnW'), W=wrap.clientWidth||360, H=wrap.clientHeight||600;
+   +'<button class="dn-btn jump" id="dnJump"></button><button class="dn-btn dash" id="dnDash"></button>'
+   +'<button class="dn-btn sq shield" id="dnSh"><i id="dnShN"></i></button><button class="dn-btn sq freeze" id="dnFr"><i id="dnFrN"></i></button></div><div class="dn-quiz" id="dnQ"></div></div>';
+  var wrap=document.getElementById('dnW'), W=wrap.clientWidth||360, H=wrap.clientHeight||600, padH=Math.round(Math.min(W,520)*436/853); H=Math.max(200,H-padH+18); wrap.style.setProperty('--padh',padH+'px');
   var R=new T.WebGLRenderer({antialias:true,alpha:true}); R.setClearColor(0,0); R.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); R.setSize(W,H); R.outputEncoding=T.sRGBEncoding;
   wrap.insertBefore(R.domElement,wrap.firstChild);
   var scene=new T.Scene(); scene.fog=new T.Fog(WD.fog,38,125);
@@ -166,9 +168,9 @@ function play(host){
   /* --- controles: joystick (izquierda) + saltar y embestir (derecha) --- */
   var joy={x:0,y:0,id:null,cx:0,cy:0}, keys={}, paused=false, ended=false, t=0;
   var jEl=document.getElementById('dnJoy'), kEl=document.getElementById('dnKnob');
-  function jset(px,py){ var dx=px-joy.cx, dy=py-joy.cy, d=Math.hypot(dx,dy), m=46; if(d>m){dx*=m/d;dy*=m/d;} joy.x=dx/m; joy.y=dy/m; kEl.style.transform='translate('+dx+'px,'+dy+'px)'; }
+  function jset(px,py){ var dx=px-joy.cx, dy=py-joy.cy, d=Math.hypot(dx,dy), m=jEl.clientWidth*0.3||46; if(d>m){dx*=m/d;dy*=m/d;} joy.x=dx/m; joy.y=dy/m; kEl.style.transform='translate('+dx+'px,'+dy+'px)'; }
   function jrel(){ joy.x=0; joy.y=0; joy.id=null; kEl.style.transform=''; jEl.classList.remove('on'); }
-  wrap.addEventListener('touchstart',function(e){ for(var i=0;i<e.changedTouches.length;i++){ var tc=e.changedTouches[i], r=wrap.getBoundingClientRect(); if(joy.id===null&&tc.clientX-r.left<r.width*0.55&&tc.clientY-r.top>r.height*0.35&&!e.target.closest('.dn-quiz')){ joy.id=tc.identifier; var b=jEl.getBoundingClientRect(); joy.cx=b.left+b.width/2; joy.cy=b.top+b.height/2; jEl.classList.add('on'); jset(tc.clientX,tc.clientY); e.preventDefault(); } } },{passive:false});
+  wrap.addEventListener('touchstart',function(e){ for(var i=0;i<e.changedTouches.length;i++){ var tc=e.changedTouches[i], r=wrap.getBoundingClientRect(); var jb=jEl.getBoundingClientRect(); if(joy.id===null&&Math.hypot(tc.clientX-(jb.left+jb.width/2),tc.clientY-(jb.top+jb.height/2))<jb.width*0.62&&!e.target.closest('.dn-quiz')){ joy.id=tc.identifier; var b=jEl.getBoundingClientRect(); joy.cx=b.left+b.width/2; joy.cy=b.top+b.height/2; jEl.classList.add('on'); jset(tc.clientX,tc.clientY); e.preventDefault(); } } },{passive:false});
   wrap.addEventListener('touchmove',function(e){ for(var i=0;i<e.changedTouches.length;i++){ var tc=e.changedTouches[i]; if(tc.identifier===joy.id){ jset(tc.clientX,tc.clientY); e.preventDefault(); } } },{passive:false});
   wrap.addEventListener('touchend',function(e){ for(var i=0;i<e.changedTouches.length;i++)if(e.changedTouches[i].identifier===joy.id)jrel(); });
   wrap.addEventListener('touchcancel',jrel);
@@ -178,6 +180,14 @@ function play(host){
   function jump(){ if(paused||ended)return; if(me.ground){ me.vy=11.5; me.ground=false; SFX.jump(); dust(me,5); } }
   function dash(){ if(paused||ended||me.dashCd>0||me.hurt>0)return; me.dash=0.5; me.dashCd=0.9; SFX.whoosh(); if(navigator.vibrate)try{navigator.vibrate(20);}catch(e){} }
   btn('dnJump',jump); btn('dnDash',dash);
+  /* 🛡️ escudo (7 s sin daño) y ❄️ congelar (los bichitos se quedan quietos 6 s): 1 carga de cada uno, +1 por cada huevo */
+  var pw={sh:1,fr:1}, shieldT=0, freezeT=0;
+  function pwHud(){ var a=document.getElementById('dnShN'), b=document.getElementById('dnFrN'); if(a)a.textContent=pw.sh; if(b)b.textContent=pw.fr;
+   document.getElementById('dnSh').classList.toggle('off',pw.sh<1); document.getElementById('dnFr').classList.toggle('off',pw.fr<1); }
+  function shield(){ if(paused||ended)return; if(pw.sh<1){ try{sBad();}catch(e){} return; } pw.sh--; shieldT=7; me.inv=7; big('🛡️ Shield!',900); say('Shield!'); SFX.power(); pwHud(); }
+  function freeze(){ if(paused||ended)return; if(pw.fr<1){ try{sBad();}catch(e){} return; } pw.fr--; freezeT=6; big('❄️ Freeze!',900); say('Freeze!'); SFX.power(); pwHud();
+   foes.forEach(function(f){ if(!f.dead)f.s.material.color.setHex(0x9FDBFF); }); }
+  btn('dnSh',shield); btn('dnFr',freeze); pwHud();
   function onKey(e){ if(!GAME.on)return; var dn=e.type==='keydown'; keys[e.key]=dn; if(dn&&(e.key===' '||e.key==='z'))jump(); if(dn&&(e.key==='x'||e.key==='Shift'))dash(); }
   window.addEventListener('keydown',onKey); window.addEventListener('keyup',onKey);
 
@@ -201,7 +211,7 @@ function play(host){
 
   /* --- huevo: nace el dino bebé y pregunta una palabra --- */
   var pool=dinoWords(), wi=0, words=0;
-  function hatch(e){ e.got=true; eggsGot++; S.dino.eggs=(S.dino.eggs||0)+1; scene.remove(e.m); scene.remove(e.glow); SFX.power(); for(var q=0;q<26;q++)burstAt({x:e.x,y:e.y+0.5,z:e.z}); hud();
+  function hatch(e){ e.got=true; eggsGot++; pw.sh++; pw.fr++; pwHud(); S.dino.eggs=(S.dino.eggs||0)+1; scene.remove(e.m); scene.remove(e.glow); SFX.power(); for(var q=0;q<26;q++)burstAt({x:e.x,y:e.y+0.5,z:e.z}); hud();
    paused=true; var w=pool[wi++%pool.length], opts=shuffle([w].concat(shuffle(pool.filter(function(x){return x!==w&&x.e!==w.e;})).slice(0,2))), baby=pickR(['dn_trice','dn_brachio']), tries=0;
    var Q=document.getElementById('dnQ'); Q.innerHTML='<div class="dn-qbox"><img src="img/run/'+baby+'.webp" class="dn-baby" alt=""><div class="dn-qb"><b>🐣 Hi! I am a baby dino!</b><small>¡Hola! ¡Soy un dino bebé! ¿Qué es esto?</small></div>'
     +'<div class="dn-qe">'+w.e+'</div><div class="dn-qo">'+opts.map(function(o,i){return '<button data-i="'+i+'">'+o.en+'</button>';}).join('')+'</div></div>';
@@ -212,7 +222,7 @@ function play(host){
     else { tries++; b.disabled=true; b.classList.add('no'); sBad(); say(o.en); } }; }); }
   function openPortal(){ portalOn=true; lock.visible=false; pring.material.color.set(0xFFD36B); pring.material.emissive=new T.Color(0xFF9A3C); pring.material.emissiveIntensity=0.5; pin.material.opacity=0.75; SFX.gate(); big('🌀 ¡Se abrió el portal!<br><small>Volvé al principio</small>',2200); sayBoth('The portal is open!','¡Se abrió el portal!'); }
 
-  window.__dino={me:me,eggs:eggs,gems:gems,foes:foes,PL:PL,keys:keys,joy:joy,jump:jump,dash:dash,th:th,hatch:hatch,portal:{x:PX,z:PZ},st:function(){return {eggs:eggsGot,gems:gemsGot,hp:me.hp,ended:ended,paused:paused,portal:portalOn};}};
+  window.__dino={pw:function(){return pw;},shield:function(){shield();},freeze:function(){freeze();},me:me,eggs:eggs,gems:gems,foes:foes,PL:PL,keys:keys,joy:joy,jump:jump,dash:dash,th:th,hatch:hatch,portal:{x:PX,z:PZ},st:function(){return {eggs:eggsGot,gems:gemsGot,hp:me.hp,ended:ended,paused:paused,portal:portalOn};}};
 
   function end(win){ if(ended)return; ended=true; /* los juegos de la Sala ya son el premio: no dan gemas (las gemas del juego son solo para juntar y el récord) */ var wi2=DW.indexOf(WD), nw=null;
    var recNew=false; if(win){ var best=S.dino.done[WD.id]||0; if(gemsGot>best){ S.dino.done[WD.id]=gemsGot; recNew=best>0; } if(wi2+1>=S.dino.unl&&wi2+1<DW.length){ S.dino.unl=wi2+2; nw=DW[wi2+1]; } sWin(); burst(200); say('You did it!'); } else say('Oh no!');
@@ -238,6 +248,7 @@ function play(host){
    /* entrada */
    var jx=joy.x+((keys.ArrowRight||keys.d)?1:0)-((keys.ArrowLeft||keys.a)?1:0), jy=joy.y+((keys.ArrowDown||keys.s)?1:0)-((keys.ArrowUp||keys.w)?1:0);
    jx=Math.max(-1,Math.min(1,jx)); jy=Math.max(-1,Math.min(1,jy));
+   if(shieldT>0){ shieldT-=dt; me.inv=Math.max(me.inv,0.2); } if(freezeT>0){ freezeT-=dt; if(freezeT<=0)foes.forEach(function(f){ f.s.material.color.setHex(0xffffff); }); }
    if(me.hurt>0){ me.hurt-=dt; jx=0; jy=0; } if(me.inv>0)me.inv-=dt; if(me.dashCd>0)me.dashCd-=dt;
    /* girar con el costado, avanzar con arriba (la cámara siempre queda atrás: el dino se ve de espaldas) */
    var fwd=-jy, turn=-jx*(Math.abs(fwd)>0.3?1.5:1.8); /* giro más suave: menos mareo */ if(Math.abs(jx)<0.12)turn=0; me.yaw+=turn*dt;
@@ -267,6 +278,7 @@ function play(host){
    foes.forEach(function(f){
     if(f.dead){ if(f.fly>0){ f.fly-=dt; f.x+=f.vx*dt; f.z+=f.vz*dt; f.vy-=20*dt; f.s.position.set(f.x,f.s.position.y+f.vy*dt,f.z); f.s.material.rotation+=dt*14; f.sh.visible=false; if(f.fly<=0)scene.remove(f.s); } return; }
     var dx=me.x-f.x, dzz=me.z-f.z, d=Math.hypot(dx,dzz);
+    if(freezeT>0){ if(d<1.5&&Math.abs(me.y-f.s.position.y)<1.6&&(me.dash>0||me.vy<-2))beat(f); return; }
     if(d<9&&me.hp>0){ f.x+=dx/d*2.6*dt; f.z+=dzz/d*2.6*dt; } else { f.a+=(Math.random()-.5)*dt*2; var hx=f.hx-f.x, hz=f.hz-f.z; f.x+=(Math.cos(f.a)*1.2+hx*0.15)*dt; f.z+=(Math.sin(f.a)*1.2+hz*0.15)*dt; }
     var fy=groundAt(f.x,f.z,99); if(fy<0.2){ f.x-=dx/(d||1)*0.1; f.z-=dzz/(d||1)*0.1; fy=th(f.x,f.z); }
     f.s.position.set(f.x,fy+Math.abs(Math.sin(t*8+f.hx))*0.18,f.z); f.s.material.rotation=Math.sin(t*6+f.hz)*0.12; f.sh.position.set(f.x,fy+0.04,f.z);
@@ -281,6 +293,8 @@ function play(host){
    var bob=moving&&me.dash<=0?Math.abs(Math.sin(t*12))*0.12:0; me.dustT=(me.dustT||0)-dt; if(moving&&me.sp>5&&me.dustT<=0){ me.dustT=0.14; dust({x:me.x-Math.sin(me.yaw)*-0.9,y:me.y,z:me.z-Math.cos(me.yaw)*-0.9},1); }
    hero.position.set(me.x,me.y+bob,me.z); hero.material.rotation=me.hurt>0?Math.sin(me.hurt*20)*0.5:(-(joy.x||0)*0.12);
    var gh=groundAt(me.x,me.z,me.y+0.01); heroSh.position.set(me.x,gh+0.05,me.z); var hs=Math.max(0.4,1.9-(me.y-gh)*0.18); heroSh.scale.set(hs/1.9,hs/1.9,1);
+   if(!hero.shb){ hero.shb=new T.Sprite(new T.SpriteMaterial({map:haloTex,color:0x7FD8FF,transparent:true,depthWrite:false,blending:T.AdditiveBlending})); scene.add(hero.shb); }
+   hero.shb.visible=shieldT>0; if(shieldT>0){ hero.shb.position.set(me.x,me.y+1.3,me.z); var bs=3.4+Math.sin(t*6)*0.15; hero.shb.scale.set(bs,bs,1); hero.shb.material.opacity=shieldT<2&&Math.floor(t*8)%2?0.2:0.55; }
    if(me.dz>0){ me.dz-=dt; dz.position.set(me.x,me.y+hero.scale.y+0.2,me.z); dz.material.rotation=t*5; if(me.dz<=0)dz.visible=false; }
    /* cámara atrás del dino */
    var dy=me.yaw-camYaw; while(dy>Math.PI)dy-=2*Math.PI; while(dy<-Math.PI)dy+=2*Math.PI; camYaw+=dy*Math.min(1,dt*3.2);
