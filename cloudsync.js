@@ -25,8 +25,23 @@ function sync(force){ if(window.TEST_SNAP||busy||!window.S||!S.name||!navigator.
   var body={fields:{data:{stringValue:data},t:{timestampValue:new Date().toISOString()},ver:{stringValue:String(window.APP_VER||'')},
    ua:{stringValue:String(navigator.userAgent).slice(0,160)},size:{integerValue:String(data.length)}}};
   return fetch(url,{method:'PATCH',keepalive:data.length<60000,headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.id},body:JSON.stringify(body)})
-   .then(function(r){ if(r.status===401||r.status===403){ var cc=st(); cc.exp=0; put(cc); } if(!r.ok)throw new Error('http '+r.status); last=data; var cc2=st(); cc2.ok=Date.now(); put(cc2); });
+   .then(function(r){ if(r.status===401||r.status===403){ var cc=st(); cc.exp=0; put(cc); } if(!r.ok)throw new Error('http '+r.status); last=data; var cc2=st(); cc2.ok=Date.now(); put(cc2); syncSum(c); });
  }).catch(function(){}).then(function(){ busy=false; }); }
+/* 📊 RESUMEN ANÓNIMO (summary/{uid}, lectura pública, decisión del dueño 30/11): solo números y palabras en inglés del juego.
+   NUNCA nombre, fotos, escuela ni textos que ella escriba. Lo lee la revisión automática semanal. */
+function summary(){ var h=S.hist||{}, k=Object.keys(h), d=new Date(), days=[];
+ for(var i=0;i<30;i++){ var x=new Date(d); x.setDate(d.getDate()-i); var dk=(window.dkey?dkey(x):''), l=(S.dlog||{})[dk]; if(l||(S.days||{})[dk])days.push({d:dk,min:Math.round(((l&&l.sec)||0)/60),ok:(l&&l.ok)||0,n:(l&&l.n)||0,stops:(S.days||{})[dk]||0,phr:(S.phrD||{})[dk]||0}); }
+ var hard=k.filter(function(w){return h[w][1]>0;}).sort(function(a,b){return (h[b][1]-h[b][0]*0.3)-(h[a][1]-h[a][0]*0.3);}).slice(0,25).map(function(w){return [w,h[w][0],h[w][1]];});
+ var learn=Object.keys(S.learnD||{}).sort(function(a,b){return S.learnD[b]<S.learnD[a]?-1:1;});
+ var miss=(S.phrMiss||[]).slice(-20).map(function(m){ try{ return PHR[m.p].en.replace('{}',m.w); }catch(e){ return ''; } }).filter(Boolean);
+ var games={}; ['kart','bug','run','bricks','brk','maze','guard','dino'].forEach(function(g){ var o=S[g]; if(o&&typeof o==='object')games[g]={lv:o.lv||o.unl||0,best:o.best||0,wins:o.wins||0}; });
+ return {ver:String(window.APP_VER||''),world:S.world||1,prog:S.prog||0,lvl:window.lvl?lvl():0,streak:S.streak||0,gems:S.gems||0,
+  certs:Object.keys(S.certs||{}).filter(function(c){return !/^f_/.test(c);}),practiced:k.length,learned:learn.length,learnedRecent:learn.slice(0,30),
+  hard:hard,phrLearned:Object.keys(S.phrL||{}).length,phrMiss:miss,days:days,carts:S.carts||[],games:games,alb:S.alb?Object.keys(S.alb.own||{}).length:0,
+  chat:S.chatSt?{n:S.chatSt.n||0,said:S.chatSt.said||0,tap:S.chatSt.tap||0}:null,limit:window.limitMin?limitMin():0}; }
+var lastSum='';
+function syncSum(c){ try{ var j=JSON.stringify(summary()); if(j===lastSum)return; var url='https://firestore.googleapis.com/v1/projects/'+CFG.projectId+'/databases/(default)/documents/summary/'+c.uid;
+ fetch(url,{method:'PATCH',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.id},body:JSON.stringify({fields:{data:{stringValue:j},t:{timestampValue:new Date().toISOString()}}})}).then(function(r){ if(r.ok)lastSum=j; }).catch(function(){}); }catch(e){} }
 window.cloudSync=sync; window.cloudInfo=function(){ var c=st(); return {uid:c.uid||'',ok:c.ok||0}; };
 setTimeout(function(){ sync(true); },8000);
 setInterval(function(){ if(document.visibilityState==='visible')sync(false); },EVERY);
