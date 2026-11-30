@@ -261,14 +261,19 @@ function play(level){
   if(dd<PAD.r+20){ if(dd<16)return {z:'pad',d:null}; return {z:'pad',d:Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u')}; }
   for(var i=0;i<SPL.length;i++)if(x>=SPL[i].x0&&x<=SPL[i].x1&&y>=SPY0-10&&y<=SPY1+6)return {z:'sp',i:i};
   if(Math.sqrt((x-MAG.x)*(x-MAG.x)+(y-MAG.y)*(y-MAG.y))<MAG.r+25)return {z:'mag'};
-  if(x>PW*0.55)return {z:'mag'}; return {z:'pad',d:null}; }
+  if(x>PW*0.55)return {z:'mag'}; return {z:'pad',d:Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u')}; }
  function refresh(){ padDir=null; fireHeld=false; for(var k in touches){ var t=touches[k]; if(t.z==='pad'&&t.d)padDir=t.d; if(t.z==='mag')fireHeld=true; }
   DIRS.forEach(function(d){ var el=document.getElementById('gdA'+d); if(el)el.classList.toggle('on',(padDir||keyDir[keyDir.length-1])===d); });
   var m=document.getElementById('gdM'); if(m)m.classList.toggle('on',fireHeld); }
- function down(id,px,py){ var z=zone(px,py); touches[id]=z;
+ function down(id,px,py){ var z=zone(px,py); z.ox=px; z.oy=py; touches[id]=z;
   if(z.z==='sp'){ var el=document.getElementById('gdS'+z.i); if(el){ el.classList.add('on'); setTimeout(function(){ el.classList.remove('on'); },180); } cast(SPL[z.i].k); }
   if(z.z==='mag')fire(); if(z.z==='pad'&&z.d)try{ tone(520,.02,'sine',.04,0); }catch(e){} refresh(); }
- function mv(id,px,py){ var t=touches[id]; if(!t||t.z!=='pad')return; var z=zone(px,py); if(z.z==='pad'){ t.d=z.d; refresh(); } }
+ /* 👆 dedo chico (dueño 30/11): además de tocar las flechas, se puede apoyar el dedo en cualquier parte de la mitad izquierda
+    y deslizarlo un poquito (12 px) hacia donde quiere ir, como una palanca invisible */
+ function mv(id,px,py){ var t=touches[id]; if(!t||t.z!=='pad')return; var dx=px-t.ox, dy=py-t.oy, d=Math.sqrt(dx*dx+dy*dy);
+  if(d>12){ var nd=Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'); if(t.d&&t.d!==nd){ var keep=(t.d==='l'||t.d==='r')?Math.abs(dx)*1.3>Math.abs(dy):Math.abs(dy)*1.3>Math.abs(dx); var same=(t.d==='r'&&dx>0)||(t.d==='l'&&dx<0)||(t.d==='d'&&dy>0)||(t.d==='u'&&dy<0); if(keep&&same)nd=t.d; }
+   if(nd!==t.d){ t.d=nd; try{ tone(520,.02,'sine',.04,0); }catch(e){} } if(d>40){ t.ox=px-dx*(30/d); t.oy=py-dy*(30/d); } refresh(); return; }
+  var z=zone(px,py); if(z.z==='pad'&&d<4){ t.d=z.d; refresh(); } }
  function up(id){ delete touches[id]; refresh(); }
  pad.addEventListener('touchstart',function(e){ e.preventDefault(); [].forEach.call(e.changedTouches,function(t){ down(t.identifier,t.clientX,t.clientY); }); },{passive:false});
  pad.addEventListener('touchmove',function(e){ e.preventDefault(); [].forEach.call(e.changedTouches,function(t){ mv(t.identifier,t.clientX,t.clientY); }); },{passive:false});
