@@ -39,7 +39,7 @@ function play(level){
  /* pantalla completa (dueño 30/11): el lienzo ocupa todo el celular; el tablero lo más grande posible debajo de la palabra */
  var W=window.innerWidth, H=window.innerHeight, hudB=(document.getElementById('lpGoal').getBoundingClientRect().bottom||120)+8;
  var DPR=Math.min(2,window.devicePixelRatio||1); cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; stage.style.width=W+'px'; stage.style.height=H+'px'; c.setTransform(DPR,0,0,DPR,0,0);
- var CW=Math.min((W-28)/N,64), CH=CW, R=Math.max(7,Math.min(11,Math.floor((H-hudB-56)/CH))), BX=(W-CW*N)/2, BY=hudB+10+((H-hudB-50)-CH*R)/2;
+ N=Math.max(5,Math.min(7,Math.floor((W-28)/(Math.min((W-28)/7,64)*1.3)))); /* piezas 30% más grandes (dueño 30/11) */ var CW=Math.min((W-28)/N,84), CH=CW, R=Math.max(6,Math.min(11,Math.floor((H-hudB-56)/CH))), BX=(W-CW*N)/2, BY=hudB+10+((H-hudB-50)-CH*R)/2;
  var sc=Math.max(W/1199,H/1312)*1.0, IX=W/2-599*sc, IY=H/2-656*sc; /* escenario de fondo a pantalla completa; el tablero se dibuja con su marco */
  var WL=words(level), wi=0, word=null, li=0, done=[], need=Math.min(12,7+Math.floor(level/2)), moves=20+need*5, pts=0, over=false, busy=false, ham=2, mix=2, hamOn=false;
  var B=[], FX=[], fly=[], PT=[], BEAM=[], RAY=[], COMBO=null, shakeT=0, chain=0; T6=SETS[(level-1)%SETS.length].slice(); if(level>=8){ var ex=EXTRA.filter(function(x){ return T6.indexOf(x)<0; }); T6.push(ex[(level)%ex.length]); }
