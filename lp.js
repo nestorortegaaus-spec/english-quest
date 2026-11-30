@@ -61,7 +61,7 @@ function play(level){
  var CARDM=level%3===0; /* 🃏 cada 3 niveles: pantalla 9×9 cuadrada con tarjetas que caen al portal (dueño 30/11) */
  N=CARDM?9:Math.max(5,Math.min(7,Math.floor((W-28)/(Math.min((W-28)/7,64)*1.3)))); /* piezas 30% más grandes (dueño 30/11) */ var CW=CARDM?Math.min((W-24)/9,(H-hudB-190)/9):Math.min((W-28)/N,84), CH=CW, R=CARDM?9:Math.max(6,Math.min(10,Math.floor((H-hudB-150)/CH))), BX=(W-CW*N)/2, BY=hudB+10+((H-hudB-(CARDM?180:140))-CH*R)/2;
  var BGN=BGS[(level-1)%BGS.length]; im(BGN); /* escenario de fondo a pantalla completa, uno distinto por nivel */
- var WL=words(level), wi=0, word=null, li=0, done=[], need=CARDM?Math.min(5,2+Math.floor(level/6)):Math.min(12,7+Math.floor(level/2)), moves=CARDM?26+need*9:20+need*5, pts=0, over=false, busy=false, ham=2, mix=2, hamOn=false;
+ var WL=words(level), wi=0, word=null, li=0, done=[], need=CARDM?Math.min(5,2+Math.floor(level/6)):Math.min(12,7+Math.floor(level/2)), moves=CARDM?30+need*11:20+need*5, pts=0, over=false, busy=false, ham=2, mix=2, hamOn=false;
  var FXI=[]; var WPOP=[]; var B=[], FX=[], fly=[], PT=[], BEAM=[], RAY=[], COMBO=null, shakeT=0, chain=0; T6=SETS[(level-1)%SETS.length].slice(); if(level>=8){ var ex=EXTRA.filter(function(x){ return T6.indexOf(x)<0; }); T6.push(ex[(level)%ex.length]); }
  /* 🗺️ diseño del nivel (dueño 30/11): formas de tablero, obstáculos y rueda giratoria; rota con los niveles */
  var SHAPE=CARDM?'none':['none','corners','diamond','pillars','none','islands','corners','hole'][(level-1)%8];
