@@ -48,13 +48,16 @@ function play(level){
   if(word&&li<word.en.length&&Math.random()<0.28)return word.en[li].toUpperCase();
   if(word&&Math.random()<0.35)return word.en[(Math.random()*word.en.length)|0].toUpperCase();
   return 'AEIOUSTRNLCDMBPGH'[(Math.random()*17)|0]; }
- function mk(t){ var sp=(!t&&Math.random()<0.045)?(Math.random()<0.5?'row':'col'):null; return {t:t||rndT(),l:rndL(),sp:sp,y:0,vy:0,pop:0}; } /* ⚡ a veces cae una pieza especial (rompe fila o columna) */
+ function mk(t){ var sp=(!t&&Math.random()<0.045)?(Math.random()<0.5?'row':'col'):null, wild=!t&&!sp&&Math.random()<0.03; return {t:t||rndT(),l:rndL(),sp:sp,wild:wild,y:0,vy:0,pop:0}; } /* ⚡ a veces cae una pieza especial (rompe fila o columna) */
  function at(r,cc){ return (r>=0&&r<R&&cc>=0&&cc<N)?B[r][cc]:null; }
- function fill(){ for(var r=0;r<R;r++){ B[r]=[]; for(var cc=0;cc<N;cc++){ var p; do{ p=mk(); }while((cc>=2&&B[r][cc-1].t===p.t&&B[r][cc-2].t===p.t)||(r>=2&&B[r-1][cc].t===p.t&&B[r-2][cc].t===p.t)); B[r][cc]=p; } } }
+ function fill(){ for(var r=0;r<R;r++){ B[r]=[]; for(var cc=0;cc<N;cc++){ var p; do{ p=mk(); p.wild=false; p.sp=null; }while((cc>=2&&B[r][cc-1].t===p.t&&B[r][cc-2].t===p.t)||(r>=2&&B[r-1][cc].t===p.t&&B[r-2][cc].t===p.t)); B[r][cc]=p; } } for(var w9=0;w9<20;w9++){ var wr9=(Math.random()*R)|0, wc9=(Math.random()*N)|0; B[wr9][wc9].wild=true; if(findRuns().length)B[wr9][wc9].wild=false; else break; } }
  /* buscar grupos */
+ /* 🌈 COMODÍN (dueño 30/11): combina con cualquier pieza. Una línea vale si todas las piezas que no son comodín son del mismo tipo. */
+ function scanLine(get,len,push){ var lastEnd=-1; for(var st0=0;st0<len;st0++){ var base=null, e=st0; while(e<len){ var q=get(e); if(!q||q.t==='orb')break; if(!q.wild){ if(base===null)base=q.t; else if(q.t!==base)break; } e++; }
+   if(e-st0>=3&&e>lastEnd){ push(st0,e-st0); lastEnd=e; } } }
  function findRuns(){ var runs=[];
-  for(var r=0;r<R;r++){ var s=0; for(var cc=1;cc<=N;cc++){ if(cc<N&&at(r,cc)&&at(r,s)&&at(r,cc).t===at(r,s).t&&at(r,cc).t!=='orb')continue; if(cc-s>=3)runs.push({h:1,r:r,c:s,n:cc-s}); s=cc; } }
-  for(var cc2=0;cc2<N;cc2++){ var s2=0; for(var r2=1;r2<=R;r2++){ if(r2<R&&at(r2,cc2)&&at(s2,cc2)&&at(r2,cc2).t===at(s2,cc2).t&&at(r2,cc2).t!=='orb')continue; if(r2-s2>=3)runs.push({h:0,r:s2,c:cc2,n:r2-s2}); s2=r2; } }
+  for(var r=0;r<R;r++)scanLine(function(i){ return at(r,i); },N,function(s0,n){ runs.push({h:1,r:r,c:s0,n:n}); });
+  for(var cc2=0;cc2<N;cc2++)scanLine(function(i){ return at(i,cc2); },R,function(s0,n){ runs.push({h:0,r:s0,c:cc2,n:n}); });
   return runs; }
  function anyMove(){ for(var r=0;r<R;r++)for(var cc=0;cc<N;cc++){ if(B[r][cc].t==='orb')return true; var ds=[[0,1],[1,0]]; for(var k=0;k<2;k++){ var r2=r+ds[k][0], c2=cc+ds[k][1]; if(!at(r2,c2))continue; sw(r,cc,r2,c2); var ok=findRuns().length>0; sw(r,cc,r2,c2); if(ok)return true; } } return false; }
  /* 💡 pista: si pasan 15 s sin jugar, se iluminan las dos piezas a intercambiar */
@@ -78,7 +81,7 @@ function play(level){
     try{ tone(1200,.12,'sawtooth',.05,0); tone(1600,.1,'triangle',.05,.05); say('Zap!'); }catch(e){}
     for(var i=0;i<(sp==='row'?N:R);i++){ var kk=sp==='row'?r+','+i:i+','+cc; if(!set[kk]){ set[kk]=1; again=true; } } } }); }
   Object.keys(set).forEach(function(k){ var p=k.split(','), r=+p[0], cc=+p[1], q=B[r][cc]; if(!q)return; if(make&&make[k])return;
-   FX.push({x:cc,y:r,t:q.t,life:0.35}); var col=PCOL[q.t]||'#fff';
+   FX.push({x:cc,y:r,t:q.t,life:0.35}); var col=q.wild?['#FF4B6E','#FFB020','#FFE45C','#4FD06B','#3FA9F5','#B36BFF'][(Math.random()*6)|0]:(PCOL[q.t]||'#fff');
    for(var j=0;j<11;j++){ var a=Math.random()*Math.PI*2, v=2.5+Math.random()*4; PT.push({x:cc+0.5,y:r+0.5,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,c:j%3?col:'#FFFFFF',life:0.5+Math.random()*0.3,s:0.07+Math.random()*0.07,star:j%4===0}); }
    got.push({l:q.l,x:cc,y:r}); B[r][cc]=null; pts+=10; });
   /* letras (sin dibujarlas en las piezas, dueño 30/11): cada combinación suma la próxima letra de la palabra; 4 en línea = 2, 5+ = 3 */
@@ -152,7 +155,12 @@ function play(level){
    var sx=1, sy=1; if(q.land>0){ var lk=Math.sin((1-q.land/0.28)*Math.PI*2)*q.land/0.28; sx=1+0.16*lk; sy=1-0.16*lk; } if(q.pulse>0){ var pk=1+0.22*Math.sin((0.18-q.pulse)/0.18*Math.PI); sx*=pk; sy*=pk; c.save(); c.shadowColor=PCOL[q.t]||'#fff'; c.shadowBlur=18; }
    if(q.sp){ c.save(); c.shadowBlur=0; var pc=PCOL[q.t]||'#fff', pr2=CW*(0.5+0.04*Math.sin(t/140)); var rg=c.createRadialGradient(cx,cy,CW*0.1,cx,cy,pr2); rg.addColorStop(0,'rgba(255,255,255,.95)'); rg.addColorStop(0.45,pc); rg.addColorStop(1,'rgba(255,255,255,0)'); c.globalAlpha=0.8; c.fillStyle=rg; c.beginPath(); c.arc(cx,cy,pr2,0,7); c.fill(); c.globalAlpha=1;
     c.translate(cx,cy); c.rotate(t/500); c.fillStyle='#FFFFFF'; for(var sk=0;sk<6;sk++){ var sa=sk/6*Math.PI*2, sr=CW*0.44; c.beginPath(); c.arc(Math.cos(sa)*sr,Math.sin(sa)*sr,2.2+1.2*Math.sin(t/120+sk),0,7); c.fill(); } c.restore(); sx*=1.08+0.05*Math.sin(t/160); sy*=1.08+0.05*Math.sin(t/160); }
-   if(img.complete&&img.naturalWidth){ var ih=s*img.naturalHeight/img.naturalWidth; c.drawImage(img,cx-s*sx/2,cy-ih*sy/2+(ih*(1-sy))*0.5,s*sx,ih*sy); }
+   if(q.wild){ var wr=s*0.46*sx, blink=0.55+0.45*Math.abs(Math.sin(t/220)); c.save(); c.translate(cx,cy); c.rotate(t/700);
+    c.globalAlpha=0.5*blink; var hg=c.createRadialGradient(0,0,wr*0.4,0,0,wr*1.45); hg.addColorStop(0,'rgba(255,255,255,.9)'); hg.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=hg; c.beginPath(); c.arc(0,0,wr*1.45,0,7); c.fill(); c.globalAlpha=1;
+    var cg; try{ cg=c.createConicGradient(0,0,0); ['#FF4B6E','#FFB020','#FFE45C','#4FD06B','#3FA9F5','#B36BFF','#FF4B6E'].forEach(function(col,ii){ cg.addColorStop(ii/6,col); }); }catch(e){ cg=c.createLinearGradient(-wr,0,wr,0); ['#FF4B6E','#FFB020','#FFE45C','#4FD06B','#3FA9F5','#B36BFF'].forEach(function(col,ii){ cg.addColorStop(ii/5,col); }); }
+    c.fillStyle=cg; c.beginPath(); c.arc(0,0,wr,0,7); c.fill(); c.lineWidth=3; c.strokeStyle='rgba(255,255,255,'+blink+')'; c.stroke();
+    c.rotate(-t/700); c.fillStyle='rgba(255,255,255,'+(0.75+0.25*blink)+')'; c.beginPath(); for(var k5=0;k5<10;k5++){ var a5=-Math.PI/2+k5/10*Math.PI*2, r5=k5%2?wr*0.28:wr*0.62; c.lineTo(Math.cos(a5)*r5,Math.sin(a5)*r5); } c.closePath(); c.fill(); c.restore(); }
+   else if(img.complete&&img.naturalWidth){ var ih=s*img.naturalHeight/img.naturalWidth; c.drawImage(img,cx-s*sx/2,cy-ih*sy/2+(ih*(1-sy))*0.5,s*sx,ih*sy); }
    else { /* si la imagen todavía no cargó, igual se ve la pieza (el tablero nunca queda vacío) */ c.fillStyle=PCOL[q.t]||'#fff'; c.beginPath(); c.arc(cx,cy,s*0.38,0,7); c.fill(); c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=3; c.stroke(); }
    if(q.pulse>0)c.restore();
    if(q.sp){ c.restore(); /* sin flechas (dueño 30/11): destellos que titilan sobre la pieza */ for(var tw2=0;tw2<3;tw2++){ var ph=(t/600+tw2*0.33)%1, tx=cx+Math.cos(tw2*2.1+1)*CW*0.28, ty=cy+Math.sin(tw2*2.1+1)*CH*0.28, ts=CW*0.13*Math.sin(ph*Math.PI); if(ts<=0)continue; c.save(); c.translate(tx,ty); c.rotate(t/400); c.fillStyle='#FFFFFF'; c.shadowColor='#FFFFFF'; c.shadowBlur=8; c.beginPath(); for(var k3=0;k3<8;k3++){ var a3=k3/8*Math.PI*2, r4=k3%2?ts*0.3:ts; c.lineTo(Math.cos(a3)*r4,Math.sin(a3)*r4); } c.closePath(); c.fill(); c.restore(); } }
