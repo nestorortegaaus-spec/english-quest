@@ -48,7 +48,7 @@ var SPAWNS=[[0,0],[6,0],[12,0]];
 var PW=853, PH=632, PAD={x:223,y:276,r:215}, MAG={x:630,y:371,r:150},
  SPL=[{k:'shield',x0:438,x1:568,cx:549},{k:'freeze',x0:570,x1:698,cx:680},{k:'fire',x0:700,x1:832,cx:810}], SPY0=78, SPY1=218, BADGE_Y=198;
 var ARW={u:[131,80,184,150],d:[131,322,184,150],l:[27,184,150,184],r:[269,184,150,184]}; /* brazos de la cruz: x,y,ancho,alto */
-var D={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}, DIRS=['u','d','l','r'];
+var D={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}, DIRS=['u','d','l','r']; var OPP={u:'d',d:'u',l:'r',r:'l'};
 document.addEventListener('keydown',function(e){ var g=document.getElementById('s-game'); if(!KEYS||!GAME.on||!g||!g.classList.contains('gd'))return; if(KEYS(e.key,true))e.preventDefault(); });
 document.addEventListener('keyup',function(e){ var g=document.getElementById('s-game'); if(!KEYS||!g||!g.classList.contains('gd'))return; KEYS(e.key,false); });
 function art(en){ try{ return window.albArt?albArt(en):''; }catch(e){ return ''; } }
@@ -152,14 +152,19 @@ function play(level){
  /* 🦊 el zorrito se mueve SOLO mientras se mantiene apretada la flecha (sin terminar la casilla al soltar).
     Al doblar se acomoda solo al carril más cercano para entrar en los pasillos. */
  function free(cx2,cy2){ if(!inside(cx2,cy2))return false; var b=blk(cx2,cy2); if(b&&b.t!=='bush')return false; if(cx2===CRY.x&&cy2===CRY.y)return false; return true; }
- function movePlayer(dt,dir){ P.mv=false; if(!dir)return; P.f=dir; var v=D[dir], s=P.sp*dt, ax=v[0]?'x':'y', pr=v[0]?'y':'x', lane=Math.round(P[pr]), off=P[pr]-lane;
-  if(Math.abs(off)>0.02){ var fx=Math.round(P.x+v[0]*0.55), fy=Math.round(P.y+v[1]*0.55); var ahead=v[0]?free(fx,lane):free(lane,fy);
-   if(!ahead&&Math.abs(off)>0.3)return; var k=Math.min(Math.abs(off),s*1.2); P[pr]-=Math.sign(off)*k; if(Math.abs(off)>s){ P.mv=true; return; } P[pr]=lane; }
+ /* 🎯 asistencia para doblar (dueño 30/11): elige solo el carril libre más cercano y, si todavía no se puede doblar,
+    sigue derecho hacia donde venía y dobla apenas se abre el pasillo (con flechita guía) */
+ function laneFor(d){ var v=D[d], ax=v[0]?'x':'y', pr=v[0]?'y':'x', sign=v[0]||v[1], c0=Math.round(P[ax]+sign*0.55), best=null;
+  [Math.round(P[pr]),Math.floor(P[pr]),Math.ceil(P[pr])].forEach(function(l){ if(best!==null||Math.abs(P[pr]-l)>0.6)return; if(v[0]?free(c0,l):free(l,c0))best=l; }); return best; }
+ function movePlayer(dt,dir){ P.mv=false; P.q=null; if(!dir)return; var now=performance.now();
+  if(P.ld&&P.ld!==dir&&OPP[P.ld]!==dir&&now-P.lt<700&&laneFor(dir)===null&&laneFor(P.ld)!==null){ P.q=dir; dir=P.ld; }
+  P.f=dir; var v=D[dir], s=P.sp*dt, ax=v[0]?'x':'y', pr=v[0]?'y':'x', lf=laneFor(dir), lane=lf!==null?lf:Math.round(P[pr]), off=P[pr]-lane;
+  if(Math.abs(off)>0.02){ if(lf===null&&Math.abs(off)>0.3)return; var k=Math.min(Math.abs(off),s*1.8); P[pr]-=Math.sign(off)*k; if(Math.abs(off)>s*1.8){ P.mv=true; P.ld=dir; P.lt=now; return; } P[pr]=lane; }
   var sign=v[0]||v[1], cur=P[ax], nxt=cur+sign*s, edge=nxt+sign*0.45, cell=Math.round(edge), lx=v[0]?cell:lane, ly=v[0]?lane:cell;
   if(!free(lx,ly)){ var lim=cell-sign; nxt=sign>0?Math.min(nxt,lim):Math.max(nxt,lim); }
   for(var i=0;i<GO.length;i++){ var g=GO[i], gx=v[0]?nxt:P.x, gy=v[0]?P.y:nxt; if(Math.abs(g.x-gx)<0.9&&Math.abs(g.y-gy)<0.9&&Math.abs(g[ax]-nxt)<Math.abs(g[ax]-cur)){ nxt=cur; break; } }
   if(B&&!B.down){ var bx=v[0]?nxt:P.x, byy=v[0]?P.y:nxt; if(Math.abs(B.x-bx)<1.5&&Math.abs(B.y-byy)<1.2&&Math.abs(B[ax]-nxt)<Math.abs(B[ax]-cur))nxt=cur; }
-  if(nxt!==cur)P.mv=true; P[ax]=nxt; P.tx=Math.round(P.x); P.ty=Math.round(P.y); }
+  if(nxt!==cur){ P.mv=true; P.ld=dir; P.lt=now; } P[ax]=nxt; P.tx=Math.round(P.x); P.ty=Math.round(P.y); }
  function move(e,dt,dir){ if(e.x===e.tx&&e.y===e.ty){ if(!dir)return false; e.f=dir; var nx=e.x+D[dir][0], ny=e.y+D[dir][1]; if(!walk(nx,ny,e))return false; e.tx=nx; e.ty=ny; }
   var dx=e.tx-e.x, dy=e.ty-e.y, dist=Math.abs(dx)+Math.abs(dy), s=e.sp*dt;
   if(dist<=s){ e.x=e.tx; e.y=e.ty; } else { e.x+=Math.sign(dx)*s; e.y+=Math.sign(dy)*s; } return true; }
@@ -310,7 +315,8 @@ function play(level){
    if(g.big&&g.hp>1){ c.font=Math.round(CW*0.42)+'px sans-serif'; c.textAlign='center'; c.fillText('💪',cx(g.x)+CW*0.5,by(g.y)-CH*1.2); } }}); });
   poofs.forEach(function(p){ L.push({y:p.y,f:function(){ var k=1-p.t/0.7; c.globalAlpha=0.9; c.save(); c.translate(cx(p.x),by(p.y)-CH*0.5); c.rotate(t/200); var s=CW*(0.6+k); c.drawImage(im('spark'),-s/2,-s*0.28,s,s*0.56); c.restore(); c.globalAlpha=1; }}); });
   L.push({y:P.y,f:function(){ if(hurtT>0&&Math.floor(t/100)%2)return; var mv2=!!P.mv, bob=mv2?-Math.abs(Math.sin(t/90))*2.5:Math.sin(t/400)*1;
-   spr('fox_'+P.f,P.x,P.y,1.3,{dy:bob}); if(shieldT>0){ c.globalAlpha=(shieldT<2&&Math.floor(t/120)%2)?0.25:0.6; spr('shield',P.x,P.y+0.15,1.6); c.globalAlpha=1; } }});
+   spr('fox_'+P.f,P.x,P.y,1.3,{dy:bob}); if(P.q){ var qa={r:0,d:Math.PI/2,l:Math.PI,u:-Math.PI/2}[P.q], qx=cx(P.x)+D[P.q][0]*CW*0.8, qy=by(P.y)-CH*0.7+D[P.q][1]*CH*0.8, qz=CW*(0.3+0.05*Math.sin(t/90));
+    c.save(); c.translate(qx,qy); c.rotate(qa); c.beginPath(); c.moveTo(qz,0); c.lineTo(-qz*0.7,-qz*0.85); c.lineTo(-qz*0.7,qz*0.85); c.closePath(); c.fillStyle='#FFE45C'; c.strokeStyle='#7A3E00'; c.lineWidth=2.5; c.shadowColor='rgba(255,220,80,.9)'; c.shadowBlur=8; c.fill(); c.stroke(); c.restore(); } if(shieldT>0){ c.globalAlpha=(shieldT<2&&Math.floor(t/120)%2)?0.25:0.6; spr('shield',P.x,P.y+0.15,1.6); c.globalAlpha=1; } }});
   L.sort(function(a,b){ return a.y-b.y; }).forEach(function(o){ o.f(); });
   for(y=0;y<ROWS;y++)for(x=0;x<COLS;x++)if(M[y][x]&&M[y][x].t==='bush'){ var hide=(Math.round(P.x)===x&&Math.round(P.y)===y); if(hide)c.globalAlpha=0.75; spr(WD.bush,x,y,1.15); c.globalAlpha=1; }
   SH.forEach(function(s){ var px=cx(s.x), py=by(s.y)-CH*0.62;
