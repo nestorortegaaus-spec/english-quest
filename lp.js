@@ -71,11 +71,11 @@ function play(level){
   Object.keys(set).forEach(function(k){ var p=k.split(','), r=+p[0], cc=+p[1], q=B[r][cc]; if(!q)return; if(make&&make[k])return;
    FX.push({x:cc,y:r,t:q.t,life:0.35}); got.push({l:q.l,x:cc,y:r}); B[r][cc]=null; pts+=10; });
   /* letras (sin dibujarlas en las piezas, dueño 30/11): cada combinación suma la próxima letra de la palabra; 4 en línea = 2, 5+ = 3 */
-  var gain=LG; LG=0; var mid=got[(got.length/2)|0]||{x:3,y:3};
+  var gain=over?0:LG; LG=0; var mid=got[(got.length/2)|0]||{x:3,y:3};
   for(var g=0;g<gain&&word&&li<word.en.length;g++){ var ch=word.en[li].toUpperCase(); fly.push({l:ch,x:mid.x,y:mid.y,life:0.6+g*0.12}); li++; try{ sGood(); say(ch.toLowerCase()); }catch(e){} }
   drawGoal(); if(word&&li>=word.en.length)wordDone(); else if(gain)hint(); }
  var LG=0;
- function wordDone(){ var w=word; done.push(w); pts+=100; try{ markWord(w,true); sWin(); burst(40); }catch(e){} setTimeout(function(){ try{ say(w.en,0.85); }catch(e){} },250);
+ function wordDone(){ if(over)return; var w=word; done.push(w); pts+=100; try{ markWord(w,true); sWin(); burst(40); }catch(e){} setTimeout(function(){ try{ say(w.en,0.85); }catch(e){} },250);
   bubble('<b>'+w.en.toUpperCase()+'</b>! ✨'); hud();
   if(done.length>=need){ over=true; setTimeout(function(){ end(true); },1400); return; } setTimeout(function(){ if(!over)newWord(); },1300); }
  function resolve(swapA,swapB){ var runs=findRuns(); if(!runs.length){ busy=false; if(!over){ if(moves<=0){ over=true; setTimeout(function(){ end(false); },600); } else if(!anyMove()){ shuffle(true); } } return; }
