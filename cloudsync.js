@@ -38,7 +38,9 @@ function summary(){ var h=S.hist||{}, k=Object.keys(h), d=new Date(), days=[];
  return {ver:String(window.APP_VER||''),world:S.world||1,prog:S.prog||0,lvl:window.lvl?lvl():0,streak:S.streak||0,gems:S.gems||0,
   certs:Object.keys(S.certs||{}).filter(function(c){return !/^f_/.test(c);}),practiced:k.length,learned:learn.length,learnedRecent:learn.slice(0,30),
   hard:hard,phrLearned:Object.keys(S.phrL||{}).length,phrMiss:miss,days:days,carts:S.carts||[],games:games,alb:S.alb?Object.keys(S.alb.own||{}).length:0,
-  chat:S.chatSt?{n:S.chatSt.n||0,said:S.chatSt.said||0,tap:S.chatSt.tap||0}:null,limit:window.limitMin?limitMin():0}; }
+  chat:S.chatSt?{n:S.chatSt.n||0,said:S.chatSt.said||0,tap:S.chatSt.tap||0}:null,limit:window.limitMin?limitMin():0,
+  eco:Object.keys(S.eco||{}).sort().slice(-30).map(function(k){ var e=S.eco[k]; return {d:k,earn:e.earn,spend:e.spend,by:e.by,from:e.from,crys:e.crys,arcMin:Math.round(e.arc/60)}; }),
+  owned:{carts:(S.carts||[]).length,pets:(S.pets||[]).length,bugTracks:S.bug&&S.bug.own?S.bug.own.length:0,bugCars:S.bug&&S.bug.cars?S.bug.cars.length:0},crys:S.crys||0,crysMax:window.crysMax?crysMax():0}; }
 var lastSum='';
 function syncSum(c){ try{ var j=JSON.stringify(summary()); if(j===lastSum)return; var url='https://firestore.googleapis.com/v1/projects/'+CFG.projectId+'/databases/(default)/documents/summary/'+c.uid;
  fetch(url,{method:'PATCH',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.id},body:JSON.stringify({fields:{data:{stringValue:j},t:{timestampValue:new Date().toISOString()}}})}).then(function(r){ if(r.ok)lastSum=j; }).catch(function(){}); }catch(e){} }

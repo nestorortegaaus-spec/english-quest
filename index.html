@@ -1366,6 +1366,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .pa-lv-row{display:flex;align-items:center;gap:12px;} .pa-lv-med{width:64px;height:64px;flex:none;display:flex;align-items:center;justify-content:center;} .pa-lv-med .ce-ico{width:64px;height:64px;object-fit:contain;} .pa-lv-none{font-size:42px;}
 .pa-lv-t b{display:block;font-size:22px;color:#2F4A40;} .pa-lv-t span{font-size:14px;color:#6B7D76;font-weight:700;}
 .pa-test{border:2px dashed #B9D7CB;} .pa-new{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;} .pa-new small{font-size:12px;opacity:.85;font-weight:700;}
+.pa-rep{border:2px solid #CFE3DA;} .pa-rl{margin:4px 0 0;padding-left:20px;font-size:14px;color:#3B4A44;line-height:1.35;} .pa-rl li{margin:3px 0;}
 .pa-tgames{display:flex;flex-wrap:wrap;gap:6px;} .pa-tgames .pa-pin{flex:1 1 45%;margin:0;}
 .gd-wrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding-top:2px;}
 .gd-board{position:relative;touch-action:none;} .gd-board canvas{display:block;}
@@ -1960,7 +1961,7 @@ function wordsOf(u){var us=Array.isArray(u)?u:[u],out=[];us.forEach(function(i){
 /* ===== STATE ===== */
 var S={name:'',prog:0,stars:0,gems:0,world:1};
 function load(){try{var r=localStorage.getItem('englishQuest');if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}}
-function save(){if(TEST_SNAP)return;try{localStorage.setItem('englishQuest',JSON.stringify(S));}catch(e){}}
+function save(){if(TEST_SNAP)return;try{ecoNote();}catch(e){}try{localStorage.setItem('englishQuest',JSON.stringify(S));}catch(e){}}
 load();
 if(!S.world)S.world=1;
 var NODES=buildWorld(S.world);
@@ -2430,6 +2431,15 @@ function sessMin(){ return S.sessMin==null?20:S.sessMin; } /* 0 = sin descansos 
 function isOver(){ var p=playD(), L=limitMin(); return L>0&&p.sec>=(L+(p.extra||0))*60; }
 var REST_PENDING=false;
 /* ⏱️ solo cuenta el tiempo de juego ACTIVO: si nadie toca la pantalla por 2 minutos (app abierta y olvidada), deja de contar */
+/* 💰 ECONOMÍA para la revisión semanal (dueño 30/11): gemas ganadas/gastadas por día y en qué pantalla, cristales usados y
+   tiempo en la Sala de Juegos. Solo números; se sube en el resumen anónimo. */
+function ecoCtx(){ var on=document.querySelector('.screen.on'), id=on?on.id.replace('s-',''):'?'; if(id==='game'){ var g=document.getElementById('s-game'); if(g&&g.classList.contains('arc'))id='sala:'+(document.getElementById('gTitle')||{}).textContent; else id='camino'; } return String(id).slice(0,40); }
+function ecoDay(){ if(!S.eco)S.eco={}; var k=dkey(); if(!S.eco[k]){ S.eco[k]={earn:0,spend:0,by:{},from:{},crys:0,arc:0}; var ks=Object.keys(S.eco).sort(); while(ks.length>45)delete S.eco[ks.shift()]; } return S.eco[k]; }
+function ecoNote(){ var g=S.gems||0, c=S.crys||0; if(S._g0==null){ S._g0=g; S._c0=c; return; } var d=g-S._g0, dc=c-S._c0;
+ if(d||dc<0){ var e=ecoDay(), x=ecoCtx(); if(d>0){ e.earn+=d; e.from[x]=(e.from[x]||0)+d; } if(d<0){ e.spend-=d; e.by[x]=(e.by[x]||0)-d; } if(dc<0)e.crys-=dc; }
+ S._g0=g; S._c0=c; }
+setInterval(function(){ if(document.visibilityState!=='visible'||Date.now()-LAST_ACT>90000)return; var on=document.querySelector('.screen.on'); if(!on)return;
+ if(on.id==='s-arcade'||(on.id==='s-game'&&on.classList.contains('arc'))){ try{ ecoDay().arc+=10; }catch(e){} } },10000);
 var LAST_ACT=Date.now(); ['pointerdown','keydown','touchstart'].forEach(function(ev){ document.addEventListener(ev,function(){ LAST_ACT=Date.now(); },{passive:true,capture:true}); });
 setInterval(function(){ try{ if(document.visibilityState!=='visible'||!S.name)return; var on=document.querySelector('.screen.on'); if(!on)return;
   var id=on.id; if(['s-start','s-break','s-sleep','s-parents'].indexOf(id)>=0)return;
@@ -2880,7 +2890,11 @@ function paPeriods(){ var P=[7,15,30], r=P.map(function(){ return {sec:0,days:0,
  P.forEach(function(n,j){ r[j].newW=cnt(S.hfirst,j); r[j].learn=cnt(S.learnD,j); r[j].phrL=cnt(S.phrL,j); });
  return r; }
 function paHM(sec){ var m=Math.round(sec/60); if(m<60)return m+' min'; return Math.floor(m/60)+'h '+(m%60<10?'0':'')+(m%60)+'m'; }
-function renderParents(){
+function paReport(){ fetch('reports/weekly.json?t='+Date.now()).then(function(r){ if(!r.ok)throw 0; return r.json(); }).then(function(R){ var el=document.getElementById('paRep'); if(!el)return;
+  function list(t,a){ return a&&a.length?'<div class="pa-h" style="font-size:15px;margin-top:10px">'+t+'</div><ul class="pa-rl">'+a.map(function(x){ return '<li>'+String(x).replace(/</g,'&lt;')+'</li>'; }).join('')+'</ul>':''; }
+  el.innerHTML='<div class="pa-h">📬 Informe de la semana <small>'+(R.fecha||'')+'</small></div>'+list('Cómo le fue',R.resumen)+list('Economía del juego',R.economia)+list('Mejoras que subí',R.mejoras)+list('Te propongo (necesito tu OK)',R.propuestas); })
+ .catch(function(){ var el=document.getElementById('paRep'); if(el)el.innerHTML='<div class="pa-h">📬 Informe de la semana</div><div class="pa-note">El primer informe llega el domingo a la noche, después de la revisión automática.</div>'; }); }
+function renderParents(){ setTimeout(paReport,0);
  var h=S.hist||{}, keys=Object.keys(h), tot=0, ok=0, DN=['D','L','M','M','J','V','S'];
  keys.forEach(function(k){ok+=h[k][0];tot+=h[k][0]+h[k][1];});
  /* palabras que ya cumplían el criterio antes de que existiera el registro: se toma la fecha en que la vio por primera vez */
@@ -2894,6 +2908,7 @@ function renderParents(){
  var allSec=0; for(var dk in (S.dlog||{}))allSec+=S.dlog[dk].sec||0;
  var out='<div class="pa2">';
  // HERO
+ out+='<div class="pa-card pa-rep" id="paRep"><div class="pa-h">📬 Informe de la semana</div><div class="pa-note">Cargando…</div></div>';
  out+='<div class="pa-hero"><div class="pa-hero-t"><small>Progreso de</small><h2>'+nm+'</h2><span>'+(wi.ic||'🌍')+' Mundo '+(S.world||1)+' · '+wi.n+'</span><span>🔥 '+curStreak()+' días de racha</span></div>'
   +paRing(prog/nds,'#5FA88B',118,Math.round(prog/nds*100)+'%','del mundo')+'</div>';
  // 🎓 NIVEL POR CERTIFICADOS
@@ -2964,7 +2979,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='30/11 · v198';
+var APP_VER='30/11 · v199';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4787,7 +4802,7 @@ if('serviceWorker' in navigator){
 <script src="food.js?v=14"></script>
 <script src="album.js?v=20"></script>
 <script src="petlove.js?v=1"></script>
-<script src="cloudsync.js?v=3"></script>
+<script src="cloudsync.js?v=4"></script>
 <script src="weekly.js?v=6"></script>
 <script src="maze.js?v=7"></script>
 <script src="guard.js?v=6"></script>
