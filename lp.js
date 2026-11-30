@@ -33,7 +33,7 @@ var PCOL={star:'#FFD23F',moon:'#7FD8FF',ruby:'#FF3B5C',emerald:'#3FD86B',amethys
  book:'#B36BFF',potion2:'#E04FD8',cball:'#C86BFF',lantern:'#FFB020',hat:'#8A4FFF',staff:'#7FD8FF',bluestar:'#3FB5FF',moon2:'#9B5CF0',gemsq:'#3FA9F5',triangle:'#FF8A2A',rstar:'#FF7AD9',dice:'#C86BFF',brush:'#FF6FC2',
  pinwheel:'#3FE0D0',hourglass:'#FFC83D',magnet:'#FF3B3B',sunmoon:'#FFD23F',butterfly2:'#FF9AC8'};
 var CACHE={}; function im(n){ if(!CACHE[n]){ var i=new Image(); i.onerror=function(){ if(!i._r){ i._r=1; setTimeout(function(){ i.src=IMG+n+'.webp?r='+Date.now(); },300); } }; i.src=IMG+n+'.webp'; CACHE[n]=i; } return CACHE[n]; }
-[].concat.apply([],SETS).concat(EXTRA,['orb','sp_bolt','sp_bomb','sp_stars','sp_rainbow','ob_ice','ob_ice2','ob_chain','ob_crate','ob_crate2','ob_stone','wheel']).forEach(im);
+[].concat.apply([],SETS).concat(EXTRA,['fx/card','fx/portal','orb','sp_bolt','sp_bomb','sp_stars','sp_rainbow','ob_ice','ob_ice2','ob_chain','ob_crate','ob_crate2','ob_stone','wheel']).forEach(im);
 var N=7;
 function st(){ if(!S.lp)S.lp={lv:1,best:0}; return S.lp; }
 function art(en){ try{ return window.albArt?albArt(en):''; }catch(e){ return ''; } }
@@ -58,12 +58,13 @@ function play(level){
  /* pantalla completa (dueño 30/11): el lienzo ocupa todo el celular; el tablero lo más grande posible debajo de la palabra */
  var W=window.innerWidth, H=window.innerHeight, hudB=(document.getElementById('lpGoal').getBoundingClientRect().bottom||120)+8;
  var DPR=Math.min(2,window.devicePixelRatio||1); cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; stage.style.width=W+'px'; stage.style.height=H+'px'; c.setTransform(DPR,0,0,DPR,0,0);
- N=Math.max(5,Math.min(7,Math.floor((W-28)/(Math.min((W-28)/7,64)*1.3)))); /* piezas 30% más grandes (dueño 30/11) */ var CW=Math.min((W-28)/N,84), CH=CW, R=Math.max(6,Math.min(10,Math.floor((H-hudB-150)/CH))), BX=(W-CW*N)/2, BY=hudB+10+((H-hudB-140)-CH*R)/2;
+ var CARDM=level%3===0; /* 🃏 cada 3 niveles: pantalla 9×9 cuadrada con tarjetas que caen al portal (dueño 30/11) */
+ N=CARDM?9:Math.max(5,Math.min(7,Math.floor((W-28)/(Math.min((W-28)/7,64)*1.3)))); /* piezas 30% más grandes (dueño 30/11) */ var CW=CARDM?Math.min((W-24)/9,(H-hudB-190)/9):Math.min((W-28)/N,84), CH=CW, R=CARDM?9:Math.max(6,Math.min(10,Math.floor((H-hudB-150)/CH))), BX=(W-CW*N)/2, BY=hudB+10+((H-hudB-(CARDM?180:140))-CH*R)/2;
  var BGN=BGS[(level-1)%BGS.length]; im(BGN); /* escenario de fondo a pantalla completa, uno distinto por nivel */
- var WL=words(level), wi=0, word=null, li=0, done=[], need=Math.min(12,7+Math.floor(level/2)), moves=20+need*5, pts=0, over=false, busy=false, ham=2, mix=2, hamOn=false;
+ var WL=words(level), wi=0, word=null, li=0, done=[], need=CARDM?Math.min(5,2+Math.floor(level/6)):Math.min(12,7+Math.floor(level/2)), moves=CARDM?26+need*9:20+need*5, pts=0, over=false, busy=false, ham=2, mix=2, hamOn=false;
  var FXI=[]; var WPOP=[]; var B=[], FX=[], fly=[], PT=[], BEAM=[], RAY=[], COMBO=null, shakeT=0, chain=0; T6=SETS[(level-1)%SETS.length].slice(); if(level>=8){ var ex=EXTRA.filter(function(x){ return T6.indexOf(x)<0; }); T6.push(ex[(level)%ex.length]); }
  /* 🗺️ diseño del nivel (dueño 30/11): formas de tablero, obstáculos y rueda giratoria; rota con los niveles */
- var SHAPE=['none','corners','diamond','pillars','none','islands','corners','hole'][(level-1)%8];
+ var SHAPE=CARDM?'none':['none','corners','diamond','pillars','none','islands','corners','hole'][(level-1)%8];
  var HOLE=[]; for(var hr=0;hr<R;hr++){ HOLE[hr]=[]; for(var hc=0;hc<N;hc++){ var hole=false, mc=(N-1)/2, mr=(R-1)/2;
    if(SHAPE==='corners')hole=(hr===0||hr===R-1)&&(hc===0||hc===N-1);
    if(SHAPE==='diamond')hole=Math.abs(hc-mc)/(mc+0.5)+Math.abs(hr-mr)/(mr+0.5)>1.15;
@@ -71,8 +72,8 @@ function play(level){
    if(SHAPE==='islands')hole=hc===Math.floor(N/2)&&hr>=2&&hr<=R-3;
    if(SHAPE==='hole')hole=Math.abs(hc-mc)<1&&Math.abs(hr-mr)<1;
    HOLE[hr][hc]=hole; } }
- var WHEEL=(level>=4&&level%3===1&&SHAPE!=='hole'&&SHAPE!=='islands')?{r:Math.floor(R/2),c:Math.floor(N/2),ang:0,spin:0}:null;
- var OBS={ice:level>=3?Math.min(8,2+Math.floor(level/2)):0, chain:level>=6?Math.min(5,level-5):0, crate:level>=4?Math.min(6,1+Math.floor(level/3)):0, stone:level>=7?Math.min(3,Math.floor((level-5)/2)):0};
+ var WHEEL=(!CARDM&&level>=4&&level%3===1&&SHAPE!=='hole'&&SHAPE!=='islands')?{r:Math.floor(R/2),c:Math.floor(N/2),ang:0,spin:0}:null;
+ var OBS=CARDM?{ice:Math.min(4,Math.floor(level/3)),chain:0,crate:0,stone:0}:{ice:level>=3?Math.min(8,2+Math.floor(level/2)):0, chain:level>=6?Math.min(5,level-5):0, crate:level>=4?Math.min(6,1+Math.floor(level/3)):0, stone:level>=7?Math.min(3,Math.floor((level-5)/2)):0};
  function inWheel(r,c){ return WHEEL&&Math.abs(r-WHEEL.r)<=1&&Math.abs(c-WHEEL.c)<=1; }
  function fixedQ(q){ return !q||q.block||q.lock>0; }
  function rndT(){ return T6[(Math.random()*T6.length)|0]; }
@@ -104,16 +105,19 @@ function play(level){
  function findMove(){ for(var r=0;r<R;r++)for(var cc=0;cc<N;cc++){ var q0=at(r,cc); if(fixedQ(q0))continue; if(q0.t==='orb'||q0.t==='special'){ var nb=[[r,cc+1],[r,cc-1],[r+1,cc],[r-1,cc]].find(function(x){ return !fixedQ(at(x[0],x[1])); }); if(nb)return [[r,cc],nb]; } var ds=[[0,1],[1,0]]; for(var k=0;k<2;k++){ var r2=r+ds[k][0], c2=cc+ds[k][1]; if(fixedQ(at(r2,c2)))continue; sw(r,cc,r2,c2); var ok=findRuns().length>0; sw(r,cc,r2,c2); if(ok)return [[r,cc],[r2,c2]]; } } return null; }
  function sw(a,b,c2,d){ var t=B[a][b]; B[a][b]=B[c2][d]; B[c2][d]=t; }
  /* palabra */
- function newWord(){ word=WL.length?WL[wi%WL.length]:{en:'star',es:'estrella',e:'⭐'}; wi++; li=0; drawGoal(); try{ say(word.en,0.85); }catch(e){} hint(); }
- function drawGoal(){ var el=document.getElementById('lpGoal'); if(!el||!word)return; var a=art(word.en);
+ function newWord(){ if(CARDM){ drawGoal(); cardSpawn(); return; } word=WL.length?WL[wi%WL.length]:{en:'star',es:'estrella',e:'⭐'}; wi++; li=0; drawGoal(); try{ say(word.en,0.85); }catch(e){} hint(); }
+ function drawGoal(){ var el=document.getElementById('lpGoal'); if(!el)return;
+  if(CARDM){ var hs='<span class="lp-gc">🃏</span>'; for(var gi=0;gi<need;gi++){ var cw0=cardWL[gi%Math.max(1,cardWL.length)], ga=gi<cardsOut&&cw0?art(cw0.en):''; hs+='<span class="lp-cardslot'+(gi<cardsOut?' on':'')+'">'+(ga?'<img src="'+ga+'" alt="">':'')+'</span>'; } el.innerHTML=hs+'<b class="lp-cnt">'+cardsOut+'/'+need+'</b>'; return; }
+  if(!word)return; var a=art(word.en);
   el.innerHTML='<span class="lp-pic">'+(a?'<img src="'+a+'" alt="">':'')+'</span>'+word.en.split('').map(function(ch,i){ return '<b class="'+(i<li?'on':i===li?'nx':'')+'">'+(i<li?ch.toUpperCase():'')+'</b>'; }).join('')+'<button class="lp-spk" id="lpSpk">🔊</button>';
   document.getElementById('lpSpk').onclick=function(){ try{ say(word.en,0.8); }catch(e){} }; }
  function hud(){ var a=document.getElementById('lpMv'); if(a)a.textContent='👣 '+moves; a=document.getElementById('lpWd'); if(a)a.textContent='📖 '+done.length+'/'+need;
 }
  var sayT=null; function bubble(t){ var el=document.getElementById('lpSay'); if(!el)return; el.innerHTML=t; el.classList.add('on'); clearTimeout(sayT); sayT=setTimeout(function(){ el.classList.remove('on'); },2200); }
- function hint(){ if(!word||li>=word.en.length)return; bubble('Match 3 to get the <b>'+word.en[li].toUpperCase()+'</b>!'); }
+ function hint(){ if(CARDM){ bubble('Break the pieces under the card! 🃏'); return; } if(!word||li>=word.en.length)return; bubble('Match 3 to get the <b>'+word.en[li].toUpperCase()+'</b>!'); }
  /* resolver */
- function clearSet(set,make){ var got=[], seen={}, again=true;
+ var CLR={};
+ function clearSet(set,make){ var got=[], seen={}, again=true; CLR={};
   /* ⚡ las piezas especiales que caen en la combinación disparan su poder (y encadenan otras especiales que alcancen) */
   while(again){ again=false; Object.keys(set).forEach(function(k){ if(seen[k])return; seen[k]=1; var p=k.split(','), r=+p[0], cc=+p[1], q=B[r][cc]; if(!q||(make&&make[k]))return;
    if(q.t==='special'&&!q.fired){ q.fired=1; soCells(r,cc,q.so).forEach(function(x){ var kk2=x[0]+','+x[1]; if(!set[kk2]){ set[kk2]=1; again=true; } }); }
@@ -127,13 +131,25 @@ function play(level){
    [[r-1,cc],[r+1,cc],[r,cc-1],[r,cc+1]].forEach(function(nb){ var qq=at(nb[0],nb[1]); if(qq&&qq.block&&qq.block<99)hit[nb[0]+','+nb[1]]=1; });
    FX.push({x:cc,y:r,t:q.t==='special'?'sp_'+q.so:q.t,life:0.35}); var col=q.wild?['#FF4B6E','#FFB020','#FFE45C','#4FD06B','#3FA9F5','#B36BFF'][(Math.random()*6)|0]:(PCOL[q.t]||'#fff');
    for(var j=0;j<11;j++){ var a=Math.random()*Math.PI*2, v=2.5+Math.random()*4; PT.push({x:cc+0.5,y:r+0.5,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,c:j%3?col:'#FFFFFF',life:0.5+Math.random()*0.3,s:0.07+Math.random()*0.07,star:j%4===0}); }
-   got.push({l:q.l,x:cc,y:r}); B[r][cc]=null; pts+=10; });
+   got.push({l:q.l,x:cc,y:r}); B[r][cc]=null; CLR[r+','+cc]=1; pts+=10; });
   Object.keys(hit).forEach(function(k){ var p=k.split(','); if(!set[k])hitBlock(+p[0],+p[1]); });
   /* letras (sin dibujarlas en las piezas, dueño 30/11): cada combinación suma la próxima letra de la palabra; 4 en línea = 2, 5+ = 3 */
+  if(CARDM){ LG=0; cardDrop(CLR); }
   var gain=over?0:LG; LG=0; var mid=got[(got.length/2)|0]||{x:3,y:3};
   for(var g=0;g<gain&&word&&li<word.en.length;g++){ var ch=word.en[li].toUpperCase(); fly.push({l:ch,x:mid.x,y:mid.y,life:0.6+g*0.12}); li++; try{ sGood(); say(ch.toLowerCase()); }catch(e){} }
   drawGoal(); if(word&&li>=word.en.length)wordDone(); else if(gain)hint(); }
  var LG=0;
+ /* 🃏 TARJETAS: ocupan 2×2 casillas; cuando se rompen piezas justo debajo, bajan una fila; al llegar al fondo entran al portal */
+ var CARDS=[], cardsOut=0, cardWL=WL.slice();
+ function cardSpawn(){ if(!CARDM||over||CARDS.length||cardsOut+CARDS.length>=need)return; var w=cardWL[(cardsOut)%Math.max(1,cardWL.length)]||{en:'star',es:'estrella'}, c0=1+((Math.random()*(N-3))|0);
+  var cd={r:0,c:c0,w:w,y:-2}; for(var y=0;y<2;y++)for(var x=0;x<2;x++)B[y][c0+x]={t:'card',card:1,block:99,l:'',y:0}; CARDS.push(cd); try{ say(w.en,0.85); }catch(e){} bubble('Break the pieces under the card! 🃏'); }
+ function cardDrop(cleared){ var moved=false; CARDS.slice().forEach(function(cd){ var r=cd.r, c0=cd.c; var hit=false; for(var yy=r+2;yy<R;yy++)if(cleared[yy+','+c0]||cleared[yy+','+(c0+1)])hit=true; if(!hit)return;
+   for(var x=0;x<2;x++){ var bel=B[r+2][c0+x]; B[r][c0+x]=(bel&&!bel.card)?bel:null; if(B[r][c0+x])B[r][c0+x].y=2; B[r+1][c0+x]={t:'card',card:1,block:99,l:'',y:0}; B[r+2][c0+x]={t:'card',card:1,block:99,l:'',y:0}; }
+   cd.r++; cd.y=-1; moved=true; try{ tone(700,.06,'triangle',.05,0); }catch(e){}
+   if(cd.r+1>=R-1){ /* llegó al fondo: entra al portal */ for(var y=0;y<2;y++)for(var x2=0;x2<2;x2++)B[cd.r+y][c0+x2]=null; CARDS.splice(CARDS.indexOf(cd),1); cardsOut++; done.push(cd.w);
+    FXI.push({n:'fx/portal',x:c0+0.5,y:R-0.2,sz:3.2,life:0.9,max:0.9}); pts+=150; try{ markWord(cd.w,true); }catch(e){} drawGoal();
+    var last=cardsOut>=need; if(last)over=true; CARD=true; setTimeout(function(){ CARD=false; wordCard(cd.w,function(){ if(last){ setTimeout(function(){ end(true); },400); } else { cardSpawn(); gravity(); resolve(); } }); },350); } });
+  return moved; }
  function hitBlock(r,cc){ var q=B[r][cc]; if(!q||!q.block||q.block>=99)return; q.block--; q.pulse=0.3; try{ tone(260,.08,'square',.06,0); }catch(e){}
   for(var j=0;j<8;j++){ var a=Math.random()*Math.PI*2; PT.push({x:cc+0.5,y:r+0.5,vx:Math.cos(a)*4,vy:Math.sin(a)*4-2,c:'#C98A3A',life:0.6,s:0.09,star:false}); }
   if(q.block<=0){ B[r][cc]=null; FXI.push({n:'fx2/boom',x:cc,y:r,sz:1.6,life:0.45,max:0.45}); pts+=20; } else q.t='ob_crate2'; }
@@ -243,7 +259,7 @@ function play(level){
   if(sel&&Math.abs(sel[0]-p[0])+Math.abs(sel[1]-p[1])===1){ var s=sel; sel=null; trySwap(s,p); } else { sel=(sel&&sel[0]===p[0]&&sel[1]===p[1])?null:p; try{ tone(600,.03,'sine',.05,0); }catch(_){} } });
  /* fin */
  function end(okWin){ GAME.stop(); var G=st(); if(okWin)G.lv=level+1; G.best=Math.max(G.best||0,pts); save(); var b=document.getElementById('rewBody');
-  b.innerHTML='<div class="chest"><img src="'+IMG+(okWin?'star':'moon')+'.webp" alt="" style="width:110px"></div><h2>'+(okWin?'¡Nivel '+level+' superado!':'¡Casi!')+'</h2><p>'+(okWin?'Armaste todas las palabras. ¡Se abrió el nivel '+(level+1)+'!':'Te quedaste sin movimientos. ¡Probá otra vez!')+'</p><div class="rewpill">Puntos: '+pts+'</div>'
+  b.innerHTML='<div class="chest"><img src="'+IMG+(okWin?'star':'moon')+'.webp" alt="" style="width:110px"></div><h2>'+(okWin?'¡Nivel '+level+' superado!':'¡Casi!')+'</h2><p>'+(okWin?(CARDM?'Bajaste todas las tarjetas al portal.':'Armaste todas las palabras.')+' ¡Se abrió el nivel '+(level+1)+'!':'Te quedaste sin movimientos. ¡Probá otra vez!')+'</p><div class="rewpill">Puntos: '+pts+'</div>'
    +(done.length?'<div class="bk-words gd-words"><small>Words you made</small>'+done.map(function(w2){ var a=art(w2.en); return '<button onclick="say(\''+w2.en+'\')">'+(a?'<b><img src="'+a+'" alt=""></b>':'')+'<span>'+w2.en+'</span><i>'+w2.es+'</i></button>'; }).join('')+'</div>':'')
    +'<div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div><button class="btn teal" onclick="startLP()">'+(okWin?'Siguiente nivel':'Reintentar')+'</button><div style="height:8px"></div><button class="btn ghost" onclick="openArcade()">Volver a la Sala de Juegos</button>';
   show('s-reward'); if(okWin){ try{ sWin(); burst(160); }catch(e){} } }
@@ -262,6 +278,7 @@ function play(level){
   for(var r2=0;r2<R;r2++)for(var c2=0;c2<N;c2++){ var q=B[r2][c2]; if(!q)continue; if(q.y<0){ q.vy=(q.vy||0)+dt*45; q.y=Math.min(0,q.y+q.vy*dt); if(q.y===0){ q.vy=0; q.land=0.28; } } else q.y=0; if(q.land>0)q.land-=dt; if(q.pulse>0)q.pulse-=dt;
    var fr=r2, fc=c2; if(SWP){ var k=Math.min(1,SWP.t/0.16); var st0=(SWP.a[0]===r2&&SWP.a[1]===c2)?SWP.b:(SWP.b[0]===r2&&SWP.b[1]===c2)?SWP.a:null; if(st0){ fr=st0[0]+(r2-st0[0])*k; fc=st0[1]+(c2-st0[1])*k; } }
    var cx=BX+(fc+0.5)*CW, cy=BY+(fr+0.5+q.y)*CH;
+   if(q.card)continue;
    var img=im(q.t==='special'?'sp_'+q.so:q.t), s=CW*(q.t==='orb'||q.t==='special'?1.0:q.block?0.96:0.94);
    if(q.t==='special'){ c.save(); c.shadowColor='#FFF6B0'; c.shadowBlur=12+8*Math.sin(t/110); var ps=1+0.06*Math.sin(t/150); s*=ps; }
    if(q.sp){ c.save(); c.shadowColor='#FFF6B0'; c.shadowBlur=14+6*Math.sin(t/120); }
@@ -282,7 +299,13 @@ function play(level){
    if(q.lock>0){ var li2=im(q.lk==='chain'?'ob_chain':q.lock>=2?'ob_ice':'ob_ice2'); if(li2.complete&&li2.naturalWidth){ c.save(); c.globalAlpha=q.lk==='chain'?0.95:0.72; c.drawImage(li2,cx-CW*0.5,cy-CH*0.5,CW,CH); c.restore(); } }
    if(q.sp){ c.restore(); /* sin flechas (dueño 30/11): destellos que titilan sobre la pieza */ for(var tw2=0;tw2<3;tw2++){ var ph=(t/600+tw2*0.33)%1, tx=cx+Math.cos(tw2*2.1+1)*CW*0.28, ty=cy+Math.sin(tw2*2.1+1)*CH*0.28, ts=CW*0.13*Math.sin(ph*Math.PI); if(ts<=0)continue; c.save(); c.translate(tx,ty); c.rotate(t/400); c.fillStyle='#FFFFFF'; c.shadowColor='#FFFFFF'; c.shadowBlur=8; c.beginPath(); for(var k3=0;k3<8;k3++){ var a3=k3/8*Math.PI*2, r4=k3%2?ts*0.3:ts; c.lineTo(Math.cos(a3)*r4,Math.sin(a3)*r4); } c.closePath(); c.fill(); c.restore(); } }
  }
+  /* 🃏 tarjetas: marco dorado con el dibujo y la palabra */
+  CARDS.forEach(function(cd){ if(cd.y<0)cd.y=Math.min(0,cd.y+dt*5); var fr0=im('fx/card'), x0=BX+cd.c*CW, y0=BY+(cd.r+cd.y)*CH, sz=CW*2, bob=Math.sin(t/300)*1.5;
+   c.save(); c.shadowColor='#FFE45C'; c.shadowBlur=14+6*Math.sin(t/200); if(fr0.complete&&fr0.naturalWidth)c.drawImage(fr0,x0,y0+bob,sz,sz); c.restore();
+   var a=art(cd.w.en); if(a){ var pi=im('../../'+a.replace(/\.webp$/,'')); if(pi.complete&&pi.naturalWidth)c.drawImage(pi,x0+sz*0.24,y0+sz*0.14+bob,sz*0.52,sz*0.5); }
+   c.font='900 '+Math.round(sz*0.17)+'px "EQ Baloo",sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillStyle='#4A1E72'; c.fillText(cd.w.en,x0+sz/2,y0+sz*0.76+bob); });
   c.restore();
+  if(CARDM){ var po=im('fx/portal'); if(po.complete&&po.naturalWidth){ var pw2=Math.min(W*0.55,CW*6), ph2=pw2*po.naturalHeight/po.naturalWidth; c.save(); c.globalAlpha=0.9+0.1*Math.sin(t/250); c.drawImage(po,W/2-pw2/2,BY+CH*R+4,pw2,ph2); c.restore(); } }
   /* haz de la pieza rayo */
   BEAM=BEAM.filter(function(b){ b.life-=dt; var k=b.life/0.4; c.save(); c.globalAlpha=Math.max(0,k); var g; if(b.sp==='row'){ var yy=BY+(b.r+0.5)*CH; g=c.createLinearGradient(0,yy-CH*0.4,0,yy+CH*0.4); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(0.5,'rgba(255,250,200,1)'); g.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=g; var x0b=b.reach&&b.reach<50?Math.max(0,b.c-b.reach):0, x1b=b.reach&&b.reach<50?Math.min(N,b.c+b.reach+1):N; c.fillRect(BX+x0b*CW,yy-CH*0.4*k-4,(x1b-x0b)*CW,(CH*0.8*k)+8); }
    else { var xx=BX+(b.c+0.5)*CW; g=c.createLinearGradient(xx-CW*0.4,0,xx+CW*0.4,0); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(0.5,'rgba(255,250,200,1)'); g.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=g; var y0b=b.reach&&b.reach<50?Math.max(0,b.r-b.reach):0, y1b=b.reach&&b.reach<50?Math.min(R,b.r+b.reach+1):R; c.fillRect(xx-CW*0.4*k-4,BY+y0b*CH,(CW*0.8*k)+8,(y1b-y0b)*CH); } c.restore(); return b.life>0; });
@@ -315,6 +338,6 @@ function play(level){
   if(SWP){ SWP.t+=dt; if(SWP.t>=0.16){ var cb=SWP.cb; SWP=null; cb&&cb(); } }
   draw(t,dt); GAME.raf=requestAnimationFrame(loop); }
  fill(); while(!anyMove())fill(); hud(); pwHud(); newWord(); GAME.on=true; GAME.raf=requestAnimationFrame(loop);
- window.__lp={PW:PW,usePw:function(i,p){ PSEL=i; usePower(p); },HOLE:HOLE,WHEEL:WHEEL,B:B,swap:trySwap,state:function(){ return {moves:moves,done:done.length,need:need,li:li,word:word&&word.en,busy:busy,over:over}; },runs:findRuns};
+ window.__lp={CARDS:function(){return CARDS;},cardsOut:function(){return cardsOut;},PW:PW,usePw:function(i,p){ PSEL=i; usePower(p); },HOLE:HOLE,WHEEL:WHEEL,B:B,swap:trySwap,state:function(){ return {moves:moves,done:done.length,need:need,li:li,word:word&&word.en,busy:busy,over:over}; },runs:findRuns};
 }
 })();
