@@ -63,7 +63,7 @@ function play(host){
   if(!TX.enemy){ TX.enemy=emojiTex(WD.en,128); IM.enemy={width:1,height:1}; }
   S.crys--; save(); gScore('🔮'+S.crys); document.getElementById('gTitle').textContent=WD.e+' Dino Adventure · '+WD.n;
   host.innerHTML='<div class="rn-wrap dn-wrap" id="dnW"><div class="rn-hud dn-hud"><span id="dnHp">❤️❤️❤️</span><span id="dnEgg">🥚 0/5</span><span id="dnGem">💎 0</span></div>'
-   +'<div class="dn-mis" id="dnMis"></div><div class="dn-arrow" id="dnArr"><i>⬆</i><small id="dnArrL">🥚</small></div>'
+   +'<div class="dn-goal" id="dnGoal"></div><div class="dn-mis" id="dnMis"></div><div class="dn-arrow" id="dnArr"><i>⬆</i><small id="dnArrL">🥚</small></div>'
    +'<div class="rn-big" id="dnBig"></div><div class="rn-hitfx" id="dnHit"></div>'
    +'<div class="dn-pad" id="dnPad"><img src="'+DIMG+'pad.webp" alt="" draggable="false">'
    +'<div class="dn-joy" id="dnJoy"><div class="dn-knob" id="dnKnob"></div></div>'
@@ -199,6 +199,12 @@ function play(host){
   function dust(p,n){ for(var i=0;i<n;i++){ var s=new T.Sprite(new T.SpriteMaterial({map:dustTex,transparent:true,depthWrite:false})); s.scale.set(1,1,1); s.position.set(p.x+(Math.random()-.5)*1.2,(p.y||0)+0.3,p.z+(Math.random()-.5)*1.2); scene.add(s); fx.push({s:s,vx:(Math.random()-.5)*2.5,vy:1+Math.random()*1.5,vz:(Math.random()-.5)*2.5,life:0.7,g:1,grow:1}); } }
   function sparkle(p){ var s=new T.Sprite(new T.SpriteMaterial({map:sparkTex,transparent:true,depthWrite:false})); s.scale.set(1.2,1.2,1); s.position.set(p.x,p.y,p.z); scene.add(s); fx.push({s:s,vx:0,vy:2.5,vz:0,life:0.6,g:0,grow:1}); }
   function big(txt,ms){ var b=document.getElementById('dnBig'); if(!b)return; b.innerHTML=txt; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(b._t); b._t=setTimeout(function(){b.classList.remove('on');},ms||1400); }
+  /* 🥚 objetivo principal siempre visible y recordado (pedido del dueño 30/11: 'no sabe qué tiene que hacer') */
+  var lastProg=0, nudgeT=0;
+  function goalTxt(){ return portalOn?['🌀 Go to the portal!','¡Andá al portal! Seguí la flecha'] : ['🥚 Find the eggs! '+eggsGot+'/5','¡Buscá los huevos! Seguí la flecha naranja']; }
+  function goalNudge(talk){ var g=goalTxt(), el=document.getElementById('dnGoal'); if(el){ el.innerHTML=g[0]+'<small>'+g[1]+'</small>'; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
+   var ar=document.getElementById('dnArr'); if(ar){ ar.classList.remove('pulse'); void ar.offsetWidth; ar.classList.add('pulse'); }
+   if(talk)sayBoth(portalOn?'Go to the portal!':'Find the eggs!',g[1]); lastProg=t; }
   var MIS=null; function misHud(){ var m=document.getElementById('dnMis'); if(!m||!MIS)return; m.innerHTML=MIS.done?'🦕 ✓':'🦕 '+GEMN[MIS.ci][2]+' '+MIS.n+'/3'; m.classList.toggle('ok',!!MIS.done); }
   function hud(){ document.getElementById('dnHp').textContent='❤️'.repeat(Math.max(0,me.hp))+'🤍'.repeat(Math.max(0,3-me.hp)); document.getElementById('dnEgg').textContent='🥚 '+eggsGot+'/5'; document.getElementById('dnGem').textContent='💎 '+gemsGot; }
 
@@ -211,7 +217,7 @@ function play(host){
 
   /* --- huevo: nace el dino bebé y pregunta una palabra --- */
   var pool=dinoWords(), wi=0, words=0;
-  function hatch(e){ e.got=true; eggsGot++; pw.sh++; pw.fr++; pwHud(); S.dino.eggs=(S.dino.eggs||0)+1; scene.remove(e.m); scene.remove(e.glow); SFX.power(); for(var q=0;q<26;q++)burstAt({x:e.x,y:e.y+0.5,z:e.z}); hud();
+  function hatch(e){ e.got=true; eggsGot++; lastProg=t; setTimeout(function(){ goalNudge(false); },50); pw.sh++; pw.fr++; pwHud(); S.dino.eggs=(S.dino.eggs||0)+1; scene.remove(e.m); scene.remove(e.glow); SFX.power(); for(var q=0;q<26;q++)burstAt({x:e.x,y:e.y+0.5,z:e.z}); hud();
    paused=true; var w=pool[wi++%pool.length], opts=shuffle([w].concat(shuffle(pool.filter(function(x){return x!==w&&x.e!==w.e;})).slice(0,2))), baby=pickR(['dn_trice','dn_brachio']), tries=0;
    var Q=document.getElementById('dnQ'); Q.innerHTML='<div class="dn-qbox"><img src="img/run/'+baby+'.webp" class="dn-baby" alt=""><div class="dn-qb"><b>🐣 Hi! I am a baby dino!</b><small>¡Hola! ¡Soy un dino bebé! ¿Qué es esto?</small></div>'
     +'<div class="dn-qe">'+w.e+'</div><div class="dn-qo">'+opts.map(function(o,i){return '<button data-i="'+i+'">'+o.en+'</button>';}).join('')+'</div></div>';
@@ -220,7 +226,7 @@ function play(host){
     if(o===w){ b.classList.add('ok'); if(!tries){ words++; } markWord(w,!tries); sGood(); say(w.en); Q.querySelector('.dn-qb').innerHTML='<b>Yes! '+w.e+' '+w.en+'!</b><small>¡Sí! '+w.es+' · ¡Gracias! 💛</small>'; Q.querySelectorAll('.dn-qo button').forEach(function(x){x.disabled=true;});
      setTimeout(function(){ Q.classList.remove('on'); paused=false; last=0; if(eggsGot>=5)openPortal(); else big('🥚 '+eggsGot+'/5',1100); },2100); }
     else { tries++; b.disabled=true; b.classList.add('no'); sBad(); say(o.en); } }; }); }
-  function openPortal(){ portalOn=true; lock.visible=false; pring.material.color.set(0xFFD36B); pring.material.emissive=new T.Color(0xFF9A3C); pring.material.emissiveIntensity=0.5; pin.material.opacity=0.75; SFX.gate(); big('🌀 ¡Se abrió el portal!<br><small>Volvé al principio</small>',2200); sayBoth('The portal is open!','¡Se abrió el portal!'); }
+  function openPortal(){ portalOn=true; setTimeout(function(){ goalNudge(false); },50); lock.visible=false; pring.material.color.set(0xFFD36B); pring.material.emissive=new T.Color(0xFF9A3C); pring.material.emissiveIntensity=0.5; pin.material.opacity=0.75; SFX.gate(); big('🌀 ¡Se abrió el portal!<br><small>Volvé al principio</small>',2200); sayBoth('The portal is open!','¡Se abrió el portal!'); }
 
   window.__dino={pw:function(){return pw;},shield:function(){shield();},freeze:function(){freeze();},me:me,eggs:eggs,gems:gems,foes:foes,PL:PL,keys:keys,joy:joy,jump:jump,dash:dash,th:th,hatch:hatch,portal:{x:PX,z:PZ},st:function(){return {eggs:eggsGot,gems:gemsGot,hp:me.hp,ended:ended,paused:paused,portal:portalOn};}};
 
@@ -249,6 +255,7 @@ function play(host){
    var jx=joy.x+((keys.ArrowRight||keys.d)?1:0)-((keys.ArrowLeft||keys.a)?1:0), jy=joy.y+((keys.ArrowDown||keys.s)?1:0)-((keys.ArrowUp||keys.w)?1:0);
    jx=Math.max(-1,Math.min(1,jx)); jy=Math.max(-1,Math.min(1,jy));
    if(shieldT>0){ shieldT-=dt; me.inv=Math.max(me.inv,0.2); } if(freezeT>0){ freezeT-=dt; if(freezeT<=0)foes.forEach(function(f){ f.s.material.color.setHex(0xffffff); }); }
+   if(!ended&&!paused&&t-lastProg>25){ goalNudge(true); }
    if(me.hurt>0){ me.hurt-=dt; jx=0; jy=0; } if(me.inv>0)me.inv-=dt; if(me.dashCd>0)me.dashCd-=dt;
    /* girar con el costado, avanzar con arriba (la cámara siempre queda atrás: el dino se ve de espaldas) */
    var fwd=-jy, turn=-jx*(Math.abs(fwd)>0.3?1.5:1.8); /* giro más suave: menos mareo */ if(Math.abs(jx)<0.12)turn=0; me.yaw+=turn*dt;
@@ -269,7 +276,10 @@ function play(host){
    /* se cae al agua: chapuzón y vuelve a la orilla */
    if(me.y<-0.35){ for(var q=0;q<10;q++)burstAt(me,0xBFEFFF); tone(300,.2,'sine',.12,0); tone(200,.25,'sine',.1,.08); me.x=me.safe.x; me.z=me.safe.z; me.y=th(me.x,me.z)+3; me.vy=0; me.sp=0; big('💦 ¡Splash!',900); }
    /* gemas */
-   gems.forEach(function(g){ if(g.got)return; var p=g.m.position; if(Math.abs(p.x-me.x)<1.3&&Math.abs(p.z-me.z)<1.3&&Math.abs(p.y-0.9-me.y)<1.6){ g.got=true; scene.remove(g.m); gemsGot++; if(MIS&&!MIS.done&&g.ci===MIS.ci){ MIS.n++; misHud(); if(MIS.n>=3){ MIS.done=true; SFX.power(); for(var q3=0;q3<20;q3++)burstAt(me); big('🦕 Thank you!<br><small>¡Misión cumplida!</small>',2000); sayBoth('Thank you! You found three '+GEMN[MIS.ci][0]+' gems!','¡Gracias! ¡Encontraste tres gemas '+GEMN[MIS.ci][1]+'!'); } } SFX.star(); sparkle(p); hud(); } });
+   gems.forEach(function(g){ if(g.got)return; var p=g.m.position; if(Math.abs(p.x-me.x)<1.3&&Math.abs(p.z-me.z)<1.3&&Math.abs(p.y-0.9-me.y)<1.6){ g.got=true; scene.remove(g.m); gemsGot++; if(MIS&&!MIS.done&&g.ci===MIS.ci){ MIS.n++; misHud(); if(MIS.n>=3){ MIS.done=true; SFX.power(); for(var q3=0;q3<20;q3++)burstAt(me); big('🦕 Thank you!<br><small>¡Misión cumplida!</small>',2000); sayBoth('Thank you! You found three '+GEMN[MIS.ci][0]+' gems!','¡Gracias! ¡Encontraste tres gemas '+GEMN[MIS.ci][1]+'!');
+     setTimeout(function(){ if(!GAME.on||ended)return; goalNudge(true); },3600);
+     setTimeout(function(){ if(!GAME.on||ended)return; var left=[0,1,2,3,4].filter(function(c){ return c!==MIS.ci&&gems.filter(function(x){return !x.got&&x.ci===c;}).length>=3; }); if(!left.length)return;
+      MIS={ci:left[(Math.random()*left.length)|0],n:0,done:false}; misHud(); big('🦕 Find three '+GEMN[MIS.ci][0]+' gems!<br><small>¡Encontrá tres gemas '+GEMN[MIS.ci][1]+'!</small>',2600); sayBoth('Find three '+GEMN[MIS.ci][0]+' gems!','Otra misión: ¡tres gemas '+GEMN[MIS.ci][1]+'!'); },11000); } } SFX.star(); sparkle(p); hud(); } });
    /* huevos */
    eggs.forEach(function(e){ if(e.got)return; if(Math.hypot(e.x-me.x,e.z-me.z)<1.6&&Math.abs(e.y-me.y)<1.8)hatch(e); });
    /* portal */
@@ -318,7 +328,7 @@ function play(host){
   function loop(ts){ if(!GAME.on){ cleanup(); return; } var dt=Math.min(0.05,last?(ts-last)/1000:0.016); last=ts; update(dt); R.render(scene,cam); GAME.raf=requestAnimationFrame(loop); }
   function cleanup(){ window.removeEventListener('keydown',onKey); window.removeEventListener('keyup',onKey); try{ R.dispose(); R.forceContextLoss(); }catch(e){} CLEAN=null; }
   CLEAN=cleanup; hud();
-  MIS={ci:(Math.random()*5)|0,n:0,done:false}; misHud();
+  MIS={ci:(Math.random()*5)|0,n:0,done:false}; misHud(); goalNudge(false);
   big('🥚 ¡Encontrá los 5 huevos!',2200); sayBoth('Find the five eggs!','¡Encontrá los cinco huevos!');
   setTimeout(function(){ if(!GAME.on||ended)return; big('🦕 Find three '+GEMN[MIS.ci][0]+' gems!<br><small>¡Encontrá tres gemas '+GEMN[MIS.ci][1]+'!</small>',3000); sayBoth('Find three '+GEMN[MIS.ci][0]+' gems!','Un dino amigo te pide: ¡encontrá tres gemas '+GEMN[MIS.ci][1]+'!'); },4200);
   GAME.raf=requestAnimationFrame(loop);

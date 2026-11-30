@@ -351,6 +351,9 @@ body.mic-on .screen.on{box-shadow:inset 0 0 0 7px #2FBF5B;transition:box-shadow 
 .dn-pad .dn-btn.on{background:rgba(255,255,255,.3);transform:scale(.93);box-shadow:none;}
 .dn-pad .dn-btn.off{background:rgba(25,10,60,.55);} .dn-pad .dn-btn i{position:absolute;right:-6%;bottom:-8%;min-width:22px;height:22px;border-radius:11px;background:#fff;color:#2B2350;font:900 13px/22px 'EQ Baloo',sans-serif;font-style:normal;box-shadow:0 0 0 2px #2B2350;}
 #dnW .dn-arrow,#dnW .dn-quiz{z-index:7;} #dnW canvas{height:calc(100% - var(--padh,220px) + 18px)!important;}
+.dn-goal{position:absolute;top:126px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#FFE680,#F5B82E);color:#5A2E00;border-radius:16px;padding:3px 14px;font:800 17px/1.2 'EQ Baloo',sans-serif;text-align:center;box-shadow:0 4px 0 #B07A00,0 6px 14px rgba(0,0,0,.25);white-space:nowrap;z-index:5;pointer-events:none;}
+.dn-goal small{display:block;font-size:12px;opacity:.8;} .dn-goal.pulse{animation:dnPulse 1.2s ease-in-out 3;} .dn-arrow.pulse{animation:dnPulse 1.2s ease-in-out 3;}
+@keyframes dnPulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.15)}}
 .dn-wrap .rn-big small{display:inline-block;margin-top:6px;background:linear-gradient(90deg,rgba(95,40,190,.92),rgba(150,60,220,.92));color:#FFE45C;padding:2px 14px;border-radius:12px;font-size:22px;text-shadow:0 2px 0 rgba(0,0,0,.3);}
 .dn-quiz{position:absolute;inset:0;background:rgba(20,30,50,.45);display:none;align-items:center;justify-content:center;padding:16px;} .dn-quiz.on{display:flex;}
 .dn-qbox{background:#fff;border-radius:26px;padding:16px;width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:8px;animation:lspop .35s;box-shadow:0 8px 0 rgba(0,0,0,.15);}
@@ -1530,7 +1533,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 <script src="buggy.js?v=18" defer></script>
 <script src="chat.js?v=10"></script>
 <script src="simon.js?v=2"></script>
-<script src="dino.js?v=14"></script>
+<script src="dino.js?v=15"></script>
 <script src="review.js?v=11"></script>
 <script src="ach.js?v=8"></script>
 <script src="games2.js?v=2"></script>
@@ -2945,7 +2948,7 @@ function renderParents(){
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='30/11 · v187';
+var APP_VER='30/11 · v188';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4770,7 +4773,7 @@ if('serviceWorker' in navigator){
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=2"></script>
 <script src="weekly.js?v=6"></script>
-<script src="maze.js?v=3"></script>
+<script src="maze.js?v=4"></script>
 <script src="guard.js?v=6"></script>
 <script src="cert.js?v=5"></script>
 <script src="bricks.js?v=24"></script>

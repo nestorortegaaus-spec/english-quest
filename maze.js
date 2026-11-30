@@ -137,7 +137,9 @@ function play(level,head){
   var moving=!!P.dir; if(moving){ chompT+=1; if(chompT%7===0)chomp=1-chomp; } else chomp=0;
   var hs=cell*1.12*(1+bump*0.12), hx=(P.x+.5)*cell, hy=(P.y+.5)*cell; bump=Math.max(0,bump-0.12);
   if(!(flash>0&&Math.floor(t/100)%2)){ if(power>0){ c.save(); c.shadowColor='hsl('+(t/5%360)+',90%,60%)'; c.shadowBlur=16; }
-   c.drawImage(im(head+(moving&&chomp?'_o':'_c')),hx-hs/2,hy-hs/2,hs,hs); if(power>0)c.restore(); }
+   /* el zorrito mira hacia donde va: se da vuelta a izquierda/derecha y se inclina al subir/bajar (hasta tener el arte de cuerpo entero) */
+   if(P.dir)P.face=P.dir; var fc=P.face||'r'; c.save(); c.translate(hx,hy); if(fc==='l')c.scale(-1,1); var lean=fc==='u'?-0.28:fc==='d'?0.28:0; if(fc==='l')lean=-lean; c.rotate(lean+(moving?Math.sin(t/70)*0.06:0));
+   c.drawImage(im(head+(moving&&chomp?'_o':'_c')),-hs/2,-hs/2,hs,hs); c.restore(); if(power>0)c.restore(); }
   if(msgT>0){ c.save(); c.font='900 '+Math.round(cell*0.9)+'px "EQ Baloo",sans-serif'; c.textAlign='center'; c.lineWidth=5; c.strokeStyle='#4A1E72'; c.fillStyle='#FFE08A'; c.globalAlpha=Math.min(1,msgT); c.strokeText(msg,C*cell/2,R*cell*0.45); c.fillText(msg,C*cell/2,R*cell*0.45); c.restore(); } }
  function loop(t){ if(!GAME.on)return; var dt=Math.min(0.05,(t-last)/1000); last=t;
   if(!over&&!paused){ if(turbo>0)turbo-=dt; if(turboCd>0){ turboCd-=dt; if(turboCd<=0)starHud(); } P.sp=turbo>0?6.6:4.2; step(P,dt,choosePlayer);
