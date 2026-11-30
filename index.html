@@ -2989,7 +2989,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='30/11 · v207';
+var APP_VER='30/11 · v208';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3776,7 +3776,9 @@ function startTF(u,lv){
   cur={a:a,b:b,match:match}; t0=Date.now();
   document.getElementById('tfE').textContent=a.e;
   document.getElementById('tfW').textContent=listen?'🔊':b.en; document.getElementById('tfC').className='tf-card in';
-  if(listen)say(b.en); }
+  /* siempre dice la palabra; la primera espera a que termine el saludo del narrador (si no, la tapaba) y el tiempo arranca después */
+  if(first){ first=false; var c0=cur; t0=Date.now()+99999; var w0=Date.now(); (function wait(){ if(cur!==c0||!GAME.on)return; var sp=false; try{ sp=speechSynthesis.speaking||speechSynthesis.pending; }catch(e){} if(Date.now()-w0<1500||(sp&&Date.now()-w0<6000)){ setTimeout(wait,150); return; } say(b.en,0.85); t0=Date.now(); })(); } else say(b.en,0.85); }
+ var first=true;
  function answer(v){ if(!cur||!GAME.on)return; var c=cur; cur=null; r++;
   var good=(v===c.match), card=document.getElementById('tfC');
   markWord(c.b,good);if(good){ok++;streak++;best=Math.max(best,streak);sGood();if(streak%5===0)burst(30);card.className='tf-card ok';}
