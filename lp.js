@@ -102,7 +102,7 @@ function play(level){
  var CARDM=level%3===0; /* 🃏 cada 3 niveles: pantalla 9×9 cuadrada con tarjetas que caen al portal (dueño 30/11) */
  N=CARDM?9:Math.max(5,Math.min(7,Math.floor((W-28)/(Math.min((W-28)/7,64)*1.3)))); /* piezas 30% más grandes (dueño 30/11) */ var CW=CARDM?Math.min((W-14)/9,(H-hudB-150)/9):Math.min((W-20)/N,92), CH=CW, R=CARDM?9:Math.max(6,Math.min(10,Math.floor((H-hudB-150)/CH))), BX=(W-CW*N)/2, BY=CARDM?hudB+24:hudB+10+((H-hudB-140)-CH*R)/2;
  var BGN=worldOf(level)>1?'bg/w'+worldOf(level)+(level%2?'a':'b'):BGS[(level-1)%BGS.length]; im(BGN); /* escenario de fondo a pantalla completa, uno distinto por nivel */
- var WL=words(level), wi=0, word=null, li=0, done=[], NEEDC=0, need=CARDM?Math.min(7,3+Math.floor((worldOf(level)>1?3+((level-1)%10):level)/5)):Math.min(12,7+Math.floor(level/2)), moves=CARDM?10+need*6:20+need*5, pts=0, over=false, busy=false, ham=2, mix=2, hamOn=false; NEEDC=need;
+ var WL=words(level), wi=0, word=null, li=0, done=[], NEEDC=0, need=CARDM?Math.min(7,3+Math.floor((worldOf(level)>1?3+((level-1)%10):level)/5)):Math.min(5,3+Math.floor(level/8)), moves=CARDM?10+need*6:20+need*5, pts=0, over=false, busy=false, ham=2, mix=2, hamOn=false; NEEDC=need;
  var FXI=[]; var WPOP=[]; var B=[], FX=[], fly=[], PT=[], BEAM=[], RAY=[], COMBO=null, shakeT=0, chain=0; var WN=worldOf(level), WD=WORLDS[WN]; T6=WD?WD.sets[(level-1)%WD.sets.length].slice(0,6):SETS[(level-1)%SETS.length].slice(); if(WD)T6.push(WD.sets[(level-1)%WD.sets.length][6]); else if(level>=8){ var ex=EXTRA.filter(function(x){ return T6.indexOf(x)<0; }); T6.push(ex[(level)%ex.length]); } var TCOL=tileCols(T6);
  /* 🗺️ diseño del nivel (dueño 30/11): formas de tablero, obstáculos y rueda giratoria; rota con los niveles */
  var SHAPE=CARDM?'none':['none','corners','diamond','pillars','none','islands','corners','hole'][(level-1)%8];
@@ -253,7 +253,7 @@ function play(level){
  function wordCard(w,cb){ WCQ.push([w,cb]); if(!WCON)wcNext(); }
  function wcNext(){ var it=WCQ.shift(); if(!it){ WCON=false; return; } WCON=true; var w=it[0], cb=it[1];
   function done(){ setTimeout(function(){ cb(); wcNext(); },WCQ.length?1200:0); }
-  WCK++; var now=Date.now(), big=now-(window.__lpWcLast||0)>=75000; /* dueño 1/12: un tercio de carteles grandes (≥75 s entre uno y otro, aunque cambie de nivel) */
+  WCK++; var now=Date.now(), big=true; /* dueño 1/12: siempre el cartel grande; cada nivel pide menos palabras (3 a 5) */ /* dueño 1/12: un tercio de carteles grandes (≥75 s entre uno y otro, aunque cambie de nivel) */
   if(big){ window.__lpWcLast=now; wordCardBig(w,done); } else wordMini(w,done); }
  function wordMini(w,cb){ var wrap=document.getElementById('lpW'); if(!wrap){ cb(); return; } var a=art(w.en), el=document.createElement('div'); el.className='lp-mini';
   el.innerHTML=(a?'<img src="'+a+'" alt="">':'')+'<b>'+w.en+'</b><span>'+(w.es||'')+'</span>'; wrap.appendChild(el); try{ tone(1320,.08,'sine',.06,0); tone(1760,.1,'sine',.05,.08); }catch(e){} setTimeout(function(){ try{ say(w.en,0.85); }catch(e){} },150);
