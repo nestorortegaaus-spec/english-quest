@@ -180,15 +180,44 @@ function play(level){
  /* 🃏 tarjeta de palabra nueva (dueño 30/11, criterio de aprendizaje): entrada llamativa 0,4 s → centro QUIETO 1,6 s (dibujo + palabra + traducción + voz)
     → salida llamativa 0,5 s volando a la palabra de arriba, donde explotan papelitos. El tablero no acepta toques mientras tanto. */
  var CARD=false;
- function wordCard(w,cb){ var wrap=document.getElementById('lpW'), goal=document.getElementById('lpGoal'); if(!wrap){ cb(); return; } CARD=true;
-  var a=art(w.en), el=document.createElement('div'); el.className='lp-card-ov';
-  el.innerHTML='<div class="lp-card"><div class="lp-card-rib">✨ New word! ✨</div><div class="lp-card-pic">'+(a?'<img src="'+a+'" alt="">':'')+'</div>'
-   +'<div class="lp-card-tiles">'+w.en.split('').map(function(ch){ return '<b>'+ch.toUpperCase()+'</b>'; }).join('')+'</div><div class="lp-card-en">'+w.en+'</div><div class="lp-card-es">'+(w.es||'')+'</div></div>';
-  wrap.appendChild(el); var card=el.querySelector('.lp-card');
+ /* 🃏 TARJETA DE PALABRA NUEVA (dueño 1/12, psicología infantil: que la MIRE porque después le piden algo y hay premio).
+    · "¿Cuál es?" (casi siempre): se ve el dibujo y se escucha; después el dibujo se esconde y hay que elegir entre 2 dibujos.
+      Si se equivoca no pasa nada: el dibujo vuelve a asomar y prueba otra vez.
+    · "¡Atrapala!" (a veces, para variar): la tarjeta se vuelve una burbuja que flota; hay que tocarla antes de que se escape.
+    Siempre gana un PODER para la botonera. La tarjeta no se va sola: hay que hacer la acción para seguir. */
+ var WCN=0;
+ function givePw(){ var e=PW.indexOf(null); if(e<0){ pts+=50; return; } PW[e]=POWK[(Math.random()*POWK.length)|0]; pwHud(); try{ tone(1200,.08,'sine',.06,0); tone(1600,.1,'sine',.06,.08); }catch(_){} }
+ function wordCard(w,cb){ var wrap=document.getElementById('lpW'), goal=document.getElementById('lpGoal'); if(!wrap){ cb(); return; } CARD=true; WCN++;
+  var a=art(w.en), pool=WL.filter(function(x){ return x.en!==w.en&&art(x.en); }), alt=pool.length?pool[(Math.random()*pool.length)|0]:null;
+  var mode=!a?'tap':(WCN%3===0?'catch':(alt?'quiz':'catch'));
+  var el=document.createElement('div'); el.className='lp-card-ov wc-'+mode;
+  el.innerHTML='<div class="lp-card"><div class="lp-card-rib">✨ New word! ✨</div><div class="lp-card-pic">'+(a?'<img src="'+a+'" alt="">':'')+'<b class="lp-q">?</b></div>'
+   +'<div class="lp-card-tiles">'+w.en.split('').map(function(ch){ return '<b>'+ch.toUpperCase()+'</b>'; }).join('')+'</div><div class="lp-card-en">'+w.en+'</div><div class="lp-card-es">'+(w.es||'')+'</div></div><div class="lp-wch" id="lpWch"></div>';
+  wrap.appendChild(el); var card=el.querySelector('.lp-card'), ask=el.querySelector('#lpWch'), fin=false;
   try{ var gr=goal.getBoundingClientRect(), cr=card.getBoundingClientRect(); card.style.setProperty('--gx',((gr.left+gr.width/2)-(cr.left+cr.width/2))+'px'); card.style.setProperty('--gy',((gr.top+gr.height/2)-(cr.top+cr.height/2))+'px'); }catch(e){}
   card.classList.add('in'); try{ sWin(); }catch(e){} setTimeout(function(){ try{ say(w.en,0.85); }catch(e){} },350);
-  setTimeout(function(){ card.classList.remove('in'); card.classList.add('out'); el.classList.add('fade'); try{ tone(1320,.08,'sine',.07,.3); tone(1760,.12,'sine',.06,.38); }catch(e){} },2000);
-  setTimeout(function(){ el.remove(); CARD=false; if(goal){ goal.classList.remove('pop'); void goal.offsetWidth; goal.classList.add('pop'); } try{ burst(70); }catch(e){} cb(); },2500); }
+  function finish(delay){ if(fin)return; fin=true; givePw(); try{ burst(90); }catch(e){} bubble('🎁 ¡Ganaste un poder!');
+   setTimeout(function(){ card.classList.remove('in'); card.classList.add('out'); el.classList.add('fade'); try{ tone(1320,.08,'sine',.07,0); tone(1760,.12,'sine',.06,.08); }catch(e){} },delay||700);
+   setTimeout(function(){ el.remove(); CARD=false; if(goal){ goal.classList.remove('pop'); void goal.offsetWidth; goal.classList.add('pop'); } cb(); },(delay||700)+500); }
+  if(mode==='tap'){ setTimeout(function(){ ask.innerHTML='<div class="lp-wq">👆 Tocá la tarjeta</div>'; card.classList.add('tapme'); card.onclick=function(){ try{ say(w.en,0.85); }catch(e){} finish(900); }; },1200); return; }
+  if(mode==='quiz'){
+   setTimeout(function(){ card.classList.add('hide'); var opts=[w,alt].sort(function(){ return Math.random()-.5; });
+    ask.innerHTML='<div class="lp-wq">Which one is <b>'+w.en+'</b>?</div><div class="lp-quiz">'+opts.map(function(o){ return '<button class="lp-qb" data-en="'+o.en+'"><img src="'+art(o.en)+'" alt=""></button>'; }).join('')+'</div>';
+    try{ say('Which one is '+w.en+'?',0.9); }catch(e){}
+    [].forEach.call(ask.querySelectorAll('.lp-qb'),function(bt){ bt.onclick=function(){ if(fin||bt.classList.contains('no'))return;
+     if(bt.dataset.en===w.en){ bt.classList.add('ok'); card.classList.remove('hide'); try{ say('Yes! '+w.en,0.9); sGood(); }catch(e){} finish(1100); }
+     else { bt.classList.add('no'); try{ sBad(); }catch(e){} card.classList.remove('hide'); setTimeout(function(){ try{ say(w.en,0.8); }catch(e){} },200); setTimeout(function(){ if(!fin)card.classList.add('hide'); },1800); } }; }); },1900);
+   return; }
+  /* catch: la tarjeta se convierte en burbuja que flota */
+  setTimeout(function(){ card.classList.remove('in'); card.classList.add('shrink'); el.classList.add('clear');
+   var bub=document.createElement('button'); bub.className='lp-wbub'; bub.innerHTML='<img src="'+a+'" alt=""><b>'+w.en+'</b>'; el.appendChild(bub);
+   ask.innerHTML='<div class="lp-wq">🫧 ¡Atrapá la burbuja de <b>'+w.en+'</b>!</div>'; try{ say('Catch the '+w.en+'!',0.9); }catch(e){}
+   var Wd=el.clientWidth, Hd=el.clientHeight, x=Wd/2-60, y=Hd*0.45, vx=(Math.random()<.5?-1:1)*110, vy=-80, t0=performance.now(), lt=t0;
+   function mv(t){ if(fin||!bub.isConnected)return; var dt=Math.min(0.05,(t-lt)/1000); lt=t; var slow=(t-t0)>6000?0.45:1;
+    x+=vx*dt*slow; y+=vy*dt*slow+Math.sin(t/400)*0.6; if(x<6||x>Wd-126){ vx*=-1; x=Math.max(6,Math.min(Wd-126,x)); } if(y<Hd*0.18||y>Hd*0.75){ vy*=-1; y=Math.max(Hd*0.18,Math.min(Hd*0.75,y)); }
+    bub.style.transform='translate('+x+'px,'+y+'px)'; requestAnimationFrame(mv); }
+   requestAnimationFrame(mv);
+   bub.onpointerdown=function(ev){ ev.preventDefault(); if(fin)return; bub.classList.add('pop'); try{ say(w.en,0.85); tone(900,.08,'triangle',.12,0); tone(1350,.1,'triangle',.1,.06); }catch(e){} card.classList.remove('shrink'); el.classList.remove('clear'); finish(1300); setTimeout(function(){ bub.remove(); },350); }; },1700); }
  function wordDone(){ if(over)return; var w=word; done.push(w); pts+=100; try{ markWord(w,true); }catch(e){} hud();
   var last=done.length>=need; if(last)over=true;
   wordCard(w,function(){ if(last){ setTimeout(function(){ end(true); },500); return; } if(!over)newWord(); }); }
@@ -373,6 +402,6 @@ function play(level){
   if(SWP){ SWP.t+=dt; if(SWP.t>=0.16){ var cb=SWP.cb; SWP=null; cb&&cb(); } }
   draw(t,dt); GAME.raf=requestAnimationFrame(loop); }
  fill(); while(!anyMove())fill(); hud(); pwHud(); newWord(); GAME.on=true; GAME.raf=requestAnimationFrame(loop);
- window.__lp={CARDS:function(){return CARDS;},cardsOut:function(){return cardsOut;},PW:PW,usePw:function(i,p){ PSEL=i; usePower(p); },HOLE:HOLE,WHEEL:WHEEL,B:B,swap:trySwap,state:function(){ return {moves:moves,done:done.length,need:need,li:li,word:word&&word.en,busy:busy,over:over}; },runs:findRuns};
+ window.__lp={wc:function(n,cb){ WCN=n; wordCard(WL[0],cb||function(){ window.__wcDone=1; }); },CARDS:function(){return CARDS;},cardsOut:function(){return cardsOut;},PW:PW,usePw:function(i,p){ PSEL=i; usePower(p); },HOLE:HOLE,WHEEL:WHEEL,B:B,swap:trySwap,state:function(){ return {moves:moves,done:done.length,need:need,li:li,word:word&&word.en,busy:busy,over:over}; },runs:findRuns};
 }
 })();

@@ -1370,7 +1370,14 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .lp-pw{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:18px;z-index:4;} .lp-pw button{width:72px;height:72px;border-radius:50%;border:4px solid #E9A93A;background:radial-gradient(circle at 40% 35%,#8A5CF0,#3B1F8A);box-shadow:0 5px 0 #8A5600,0 6px 14px rgba(0,0,0,.4);padding:0;opacity:.5;}
 .lp-pw button.has{opacity:1;animation:lpPwIn .4s ease-out;} .lp-pw button img{width:100%;height:100%;border-radius:50%;} .lp-pw button.sel{transform:scale(1.15);box-shadow:0 0 0 4px #fff,0 0 24px 8px #FFE45C;animation:ceGlow 1s infinite;}
 @keyframes lpPwIn{from{transform:scale(.3)}to{transform:none}} .lp-chg{position:absolute;left:50%;transform:translateX(-50%);bottom:-8px;width:200px;height:7px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden;} .lp-chg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFE45C,#FF7AD9);transition:width .3s;}
-.lp-card-ov{position:absolute;inset:0;z-index:8;background:rgba(20,10,60,.55);display:flex;align-items:center;justify-content:center;animation:lpDim .3s ease-out;} .lp-card-ov.fade{animation:lpUndim .5s ease-in forwards;}
+.lp-card-ov{position:absolute;inset:0;z-index:8;background:rgba(20,10,60,.55);display:flex;align-items:center;justify-content:center;animation:lpDim .3s ease-out;} .lp-card-pic .lp-q{display:none;font:900 70px 'EQ Baloo',sans-serif;color:#B89BFF;} .lp-card.hide .lp-card-pic img{display:none;} .lp-card.hide .lp-card-pic .lp-q{display:block;animation:prrNx 1s infinite;}
+.lp-wch{position:absolute;left:0;right:0;bottom:7%;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:9;} .lp-wq{background:#fff;border-radius:18px;padding:8px 16px;font:800 20px 'EQ Baloo',sans-serif;color:#4A1E72;box-shadow:0 4px 0 #9F7BE0;} .lp-wq b{color:#E0328A;}
+.lp-quiz{display:flex;gap:26px;} .lp-qb{width:118px;height:118px;border-radius:50%;background:#fff;border:6px solid #B89BFF;box-shadow:0 6px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;animation:lpCardIn .35s cubic-bezier(.2,1.6,.4,1) both;cursor:pointer;} .lp-qb img{width:80%;height:80%;object-fit:contain;pointer-events:none;}
+.lp-qb.ok{border-color:#3FCF6B;box-shadow:0 0 0 8px rgba(63,207,107,.45),0 6px 0 rgba(0,0,0,.25);transform:scale(1.12);} .lp-qb.no{opacity:.35;animation:wcShake .4s;} @keyframes wcShake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.lp-card.tapme{animation:prrNx 1s infinite;cursor:pointer;} .lp-card.shrink{transition:transform .4s,opacity .4s;transform:scale(.2)!important;opacity:0;} .lp-card-ov.clear{background:rgba(20,10,60,.25);}
+.lp-wbub{position:absolute;left:0;top:0;width:120px;height:120px;border-radius:50%;border:4px solid rgba(255,255,255,.95);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(200,235,255,.85) 45%,rgba(160,120,255,.75));box-shadow:0 0 24px rgba(180,220,255,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;z-index:10;touch-action:none;}
+.lp-wbub img{width:64%;height:56%;object-fit:contain;pointer-events:none;} .lp-wbub b{font:900 18px 'EQ Baloo',sans-serif;color:#4A1E72;pointer-events:none;} .lp-wbub.pop{transition:transform .3s,opacity .3s;opacity:0;}
+.lp-card-ov.fade{animation:lpUndim .5s ease-in forwards;}
 @keyframes lpDim{from{background:rgba(20,10,60,0)}} @keyframes lpUndim{to{background:rgba(20,10,60,0)}}
 .lp-card{position:relative;width:min(78vw,300px);background:linear-gradient(180deg,#fff,#F4ECFF);border-radius:30px;border:5px solid #FFD34D;box-shadow:0 0 0 6px rgba(255,211,77,.35),0 18px 40px rgba(0,0,0,.45);text-align:center;padding:78px 10px 14px;margin-top:40px;font-family:'EQ Baloo',sans-serif;}
 .lp-card.in{animation:lpCardIn .4s cubic-bezier(.2,1.6,.4,1) both;} .lp-card.in::after{content:'';position:absolute;inset:-14px;border-radius:40px;box-shadow:0 0 50px 20px rgba(255,230,120,.9);animation:lpFlash .5s ease-out forwards;pointer-events:none;}
@@ -3017,7 +3024,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='1/12 · v246';
+var APP_VER='1/12 · v247';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4854,7 +4861,7 @@ if('serviceWorker' in navigator){
 <script src="cloudsync.js?v=4"></script>
 <script src="weekly.js?v=7"></script>
 <script src="maze.js?v=8"></script>
-<script src="lp.js?v=47"></script>
+<script src="lp.js?v=48"></script>
 <script src="guard.js?v=8"></script>
 <script src="prcore.js?v=1"></script>
 <script src="pr_levels.js?v=2"></script>
