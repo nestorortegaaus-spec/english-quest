@@ -22,17 +22,25 @@ function song(w){ var r=rng(w*7919+13), sc=Object.keys(SCALES)[(w*3)%4], i=w-1, 
    if(last){ deg=[0,2,4][Math.floor(r()*3)]; s.mel.push(deg); continue; } /* final de frase: descansa en una nota del acorde */
    deg+=[-2,-1,-1,0,1,1,2][Math.floor(r()*7)]; deg=Math.max(0,Math.min(9,deg)); s.mel.push(deg); } }
  return s; }
-/* 🕹️ canción de la SALA DE JUEGOS: estilo videojuego retro (chiptune), rápida, con onda cuadrada y arpegios */
-/* cambia cada SEMANA DE USO: la semana 0 es la melodía original; las siguientes se generan con la semilla de la semana
-   (misma onda gamer tranquila: escala mayor/pentatónica, saltos tipo videojuego, progresiones distintas) */
+/* 🕹️ canción de la SALA DE JUEGOS (dueño 1/12): 100 temas gamer distintos y CAMBIA TODOS LOS DÍAS (tema del día = día % 100).
+   El tema 0 es la melodía original. Cada tema mezcla: tonalidad, escala, velocidad, instrumento principal, estilo de
+   acompañamiento chiptune (arpegio, bajo saltarín, marcha, arpegio rápido, ondas) y una melodía con motivo pegadizo
+   (A A' B A''), generada con la semilla del tema, así no se repiten. */
 var ARC0=[4,null,4,null,4,2,4,null, 6,null,null,null,1,null,null,null, 2,null,0,null,1,2,1,0, 4,null,5,4,2,null,null,null];
-function arcWeek(){ try{ if(!S.arcT0){ S.arcT0=Date.now(); if(typeof save==='function')save(); } return Math.floor((Date.now()-S.arcT0)/(7*86400000)); }catch(e){ return 0; } }
-function arcadeSong(){ var wk=arcWeek(), s={prog:[0,5,3,4], scale:SCALES.major, key:62, voice:['square','square','triangle'], style:'chip', tempo:0.34, mel:ARC0};
- if(wk<=0)return s;
- var r=rng(wk*104729+7), i=wk; s.prog=PROG[(i*5)%PROG.length]; s.key=[62,60,64,57,65,59,55,63][i%8]; s.scale=i%3===2?SCALES.penta:SCALES.major; s.tempo=0.32+(i%3)*0.02;
- if(i%4===3)s.voice=['triangle','square','triangle'];
- function phrase(end){ var m=[], d=Math.floor(r()*3)+2; for(var k=0;k<8;k++){ if((k%2===1&&r()<0.75)||r()<0.12){m.push(null);continue;} d+=[-3,-2,-1,0,1,2,3,4][Math.floor(r()*8)]; d=Math.max(0,Math.min(9,d)); m.push(d); } if(end){m[6]=0;m[7]=null;} return m; }
- var A=phrase(), B=phrase(), C=phrase(), D=phrase(true); s.mel=A.concat(B,C,D,A,B,phrase(),D); return s; }
+function arcDay(){ var d=new Date(); return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)%100; }
+function arcWeek(){ return arcDay(); } /* compatibilidad: ahora es el tema del día */
+var CHIP=['chip','chipbass','chipmarch','chipfast','chipwave'];
+function arcadeSong(n){ var i=n==null?arcDay():n, s={prog:[0,5,3,4], scale:SCALES.major, key:62, voice:['square','square','triangle'], style:'chip', tempo:0.34, mel:ARC0};
+ if(i===0)return s;
+ var r=rng(i*104729+7919), sk=['major','major','mixo','penta','lydian','major','penta','mixo'][i%8];
+ s.prog=PROG[(i*7)%PROG.length].concat(PROG[(i*7+3)%PROG.length]); s.key=[62,60,64,57,65,59,55,63,61,58][i%10]; s.scale=SCALES[sk];
+ s.tempo=0.27+((i*13)%9)*0.012; s.style=CHIP[(i*3+Math.floor(i/5))%CHIP.length];
+ s.voice=[['square','square','triangle'],['triangle','square','triangle'],['sawtooth','square','triangle'],['square','triangle','square']][(i*11)%4];
+ function motif(){ var m=[], d=Math.floor(r()*4)+2; for(var k=0;k<8;k++){ if((k%2===1&&r()<0.6)||r()<0.1){ m.push(null); continue; } d+=[-2,-1,1,2,3,-3,0,4][Math.floor(r()*8)]; d=Math.max(0,Math.min(10,d)); m.push(d); } return m; }
+ function vary(m,t){ return m.map(function(x,k){ return x==null?null:(k>=4?Math.max(0,Math.min(10,x+t)):x); }); }
+ function cad(m){ var c=m.slice(); c[6]=0; c[7]=null; return c; }
+ var A=motif(), B=motif(), up=[1,2,-1,3][i%4];
+ s.mel=A.concat(vary(A,up),B,cad(vary(A,-1)),A.concat(),vary(A,up),vary(B,2),cad(A)); return s; }
 function deg2midi(s,d,oct){ var sc=s.scale, o=Math.floor(d/7); return s.key+(oct||0)*12+sc[d%7]+12*o; }
 function chord(s,root){ return [0,2,4].map(function(x){ return deg2midi(s,root+x,-1); }); }
 var HM={on:false,iv:0,g:null,t:0,step:0,w:0};
@@ -47,11 +55,15 @@ function start(arc){ if(HM.on||S.hmOff||(typeof muted!=='undefined'&&muted))retu
    /* acompañamiento según estilo */
    if(s.style==='waltz'){ if(pos%3===1||pos%3===2)ch.forEach(function(n){note(c,midi(n),HM.t,b*0.8,V[1],0.014);}); }
    else if(s.style==='chip'){ if(pos%2===0)note(c,midi(ch[(pos/2)%3]+12),HM.t,b*0.7,'square',0.012); if(pos===0)note(c,midi(36),HM.t,b*0.4,'triangle',0.045); /* arpegio 8-bit tranquilo + bombo suave al empezar cada compás */ }
+   else if(s.style==='chipbass'){ note(c,midi(deg2midi(s,root,pos%2?-1:-2)),HM.t,b*0.45,'square',0.016); if(pos%4===0)note(c,midi(36),HM.t,b*0.35,'triangle',0.05); if(pos%4===2)note(c,1800,HM.t,b*0.08,'square',0.004); }
+   else if(s.style==='chipmarch'){ if(pos%2===0)ch.forEach(function(n){ note(c,midi(n+12),HM.t,b*0.35,'square',0.007); }); if(pos%4===0)note(c,midi(36),HM.t,b*0.4,'triangle',0.05); if(pos%4===2)note(c,190,HM.t,b*0.15,'sawtooth',0.02); }
+   else if(s.style==='chipfast'){ note(c,midi(ch[pos%3]+12),HM.t,b*0.4,'square',0.01); if(pos%4===0)note(c,midi(36),HM.t,b*0.35,'triangle',0.05); }
+   else if(s.style==='chipwave'){ if(pos===0)ch.forEach(function(n){ note(c,midi(n+12),HM.t,b*3.6,'triangle',0.012); }); if(pos%2===0)note(c,midi(deg2midi(s,root,-1)+(pos%4?7:0)),HM.t,b*0.5,'square',0.012); if(pos%4===0)note(c,midi(36),HM.t,b*0.35,'triangle',0.045); }
    else if(s.style==='arp'||s.style==='lullaby'){ if(pos%2===0)note(c,midi(ch[[0,1,2,1][(pos/2)%4]]+12),HM.t,b*2.2,V[1],0.018); }
    else if(s.style==='bounce'||s.style==='skip'){ if(pos%2===1)ch.forEach(function(n){note(c,midi(n+12),HM.t,b*0.6,V[1],0.012);}); }
    else if(s.style==='pad'){ if(pos===0)ch.forEach(function(n){note(c,midi(n+12),HM.t,b*3.8,V[1],0.012);}); }
    else { if(pos%4===2)ch.forEach(function(n){note(c,midi(n+12),HM.t,b*0.9,V[1],0.014);}); }
-   /* melodía */ var m=s.mel[st%s.mel.length]; if(m!=null&&(s.style!=='skip'||pos%2===0||Math.random()<0.6))note(c,midi(deg2midi(s,m,1)),HM.t,b*(s.style==='chip'?1.3:1.9),V[0],0.04);
+   /* melodía */ var m=s.mel[st%s.mel.length]; if(m!=null&&(s.style!=='skip'||pos%2===0||Math.random()<0.6))note(c,midi(deg2midi(s,m,1)),HM.t,b*(s.style.indexOf('chip')===0?1.3:1.9),V[0],0.04);
    HM.t+=b/2; HM.step++; } },180); }
 function stop(){ if(!HM.on)return; HM.on=false; clearInterval(HM.iv); try{ var c=AC(), g=HM.g; g.gain.cancelScheduledValues(c.currentTime); g.gain.setValueAtTime(Math.max(0.0001,g.gain.value),c.currentTime); g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+0.8); setTimeout(function(){ try{g.disconnect();}catch(e){} },1000); }catch(e){} }
 function sync(){ var on=document.querySelector('.screen.on'), id=on&&on.id, arc=id==='s-arcade', want=arc&&!S.hmOff /* el inicio ya no tiene música (dueño 29/11): solo la Sala de Juegos */, key=arc?'arcade':(S.world||1);
