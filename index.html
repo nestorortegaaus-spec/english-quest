@@ -1423,6 +1423,9 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .lp-wstar.no{opacity:.35;filter:grayscale(.8);animation:wcShake .4s;}
 .lp-wstar.go{background:linear-gradient(180deg,#9BF5A8,#3FCF6B);box-shadow:0 0 0 3px #1E9A4A,0 6px 0 #157A38,0 0 24px rgba(80,230,130,.9);animation:wpGo .45s forwards;} @keyframes wpGo{50%{transform:scale(1.25)}100%{transform:scale(1.1);opacity:.9}} @keyframes wsGo{40%{transform:scale(1.4) rotate(30deg)}100%{transform:scale(0) rotate(180deg);opacity:0}}
 .lp-qb.ok{animation:wsOk .6s;} @keyframes wsOk{0%{transform:scale(1)}40%{transform:scale(1.3) rotate(-8deg)}70%{transform:scale(1.12) rotate(6deg)}100%{transform:scale(1.12)}}
+.lp-wbtns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;} .lp-wbtns .lp-wstar{animation-fill-mode:backwards!important;} .lp-wstar{touch-action:none;user-select:none;-webkit-user-select:none;position:relative;z-index:12;} .lp-wstar.drag{box-shadow:0 0 0 3px #E39A10,0 14px 24px rgba(0,0,0,.35);transition:none;}
+.lp-card.drop::before{content:'';position:absolute;z-index:3;left:18px;right:18px;top:110px;bottom:18px;opacity:1;border:4px dashed #C9B8FF;border-radius:20px;animation:dropPulse 1.2s infinite;pointer-events:none;} .lp-card.drop.over::before{border-color:#3FCF6B;background:rgba(63,207,107,.12);}
+@keyframes dropPulse{50%{border-color:#9F7BE0}} .lp-wq.nudge{animation:wcShake .4s;}
 .lp-card-ov.fade{animation:lpUndim .5s ease-in forwards;}
 @keyframes lpDim{from{background:rgba(20,10,60,0)}} @keyframes lpUndim{to{background:rgba(20,10,60,0)}}
 .lp-card{position:relative;width:min(78vw,300px);background:linear-gradient(180deg,#fff,#F4ECFF);border-radius:30px;border:5px solid #FFD34D;box-shadow:0 0 0 6px rgba(255,211,77,.35),0 18px 40px rgba(0,0,0,.45);text-align:center;padding:78px 10px 14px;margin-top:40px;font-family:'EQ Baloo',sans-serif;}
@@ -3070,7 +3073,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='1/12 · v275';
+var APP_VER='1/12 · v276';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4905,7 +4908,7 @@ if('serviceWorker' in navigator){
 <script src="cloudsync.js?v=4"></script>
 <script src="weekly.js?v=7"></script>
 <script src="maze.js?v=14"></script>
-<script src="lp.js?v=58"></script>
+<script src="lp.js?v=60"></script>
 <script src="prush.js?v=2"></script>
 <script src="chaos.js?v=3"></script>
 <script src="cert.js?v=5"></script>

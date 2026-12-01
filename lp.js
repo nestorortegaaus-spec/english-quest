@@ -268,13 +268,20 @@ function play(level){
    setTimeout(function(){ el.remove(); CARD=false; if(goal){ goal.classList.remove('pop'); void goal.offsetWidth; goal.classList.add('pop'); } cb(); },(delay||700)+500); }
   if(mode==='tap'){ setTimeout(function(){ ask.innerHTML='<div class="lp-wq">👆 Tocá la tarjeta</div>'; card.classList.add('tapme'); card.onclick=function(){ try{ say(w.en,0.85); }catch(e){} finish(900); }; },1200); return; }
   /* ⭐ TOCÁ LA ESTRELLA: una estrella grande brilla en la tarjeta; un toque y la tarjeta estalla en estrellitas */
-  if(mode==='star'){ /* ⭐ TOCÁ LA ESTRELLA CORRECTA: 2 estrellas con palabras escritas; hay que leer y tocar la del dibujo */
-   setTimeout(function(){ card.classList.add('noword'); var opts=[w,alt||{en:'star'}].sort(function(){ return Math.random()-.5; });
-    var box=document.createElement('div'); box.className='lp-wpick'; box.innerHTML='<div class="lp-wpq">¿Cuál es? ✨</div>'+opts.map(function(o){ return '<button class="lp-wstar" data-en="'+o.en+'"><i>⭐</i>'+o.en+'</button>'; }).join(''); card.appendChild(box);
-    ask.innerHTML=''; try{ say('Which one says '+w.en+'?',0.9); }catch(e){}
-    [].forEach.call(box.querySelectorAll('.lp-wstar'),function(bt){ bt.onclick=function(){ if(fin||bt.classList.contains('no'))return;
-     if(bt.dataset.en===w.en){ bt.classList.add('go'); setTimeout(function(){ box.remove(); card.classList.remove('noword'); },450); try{ say('Yes! '+w.en,0.9); tone(1200,.08,'triangle',.1,0); tone(1600,.1,'triangle',.1,.07); }catch(e){} finish(900); }
-     else { bt.classList.add('no'); try{ sBad(); say(w.en,0.8); }catch(e){} } }; }); },1200); return; }
+  if(mode==='star'){ /* 🎯 ARRASTRÁ LA PALABRA (dueño 1/12): el cuadro blanco queda vacío; abajo 2 botones con palabras; hay que arrastrar la correcta adentro */
+   setTimeout(function(){ card.classList.add('noword','drop'); var opts=[w,alt||{en:'star'}].sort(function(){ return Math.random()-.5; });
+    ask.innerHTML='<div class="lp-wq">👆 Arrastrá la palabra al cuadro</div><div class="lp-wbtns">'+opts.map(function(o){ return '<button class="lp-wstar" data-en="'+o.en+'"><i>⭐</i>'+o.en+'</button>'; }).join('')+'</div>';
+    try{ say('Drag the word '+w.en,0.9); }catch(e){}
+    function inCard(x,y){ var r=card.getBoundingClientRect(); return x>r.left&&x<r.right&&y>r.top+r.height*0.25&&y<r.bottom; }
+    [].forEach.call(ask.querySelectorAll('.lp-wstar'),function(bt){ var D=null;
+     bt.onpointerdown=function(e){ if(fin||bt.classList.contains('no'))return; e.preventDefault(); try{ bt.setPointerCapture(e.pointerId); }catch(_){} D={x:e.clientX,y:e.clientY,m:false}; bt.classList.add('drag'); try{ tone(700,.04,'sine',.06,0); }catch(_){} };
+     bt.onpointermove=function(e){ if(!D)return; var dx=e.clientX-D.x, dy=e.clientY-D.y; if(Math.hypot(dx,dy)>6)D.m=true; bt.style.transform='translate('+dx+'px,'+dy+'px) scale(1.1)'; card.classList.toggle('over',inCard(e.clientX,e.clientY)); };
+     bt.onpointerup=bt.onpointercancel=function(e){ if(!D)return; var moved=D.m, hit=inCard(e.clientX,e.clientY); D=null; bt.classList.remove('drag'); card.classList.remove('over');
+      if(!moved){ bt.style.transform=''; ask.querySelector('.lp-wq').classList.remove('nudge'); void ask.offsetWidth; ask.querySelector('.lp-wq').classList.add('nudge'); return; }
+      if(hit&&bt.dataset.en===w.en){ var r=card.getBoundingClientRect(), b=bt.getBoundingClientRect(); var cx=r.left+r.width/2-(b.left+b.width/2), cy=r.top+r.height*0.62-(b.top+b.height/2);
+        var m=(bt.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/)||[0,0,0]); bt.style.transition='transform .25s'; bt.style.transform='translate('+(+m[1]+cx)+'px,'+(+m[2]+cy)+'px) scale(1.2)'; bt.classList.add('go');
+        setTimeout(function(){ card.classList.remove('noword','drop'); bt.style.visibility='hidden'; },300); try{ say('Yes! '+w.en,0.9); tone(1200,.08,'triangle',.1,0); tone(1600,.1,'triangle',.1,.07); }catch(_){} finish(1000); }
+      else { bt.style.transition='transform .3s'; bt.style.transform=''; setTimeout(function(){ bt.style.transition=''; },320); if(hit){ bt.classList.add('no'); try{ sBad(); say(w.en,0.8); }catch(_){} } } }; }); },1200); return; }
   /* ✍️ ARMAR LA PALABRA: las letras se mezclan y hay que tocarlas en orden */
   if(mode==='spell'){ setTimeout(function(){ card.classList.add('nospell'); var L=w.en.split('').map(function(ch,i){ return {ch:ch,i:i}; }), mx=L.slice().sort(function(){ return Math.random()-.5; }), pos=0;
     if(mx.map(function(x){return x.ch;}).join('')===w.en&&w.en.length>1)mx.reverse();
