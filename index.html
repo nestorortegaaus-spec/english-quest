@@ -1389,7 +1389,6 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .lp-say{position:fixed;left:50%;transform:translateX(-50%);bottom:112px;z-index:4;white-space:nowrap;background:#fff;border-radius:14px;padding:4px 10px;font:800 15px 'EQ Baloo',sans-serif;color:#4A1E72;box-shadow:0 3px 0 rgba(0,0,0,.2);opacity:0;transition:opacity .2s;pointer-events:none;} .lp-say.on{opacity:1;}
 .lp-boost{display:flex;gap:14px;} .lp-boost button{position:relative;width:62px;height:62px;border-radius:18px;border:3px solid #fff;background:linear-gradient(180deg,#B884FF,#7D52E6);box-shadow:0 5px 0 #4A2A9A;font-size:28px;cursor:pointer;}
 .lp-boost button i{position:absolute;right:-6px;bottom:-6px;background:#fff;border-radius:10px;font:900 12px/18px 'EQ Baloo',sans-serif;min-width:18px;color:#333;font-style:normal;} .lp-boost button.on{background:linear-gradient(180deg,#FFE680,#F5B82E);} .lp-boost button.off{opacity:.45;}
-#s-game.gd{background:#2A1660!important;} #s-game.gd>.hud{display:none!important;} #s-game.gd #gameHost{position:absolute!important;left:0;right:0;top:0;bottom:0;margin:0!important;overflow:hidden;display:block!important;} #s-game.gd .gd-wrap{width:100%;} #s-game.gd .gd-wrap{padding-top:env(safe-area-inset-top,0px);} #s-game.gd .mg-guide{display:none!important;} #s-game.gd #gameHost{padding:0;max-width:none!important;width:100%!important;}
 .pa-per{width:100%;border-collapse:collapse;font-size:14px;} .pa-per th{text-align:left;font-weight:800;color:#3B4A44;padding:7px 4px;} .pa-per th small{display:block;font-weight:600;font-size:11px;color:#8A9A93;}
 .pa-per td{text-align:center;font-weight:900;color:#2F6B55;padding:7px 2px;font-size:15px;white-space:nowrap;} .pa-per thead td{font-size:12px;color:#8A9A93;font-weight:800;} .pa-per tbody tr{border-top:1px solid #E6EFEA;}
 .pa-tots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;} .pa-tots div{background:#F3F8F5;border-radius:14px;padding:10px;text-align:center;} .pa-tots b{display:block;font-size:20px;color:#2F6B55;} .pa-tots span{font-size:12px;color:#6B7D76;font-weight:700;}
@@ -1398,30 +1397,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .pa-test{border:2px dashed #B9D7CB;} .pa-new{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;} .pa-new small{font-size:12px;opacity:.85;font-weight:700;}
 .pa-rep{border:2px solid #CFE3DA;} .pa-rl{margin:4px 0 0;padding-left:20px;font-size:14px;color:#3B4A44;line-height:1.35;} .pa-rl li{margin:3px 0;}
 .pa-tgames{display:flex;flex-wrap:wrap;gap:6px;} .pa-tgames .pa-pin{flex:1 1 45%;margin:0;}
-.gd-wrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding-top:2px;}
-.gd-board{position:relative;touch-action:none;} .gd-board canvas{display:block;}
-.gd-hud{position:absolute;top:4px;left:4px;right:4px;display:flex;gap:4px;align-items:center;} .gd-hud .mz-pill{height:34px;font-size:15px;padding:0 6px;border-width:2px;} .gd-hud .mz-pill img{height:24px;} .gd-hud span{display:flex;white-space:nowrap;} .gd-hud em{font-style:normal;font-size:14px;} .gd-hud em.off{opacity:.25;filter:grayscale(1);}
-.gd-pause{width:34px;justify-content:center;padding:0!important;cursor:pointer;}
-.gd-word{position:absolute;top:42px;left:auto;right:6px;min-height:34px;justify-content:flex-end;} .gd-word.sent{left:0;right:0;justify-content:center;flex-direction:column;gap:3px;} .gd-tiles{display:flex;gap:4px;justify-content:center;align-items:center;}
-.gd-top{background:rgba(255,255,255,.95);color:#4A1E72;border-radius:12px;padding:1px 10px;font:800 14px 'EQ Baloo',sans-serif;box-shadow:0 2px 0 rgba(60,30,120,.3);max-width:94%;text-align:center;line-height:1.25;} .gd-top.tap{cursor:pointer;}
-.gd-word .gd-wt.ch{min-width:30px;padding:0 4px;}
-.gd-pic{background:#fff;border-radius:10px;width:34px;height:32px;display:flex;align-items:center;justify-content:center;margin-right:3px;box-shadow:0 3px 0 rgba(0,0,0,.2);} .gd-pic img{width:30px;height:30px;object-fit:contain;}
-.gd-word .gd-wt{width:auto!important;min-width:40px;padding:0 7px;font-size:17px;white-space:nowrap;}
-.gd-mis{position:absolute;top:43px;left:6px;height:30px;display:flex;align-items:center;gap:4px;background:rgba(40,20,90,.9);border:2px solid #FFD34D;border-radius:15px;color:#fff;padding:0 9px 0 4px;font:800 14px 'EQ Baloo',sans-serif;white-space:nowrap;} .gd-mis img{height:24px;}
-.gd-mis.ok{background:linear-gradient(180deg,#5FD08A,#2E9E5B);border-color:#fff;} .gd-mis.fail{opacity:.55;filter:grayscale(.8);} .gd-mis.fail span{text-decoration:line-through;}
-.gd-say{position:absolute;transform:translate(-24%,-100%) scale(.6);opacity:0;transition:opacity .25s,transform .25s;background:#fff;border-radius:16px;padding:6px 12px;box-shadow:0 4px 0 rgba(60,30,120,.3),0 6px 14px rgba(0,0,0,.3);pointer-events:none;max-width:78%;z-index:3;}
-.gd-say.on{opacity:1;transform:translate(-24%,-100%) scale(1);} .gd-say b{display:block;font:800 17px/1.15 'EQ Baloo',sans-serif;color:#4A1E72;} .gd-say small{display:block;font:700 12px 'EQ Baloo',sans-serif;color:#8A7BB0;max-height:0;overflow:hidden;transition:max-height .3s;} .gd-say.es small{max-height:40px;}
-.gd-say:after{content:'';position:absolute;bottom:-9px;left:24%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0;}
-.gd-bar{height:14px;margin:0 6px;border-radius:8px;background:rgba(40,20,90,.85);border:2px solid #fff;overflow:hidden;} .gd-bar i{display:block;height:100%;background:linear-gradient(90deg,#FF6B8A,#FFB84D);transition:width .3s;}
-.gd-endsent{display:block;margin:8px auto;background:#fff;border:3px solid #FFD34D;border-radius:18px;padding:8px 16px;font:800 22px 'EQ Baloo',sans-serif;color:#4A1E72;cursor:pointer;} .gd-endsent small{display:block;font-size:12px;color:#8A7BB0;}
 .gd-words button b img{width:34px;height:34px;object-fit:contain;}
- .gd-word .mz-t{width:28px;height:30px;font-size:19px;} .gd-word .mz-pic{font-size:20px;}
-.gd-pad{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin-top:-2px;} .gd-pad>img{display:block;width:100%;pointer-events:none;}
-.gd-glow{position:absolute;border-radius:28%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);opacity:0;transition:opacity .08s;pointer-events:none;} .gd-glow.on{opacity:1;}
-.gd-glow.rd{border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.45),rgba(255,255,255,0) 72%);} .gd-glow.rd.on{opacity:1;box-shadow:inset 0 0 0 6px rgba(255,255,255,.35);}
-.gd-glow.sq{border-radius:18%;background:rgba(255,255,255,.4);}
-.gd-off{position:absolute;border-radius:18%;background:rgba(30,15,60,.6);pointer-events:none;transition:opacity .2s;}
-.gd-bd{position:absolute;transform:translate(-50%,-50%);width:4.9%;aspect-ratio:1;border-radius:50%;background:#fff;color:#2B2350;font:900 14px 'EQ Baloo',sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #2B2350;pointer-events:none;}
 #s-game.mz{background:url(img/maze/bg.webp) center top/cover!important;} #s-game.mz #gameHost{padding:0;max-width:none!important;width:100%!important;}
 .mz-wrap{position:relative;display:flex;flex-direction:column;align-items:center;height:100%;min-height:calc(100vh - 80px);padding:4px 8px 8px;box-sizing:border-box;gap:6px;}
 .mz-hud{display:flex;justify-content:space-between;width:100%;} .mz-pill{background:rgba(40,20,90,.85);border:3px solid #9B7BFF;border-radius:18px;height:40px;display:flex;align-items:center;gap:3px;padding:0 8px;color:#fff;font-family:'EQ Baloo',sans-serif;font-weight:800;font-size:19px;} .mz-pill img{height:28px;} .mz-pill span img{height:24px;}
@@ -2004,8 +1980,9 @@ var _buildWorld=buildWorld; buildWorld=function(w){ var lastU=[0,1]; return _bui
 var NODES=buildWorld(S.world);
 if(S.world===1&&S.prog>=27&&!S.mig1){S.prog=NODES.length;}
 S.mig1=1;
-/* 🫧 Bubble Lab se sacó (dueño 1/12): si lo había comprado, se le devuelven las gemas una sola vez */
+/* 🫧 Bubble Lab y 🛡️ Magic Guardians se sacaron (dueño 1/12): si los había comprado, se le devuelven las gemas una sola vez */
 if(S.carts&&S.carts.indexOf('lab')>=0){ S.carts=S.carts.filter(function(x){return x!=='lab';}); S.gems=(S.gems||0)+1500; }
+if(S.carts&&S.carts.indexOf('guard')>=0){ S.carts=S.carts.filter(function(x){return x!=='guard';}); S.gems=(S.gems||0)+1000; }
 if(S.prog>=NODES.length){S.world++;S.prog=0;NODES=buildWorld(S.world);save();}
 var NEW_WORLD=false;
 
@@ -2942,7 +2919,7 @@ function paSetCrys(n){ if(n==='off'){S.arcadeOff=true;} else {S.crysMax=n;S.arca
    y tiempo de juego en 7/15/30 días; después hoy, actividad, temas y palabras a practicar. Ajustes iguales.
    Al final, la ZONA DE PRUEBAS: probar juegos y lo último que se agregó sin tocar su avance (modo prueba). */
 var PA_LATEST={n:'Letter Pop',e:'✨',d:'Juego nuevo de combinar piezas mágicas y armar palabras en inglés',go:function(){ testGame('lp'); }};
-var PA_LP=1; var PA_GUARD=[['❄️ Hielo',6],['👑 Rey de las Nieves',10],['🏖️ Arena',11],['🦀 Cangrejo Rey',15],['🌋 Volcán',16],['🐉 Dragón de Lava',20],['🌙 Bosque nocturno',21],['🦉 Búho Brujo',25],['🗿 Gólem Gigante',5]];
+var PA_LP=1; 
 function paPeriods(){ var P=[7,15,30], r=P.map(function(){ return {sec:0,days:0,stops:0,ok:0,n:0,newW:0,learn:0,phr:0,phrL:0}; }), lim={};
  P.forEach(function(n,j){ var d=new Date(); d.setDate(d.getDate()-(n-1)); lim[j]=dkey(d); });
  for(var i=0;i<30;i++){ var d=new Date(); d.setDate(d.getDate()-i); var k=dkey(d), l=S.dlog&&S.dlog[k], st=(S.days&&S.days[k])||0, ph=(S.phrD&&S.phrD[k])||0;
@@ -3033,14 +3010,13 @@ function renderParents(){ setTimeout(paReport,0);
   +'<div class="pa-note" style="margin:0 0 10px">Para probar vos. No gasta sus cristales, no guarda niveles ni palabras y no sube nada a la nube. Al salir, todo queda como estaba.</div>'
   +'<button class="btn teal pa-new" onclick="PA_LATEST.go()">✨ Probar lo último: '+PA_LATEST.e+' '+PA_LATEST.n+'<small>'+PA_LATEST.d+'</small></button>'
   +'<div class="pa-h" style="font-size:15px;margin-top:14px">Juegos de la Sala</div><div class="pa-tgames">'+CARTS.filter(function(c){return !c.soon;}).map(function(c){ return '<button class="pa-pin" onclick="testGame(\''+c.id+'\')">'+c.e+' '+c.n+'</button>'; }).join('')+'</div>'
-  +'<div class="pa-h" style="font-size:15px;margin-top:14px">Magic Guardians: mundos y jefes</div><div class="pa-tgames">'+PA_GUARD.map(function(g){ return '<button class="pa-pin" onclick="testGame(\'guard\',function(){ S.guard={lv:'+g[1]+',best:0}; })">'+g[0]+'</button>'; }).join('')+'</div>'
   +'<div class="pa-h" style="font-size:15px;margin-top:14px">Álbum de figuritas</div><button class="pa-pin" onclick="albumDemo()">🎁 Abrir un sobre de prueba</button></div>';
  out+='<div class="pa-card pa-danger"><div class="pa-h">Avance guardado</div><div class="pa-note" style="margin:0 0 10px">Todo se guarda solo en este teléfono.</div><button class="pa-reset" onclick="if(confirm(\'¿Empezar de cero? Se borra todo el avance.\')){try{localStorage.removeItem(\'englishQuest\');}catch(e){}location.reload();}">Empezar de cero</button></div>';
  out+='<div class="pa-card"><div class="pa-h">Versión de la app</div><div class="pa-note" style="margin:0 0 10px">Tenés la versión <b>'+APP_VER+'</b>. Si no ves los últimos cambios, tocá el botón: baja la versión nueva (no borra el avance).</div><button class="pa-pin" onclick="forceUpdate()">🔄 Buscar actualización</button></div>';
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='1/12 · v265';
+var APP_VER='1/12 · v266';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3058,7 +3034,6 @@ var CARTS=[
  {id:'maze',n:'Maze Quest',e:'🦊',p:3000,d:'Comé las gemas, juntá las letras de la palabra y escapá de las nubecitas'},
  {id:'lp',n:'Letter Pop',e:'✨',p:4000,d:'Combiná piezas mágicas y armá palabras en inglés con sus letras'},
  {id:'pr',n:'Portal Rush',e:'🌀',p:2000,d:'Volá por el cielo mágico y pasá por los portales con las letras de la palabra'},
- {id:'guard',n:'Magic Guardians',e:'🛡️',p:1000,d:'Defendé el cristal mágico de los gólems y juntá las letras de la palabra'}
 ];
 var CRYS_GAINED=0;
 function crysMax(){return S.crysMax||5;}
@@ -3085,7 +3060,7 @@ function renderArcade(){
 function buyCart(id){var c=CARTS.find(function(x){return x.id===id;}); if(!c)return; if(S.gems<c.p){ sBad(); toast('🔒 Te faltan '+(c.p-S.gems)+' 💎 para '+c.n+'. ¡Jugá y estudiá para juntar más!'); return; }
  if(!confirm('¿Comprar '+c.n+' por '+c.p+' 💎?'))return; S.gems-=c.p; S.carts.push(id); if(!S.crys)addCrys(2); save(); sWin(); burst(160); renderArcade(); toast('¡'+c.n+' es tuyo! 🎉'); }
 var ARCADE_RET=false;
-function playCart(id){ if((S.crys||0)<1){sBad();toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!');return;} ARCADE_RET=true; if(id==='kart')startKart(); else if(id==='run'&&window.startRun)startRun(); else if(id==='buggy'&&window.startBuggy)startBuggy(); else if(id==='bricks')startBricksArcade(); else if(id==='maze'&&window.startMaze)startMaze(); else if(id==='guard'&&window.startGuard)startGuard(); else if(id==='lp'&&window.startLP)startLP(); else if(id==='pr'&&window.startPR)startPR(); }
+function playCart(id){ if((S.crys||0)<1){sBad();toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!');return;} ARCADE_RET=true; if(id==='kart')startKart(); else if(id==='run'&&window.startRun)startRun(); else if(id==='buggy'&&window.startBuggy)startBuggy(); else if(id==='bricks')startBricksArcade(); else if(id==='maze'&&window.startMaze)startMaze(); else if(id==='lp'&&window.startLP)startLP(); else if(id==='pr'&&window.startPR)startPR(); }
 /* 🧱 LADRILLOS MÁGICOS: ahora es un juego propio en bricks.js (startBricksArcade) */
 
 /* ===== 🏎️ KART QUEST (pseudo-3D) ===== */
@@ -4876,7 +4851,6 @@ if('serviceWorker' in navigator){
 <script src="weekly.js?v=7"></script>
 <script src="maze.js?v=14"></script>
 <script src="lp.js?v=54"></script>
-<script src="guard.js?v=9"></script>
 <script src="prush.js?v=2"></script>
 <script src="cert.js?v=5"></script>
 <script src="bricks.js?v=24"></script>
