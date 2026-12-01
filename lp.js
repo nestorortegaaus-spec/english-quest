@@ -245,6 +245,9 @@ function play(level){
  function pwCharge(n){ CHG+=n; while(CHG>=CHG_MAX){ CHG-=CHG_MAX; var e=PW.indexOf(null); if(e<0){ CHG=CHG_MAX-0.01; break; } var k=POWK[(Math.random()*POWK.length)|0]; PW[e]=k; try{ tone(1200,.08,'sine',.06,0); tone(1600,.1,'sine',.06,.08); }catch(_){} bubble('New power: <b>'+POW[k][0].replace('!','')+'</b> ⚡'); } pwHud(); }
  [].forEach.call(document.querySelectorAll('#lpPw button'),function(b){ b.onclick=function(){ var i=+b.dataset.i; if(!PW[i]||busy||over)return; PSEL=i; usePower(bestCell(PW[i])); }; });
  /* ⚡ dueño 1/12: al tocar el botón el poder se usa ENSEGUIDA, en el mejor lugar del tablero (el que más piezas rompe; en las pantallas de tarjetas, debajo de la tarjeta) */
+ /* 💡 dueño 1/12: si hay dos piezas especiales una al lado de la otra, a los 5 segundos se marcan para combinarlas */
+ function spPair(){ for(var r=0;r<R;r++)for(var cc=0;cc<N;cc++){ var A=at(r,cc); if(!A||A.t!=='special'||fixedQ(A))continue; var nb=[[r,cc+1],[r+1,cc]];
+   for(var i=0;i<2;i++){ var q=at(nb[i][0],nb[i][1]); if(q&&q.t==='special'&&!fixedQ(q))return [[r,cc],nb[i]]; } } return null; }
  function bestCell(k){ var best=null, bs=-1;
   for(var r=0;r<R;r++)for(var cc=0;cc<N;cc++){ if(HOLE[r][cc]||!B[r][cc]||B[r][cc].card)continue; var sc=0;
    cellsOf(k,r,cc).forEach(function(x){ var q=B[x[0]]&&B[x[0]][x[1]]; if(!q||q.card)return; sc+=1+(q.lock>0?1.5:0)+(q.block&&q.block<99?1.5:0); if(CARDM&&CARDS.some(function(cd){ return (x[1]===cd.c||x[1]===cd.c+1)&&x[0]>cd.r+1; }))sc+=2; });
@@ -366,7 +369,7 @@ function play(level){
   fly=fly.filter(function(f){ f.life-=dt; var k=1-f.life/0.6, sx=BX+(f.x+0.5)*CW, sy=BY+(f.y+0.5)*CH, ty=-20; var x=sx+(W/2-sx)*k, y=sy+(ty-sy)*k-Math.sin(k*Math.PI)*60;
    c.font='900 '+Math.round(CW*0.5)+'px "EQ Baloo",sans-serif'; c.textAlign='center'; c.fillStyle='#FFE45C'; c.strokeStyle='#7A3E00'; c.lineWidth=5; c.strokeText(f.l,x,y); c.fillText(f.l,x,y); return f.life>0; }); }
  function loop(t){ if(!GAME.on)return; var dt=Math.min(0.05,(t-last)/1000); last=t;
-  if(!busy&&!over&&!SWP&&!CARD){ idleT+=dt; if(idleT>15&&!HINT){ HINT=findMove(); if(HINT)try{ tone(880,.08,'sine',.05,0); tone(1100,.08,'sine',.05,.1); }catch(e){} } } else if(busy)idleT=0;
+  if(!busy&&!over&&!SWP&&!CARD){ idleT+=dt; if(idleT>5&&!HINT){ var sp2=spPair(); if(sp2){ HINT=sp2; bubble('✨ ¡Juntá las dos piezas especiales para un <b>Super combo</b>!'); try{ say('Super combo!'); tone(880,.08,'sine',.05,0); tone(1320,.1,'sine',.05,.1); }catch(e){} } } if(idleT>15&&!HINT){ HINT=findMove(); if(HINT)try{ tone(880,.08,'sine',.05,0); tone(1100,.08,'sine',.05,.1); }catch(e){} } } else if(busy)idleT=0;
   if(SWP){ SWP.t+=dt; if(SWP.t>=0.16){ var cb=SWP.cb; SWP=null; cb&&cb(); } }
   draw(t,dt); GAME.raf=requestAnimationFrame(loop); }
  fill(); while(!anyMove())fill(); hud(); pwHud(); newWord(); GAME.on=true; GAME.raf=requestAnimationFrame(loop);
