@@ -1334,6 +1334,33 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 #s-game.arc>.hud .lx{pointer-events:auto;width:34px;height:34px;font-size:16px;background:rgba(255,255,255,.85);box-shadow:0 2px 6px rgba(0,0,0,.25);}
 #s-game.arc .rn-hud{left:48px;} #s-game.arc .kq-hud{left:50px;} #s-game.arc .mz-hud{padding-left:40px;box-sizing:border-box;}
 #s-game.lp{background:linear-gradient(180deg,#1B2A7A,#3A1F8A)!important;} #s-game.lp #gameHost{padding:0;max-width:none!important;width:100%!important;}
+/* 💎 Cristales del Caos */
+.cc-bi span b{display:inline;font-size:13px;color:#fff;text-shadow:none;}
+.cc-win{background:rgba(20,10,60,.86)!important;} .cw-box{position:relative;width:min(88vw,360px);display:flex;flex-direction:column;align-items:center;gap:8px;animation:lpCardIn .45s cubic-bezier(.2,1.6,.4,1) both;}
+.cw-lv{background:linear-gradient(180deg,#FFF6DC,#FFE3A0);border:3px solid #E9AE3E;border-radius:18px;padding:2px 16px;font:900 18px 'EQ Baloo',sans-serif;color:#4A1E72;}
+.cw-rib{background:linear-gradient(180deg,#A86BFF,#6B2FD8);color:#fff;font:900 30px/1.05 'EQ Baloo',sans-serif;text-align:center;padding:12px 20px;border-radius:22px;border:4px solid #F5C53A;box-shadow:0 6px 0 #4A1E9A;text-shadow:0 3px 0 #4A1E9A;}
+.cw-stars{display:flex;gap:6px;margin-top:-4px;} .cw-stars b{font-size:58px;line-height:1;color:#6A5A9A;text-shadow:0 4px 0 rgba(0,0,0,.3);} .cw-stars b.on{color:#FFD84A;text-shadow:0 0 18px rgba(255,220,90,.9),0 4px 0 #C98A1C;animation:lpCardIn .5s cubic-bezier(.2,1.8,.4,1) both;}
+.cw-rec{background:linear-gradient(180deg,#FF5A6E,#C2203A);color:#fff;font:900 16px 'EQ Baloo',sans-serif;padding:4px 14px;border-radius:12px;transform:rotate(-4deg);box-shadow:0 4px 0 #7A1020;}
+.cw-mid{position:relative;display:flex;align-items:flex-end;justify-content:center;height:130px;} .cw-chest{height:120px;filter:drop-shadow(0 0 20px rgba(255,220,90,.8));} .cw-pet{height:100px;margin-right:-10px;animation:prrNx 1s infinite;}
+.cw-row{display:flex;width:100%;background:linear-gradient(180deg,#FFFBEA,#FFEFC2);border:3px solid #E9AE3E;border-radius:22px;padding:8px;box-sizing:border-box;} .cw-row>div{flex:1;text-align:center;} .cw-row>div+div{border-left:2px solid #E2C98A;} .cw-row span{font-size:22px;} .cw-row b{font:900 24px 'EQ Baloo',sans-serif;color:#2A1A62;margin-left:4px;} .cw-row small{display:block;font:800 13px 'EQ Baloo',sans-serif;color:#7A5AB0;} .cw-en b{color:#1468B8;font-size:20px;}
+.cw-world{width:100%;background:linear-gradient(180deg,#FFFBEA,#FFEFC2);border:3px solid #E9AE3E;border-radius:22px;padding:6px 12px;box-sizing:border-box;} .cw-world span{font:900 15px 'EQ Baloo',sans-serif;color:#4A1E72;} .cw-bar{height:14px;border-radius:8px;background:#2A1660;overflow:hidden;margin-top:4px;} .cw-bar i{display:block;height:100%;background:linear-gradient(90deg,#C46BFF,#FF6FE0);}
+.cw-go{width:100%;border:4px solid #F5C53A;border-radius:30px;padding:12px;background:linear-gradient(180deg,#C46BFF,#7A2FD8);color:#FFE45C;font:900 30px 'EQ Baloo',sans-serif;box-shadow:0 6px 0 #4A1A8A;text-shadow:0 3px 0 #4A1A8A;}
+.cw-re{border:3px solid #E9AE3E;border-radius:20px;padding:6px 22px;background:#FFF6DC;color:#2A1A62;font:900 18px 'EQ Baloo',sans-serif;}
+
+.cc-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 8px 10px;box-sizing:border-box;background:linear-gradient(180deg,rgba(30,16,80,.55),rgba(30,16,80,.75)),url(img/lp/bg/a1.webp) center/cover;overflow:hidden;}
+.cc-top{display:flex;gap:8px;justify-content:flex-end;width:100%;padding-left:52px;box-sizing:border-box;} .cc-pill{background:linear-gradient(180deg,#FFF6DC,#FFE3A0);border:3px solid #E9AE3E;border-radius:20px;padding:4px 14px;font:900 17px 'EQ Baloo',sans-serif;color:#4A1E72;} .cc-pill.mv{background:linear-gradient(180deg,#6B3FD8,#4A1E9A);color:#fff;border-color:#B89BFF;} .cc-pill.mv b{color:#FFD84A;font-size:20px;}
+.cc-goal{display:flex;align-items:center;gap:8px;width:100%;max-width:500px;background:linear-gradient(180deg,#FFFBEA,#FFEFC2);border:3px solid #E9AE3E;border-radius:22px;padding:4px 12px;box-sizing:border-box;box-shadow:0 4px 0 #B8741E;} .cc-goal canvas{width:46px;height:46px;flex:none;} .cc-goal b{display:block;font:900 17px/1.1 'EQ Baloo',sans-serif;color:#2A1A62;} .cc-goal span{font:800 13px 'EQ Baloo',sans-serif;color:#7A5AB0;} .cc-goal em{font-style:normal;color:#1468B8;font-size:16px;}
+.cc-stage{position:relative;flex:none;touch-action:none;} .cc-stage canvas{display:block;touch-action:none;}
+.cc-bot{display:flex;gap:10px;align-items:center;width:100%;max-width:500px;}
+.cc-grav{position:relative;flex:none;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8A5CFF,#3A1A9A);border:4px solid #E9AE3E;box-shadow:0 5px 0 #8A5A10;}
+.cc-grav button{position:absolute;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:#4A1E9A;font-size:16px;font-weight:900;padding:0;box-shadow:0 3px 0 rgba(0,0,0,.25);} .cc-grav button.cur{background:#7CF2FF;color:#0A4A8A;box-shadow:0 0 12px #7CF2FF;}
+.cc-grav [data-g=u]{left:35px;top:2px;} .cc-grav [data-g=d]{left:35px;bottom:2px;} .cc-grav [data-g=l]{left:2px;top:35px;} .cc-grav [data-g=r]{right:2px;top:35px;}
+.cc-grav>b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px;color:#7CF2FF;} .cc-grav small{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);background:#FFF3C4;border:2px solid #E9AE3E;border-radius:10px;padding:0 6px;font:900 11px 'EQ Baloo',sans-serif;color:#4A1E72;}
+.cc-chaos{flex:1;display:flex;flex-direction:column;gap:6px;} .cc-ml{font:900 14px 'EQ Baloo',sans-serif;color:#fff;text-shadow:0 2px 0 #3A1A7A;}
+.cc-meter{position:relative;height:26px;border-radius:14px;background:#2A1660;border:3px solid #E9AE3E;overflow:hidden;cursor:pointer;} .cc-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C46BFF,#FF6FE0);transition:width .3s;} .cc-meter span{position:absolute;right:8px;top:0;font:900 15px/20px 'EQ Baloo',sans-serif;color:#fff;}
+.cc-btn{border:none;border-radius:22px;padding:8px;background:linear-gradient(180deg,#9A8AB8,#6A5A88);color:#D8D0EA;font:900 20px 'EQ Baloo',sans-serif;box-shadow:0 4px 0 #3A2A5A;} .cc-btn.on{background:linear-gradient(180deg,#C46BFF,#7A2FD8);color:#FFE45C;box-shadow:0 4px 0 #4A1A8A,0 0 18px #FF6FE0;animation:prrNx .8s infinite;}
+.cc-pws{display:flex;gap:16px;justify-content:center;margin-top:12px;} .cc-pws button{position:relative;width:58px;height:58px;border-radius:50%;border:3px solid #E9AE3E;background:radial-gradient(circle at 40% 35%,#8A5CFF,#3A1A9A);padding:6px;box-shadow:0 4px 0 #8A5A10;} .cc-pws img{width:100%;height:100%;object-fit:contain;} .cc-pws b{position:absolute;right:-6px;bottom:-6px;min-width:22px;height:22px;border-radius:11px;background:#4A1E9A;border:2px solid #fff;color:#fff;font:900 13px/18px 'EQ Baloo',sans-serif;} .cc-pws .off{filter:grayscale(1) brightness(.6);}
+.cc-boss{align-items:center;gap:6px;width:100%;max-width:500px;} .cc-boss canvas{width:150px;height:75px;flex:none;} .cc-bi{flex:1;} .cc-bi b{display:block;font:900 14px 'EQ Baloo',sans-serif;color:#FFE45C;text-shadow:0 2px 0 #3A1A7A;} .cc-hp{height:16px;border-radius:9px;background:#2A1660;border:2px solid #E9AE3E;overflow:hidden;} .cc-hp i{display:block;height:100%;background:linear-gradient(90deg,#FF6FE0,#C46BFF);transition:width .3s;} .cc-bi span{font:800 12px 'EQ Baloo',sans-serif;color:#fff;}
 .lp-wrap{position:absolute;inset:0;overflow:hidden;}
 .lp-goal:has(.prr-goal){flex-direction:column;gap:3px;} .prr-goal img{width:40px;height:40px;object-fit:contain;margin-right:2px;} .pr-goal b.next{background:#fff;border:3px dashed #F5B82E;color:#E0A21E;animation:prrNx 1s infinite;} @keyframes prrNx{50%{transform:scale(1.1)}}
 .prr-hud{display:flex;gap:14px;font:800 15px 'EQ Baloo',sans-serif;color:#4A1E72;} .prr-hud i{font-style:normal;opacity:.6;}
@@ -3016,7 +3043,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='1/12 · v268';
+var APP_VER='1/12 · v270';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3033,6 +3060,7 @@ var CARTS=[
  {id:'bricks',n:'Brick Breaker',e:'🧱',p:3500,d:'Rompé los ladrillos con la pelota y aprendé las palabras que esconden'},
  {id:'maze',n:'Maze Quest',e:'🦊',p:3000,d:'Comé las gemas, juntá las letras de la palabra y escapá de las nubecitas'},
  {id:'lp',n:'Letter Pop',e:'✨',p:4000,d:'Combiná piezas mágicas y armá palabras en inglés con sus letras'},
+ {id:'cc',n:'Cristales del Caos',e:'💎',p:2500,d:'Cambiá cristales, usá la gravedad y los portales, y vencé al guardián del caos'},
  {id:'pr',hide:1 /* oculto hasta que el dueño diga (1/12); se puede probar desde el panel de padres */,n:'Portal Rush',e:'🌀',p:2000,d:'Volá por el cielo mágico y pasá por los portales con las letras de la palabra'},
 ];
 var CRYS_GAINED=0;
@@ -3040,7 +3068,7 @@ function crysMax(){return S.crysMax||5;}
 function addCrys(n){var before=S.crys||0;S.crys=Math.min(crysMax(),before+n);CRYS_GAINED+=S.crys-before;}
 function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.classList.add('out');},1800);setTimeout(function(){t.remove();},2300);}
 function openArcade(){ sTap(); if(TEST_SNAP){ show('s-parents'); return; } if(todayCount()<2){ toast('🧠 Primero aprendé un poquito: completá '+(2-todayCount())+' parada'+(2-todayCount()>1?'s':'')+' del camino hoy y se abre la Sala'); return; } if(S.arcadeOff){alert('La Sala de Juegos está apagada desde el panel para padres.');return;} renderArcade(); show('s-arcade'); }
-var CART_ART={pr:{emo:'🌀',c:'linear-gradient(160deg,#B884FF,#4A2AB8)'},kart:{img:'cover_kart',c:'linear-gradient(160deg,#FF6FB0,#9B5CF0)'},buggy:{img:'cover_buggy',c:'linear-gradient(160deg,#54C6FF,#2E86E8)'},run:{img:'cover_run',c:'linear-gradient(160deg,#B884FF,#7D52E6)'},dino:{img:'cover_dino',c:'linear-gradient(160deg,#5FE08A,#22B35E)'},bricks:{img:'cover_bricks_v2',c:'linear-gradient(160deg,#5B6CFF,#2A2A86)'},maze:{img:'cover_maze',c:'linear-gradient(160deg,#FF4FAE,#26D3D3)'},lp:{img:'cover_lp',c:'linear-gradient(160deg,#3B5BD9,#7D3FD0)'},guard:{img:'cover_guard',c:'linear-gradient(160deg,#9B5CF0,#3B2A8A)'},
+var CART_ART={cc:{emo:'💎',c:'linear-gradient(160deg,#C46BFF,#4A2AB8)'},pr:{emo:'🌀',c:'linear-gradient(160deg,#B884FF,#4A2AB8)'},kart:{img:'cover_kart',c:'linear-gradient(160deg,#FF6FB0,#9B5CF0)'},buggy:{img:'cover_buggy',c:'linear-gradient(160deg,#54C6FF,#2E86E8)'},run:{img:'cover_run',c:'linear-gradient(160deg,#B884FF,#7D52E6)'},dino:{img:'cover_dino',c:'linear-gradient(160deg,#5FE08A,#22B35E)'},bricks:{img:'cover_bricks_v2',c:'linear-gradient(160deg,#5B6CFF,#2A2A86)'},maze:{img:'cover_maze',c:'linear-gradient(160deg,#FF4FAE,#26D3D3)'},lp:{img:'cover_lp',c:'linear-gradient(160deg,#3B5BD9,#7D3FD0)'},guard:{img:'cover_guard',c:'linear-gradient(160deg,#9B5CF0,#3B2A8A)'},
  snow:{bg:'kart_bg_snow.jpg',t:'rgba(80,150,230,.55)'},space:{bg:'kart_bg_space.jpg',t:'rgba(150,90,200,.55)'}};
 function renderArcade(){
  if(!S.carts)S.carts=[];
@@ -3060,7 +3088,7 @@ function renderArcade(){
 function buyCart(id){var c=CARTS.find(function(x){return x.id===id;}); if(!c)return; if(S.gems<c.p){ sBad(); toast('🔒 Te faltan '+(c.p-S.gems)+' 💎 para '+c.n+'. ¡Jugá y estudiá para juntar más!'); return; }
  if(!confirm('¿Comprar '+c.n+' por '+c.p+' 💎?'))return; S.gems-=c.p; S.carts.push(id); if(!S.crys)addCrys(2); save(); sWin(); burst(160); renderArcade(); toast('¡'+c.n+' es tuyo! 🎉'); }
 var ARCADE_RET=false;
-function playCart(id){ if((S.crys||0)<1){sBad();toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!');return;} ARCADE_RET=true; if(id==='kart')startKart(); else if(id==='run'&&window.startRun)startRun(); else if(id==='buggy'&&window.startBuggy)startBuggy(); else if(id==='bricks')startBricksArcade(); else if(id==='maze'&&window.startMaze)startMaze(); else if(id==='lp'&&window.startLP)startLP(); else if(id==='pr'&&window.startPR)startPR(); }
+function playCart(id){ if((S.crys||0)<1){sBad();toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!');return;} ARCADE_RET=true; if(id==='kart')startKart(); else if(id==='run'&&window.startRun)startRun(); else if(id==='buggy'&&window.startBuggy)startBuggy(); else if(id==='bricks')startBricksArcade(); else if(id==='maze'&&window.startMaze)startMaze(); else if(id==='lp'&&window.startLP)startLP(); else if(id==='pr'&&window.startPR)startPR(); else if(id==='cc'&&window.startCC)startCC(); }
 /* 🧱 LADRILLOS MÁGICOS: ahora es un juego propio en bricks.js (startBricksArcade) */
 
 /* ===== 🏎️ KART QUEST (pseudo-3D) ===== */
@@ -4852,6 +4880,7 @@ if('serviceWorker' in navigator){
 <script src="maze.js?v=14"></script>
 <script src="lp.js?v=54"></script>
 <script src="prush.js?v=2"></script>
+<script src="chaos.js?v=2"></script>
 <script src="cert.js?v=5"></script>
 <script src="bricks.js?v=24"></script>
 </body>
