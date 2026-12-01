@@ -243,7 +243,13 @@ function play(level){
  function pwHud(){ var bs=document.querySelectorAll('#lpPw button'); [].forEach.call(bs,function(b,i){ var k=PW[i]; b.className=(k?'has':'')+(PSEL===i?' sel':''); b.innerHTML=k?'<img src="'+IMG+'fx/pw_'+k+'.webp" alt="">':''; });
   var ch=document.getElementById('lpChg'); if(ch)ch.style.width=Math.min(100,CHG/CHG_MAX*100)+'%'; }
  function pwCharge(n){ CHG+=n; while(CHG>=CHG_MAX){ CHG-=CHG_MAX; var e=PW.indexOf(null); if(e<0){ CHG=CHG_MAX-0.01; break; } var k=POWK[(Math.random()*POWK.length)|0]; PW[e]=k; try{ tone(1200,.08,'sine',.06,0); tone(1600,.1,'sine',.06,.08); }catch(_){} bubble('New power: <b>'+POW[k][0].replace('!','')+'</b> ⚡'); } pwHud(); }
- [].forEach.call(document.querySelectorAll('#lpPw button'),function(b){ b.onclick=function(){ var i=+b.dataset.i; if(!PW[i]||busy||over)return; PSEL=PSEL===i?-1:i; pwHud(); if(PSEL>=0){ bubble('⚡ '+POW[PW[i]][0]+' Tap a piece!'); try{ say(POW[PW[i]][0]); }catch(_){} } }; });
+ [].forEach.call(document.querySelectorAll('#lpPw button'),function(b){ b.onclick=function(){ var i=+b.dataset.i; if(!PW[i]||busy||over)return; PSEL=i; usePower(bestCell(PW[i])); }; });
+ /* ⚡ dueño 1/12: al tocar el botón el poder se usa ENSEGUIDA, en el mejor lugar del tablero (el que más piezas rompe; en las pantallas de tarjetas, debajo de la tarjeta) */
+ function bestCell(k){ var best=null, bs=-1;
+  for(var r=0;r<R;r++)for(var cc=0;cc<N;cc++){ if(HOLE[r][cc]||!B[r][cc]||B[r][cc].card)continue; var sc=0;
+   cellsOf(k,r,cc).forEach(function(x){ var q=B[x[0]]&&B[x[0]][x[1]]; if(!q||q.card)return; sc+=1+(q.lock>0?1.5:0)+(q.block&&q.block<99?1.5:0); if(CARDM&&CARDS.some(function(cd){ return (x[1]===cd.c||x[1]===cd.c+1)&&x[0]>cd.r+1; }))sc+=2; });
+   sc+=Math.random()*0.5; if(sc>bs){ bs=sc; best=[r,cc]; } }
+  return best||[(R/2)|0,(N/2)|0]; }
  function usePower(p){ var k=PW[PSEL]; PW[PSEL]=null; PSEL=-1; busy=true; idleT=0; HINT=null; var set={};
   cellsOf(k,p[0],p[1]).forEach(function(x){ set[x[0]+','+x[1]]=1; }); FXI.push({n:FXN[k],x:p[1],y:p[0],sz:k==='lantern'||k==='bomb'||k==='meteor'?3.4:3,life:0.7,max:0.7});
   if(k==='bolt'||k==='cross'||k==='row'){ BEAM.push({sp:'row',r:p[0],c:p[1],life:0.5}); } if(k==='bolt'||k==='cross'||k==='col'||k==='meteor'){ BEAM.push({sp:'col',r:p[0],c:p[1],life:0.5}); } if(k==='freeze'){ BEAM.push({sp:'row',r:p[0],c:p[1],life:0.5}); BEAM.push({sp:'row',r:p[0]+1,c:p[1],life:0.5}); }
