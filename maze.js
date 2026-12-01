@@ -14,13 +14,13 @@ BODY.forEach(function(b){ ['r','l','d','u'].forEach(function(d){ im(b+'_b_'+d); 
 var FRUIT=[['f_apple','apple','manzana'],['f_grapes','grapes','uvas'],['f_banana','banana','banana'],['f_watermelon','watermelon','sandía']];
 function st(){ if(!S.maze)S.maze={lv:1,best:0}; return S.maze; }
 function rnd(seed){ return function(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }; }
-/* 🧩 laberinto: perfecto (DFS) en 6x8 celdas → grilla 13x17 (dueño 1/12: más chico = pasillos y personajes más grandes), + rodeos para poder escapar */
-function makeMaze(seed){ var r=rnd(seed), W=6, H=8, g=[], x, y;
+/* 🧩 laberinto: perfecto (DFS) en 5x7 celdas → grilla 11x15 (dueño 1/12: más corto y más grande, el nivel pasa más rápido), + rodeos para poder escapar */
+function makeMaze(seed){ var r=rnd(seed), W=5, H=7, g=[], x, y;
  for(y=0;y<2*H+1;y++){ g.push([]); for(x=0;x<2*W+1;x++)g[y].push(1); }
  var stack=[[3,4]], vis={}; vis['3,4']=1; g[9][7]=0;
  while(stack.length){ var c=stack[stack.length-1], d=[[1,0],[-1,0],[0,1],[0,-1]].filter(function(v){ var nx=c[0]+v[0], ny=c[1]+v[1]; return nx>=0&&ny>=0&&nx<W&&ny<H&&!vis[nx+','+ny]; });
   if(!d.length){ stack.pop(); continue; } var v=d[(r()*d.length)|0], nx=c[0]+v[0], ny=c[1]+v[1]; vis[nx+','+ny]=1; g[2*c[1]+1+v[1]][2*c[0]+1+v[0]]=0; g[2*ny+1][2*nx+1]=0; stack.push([nx,ny]); }
- for(var k=0;k<13;k++){ y=1+((r()*(2*H-1))|0); x=1+((r()*(2*W-1))|0); if(g[y][x]===1&&((x%2===1&&y%2===0)||(x%2===0&&y%2===1)))g[y][x]=0; }
+ for(var k=0;k<10;k++){ y=1+((r()*(2*H-1))|0); x=1+((r()*(2*W-1))|0); if(g[y][x]===1&&((x%2===1&&y%2===0)||(x%2===0&&y%2===1)))g[y][x]=0; }
  /* sin callejones sin salida de 1 celda en las esquinas de inicio */
  return g; }
 function words(){ var out=[], seen={}; try{ UNITS.forEach(function(u){ if(u.isP)return; picW(u.w).forEach(function(w){ var e=String(w.en||''); if(w.np||!/^[a-z]{3,6}$/.test(e)||seen[e]||!w.e)return; seen[e]=1; out.push(w); }); }); }catch(e){} /* solo palabras con dibujo claro */
