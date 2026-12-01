@@ -48,17 +48,38 @@ function words(lv){ var mn=lv<3?3:lv<6?3:4, mx=lv<3?3:lv<6?4:5, out=[], seen={};
  try{ UNITS.forEach(function(u){ if(u.isP)return; picW(u.w).forEach(function(w){ var e=String(w.en||''); if(w.np||!/^[a-z]+$/.test(e)||e.length<mn||e.length>mx||seen[e])return; seen[e]=1; out.push(w); }); }); }catch(e){}
  try{ out=prioW(out); }catch(e){} var sn={}; out=out.filter(function(w){ if(sn[w.en])return false; sn[w.en]=1; return true; }); var wa=out.filter(function(w){ return art(w.en); }); if(wa.length>=6)out=wa; return out.slice(0,30); }
 
-window.startLP=function(){ var G=st(); ARCADE_RET=true; GAME.stop(); show('s-game');
+/* 🚪 PUERTAS MÁGICAS (dueño 1/12): cada 10 niveles (11, 21, 31…) hay una puerta que se abre UNA vez con gemas.
+   Precio: 300 💎 la primera, +200 cada mundo (tope 1000). Si no le alcanza, puede rejugar el último nivel ganado
+   (los niveles ganados siempre se pueden repetir) y se le recuerda que las gemas se ganan estudiando. Abrirla no gasta 🔮. */
+function doorAt(lv){ return lv>10&&(lv-1)%10===0; }
+function doorPrice(lv){ return Math.min(1000,300+200*(Math.floor((lv-1)/10)-1)); }
+function lpDoor(){ var G=st(), lv=G.lv, pr=doorPrice(lv), g=S.gems||0, can=g>=pr, wn=Math.floor((lv-1)/10)+1;
+ try{ mgSetup('✨ Letter Pop'); }catch(e){} var sc=document.getElementById('s-game'); sc.classList.add('lp'); sc.classList.remove('bk'); sc.classList.remove('mz');
+ var gem='<img class="rs-gem" src="img/prush/gem_c.webp" alt="">';
+ document.getElementById('gameHost').innerHTML='<div class="lp-wrap lp-doorw"><div class="lp-card-ov" style="background:rgba(20,10,60,.35)"><div class="rs-box"><div class="rs-rib"><i>★</i>Mundo '+wn+'<i>★</i></div><div class="rs-in">'
+  +'<div class="rs-door"><img src="img/prush/vortex.webp" class="rs-dv" alt=""><img src="img/prush/gold.webp" class="rs-dg" alt=""><b>'+(can?'🔓':'🔒')+'</b></div>'
+  +'<div class="rs-need" style="font-size:20px">Puerta mágica al nivel '+lv+'</div>'
+  +(can?'<button class="rs-buy" id="lpDo">🚪 Abrir · '+pr+' '+gem+'</button>'
+       :'<div class="rs-tip">Te faltan <b>'+(pr-g)+'</b> gemas.<br>💡 ¡Estudiá en el camino y conseguí más!</div>')
+  +'<button class="rs-no" id="lpDr">🔁 Jugar el nivel '+(lv-1)+' otra vez</button><div class="rs-have">'+gem+' Tenés '+g+'</div><button class="rs-no" id="lpDx" style="width:60%;font-size:17px;padding:8px">Volver</button>'
+  +'</div></div></div></div>';
+ try{ say(can?'A magic door!':'Almost there!'); }catch(e){}
+ var d=document.getElementById('lpDo'); if(d)d.onclick=function(){ if((S.gems||0)<pr)return; S.gems-=pr; if(!G.doors)G.doors=[]; G.doors.push(lv); save(); try{ sWin(); burst(160); say('Welcome to world '+wn+'!'); }catch(e){}
+  document.querySelector('.rs-door b').textContent='🔓'; document.querySelector('.rs-door').classList.add('open'); setTimeout(function(){ startLP(); },1300); };
+ document.getElementById('lpDr').onclick=function(){ startLP(lv-1); };
+ document.getElementById('lpDx').onclick=function(){ openArcade(); }; }
+window.startLP=function(replay){ var G=st(); ARCADE_RET=true; GAME.stop(); show('s-game');
+ if(!replay&&doorAt(G.lv)&&(G.doors||[]).indexOf(G.lv)<0){ lpDoor(); return; }
  if((S.crys||0)<1){ try{sBad();}catch(e){} toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!'); openArcade(); return; }
  S.crys--; save();
  try{ mgSetup('✨ Letter Pop'); }catch(e){} var sc=document.getElementById('s-game'); sc.classList.add('lp'); sc.classList.remove('bk'); sc.classList.remove('mz');
  var host=document.getElementById('gameHost');
- host.innerHTML='<div class="lp-wrap" id="lpW"><div class="lp-top"><div class="lp-pill" id="lpMv"></div><div class="lp-pill" id="lpWd"></div><div class="lp-pill">Lv '+G.lv+'</div></div>'
+ host.innerHTML='<div class="lp-wrap" id="lpW"><div class="lp-top"><div class="lp-pill" id="lpMv"></div><div class="lp-pill" id="lpWd"></div><div class="lp-pill">Lv '+(replay||G.lv)+'</div></div>'
   +'<div class="lp-goal" id="lpGoal"></div>'
   +'<div class="lp-stage" id="lpStage"><canvas id="lpCv"></canvas><div class="lp-say" id="lpSay"></div></div>'
   +'<div class="lp-pw" id="lpPw"><button data-i="0"></button><button data-i="1"></button><button data-i="2"></button><div class="lp-chg"><i id="lpChg"></i></div></div>'
   +'</div>';
- play(G.lv); };
+ play(replay||G.lv); };
 
 function play(level){
  var wrap=document.getElementById('lpW'), stage=document.getElementById('lpStage'), cv=document.getElementById('lpCv'), c=cv.getContext('2d');
@@ -320,7 +341,7 @@ function play(level){
  cv.addEventListener('pointerup',function(e){ if(!down)return; var p=down.p; down=null;
   if(sel&&Math.abs(sel[0]-p[0])+Math.abs(sel[1]-p[1])===1){ var s=sel; sel=null; trySwap(s,p); } else { sel=(sel&&sel[0]===p[0]&&sel[1]===p[1])?null:p; try{ tone(600,.03,'sine',.05,0); }catch(_){} } });
  /* fin */
- function end(okWin){ GAME.stop(); var G=st(); if(okWin)G.lv=level+1; G.best=Math.max(G.best||0,pts); save(); var b=document.getElementById('rewBody');
+ function end(okWin){ GAME.stop(); var G=st(); if(okWin)G.lv=Math.max(G.lv,level+1); G.best=Math.max(G.best||0,pts); save(); var b=document.getElementById('rewBody');
   b.innerHTML='<div class="chest"><img src="'+IMG+(okWin?'star':'moon')+'.webp" alt="" style="width:110px"></div><h2>'+(okWin?'¡Nivel '+level+' superado!':'¡Casi!')+'</h2><p>'+(okWin?(CARDM?'Bajaste todas las tarjetas al portal.':'Armaste todas las palabras.')+' ¡Se abrió el nivel '+(level+1)+'!':'Te quedaste sin movimientos. ¡Probá otra vez!')+'</p><div class="rewpill">Puntos: '+pts+'</div>'
    +(done.length?'<div class="bk-words gd-words"><small>Words you made</small>'+done.map(function(w2){ var a=art(w2.en); return '<button onclick="say(\''+w2.en+'\')">'+(a?'<b><img src="'+a+'" alt=""></b>':'')+'<span>'+w2.en+'</span><i>'+w2.es+'</i></button>'; }).join('')+'</div>':'')
    +'<div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div><button class="btn teal" onclick="startLP()">'+(okWin?'Siguiente nivel':'Reintentar')+'</button><div style="height:8px"></div><button class="btn ghost" onclick="openArcade()">Volver a la Sala de Juegos</button>';
