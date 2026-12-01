@@ -478,9 +478,9 @@ function play(level){
   c.restore();
   /* 👣 contador de jugadas (dueño 1/12): en 9×9 grande entre la palabra y el tablero; en las otras, chiquito abajo a la derecha (al lado de los poderes). Con 5 o menos se pone rojo y late */
   if(CARDM)(function(){ var low=moves<=5, big=true, pr=low?1+0.08*Math.sin(t/120):1, fs=24, mi=im('fx/moves'), hasI=mi.complete&&mi.naturalWidth, txt=(hasI?'':'👣 ')+moves+'   🃏 '+cardsOut+'/'+NEEDC, w0, x0, y0, h0=42;
-   c.save(); c.font='900 '+fs+'px "EQ Baloo",sans-serif'; w0=c.measureText(txt).width+(hasI?70:48); if(big){ x0=W/2+20; y0=32; } else { x0=W-w0/2-12; y0=Math.min(H-112,BY+CH*R+30); }
+   c.save(); c.font='900 '+fs+'px "EQ Baloo",sans-serif'; w0=c.measureText(txt).width+(hasI?h0+44:48); if(big){ x0=W/2+20; y0=32; } else { x0=W-w0/2-12; y0=Math.min(H-112,BY+CH*R+30); }
    c.translate(x0,y0); c.scale(pr,pr); c.shadowColor='rgba(0,0,0,.35)'; c.shadowBlur=8; c.fillStyle=low?'#FF5A6E':'#FFFFFF'; rr(-w0/2,-h0/2,w0,h0,h0/2); c.fill(); c.shadowBlur=0;
-   c.lineWidth=3; c.strokeStyle=low?'#B8202F':'#9F7BE0'; c.stroke(); c.fillStyle=low?'#FFFFFF':'#4A1E72'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(txt,hasI?16:0,1); if(hasI)c.drawImage(mi,-w0/2+6,-h0/2-6,h0+12,h0+12); c.restore(); })();
+   c.lineWidth=3; c.strokeStyle=low?'#B8202F':'#9F7BE0'; c.stroke(); c.fillStyle=low?'#FFFFFF':'#4A1E72'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(txt,hasI?h0/2+6:0,1); if(hasI)c.drawImage(mi,-w0/2+10,-h0/2+1,h0-2,(h0-2)*mi.naturalHeight/mi.naturalWidth); c.restore(); })();
   if(CARDM){ var po=im('fx/portal'); if(po.complete&&po.naturalWidth){ var pw2=Math.min(W*0.55,CW*6), ph2=pw2*po.naturalHeight/po.naturalWidth; c.save(); c.globalAlpha=0.9+0.1*Math.sin(t/250); c.drawImage(po,W/2-pw2/2,BY+CH*R+4,pw2,ph2); c.restore(); } }
   /* haz de la pieza rayo */
   BEAM=BEAM.filter(function(b){ b.life-=dt; var k=b.life/0.4; c.save(); c.globalAlpha=Math.max(0,k); var g; if(b.sp==='row'){ var yy=BY+(b.r+0.5)*CH; g=c.createLinearGradient(0,yy-CH*0.4,0,yy+CH*0.4); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(0.5,'rgba(255,250,200,1)'); g.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=g; var x0b=b.reach&&b.reach<50?Math.max(0,b.c-b.reach):0, x1b=b.reach&&b.reach<50?Math.min(N,b.c+b.reach+1):N; c.fillRect(BX+x0b*CW,yy-CH*0.4*k-4,(x1b-x0b)*CW,(CH*0.8*k)+8); }
