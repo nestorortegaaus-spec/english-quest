@@ -36,7 +36,7 @@ window.startMaze=function(){ var M=st(); ARCADE_RET=true; GAME.stop(); show('s-g
  host.innerHTML='<div class="mz-wrap"><div class="mz-hud"><div class="mz-pill"><img src="'+IMG+head+'_c.webp" alt=""><span id="mzLives"></span></div><div class="mz-pill"><img src="'+IMG+'coin.webp" alt=""><b id="mzPts">0</b></div></div>'
   +'<div class="mz-word" id="mzWord"></div><div class="mz-board" id="mzBoard"><canvas id="mzCv"></canvas></div>'
   +'<div class="mz-gp" id="mzGp"><div class="mz-gpL" id="mzGpL"><img src="'+IMG+'pad_l.webp" alt="" draggable="false"><i class="mz-gl" id="mzGu"></i><i class="mz-gl" id="mzGd"></i><i class="mz-gl" id="mzGl"></i><i class="mz-gl" id="mzGr"></i><i class="mz-knob" id="mzKnob"></i></div>'
-  +'<div class="mz-gpR mz-gp4" id="mzGpR">'+[['star','sp_stars','#FF9A3C'],['freeze','fx/pw_freeze','#4FB8FF'],['magnet','magnet','#FF5A7A'],['lantern','fx/pw_lantern','#FFD23F']].map(function(b){ return '<button class="mz-pw" data-p="'+b[0]+'" style="--c:'+b[2]+'"><img src="img/lp/'+b[1]+'.webp" alt=""><b id="mzN_'+b[0]+'"></b></button>'; }).join('')+'</div></div></div>';
+  +'<div class="mz-gpR mz-gp4" id="mzGpR">'+[['star','sp_stars','#FF9A3C'],['freeze','fx/pw_freeze','#4FB8FF'],['bomb','fx/pw_bomb','#FF5A7A'],['bolt','fx/pw_bolt','#FFD23F']].map(function(b){ return '<button class="mz-pw" data-p="'+b[0]+'" style="--c:'+b[2]+'"><img src="img/lp/'+b[1]+'.webp" alt=""><b id="mzN_'+b[0]+'"></b></button>'; }).join('')+'</div></div></div>';
  play(M.lv,head); };
 
 function play(level,head){
@@ -69,7 +69,7 @@ function play(level,head){
  var P={x:start.x,y:start.y,dir:'',want:'',sp:4.2};
  var SH=[{k:'sh_grumpy',ai:'chase'},{k:'sh_sneaky',ai:'ahead'},{k:'sh_sleepy',ai:'wander'}].slice(0,level<2?2:3);
  var corners=[[1,1],[C-2,1],[C-2,R-2],[1,R-2]];
- function resetPos(){ P.x=start.x; P.y=start.y; P.dir=''; P.want=''; SH.forEach(function(s,i){ var cc=corners[(i+1)%4], f=nearestOpen(cc[0],cc[1]); s.x=f[0]; s.y=f[1]; s.dir=''; s.home=f; s.sp=1.6+Math.min(0.6,level*0.1); /* nubes más lentas para acompañar al personaje (dueño 1/12) */ s.wait=1.2+i*1.2; }); }
+ function resetPos(){ P.x=start.x; P.y=start.y; P.dir=''; P.want=''; SH.forEach(function(s,i){ var cc=corners[(i+1)%4], f=nearestOpen(cc[0],cc[1]); s.x=f[0]; s.y=f[1]; s.dir=''; s.home=f; s.sp=1.3+Math.min(0.5,level*0.08); /* nubes más lentas que el personaje (dueño 1/12) */ s.wait=1.2+i*1.2; }); }
  function nearestOpen(x,y){ for(var r2=0;r2<6;r2++)for(var yy=y-r2;yy<=y+r2;yy++)for(var xx=x-r2;xx<=x+r2;xx++)if(open(xx,yy))return [xx,yy]; return [1,1]; }
  function atCenter(e){ return Math.abs(e.x-Math.round(e.x))<0.001&&Math.abs(e.y-Math.round(e.y))<0.001; }
  function step(e,dt,choose){ var left=e.sp*dt;
@@ -101,8 +101,8 @@ function play(level,head){
  function want(d,src){ HOLD[src||'x']=d||null; if(!d)return; P.want=d; if(P.dir&&OPP[P.dir]===d)P.dir=d; }
  /* 🎮 gamepad: cruceta (arte del dueño 29/11) + botonera de 4 poderes */
  /* 🎮 dueño 1/12: 4 poderes (2 de cada uno por nivel): ⭐ estrella (las nubes escapan y se pueden atrapar) · ❄️ hielo (nubes congeladas 4 s)
-    · 🧲 imán (junta las gemas cercanas 6 s) · 🏮 farol (muestra el camino hasta la letra 6 s). Se sacó el turbo. */
- var gp=document.getElementById('mzGp'), stars=2, PWN={star:2,freeze:2,magnet:2,lantern:2}, magT=0, lanT=0, frzT=0, gpT={};
+    · 💥 bomba (vence a las nubes que están cerca, para cuando te encierran) · ⚡ rayo (vence a las 2 nubes más cercanas, estén donde estén). */
+ var gp=document.getElementById('mzGp'), stars=2, PWN={star:2,freeze:2,bomb:2,bolt:2}, frzT=0, ZAP=[], BOOM=null, gpT={};
  var gL=document.getElementById('mzGpL'), gR=document.getElementById('mzGpR'), knob=document.getElementById('mzKnob');
  function lp(cx2,cy2){ var r=gL.getBoundingClientRect(); return {x:(cx2-r.left)/r.width*410,y:(cy2-r.top)/r.height*334,k:r.width/410}; }
  function gpZone(cx2,cy2){ var q=lp(cx2,cy2), dx=q.x-220, dy=q.y-165; if(dx*dx+dy*dy<215*215){ if(dx*dx+dy*dy<62*62)return 'joy'; return Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'); }
@@ -122,16 +122,14 @@ function play(level,head){
  var mJoy=false; gp.addEventListener('mousedown',function(e){ var z=gpZone(e.clientX,e.clientY); if(z==='joy'){ mJoy=true; knob.classList.add('on'); joyMove(e.clientX,e.clientY); return; } gpT.m=z; gpAct(z,'m'); gpGlow(); });
  window.addEventListener('mousemove',function(e){ if(mJoy)joyMove(e.clientX,e.clientY); }); window.addEventListener('mouseup',function(){ if(mJoy){ mJoy=false; joyEnd(); } if(gpT.m!==undefined){ delete gpT.m; want(null,'tm'); gpGlow(); } });
  function starHud(){ Object.keys(PWN).forEach(function(k){ var n=document.getElementById('mzN_'+k); if(n){ n.textContent=PWN[k]; n.parentNode.classList.toggle('off',PWN[k]<1); } }); }
- function usePw(k){ if(over||paused)return; if(PWN[k]<1){ try{sBad();}catch(e){} msg='0 '+({star:'★',freeze:'❄',magnet:'🧲',lantern:'🏮'}[k]); msgT=0.8; return; } PWN[k]--;
+ function usePw(k){ if(over||paused)return; if(PWN[k]<1){ try{sBad();}catch(e){} msg='0 '+({star:'★',freeze:'❄',bomb:'💥',bolt:'⚡'}[k]); msgT=0.8; return; } PWN[k]--;
   if(k==='star'){ power=Math.max(power,4); SH.forEach(function(s){ s.dir=OPP[s.dir]||s.dir; }); try{ sWin(); }catch(e){} say('Star power!'); msg='★ Star!'; }
   else if(k==='freeze'){ frzT=4; SH.forEach(function(s){ if(!s.dead)s.wait=Math.max(s.wait||0,4); }); try{ tone(1500,.08,'sine',.08,0); tone(1900,.1,'sine',.07,.08); }catch(e){} say('Freeze!'); msg='❄ Freeze!'; }
-  else if(k==='magnet'){ magT=6; try{ tone(500,.1,'square',.05,0); tone(800,.1,'square',.05,.08); }catch(e){} say('Magnet!'); msg='🧲 Magnet!'; }
-  else if(k==='lantern'){ lanT=6; try{ tone(880,.08,'triangle',.08,0); tone(1320,.1,'triangle',.08,.08); }catch(e){} say('Follow the light!'); msg='🏮 Light!'; }
+  else if(k==='bomb'){ BOOM={x:P.x,y:P.y,t:0.7}; var nb=0; SH.forEach(function(s){ if(!s.dead&&Math.abs(s.x-P.x)+Math.abs(s.y-P.y)<=4.2){ s.dead=1; s.wait=0; nb++; } }); pts+=30*nb; try{ tone(120,.35,'sawtooth',.12,0); tone(70,.4,'square',.08,.05); }catch(e){} say('Boom!'); msg=nb?'💥 Boom! +'+(30*nb):'💥 Boom!'; hud(); }
+  else if(k==='bolt'){ var live=SH.filter(function(s){ return !s.dead; }).sort(function(a,b){ return (Math.abs(a.x-P.x)+Math.abs(a.y-P.y))-(Math.abs(b.x-P.x)+Math.abs(b.y-P.y)); }).slice(0,2);
+   live.forEach(function(s){ ZAP.push({x:s.x,y:s.y,t:0.6}); s.dead=1; s.wait=0; }); pts+=30*live.length; try{ tone(1400,.08,'square',.08,0); tone(700,.15,'sawtooth',.08,.06); tone(1800,.08,'square',.06,.14); }catch(e){} say('Lightning!'); msg='⚡ Zap!'+(live.length?' +'+(30*live.length):''); hud(); }
   msgT=1; starHud(); }
- /* camino más corto hasta la letra (para el farol) */
- function pathTo(tx,ty){ var sx=Math.round(P.x), sy=Math.round(P.y), prev={}, q=[[sx,sy]], k0=sx+','+sy; prev[k0]=null;
-  while(q.length){ var cur=q.shift(); if(cur[0]===tx&&cur[1]===ty)break; [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(v){ var nx=cur[0]+v[0], ny=cur[1]+v[1], kk=nx+','+ny; if(!open(nx,ny)||kk in prev)return; prev[kk]=cur; q.push([nx,ny]); }); }
-  var out=[], kk=tx+','+ty; if(!(kk in prev))return out; var c2=[tx,ty]; while(c2){ out.unshift(c2); c2=prev[c2[0]+','+c2[1]]; } return out; }
+
  starHud();
  [].forEach.call(document.querySelectorAll('.mz-pad button'),function(b){ var f=function(e){ e.preventDefault(); want(b.dataset.d); b.classList.add('on'); try{tone(520,.03,'sine',.06,0);}catch(_){} };
   b.addEventListener('touchstart',f,{passive:false}); b.addEventListener('mousedown',f); var u=function(){ b.classList.remove('on'); }; b.addEventListener('touchend',u); b.addEventListener('mouseup',u); b.addEventListener('mouseleave',u); });
@@ -179,15 +177,15 @@ function play(level,head){
      if(power>0){ c.save(); c.shadowColor='hsl('+(t/5%360)+',90%,60%)'; c.shadowBlur=16; } c.drawImage(bi,hx-bs/2,hy+cell*0.5-bh+(moving?-Math.abs(Math.sin(t/80))*2:0),bs,bh); if(power>0)c.restore(); } }
    else { c.save(); c.translate(hx,hy); if(fc==='l')c.scale(-1,1); var lean=fc==='u'?-0.28:fc==='d'?0.28:0; if(fc==='l')lean=-lean; c.rotate(lean+(moving?Math.sin(t/70)*0.06:0));
    c.drawImage(im(head+(moving&&chomp?'_o':'_c')),-hs/2,-hs/2,hs,hs); c.restore(); } if(power>0)c.restore(); }
-  if(lanT>0&&letter){ var pth=pathTo(letter.x,letter.y); c.save(); c.globalAlpha=Math.min(1,lanT); pth.forEach(function(q2,ii){ if(ii===0)return; var ph=(t/120-ii)%6; c.fillStyle=ph<1&&ph>=0?'#FFF6A0':'rgba(255,214,60,.85)'; c.shadowColor='#FFD23F'; c.shadowBlur=10; c.beginPath(); c.arc((q2[0]+.5)*cell,(q2[1]+.5)*cell,cell*(ph<1&&ph>=0?0.17:0.11),0,7); c.fill(); }); c.restore(); }
+  if(BOOM){ var bk=1-BOOM.t/0.7, br2=cell*(0.5+bk*4.2); c.save(); c.globalAlpha=1-bk; var rg=c.createRadialGradient((BOOM.x+.5)*cell,(BOOM.y+.5)*cell,0,(BOOM.x+.5)*cell,(BOOM.y+.5)*cell,br2); rg.addColorStop(0,'rgba(255,240,150,.95)'); rg.addColorStop(0.5,'rgba(255,120,60,.7)'); rg.addColorStop(1,'rgba(255,60,90,0)'); c.fillStyle=rg; c.beginPath(); c.arc((BOOM.x+.5)*cell,(BOOM.y+.5)*cell,br2,0,7); c.fill(); c.restore(); }
+  ZAP.forEach(function(z){ c.save(); c.globalAlpha=Math.min(1,z.t*2.5); c.strokeStyle='#FFF27A'; c.shadowColor='#FFE45C'; c.shadowBlur=14; c.lineWidth=4; c.beginPath(); var zx=(z.x+.5)*cell, zy=(z.y+.5)*cell; c.moveTo(zx+(Math.random()-.5)*cell,zy-cell*4); for(var zi=1;zi<=6;zi++)c.lineTo(zx+(Math.random()-.5)*cell*0.8,zy-cell*4+zi*cell*4/6); c.stroke(); c.restore(); });
   if(frzT>0){ c.save(); c.globalAlpha=Math.min(0.6,frzT*0.3); SH.forEach(function(s){ if(s.dead)return; c.fillStyle='rgba(170,225,255,.75)'; c.beginPath(); c.arc((s.x+.5)*cell,(s.y+.5)*cell,cell*0.55,0,7); c.fill(); c.font=Math.round(cell*0.5)+'px sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText('❄',(s.x+.5)*cell,(s.y+.5)*cell); }); c.restore(); }
-  if(magT>0){ c.save(); c.strokeStyle='rgba(255,90,122,'+(0.4+0.3*Math.sin(t/100))+')'; c.lineWidth=3; c.setLineDash([6,6]); c.beginPath(); c.arc((P.x+.5)*cell,(P.y+.5)*cell,cell*2.3,0,7); c.stroke(); c.restore(); }
   /* 3) flechita guía: muestra el giro anotado sobre el zorrito */
   var qd=held(); if(qd&&P.dir&&qd!==P.dir&&OPP[P.dir]!==qd){ var ax=(P.x+.5)*cell+D[qd][0]*cell*0.75, ay=(P.y+.5)*cell+D[qd][1]*cell*0.75-(D[qd][1]?0:cell*0.1), ang={r:0,d:Math.PI/2,l:Math.PI,u:-Math.PI/2}[qd], pz=cell*(0.32+0.05*Math.sin(t/90));
    c.save(); c.translate(ax,ay); c.rotate(ang); c.beginPath(); c.moveTo(pz,0); c.lineTo(-pz*0.7,-pz*0.85); c.lineTo(-pz*0.7,pz*0.85); c.closePath(); c.fillStyle='#FFE45C'; c.strokeStyle='#7A3E00'; c.lineWidth=2.5; c.shadowColor='rgba(255,220,80,.9)'; c.shadowBlur=8; c.fill(); c.stroke(); c.restore(); }
   if(msgT>0){ c.save(); c.font='900 '+Math.round(cell*0.9)+'px "EQ Baloo",sans-serif'; c.textAlign='center'; c.lineWidth=5; c.strokeStyle='#4A1E72'; c.fillStyle='#FFE08A'; c.globalAlpha=Math.min(1,msgT); c.strokeText(msg,C*cell/2,R*cell*0.45); c.fillText(msg,C*cell/2,R*cell*0.45); c.restore(); } }
  function loop(t){ if(!GAME.on)return; var dt=Math.min(0.05,(t-last)/1000); last=t;
-  if(!over&&!paused){ corner(); if(P.dir){ LASTD.d=P.dir; LASTD.t=performance.now(); } if(frzT>0)frzT-=dt; if(lanT>0)lanT-=dt; if(magT>0){ magT-=dt; var px0=Math.round(P.x), py0=Math.round(P.y); for(var gk in gems){ var gp2=gk.split(','), gx=+gp2[0], gy=+gp2[1]; if(Math.abs(gx-px0)+Math.abs(gy-py0)<=2){ delete gems[gk]; nGems--; pts+=1; bump=1; try{ tone(900+Math.random()*300,.03,'triangle',.04,0); }catch(e){} if(nGems<=0){ win(); break; } } } hud(); } P.sp=2.3; /* dueño 1/12: más lento para doblar mejor (antes 3.7, después 2.8) */ step(P,dt,choosePlayer);
+  if(!over&&!paused){ corner(); if(P.dir){ LASTD.d=P.dir; LASTD.t=performance.now(); } if(frzT>0)frzT-=dt; if(BOOM){ BOOM.t-=dt; if(BOOM.t<=0)BOOM=null; } ZAP=ZAP.filter(function(z){ z.t-=dt; return z.t>0; }); P.sp=1.9; /* dueño 1/12: más lento todavía (3.7 → 2.8 → 2.3 → 1.9) */ step(P,dt,choosePlayer);
    SH.forEach(function(s){ if(s.wait>0){ s.wait-=dt; return; } var sp=s.sp; if(power>0&&!s.dead)s.sp=sp*0.6; if(s.dead)s.sp=sp*1.8; step(s,dt,chooseShadow); s.sp=sp; });
    eat(); hit(); if(power>0)power=Math.max(0,power-dt); if(flash>0)flash=Math.max(0,flash-dt); if(msgT>0)msgT-=dt;
    fruitT+=dt; if(!fruit&&fruitT>14){ fruitT=0; var p=free(); fruit={x:p[0],y:p[1],f:FRUIT[(Math.random()*FRUIT.length)|0],life:9}; } if(fruit){ fruit.life-=dt; if(fruit.life<=0)fruit=null; } }
