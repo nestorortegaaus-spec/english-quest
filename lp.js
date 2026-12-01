@@ -122,10 +122,16 @@ function play(level){
     Si se queda sin jugadas y estaba cerca (falta 1 tarjeta y ya está en la mitad de abajo), una vez por nivel: +5 jugadas por 40 💎. */
  var RESC=false, RESC_P=40;
  function rescueOk(){ if(need-cardsOut>1)return false; var cd=CARDS[0]; return !cd||cd.r>=Math.floor(R/2)-1; }
- function offerMoves(){ var wrap=document.getElementById('lpW'); if(!wrap){ over=true; end(false); return; } var g=S.gems||0, can=g>=RESC_P;
-  var el=document.createElement('div'); el.className='lp-card-ov'; el.innerHTML='<div class="lp-resc"><b>¡Casi! 🃏</b><p>La tarjeta está por llegar al portal.</p>'
-   +(can?'<button class="btn sun" id="lpRy">👣 +5 jugadas · '+RESC_P+' 💎</button>':'<p class="lp-rno">Te faltan '+(RESC_P-g)+' 💎 para 5 jugadas más.<br>¡Estudiá un poquito para juntar!</p>')
-   +'<button class="btn ghost" id="lpRn">'+(can?'No, terminar':'Terminar')+'</button><small>Tenés '+g+' 💎</small></div>';
+ function offerMoves(){ var wrap=document.getElementById('lpW'); if(!wrap){ over=true; end(false); return; } var g=S.gems||0, can=g>=RESC_P, cd=CARDS[0], ca=cd?art(cd.w.en):'';
+  var pet=''; try{ pet=buddyImg(can?'happy':'idle'); }catch(e){} var gem='<img class="rs-gem" src="img/prush/gem_c.webp" alt="">';
+  var el=document.createElement('div'); el.className='lp-card-ov';
+  el.innerHTML='<div class="rs-box"><div class="rs-rib"><i>★</i>¡Casi!<i>★</i></div><div class="rs-in">'
+   +(can?'<div class="rs-scene"><img class="rs-pet" src="'+pet+'" alt=""><div class="rs-card">'+(ca?'<img src="'+ca+'" alt="">':'🃏')+'</div><b class="rs-arr">➜</b><img class="rs-portal" src="img/prush/p_on.webp" alt=""></div>'
+     +'<button class="rs-buy" id="lpRy">👣 +5 jugadas · '+RESC_P+' '+gem+'</button><button class="rs-no" id="lpRn">No, terminar</button><div class="rs-have">'+gem+' Tenés '+g+'</div>'
+    :'<div class="rs-scene"><img class="rs-pet think" src="'+pet+'" alt=""><div class="rs-think">'+gem+'<b class="rs-x">✕</b><span>'+(RESC_P-g)+'</span></div></div>'
+     +'<div class="rs-need">Te faltan '+(RESC_P-g)+' gemas</div><div class="rs-tip">💡 ¡Estudiá y conseguí más gemas!</div>'
+     +'<div class="rs-how"><span>📚🎓</span><b class="rs-pk">➜</b>'+gem+gem+'</div><button class="rs-go" id="lpRn">▶</button>')
+   +'</div></div>';
   wrap.appendChild(el); try{ say('Almost!'); sGood(); }catch(e){}
   var y=el.querySelector('#lpRy'); if(y)y.onclick=function(){ if((S.gems||0)<RESC_P)return; S.gems-=RESC_P; save(); moves+=5; MV5=true; el.remove(); busy=false; hud(); try{ sWin(); say('Five more moves!'); }catch(e){} bubble('👣 ¡+5 jugadas! ¡Vamos!'); };
   el.querySelector('#lpRn').onclick=function(){ el.remove(); over=true; end(false); }; }

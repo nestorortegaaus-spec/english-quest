@@ -1377,7 +1377,24 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .lp-card.tapme{animation:prrNx 1s infinite;cursor:pointer;} .lp-card.shrink{transition:transform .4s,opacity .4s;transform:scale(.2)!important;opacity:0;} .lp-card-ov.clear{background:rgba(20,10,60,.25);}
 .lp-wbub{position:absolute;left:0;top:0;width:120px;height:120px;border-radius:50%;border:4px solid rgba(255,255,255,.95);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(200,235,255,.85) 45%,rgba(160,120,255,.75));box-shadow:0 0 24px rgba(180,220,255,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;z-index:10;touch-action:none;}
 .lp-wbub img{width:64%;height:56%;object-fit:contain;pointer-events:none;} .lp-wbub b{font:900 18px 'EQ Baloo',sans-serif;color:#4A1E72;pointer-events:none;} .lp-wbub.pop{transition:transform .3s,opacity .3s;opacity:0;}
-.lp-resc{background:#fff;border-radius:26px;border:5px solid #FFD34D;padding:20px 18px;width:min(80vw,300px);text-align:center;display:flex;flex-direction:column;gap:10px;animation:lpCardIn .4s cubic-bezier(.2,1.6,.4,1) both;} .lp-resc b{font:900 30px 'EQ Baloo',sans-serif;color:#4A1E72;} .lp-resc p{margin:0;font-weight:800;color:#5A4A8A;} .lp-resc .lp-rno{color:#C2358C;} .lp-resc small{color:#8A7AB0;font-weight:800;}
+.rs-box{position:relative;width:min(84vw,330px);border-radius:34px;padding:6px;background:linear-gradient(180deg,#FFE58A,#F2A93B 55%,#D9861C);box-shadow:0 0 0 3px #B8741E,0 18px 40px rgba(0,0,0,.45);margin-top:40px;animation:lpCardIn .4s cubic-bezier(.2,1.6,.4,1) both;}
+.rs-in{border-radius:28px;background:linear-gradient(180deg,#B9A6FF 0%,#E7E1FF 38%,#F6F2FF 100%);padding:58px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:12px;overflow:hidden;}
+.rs-rib{position:absolute;left:50%;top:-30px;transform:translateX(-50%);min-width:74%;text-align:center;background:linear-gradient(180deg,#A86BFF,#6B2FD8);color:#fff;font:900 40px/1 'EQ Baloo',sans-serif;padding:14px 22px 12px;border-radius:20px;box-shadow:0 5px 0 #4A1E9A,0 8px 16px rgba(0,0,0,.3);text-shadow:0 3px 0 rgba(60,20,120,.6);white-space:nowrap;z-index:2;}
+.rs-rib i{font-style:normal;color:#FFD84A;font-size:26px;vertical-align:middle;margin:0 8px;text-shadow:0 2px 0 #C98A1C;}
+.rs-scene{position:relative;width:100%;height:130px;display:flex;align-items:center;justify-content:center;gap:6px;}
+.rs-pet{height:120px;width:auto;filter:drop-shadow(0 6px 6px rgba(60,20,120,.3));animation:prrNx 1.2s infinite;} .rs-pet.think{animation:none;margin-right:auto;}
+.rs-card{width:56px;height:62px;border-radius:10px;background:#fff;border:4px solid #FFD34D;box-shadow:0 0 18px rgba(255,220,90,.9);display:flex;align-items:center;justify-content:center;font-size:30px;transform:rotate(-6deg);} .rs-card img{width:84%;height:84%;object-fit:contain;}
+.rs-arr{color:#F5B82E;font-size:28px;text-shadow:0 2px 0 #B8741E;} .rs-portal{width:78px;animation:spin 6s linear infinite;} @keyframes spin{to{transform:rotate(360deg)}}
+.rs-buy{width:100%;border:none;border-radius:40px;padding:16px 10px;background:linear-gradient(180deg,#FFE77A,#FFC21E);box-shadow:0 6px 0 #D98A0E,0 10px 16px rgba(0,0,0,.2);font:900 24px 'EQ Baloo',sans-serif;color:#5A1E62;display:flex;align-items:center;justify-content:center;gap:6px;}
+.rs-gem{width:26px;height:26px;object-fit:contain;vertical-align:middle;}
+.rs-no{width:84%;border:2px solid #D8CCFF;border-radius:40px;padding:12px;background:#fff;box-shadow:0 4px 0 #C9B8FF;font:900 21px 'EQ Baloo',sans-serif;color:#3A1A72;}
+.rs-have{background:rgba(255,255,255,.85);border-radius:30px;padding:6px 18px;font:800 17px 'EQ Baloo',sans-serif;color:#3A1A72;display:flex;align-items:center;gap:6px;}
+.rs-think{position:absolute;right:4px;top:4px;width:128px;height:108px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(80,60,160,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;} .rs-think:before{content:'';position:absolute;left:-14px;bottom:8px;width:18px;height:18px;border-radius:50%;background:#fff;}
+.rs-think .rs-gem{width:40px;height:40px;} .rs-x{position:absolute;right:22px;top:16px;width:26px;height:26px;border-radius:50%;background:#F0384F;color:#fff;font-size:16px;line-height:26px;text-align:center;} .rs-think span{font:900 30px/1 'EQ Baloo',sans-serif;color:#3A1A72;}
+.rs-need{width:100%;text-align:center;background:#F3EEFF;border-radius:30px;padding:10px;font:900 24px 'EQ Baloo',sans-serif;color:#2A1A62;box-shadow:inset 0 0 0 2px #E2D8FF;}
+.rs-tip{width:94%;text-align:center;background:#FFE9F6;border-radius:22px;padding:8px 10px;font:900 18px 'EQ Baloo',sans-serif;color:#4A1E72;}
+.rs-how{display:flex;align-items:center;gap:6px;} .rs-how .rs-gem{width:40px;height:40px;} .rs-pk{color:#FF5FA8;font-size:30px;} .rs-how span{font-size:44px;}
+.rs-go{width:92%;border:none;border-radius:40px;padding:12px;background:linear-gradient(180deg,#8BF06A,#2EB82E);box-shadow:0 6px 0 #1E8A22,0 10px 16px rgba(0,0,0,.2);font:900 30px sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,80,0,.4);}
 .lp-card-ov.fade{animation:lpUndim .5s ease-in forwards;}
 @keyframes lpDim{from{background:rgba(20,10,60,0)}} @keyframes lpUndim{to{background:rgba(20,10,60,0)}}
 .lp-card{position:relative;width:min(78vw,300px);background:linear-gradient(180deg,#fff,#F4ECFF);border-radius:30px;border:5px solid #FFD34D;box-shadow:0 0 0 6px rgba(255,211,77,.35),0 18px 40px rgba(0,0,0,.45);text-align:center;padding:78px 10px 14px;margin-top:40px;font-family:'EQ Baloo',sans-serif;}
@@ -3025,7 +3042,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='1/12 · v250';
+var APP_VER='1/12 · v251';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4862,7 +4879,7 @@ if('serviceWorker' in navigator){
 <script src="cloudsync.js?v=4"></script>
 <script src="weekly.js?v=7"></script>
 <script src="maze.js?v=8"></script>
-<script src="lp.js?v=50"></script>
+<script src="lp.js?v=51"></script>
 <script src="guard.js?v=8"></script>
 <script src="prcore.js?v=1"></script>
 <script src="pr_levels.js?v=2"></script>
