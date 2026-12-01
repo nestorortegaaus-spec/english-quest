@@ -113,12 +113,12 @@ function play(level){
  /* estado */
  var total=Math.min(22,6+2*level), maxOn=Math.min(5,3+Math.floor(level/3)), spawned=0, killed=0, spawnT=1.2, spawnI=0;
  var hp=3, cry=3, pts=0, sp={shield:1,freeze:2,fire:1}, shieldT=0, freezeT=0, hurtT=0, over=false, paused=false;
- var P={x:START.x,y:START.y,tx:START.x,ty:START.y,f:'u',sp:3.3,cool:0};
+ var P={x:START.x,y:START.y,tx:START.x,ty:START.y,f:'u',sp:2.4,cool:0}; /* dueño 1/12: más lento para manejarlo mejor (antes 3.3) */
  var GO=[], SH=[], ITEMS=[], FX=[], poofs=[];
  var WL=words(), wi=0, word=null, li=0, done=[], msg='', msgT=0;
  var isBoss=level%5===0, B=null, MIS=null; var WELCOME=level>1&&level%5===1;
  if(isBoss){ total=999; maxOn=Math.min(3,1+Math.floor(level/10)); for(var by0=0;by0<=3;by0++)for(var bx0=0;bx0<COLS;bx0++)M[by0][bx0]=null;
-  var bs=bossSentence(level); B={x:6,y:2,dir:1,sp:0.8+Math.min(0.6,level*0.03),hit:0,cool:2.5,dropT:0,ws:bs.ws,full:bs.full,trap:bs.trap,got:0,down:0,type:WD.bg,top:''};
+  var bs=bossSentence(level); B={x:6,y:2,dir:1,sp:0.6+Math.min(0.4,level*0.02),hit:0,cool:2.5,dropT:0,ws:bs.ws,full:bs.full,trap:bs.trap,got:0,down:0,type:WD.bg,top:''};
   if(B.type==='translate')B.top=bs.es;
   if(B.type==='spell'){ var sw=WL.filter(function(w){ return w.en.length>=4&&w.en.length<=6; }); var wd=sw.length?sw[(Math.random()*sw.length)|0]:(WL[0]||{en:'star',es:'estrella'});
    B.word=wd; B.full=wd.en; B.ws=wd.en.toUpperCase().split(''); B.trap='ABCDEFGHIJKLMNOPRSTUVWY'.split('').filter(function(ch){ return B.ws.indexOf(ch)<0; }); }
@@ -181,7 +181,7 @@ function play(level){
   if(B){ var lp=document.getElementById('gdLeftP'); if(lp)lp.style.display='none'; var bw=document.getElementById('gdBarW'); if(bw)bw.innerHTML='<div class="gd-bar"><i style="width:'+Math.round((1-B.got/B.ws.length)*100)+'%"></i></div>'; }
   SPL.forEach(function(s,i){ var b=document.getElementById('gdB'+i), o=document.getElementById('gdO'+i); if(b)b.textContent=sp[s.k]; if(o)o.style.opacity=sp[s.k]>0?0:1; }); }
  /* disparos */
- function shoot(e,kind){ var d=D[e.f]; SH.push({x:e.x,y:e.y,d:e.f,k:kind,sp:kind==='spark'?8.5:4.2+Math.min(2,level*0.2),own:e}); }
+ function shoot(e,kind){ var d=D[e.f]; SH.push({x:e.x,y:e.y,d:e.f,k:kind,sp:kind==='spark'?8.5:3.0+Math.min(1.4,level*0.14),own:e}); }
  function fire(){ if(over||paused||P.cool>0)return; if(SH.filter(function(s){return s.k==='spark';}).length>=2)return; P.cool=0.32; shoot(P,'spark'); try{ tone(880,.05,'triangle',.06,0); }catch(e){} }
  function hitBlock(x,y,s){ var b=blk(x,y); if(!b||b.t==='bush')return false;
   if(solid(b)){ FX.push({k:'puff',x:s.x,y:s.y,t:0.25}); try{ tone(220,.04,'square',.03,0); }catch(e){} return true; }
@@ -237,7 +237,7 @@ function play(level){
   msgT=1.1; try{ sGood(); }catch(e){} hud(); return false; }); }
  /* 🗿 gólems */
  function spawn(dt){ spawnT-=dt; poofs=poofs.filter(function(p){ p.t-=dt; if(p.t>0)return true;
-  var big=level>=3&&spawned%3===2; GO.push({x:p.x,y:p.y,tx:p.x,ty:p.y,f:'d',hp:(big?2:1)+WD.hp+(cyc>0&&spawned%2?1:0),big:big,sp:Math.min(3.2,(1.45+Math.min(level,12)*0.1)*WD.sp+cyc*0.3),think:0,cool:1.5+Math.random()*1.5,hit:0}); return false; });
+  var big=level>=3&&spawned%3===2; GO.push({x:p.x,y:p.y,tx:p.x,ty:p.y,f:'d',hp:(big?2:1)+WD.hp+(cyc>0&&spawned%2?1:0),big:big,sp:Math.min(2.3,(1.0+Math.min(level,12)*0.07)*WD.sp+cyc*0.2) /* gólems ~30% más lentos (dueño 1/12) */,think:0,cool:1.5+Math.random()*1.5,hit:0}); return false; });
   if(B&&B.down)return; if(spawnT>0||spawned>=total||GO.length+poofs.length>=maxOn)return; spawnT=Math.max(1.6,3.6-level*0.15);
   for(var k=0;k<3;k++){ var s=SPAWNS[(spawnI+k)%3]; if(B&&s[0]===6)continue; if(!blk(s[0],s[1])&&!occupied(s[0],s[1],null)){ poofs.push({x:s[0],y:s[1],t:0.7}); spawned++; spawnI=(spawnI+k+1)%3; try{ tone(200,.12,'sine',.05,0); }catch(e){} return; } } }
  function aligned(g,tx,ty){ if(g.x!==g.tx||g.y!==g.ty)return false; var x=Math.round(g.x), y=Math.round(g.y), d=D[g.f];
