@@ -61,11 +61,11 @@ function diploma(l){ var c=st(), nm=(S.name||'').trim()||'Exploradora', m=c[l.k+
  /* 📲 dueño 1/12: el diploma como IMAGEN (PNG grande, apaisado) para mandarlo por WhatsApp y abrirlo/imprimirlo en la PC.
     En el celular abre el menú de compartir (WhatsApp, mail…); si el navegador no puede, descarga la imagen. */
  ov.querySelector('#ceWa').onclick=function(){ var bt=this; bt.disabled=true; bt.textContent='⏳ Preparando…';
-  dipPNG(l,nm,c[l.k],m,function(blob){ bt.disabled=false; bt.textContent='📲 Compartir por WhatsApp'; if(!blob){ toast('No se pudo armar la imagen'); return; }
-   var fn='Diploma_English_Quest_'+l.n+'.png', file=null; try{ file=new File([blob],fn,{type:'image/png'}); }catch(e){}
+  dipPNG(l,nm,c[l.k],m,function(jp){ bt.disabled=false; bt.textContent='📲 Compartir por WhatsApp'; if(!jp){ toast('No se pudo armar el diploma'); return; }
+   var blob=pdfFromJpeg(jp), fn='Diploma_English_Quest_'+l.n+'.pdf', file=null; try{ file=new File([blob],fn,{type:'application/pdf'}); }catch(e){}
    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){ navigator.share({files:[file],title:'Diploma English Quest '+l.n,text:'🎓 ¡Diploma de inglés nivel '+l.n+'!'}).catch(function(){}); return; }
-   var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fn; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500); toast('📥 Diploma guardado como imagen'); }); }; }
-function dipPNG(l,nm,date,m,cb){ var W=2000, H=Math.round(W*1067/1474), q=W/100, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var g=cv.getContext('2d');
+   var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fn; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500); toast('📥 Diploma guardado en PDF'); },true); }; }
+function dipPNG(l,nm,date,m,cb,jpg){ var W=3508, H=2480, /* A4 apaisada a 300 dpi: ocupa toda la hoja */ q=W/100, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var g=cv.getContext('2d');
  function im(src){ return new Promise(function(res){ var i=new Image(); i.onload=function(){ res(i); }; i.onerror=function(){ res(null); }; i.src=src; }); }
  var fonts=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('800 40px "EQ Baloo"'),document.fonts.load('400 40px "EQ Baloo"')]).catch(function(){}):Promise.resolve();
  Promise.all([im('img/cert/frame.jpg'),im('img/cert/'+l.k+'.webp'),fonts]).then(function(r){ var fr=r[0], md=r[1]; if(fr)g.drawImage(fr,0,0,W,H); else { g.fillStyle='#FFFDF4'; g.fillRect(0,0,W,H); }
@@ -78,7 +78,17 @@ function dipPNG(l,nm,date,m,cb){ var W=2000, H=Math.round(W*1067/1474), q=W/100,
   g.fillStyle='#CCC'; g.fillRect(33*W/100,77*H/100,16*W/100,0.2*q); g.fillRect(51*W/100,77*H/100,16*W/100,0.2*q);
   tx('Fecha · Date',79.5,1.7,'#8C7BB8',400,41); tx('palabras dominadas · words',79.5,1.7,'#8C7BB8',400,59);
   tx(l.n,55,2.6,'#6C4BD6',800,87); if(md){ var mw=15*W/100; g.drawImage(md,79.5*W/100,58.5*H/100,mw,mw*md.naturalHeight/md.naturalWidth); }
-  cv.toBlob(function(b){ cb(b); },'image/png'); }).catch(function(){ cb(null); }); }
+  if(jpg){ cb(cv.toDataURL('image/jpeg',0.9)); return; } cv.toBlob(function(b){ cb(b); },'image/png'); }).catch(function(){ cb(null); }); }
+/* PDF de UNA hoja A4 apaisada (842×595 pt) con el diploma ocupando toda la hoja: se imprime "tamaño real" sin márgenes raros */
+function pdfFromJpeg(dataUrl){ var bin=atob(dataUrl.split(',')[1]), img=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++)img[i]=bin.charCodeAt(i);
+ var parts=[], off=0, xref=[]; function add(x){ var u=typeof x==='string'?new TextEncoder().encode(x):x; parts.push(u); off+=u.length; }
+ add('%PDF-1.4\n'); function obj(n,body){ xref[n]=off; add(n+' 0 obj\n'); if(typeof body==='string')add(body); else body(); add('\nendobj\n'); }
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>'); obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+ obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+ obj(4,function(){ add('<< /Type /XObject /Subtype /Image /Width 3508 /Height 2480 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.length+' >>\nstream\n'); add(img); add('\nendstream'); });
+ var cs='q 842 0 0 595 0 0 cm /Im0 Do Q'; obj(5,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+ var xo=off, xs='xref\n0 6\n0000000000 65535 f \n'; for(var n=1;n<=5;n++)xs+=('0000000000'+xref[n]).slice(-10)+' 00000 n \n'; add(xs+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF');
+ return new Blob(parts,{type:'application/pdf'}); }
 window.__dipPNG=dipPNG;
 /* 🎉 CEREMONIA al aprobar: rayos dorados girando, la medalla del nivel entra girando, confeti, zorrito y "Congratulations!" */
 function ceremony(l,ok,n){ var nm=((S.name||'').trim().split(' ')[0]||'Exploradora').replace(/[<>&]/g,'');

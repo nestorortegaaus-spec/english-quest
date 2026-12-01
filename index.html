@@ -1288,7 +1288,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .ce-data{display:flex;gap:6cqw;margin-top:1.6cqw;} .ce-data div{display:flex;flex-direction:column;align-items:center;font-size:2.6cqw;} .ce-data small{font-size:1.7cqw;color:#8C7BB8;border-top:.2cqw solid #CCC;padding-top:.3cqw;}
 .ce-med{position:absolute;left:79.5%;top:58.5%;width:15%;filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.25));} .ce-lv{position:absolute;left:79.5%;width:15%;top:52%;text-align:center;font-size:2.6cqw;font-weight:800;color:#6C4BD6;}
 .ce-btns{display:flex;gap:10px;width:100%;max-width:520px;}
-@media print{ body.ce-printing>*:not(.ce-print-ov){display:none!important;} body.ce-printing .ce-print-ov{position:static;background:#fff;padding:0;} body.ce-printing .ce-btns{display:none;} body.ce-printing .ce-dip,body.ce-printing .ce-dip2{box-shadow:none;max-width:none;} body.ce-printing .ce-tip{display:none;} body.ce-printing .ce-dip2{width:277mm;} @page{size:A4 landscape;margin:10mm;} }
+@media print{ body.ce-printing>*:not(.ce-print-ov){display:none!important;} body.ce-printing .ce-print-ov{position:static;background:#fff;padding:0;} body.ce-printing .ce-btns{display:none;} body.ce-printing .ce-dip,body.ce-printing .ce-dip2{box-shadow:none;max-width:none;} body.ce-printing .ce-tip{display:none;} body.ce-printing .ce-dip2{width:297mm;height:210mm;aspect-ratio:auto;border-radius:0;container-type:size;} body.ce-printing .ce-print-ov{width:297mm;height:210mm;overflow:hidden;} body.ce-printing *{-webkit-print-color-adjust:exact;print-color-adjust:exact;} @page{size:A4 landscape;margin:0;} }
 #s-path.pt .pt-row2{display:flex;gap:10px;margin:0 14px 10px;} #s-path.pt .pt-row2 .pt-big{margin:0!important;flex:1;min-width:0;font-size:16px;padding:6px 8px 6px 62px;min-height:64px;}
 #s-path.pt .pt-row2 #hDay span{display:flex;margin-left:auto;align-items:flex-end;} #s-path.pt #hDay.done{filter:saturate(.75);} #s-path.pt #hDay.done q{background:rgba(255,255,255,.45);} #s-path.pt .pt-row2 .pt-ic{transform:translateY(-50%) scale(.82);transform-origin:left center;left:4px;}
 #s-path.pt .hud .pill.s,#s-path.pt .hud .pill.gem{display:none!important;} /* gemas y estrellas solo en la Casa y la Sala de Juegos (dueño 29/11) */ #s-path.pt .hud{gap:10px;padding-left:12px;padding-right:12px;} #s-path.pt .hud .pill{font-size:17px;height:42px;padding:0 12px;} #s-path.pt .hud .pill.ach-pill,#s-path.pt .hud .pill[aria-label="Voz"]{flex:1 1 0;font-size:22px;}
@@ -3081,7 +3081,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='1/12 · v285';
+var APP_VER='1/12 · v286';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4924,7 +4924,7 @@ if('serviceWorker' in navigator){
 <script src="lp.js?v=67"></script>
 <script src="prush.js?v=2"></script>
 <script src="chaos.js?v=6"></script>
-<script src="cert.js?v=6"></script>
+<script src="cert.js?v=7"></script>
 <script src="bricks.js?v=24"></script>
 </body>
 </html>
