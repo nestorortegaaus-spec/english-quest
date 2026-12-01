@@ -130,7 +130,7 @@ function play(level){
      +'<button class="rs-buy" id="lpRy">👣 +5 jugadas · '+RESC_P+' '+gem+'</button><button class="rs-no" id="lpRn">No, terminar</button><div class="rs-have">'+gem+' Tenés '+g+'</div>'
     :'<div class="rs-scene"><img class="rs-pet think" src="'+pet+'" alt=""><div class="rs-think">'+gem+'<b class="rs-x">✕</b><span>'+(RESC_P-g)+'</span></div></div>'
      +'<div class="rs-need">Te faltan '+(RESC_P-g)+' gemas</div><div class="rs-tip">💡 ¡Estudiá y conseguí más gemas!</div>'
-     +'<div class="rs-how"><span>📚🎓</span><b class="rs-pk">➜</b>'+gem+gem+'</div><button class="rs-go" id="lpRn">▶</button>')
+     +'<div class="rs-how"><span>📚🎓</span><b class="rs-pk">➜</b>'+gem+gem+'</div><button class="rs-go" id="lpRn">Terminar</button>')
    +'</div></div>';
   wrap.appendChild(el); try{ say('Almost!'); sGood(); }catch(e){}
   var y=el.querySelector('#lpRy'); if(y)y.onclick=function(){ if((S.gems||0)<RESC_P)return; S.gems-=RESC_P; save(); moves+=5; MV5=true; el.remove(); busy=false; hud(); try{ sWin(); say('Five more moves!'); }catch(e){} bubble('👣 ¡+5 jugadas! ¡Vamos!'); };

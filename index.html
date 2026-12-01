@@ -1394,7 +1394,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .rs-need{width:100%;text-align:center;background:#F3EEFF;border-radius:30px;padding:10px;font:900 24px 'EQ Baloo',sans-serif;color:#2A1A62;box-shadow:inset 0 0 0 2px #E2D8FF;}
 .rs-tip{width:94%;text-align:center;background:#FFE9F6;border-radius:22px;padding:8px 10px;font:900 18px 'EQ Baloo',sans-serif;color:#4A1E72;}
 .rs-how{display:flex;align-items:center;gap:6px;} .rs-how .rs-gem{width:40px;height:40px;} .rs-pk{color:#FF5FA8;font-size:30px;} .rs-how span{font-size:44px;}
-.rs-go{width:92%;border:none;border-radius:40px;padding:12px;background:linear-gradient(180deg,#8BF06A,#2EB82E);box-shadow:0 6px 0 #1E8A22,0 10px 16px rgba(0,0,0,.2);font:900 30px sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,80,0,.4);}
+.rs-go{width:92%;border:none;border-radius:40px;padding:12px;background:linear-gradient(180deg,#8BF06A,#2EB82E);box-shadow:0 6px 0 #1E8A22,0 10px 16px rgba(0,0,0,.2);font:900 26px 'EQ Baloo',sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,80,0,.4);}
 .lp-card-ov.fade{animation:lpUndim .5s ease-in forwards;}
 @keyframes lpDim{from{background:rgba(20,10,60,0)}} @keyframes lpUndim{to{background:rgba(20,10,60,0)}}
 .lp-card{position:relative;width:min(78vw,300px);background:linear-gradient(180deg,#fff,#F4ECFF);border-radius:30px;border:5px solid #FFD34D;box-shadow:0 0 0 6px rgba(255,211,77,.35),0 18px 40px rgba(0,0,0,.45);text-align:center;padding:78px 10px 14px;margin-top:40px;font-family:'EQ Baloo',sans-serif;}
@@ -3042,7 +3042,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='1/12 · v251';
+var APP_VER='1/12 · v252';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4879,7 +4879,7 @@ if('serviceWorker' in navigator){
 <script src="cloudsync.js?v=4"></script>
 <script src="weekly.js?v=7"></script>
 <script src="maze.js?v=8"></script>
-<script src="lp.js?v=51"></script>
+<script src="lp.js?v=52"></script>
 <script src="guard.js?v=8"></script>
 <script src="prcore.js?v=1"></script>
 <script src="pr_levels.js?v=2"></script>
