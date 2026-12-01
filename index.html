@@ -1458,6 +1458,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .pa-lv-t b{display:block;font-size:22px;color:#2F4A40;} .pa-lv-t span{font-size:14px;color:#6B7D76;font-weight:700;}
 .pa-test{border:2px dashed #B9D7CB;} .pa-new{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;} .pa-new small{font-size:12px;opacity:.85;font-weight:700;}
 .pa-rep{border:2px solid #CFE3DA;} .pa-rl{margin:4px 0 0;padding-left:20px;font-size:14px;color:#3B4A44;line-height:1.35;} .pa-rl li{margin:3px 0;}
+.pa-apr{display:flex;align-items:center;gap:8px;margin-bottom:6px;} .pa-apr span{flex:1;font-weight:900;color:#2F4A40;} .pa-apr small{display:block;font-size:12px;color:#66737F;} .pa-apr .pa-pin{width:auto;padding:8px 14px;}
 .pa-tgames{display:flex;flex-wrap:wrap;gap:6px;} .pa-tgames .pa-pin{flex:1 1 45%;margin:0;}
 .gd-words button b img{width:34px;height:34px;object-fit:contain;}
 #s-game.mz{background:url(img/maze/bg.webp) center top/cover!important;} #s-game.mz #gameHost{padding:0;max-width:none!important;width:100%!important;}
@@ -3071,14 +3072,16 @@ function renderParents(){ setTimeout(paReport,0);
  out+='<div class="pa-card pa-test"><div class="pa-h">🧪 Zona de pruebas <small>no cambia nada de su avance</small></div>'
   +'<div class="pa-note" style="margin:0 0 10px">Para probar vos. No gasta sus cristales, no guarda niveles ni palabras y no sube nada a la nube. Al salir, todo queda como estaba.</div>'
   +'<button class="btn teal pa-new" onclick="PA_LATEST.go()">✨ Probar lo último: '+PA_LATEST.e+' '+PA_LATEST.n+'<small>'+PA_LATEST.d+'</small></button>'
-  +'<div class="pa-h" style="font-size:15px;margin-top:14px">Juegos de la Sala</div><div class="pa-tgames">'+CARTS.filter(function(c){return !c.soon;}).map(function(c){ return '<button class="pa-pin" onclick="testGame(\''+c.id+'\')">'+c.e+' '+c.n+'</button>'; }).join('')+'</div>'
+  +'<div class="pa-h" style="font-size:15px;margin-top:14px">Juegos de la Sala</div><div class="pa-tgames">'+CARTS.filter(function(c){return !c.soon&&!c.hide;}).map(function(c){ return '<button class="pa-pin" onclick="testGame(\''+c.id+'\')">'+c.e+' '+c.n+'</button>'; }).join('')+'</div>'
+  +'<div class="pa-h" style="font-size:15px;margin-top:14px">Juegos nuevos: aprobación</div><div class="pa-note" style="margin:0 0 8px">No aparecen en la Sala de Juegos hasta que los publiques. Probalos arriba primero.</div>'
+  +NEED_OK.map(function(id){ var c=CARTS.find(function(x){return x.id===id;}); if(!c)return ''; var okk=(S.gamesOk||[]).indexOf(id)>=0; return '<div class="pa-apr"><span>'+c.e+' '+c.n+'<small>'+(okk?'✅ Publicado':'🔒 Oculto')+'</small></span><button class="pa-pin" onclick="toggleGameOk(\''+id+'\')">'+(okk?'Ocultar':'Publicar')+'</button></div>'; }).join('')
   +'<div class="pa-h" style="font-size:15px;margin-top:14px">Álbum de figuritas</div><button class="pa-pin" onclick="albumDemo()">🎁 Abrir un sobre de prueba</button></div>';
  out+='<div class="pa-card pa-danger"><div class="pa-h">Avance guardado</div><div class="pa-note" style="margin:0 0 10px">Todo se guarda solo en este teléfono.</div><button class="pa-reset" onclick="if(confirm(\'¿Empezar de cero? Se borra todo el avance.\')){try{localStorage.removeItem(\'englishQuest\');}catch(e){}location.reload();}">Empezar de cero</button></div>';
  out+='<div class="pa-card"><div class="pa-h">Versión de la app</div><div class="pa-note" style="margin:0 0 10px">Tenés la versión <b>'+APP_VER+'</b>. Si no ves los últimos cambios, tocá el botón: baja la versión nueva (no borra el avance).</div><button class="pa-pin" onclick="forceUpdate()">🔄 Buscar actualización</button></div>';
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='1/12 · v282';
+var APP_VER='1/12 · v283';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3096,8 +3099,13 @@ var CARTS=[
  {id:'maze',n:'Maze Quest',e:'🦊',p:3000,d:'Comé las gemas, juntá las letras de la palabra y escapá de las nubecitas'},
  {id:'lp',n:'Letter Pop',e:'✨',p:4000,d:'Combiná piezas mágicas y armá palabras en inglés con sus letras'},
  {id:'cc',n:'Cristales del Caos',e:'💎',p:2500,d:'Puzles mágicos: gravedad dinámica, portales conectados y ¡CAOS TOTAL!'},
- {id:'pr',hide:1 /* oculto hasta que el dueño diga (1/12); se puede probar desde el panel de padres */,n:'Portal Rush',e:'🌀',p:2000,d:'Volá por el cielo mágico y pasá por los portales con las letras de la palabra'},
+ {id:'pr',n:'Portal Rush',e:'🌀',p:2000,d:'Volá por el cielo mágico y pasá por los portales con las letras de la palabra'},
 ];
+/* ✅ APROBACIÓN DE JUEGOS (dueño 1/12): los juegos nuevos no aparecen en la Sala hasta que el padre los aprueba
+   desde el panel ("Juegos de la Sala" → Publicar). Se guarda en S.gamesOk (también viaja en la copia de la nube). */
+var NEED_OK=['maze','cc','pr'];
+function cartOk(c){ return NEED_OK.indexOf(c.id)<0||((S.gamesOk||[]).indexOf(c.id)>=0); }
+function toggleGameOk(id){ if(!S.gamesOk)S.gamesOk=[]; var i=S.gamesOk.indexOf(id); if(i>=0)S.gamesOk.splice(i,1); else S.gamesOk.push(id); save(); try{ sTap(); }catch(e){} toast(i>=0?'🔒 Juego oculto de la Sala':'✅ ¡Juego publicado en la Sala!'); renderParents(); }
 var CRYS_GAINED=0;
 function crysMax(){return S.crysMax||5;}
 function addCrys(n){var before=S.crys||0;S.crys=Math.min(crysMax(),before+n);CRYS_GAINED+=S.crys-before;}
@@ -3111,7 +3119,7 @@ function renderArcade(){
  var lv=lvl(), lp=Math.round(((S.stars+(S.spent||0))%9)/9*100);
  document.getElementById('arProf').onclick=function(){openAch();}; document.getElementById('arProf').innerHTML='<div class="ar-av"><img src="'+buddyImg('idle')+'" alt=""></div><div class="ar-pn"><b>'+(S.name||'Yo')+'</b><small>Nivel '+lv+'</small><div class="ar-lv"><i style="width:'+lp+'%"></i></div></div>';
  var h='<div class="ar-ttl"><div class="ar-pad">🎮</div><div class="ar-cloud"><h1>Juegos</h1></div><div class="ar-rib">¡Aprendé inglés jugando!</div></div><div class="ar-grid">';
- CARTS.filter(function(c){return !c.soon&&!c.hide;}).forEach(function(c){ var own=S.carts.indexOf(c.id)>=0, A=CART_ART[c.id]||{};
+ CARTS.filter(function(c){return !c.soon&&!c.hide&&cartOk(c);}).forEach(function(c){ var own=S.carts.indexOf(c.id)>=0, A=CART_ART[c.id]||{};
   h+='<button class="ar-card'+(own?'':' lock')+'" style="--c:'+(A.c||'#7FC4F2')+'" onclick="'+(own?'playCart(\''+c.id+'\')':'buyCart(\''+c.id+'\')')+'"><div class="ar-in'+(A.emo?' ar-emo':'')+'" style="'+(A.emo?'background:'+A.c:'background-image:url(img/ui/'+(A.img||'cover_kart')+'.webp)')+'">'+(A.emo?'<b class="ar-big">'+A.emo+'</b>':'')
    +(own?'':'<div class="ar-buy">🔒 '+c.p+' 💎'+(S.gems<c.p?'<small>te faltan '+(c.p-S.gems)+'</small>':'<small>¡Comprar!</small>')+'</div>')
    +'<div class="ar-nm">'+c.n+'</div></div></button>'; });
