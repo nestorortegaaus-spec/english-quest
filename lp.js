@@ -6,17 +6,18 @@
 (function(){
 var IMG='img/lp/';
 /* 🎨 juegos de piezas: cada nivel usa uno distinto (colores bien diferentes); desde el nivel 8 se suma una 7ª pieza. La esfera arcoíris es la especial de 5. */
-var SETS=[['star','moon','ruby','emerald','amethyst','drop'],['heart','sun','cloud','clover','crown','fish'],['apple','butterfly','flower','leaf','bell','snowflake'],
- ['mushroom','bolt','shell','pumpkin','feather','potion'],['flame','key','acorn','rainbow','drop','leaf'],['coin','heart','planet','moon','emerald','potion'],['sun','butterfly','crown','apple','fish','snowflake']];
-SETS.splice(1,0,['book','potion2','cball','lantern','hat','staff']); SETS.splice(3,0,['bluestar','moon2','gemsq','triangle','rstar','dice']); SETS.splice(5,0,['pinwheel','hourglass','magnet','sunmoon','butterfly2','brush']);
-SETS.push(['book','lantern','bluestar','pinwheel','rstar','gemsq'],['hat','cball','triangle','hourglass','butterfly2','staff']); /* 🧙 objetos mágicos (dueño 30/11: nada de golosinas) */
+var SETS=[ /* 🎨 dueño 1/12: cada juego de piezas tiene colores bien distintos (rojo/rosa · amarillo · verde · celeste/azul · violeta · blanco);
+   medidos sobre cada dibujo. Nada de dos violetas juntas. Desde el nivel 8 se suma una pieza NARANJA (EXTRA). */
+ ['heart','star','clover','fish','potion2','cloud'],['apple','coin','leaf','gemsq','hat','snowflake'],['ruby','bolt','emerald','drop','amethyst','cloud'],
+ ['flower','sun','clover','bluestar','moon2','feather'],['mushroom','key','leaf','butterfly','dice','snowflake'],['shell','planet','emerald','moon','cball','cloud'],
+ ['flame','star','leaf','fish','potion2','feather'],['heart','coin','clover','gemsq','hat','snowflake'],['apple','bolt','emerald','bluestar','amethyst','cloud']];
 /* 🎨 CONTRASTE (dueño 30/11: las piezas se confundían): cada pieza va sobre una BALDOSA de color y en cada pantalla
    las baldosas son todas de colores distintos. Se elige el color más parecido al dibujo (HUE = tono medido de cada imagen). */
 var HUE={"acorn":23,"amethyst":287,"apple":6,"bell":14,"bluestar":200,"bolt":50,"book":339,"brush":319,"butterfly":198,"butterfly2":10,"cball":296,"cloud":-1,"clover":97,"coin":45,"crown":343,"dice":310,"drop":198,"emerald":110,"feather":-1,"fish":179,"flame":26,"flower":336,"gemsq":206,"hat":291,"heart":323,"hourglass":356,"key":34,"lantern":23,"leaf":94,"magnet":284,"moon":193,"moon2":274,"mushroom":6,"pinwheel":340,"planet":37,"potion":318,"potion2":286,"pumpkin":35,"rainbow":358,"rstar":299,"ruby":346,"shell":329,"snowflake":-1,"staff":311,"star":44,"sun":39,"sunmoon":96,"triangle":29};
 var TPAL=[[0,'#FF4B5C','#B8202F'],[30,'#FF9A2E','#C2600A'],[52,'#FFD93D','#C79A06'],[130,'#3FCF6B','#178A3C'],[205,'#3FA9F5','#1468B8'],[275,'#A066FF','#6430C8'],[322,'#FF6FC8','#C2358C'],[-1,'#F4F7FF','#9AA6C8']];
 function tileCols(set){ var used={}, out={}; set.slice().sort(function(a,b){ return (HUE[a]<0)-(HUE[b]<0); }).forEach(function(n){ var h=HUE[n]==null?-1:HUE[n], best=-1, bd=1e9;
   TPAL.forEach(function(p,i){ if(used[i])return; var d=h<0?(p[0]<0?0:500):p[0]<0?400:Math.min(Math.abs(p[0]-h),360-Math.abs(p[0]-h)); if(d<bd){ bd=d; best=i; } }); used[best]=1; out[n]=TPAL[best]; }); return out; }
-var EXTRA=['planet','coin','acorn','cloud','bell','star','key','magnet','dice','sunmoon'];
+var EXTRA=['pumpkin','acorn','lantern','triangle'];
 var BGS=['bg','bg/a0','bg/a1','bg/a2','bg/a3','bg/a4','bg/a5','bg/a6','bg/a7','bg/b0','bg/b2','bg/b3','bg/b4','bg/b5','bg/b6','bg/b7']; /* un escenario distinto por nivel */
 /* ⚡ poderes de la botonera (íconos del dueño en img/lp/fx/pw_*): se cargan con combinaciones y rotan al azar */
 var POW={bolt:['Lightning!','rayo: fila y columna'],bomb:['Bomb!','bomba'],rainbow:['Rainbow!','todas las de ese tipo'],wand:['Magic wand!','varita: 7 al azar'],row:['Zap!','fila entera'],col:['Zap!','columna entera'],
@@ -272,12 +273,29 @@ function play(level){
  /* dibujo */
  function rr(x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
  var last=performance.now();
- function draw(t,dt){ c.clearRect(0,0,W,H); var bg=im(BGN); if(bg.complete&&bg.naturalWidth){ var bs=Math.max(W/bg.naturalWidth,H/bg.naturalHeight); c.drawImage(bg,W/2-bg.naturalWidth*bs/2,H/2-bg.naturalHeight*bs/2,bg.naturalWidth*bs,bg.naturalHeight*bs); } c.fillStyle='rgba(20,24,80,.35)'; c.fillRect(0,0,W,H);
-  c.save(); c.shadowColor='rgba(0,0,0,.45)'; c.shadowBlur=18; c.fillStyle='#E9A93A'; rr(BX-10,BY-10,CW*N+20,CH*R+20,22); c.fill(); c.restore();
-  var gf=c.createLinearGradient(0,BY-10,0,BY+CH*R+10); gf.addColorStop(0,'#FFE08A'); gf.addColorStop(0.5,'#E9A93A'); gf.addColorStop(1,'#B8741E'); c.strokeStyle=gf; c.lineWidth=5; rr(BX-8,BY-8,CW*N+16,CH*R+16,20); c.stroke();
-  c.fillStyle='rgba(22,32,96,.92)'; rr(BX-4,BY-4,CW*N+8,CH*R+8,16); c.fill();
+ /* 🖼️ fondo + marco + casillas se dibujan UNA vez (dueño 1/12: tablero azul marino, casillas separadas con borde celeste,
+    marco dorado con gemas violetas en las esquinas, fondo desenfocado y más apagado para que las piezas sean lo que más resalta) */
+ var BOARDC=null, BOARDOK=false;
+ function buildBoard(){ var bg=im(BGN), ok=bg.complete&&bg.naturalWidth; if(BOARDC&&(BOARDOK||!ok))return; BOARDOK=!!ok;
+  BOARDC=document.createElement('canvas'); BOARDC.width=W*DPR; BOARDC.height=H*DPR; var o=BOARDC.getContext('2d'); o.setTransform(DPR,0,0,DPR,0,0);
+  o.fillStyle='#22265E'; o.fillRect(0,0,W,H);
+  if(ok){ var bs=Math.max(W/bg.naturalWidth,H/bg.naturalHeight)*1.06; try{ o.filter='blur(5px) saturate(0.7) brightness(0.85)'; }catch(e){} o.drawImage(bg,W/2-bg.naturalWidth*bs/2,H/2-bg.naturalHeight*bs/2,bg.naturalWidth*bs,bg.naturalHeight*bs); try{ o.filter='none'; }catch(e){} }
+  o.fillStyle='rgba(18,22,70,.38)'; o.fillRect(0,0,W,H);
+  function rr2(x,y,w,h,r){ o.beginPath(); o.moveTo(x+r,y); o.arcTo(x+w,y,x+w,y+h,r); o.arcTo(x+w,y+h,x,y+h,r); o.arcTo(x,y+h,x,y,r); o.arcTo(x,y,x+w,y,r); o.closePath(); }
+  var fx=BX-11, fy=BY-11, fw=CW*N+22, fh=CH*R+22;
+  o.save(); o.shadowColor='rgba(0,0,0,.5)'; o.shadowBlur=20; o.shadowOffsetY=6; var gf=o.createLinearGradient(0,fy,0,fy+fh); gf.addColorStop(0,'#FFE7A0'); gf.addColorStop(0.45,'#E9AE3E'); gf.addColorStop(1,'#B5741C'); o.fillStyle=gf; rr2(fx,fy,fw,fh,22); o.fill(); o.restore();
+  o.strokeStyle='rgba(255,246,200,.7)'; o.lineWidth=1.5; rr2(fx+2,fy+2,fw-4,fh-4,20); o.stroke();
+  o.fillStyle='#14294F'; rr2(BX-5,BY-5,CW*N+10,CH*R+10,15); o.fill(); o.strokeStyle='rgba(0,0,0,.35)'; o.lineWidth=2; o.stroke();
+  [[fx+9,fy+9],[fx+fw-9,fy+9],[fx+9,fy+fh-9],[fx+fw-9,fy+fh-9]].forEach(function(p){ var g=Math.max(9,Math.min(16,CW*0.22)); o.save(); o.translate(p[0],p[1]); o.rotate(Math.PI/4);
+   o.fillStyle='#E9AE3E'; o.fillRect(-g*0.8,-g*0.8,g*1.6,g*1.6); var gg=o.createLinearGradient(-g/2,-g/2,g/2,g/2); gg.addColorStop(0,'#E7B8FF'); gg.addColorStop(0.5,'#A257F0'); gg.addColorStop(1,'#5A1FA8'); o.fillStyle=gg; o.fillRect(-g/2,-g/2,g,g);
+   o.fillStyle='rgba(255,255,255,.6)'; o.fillRect(-g/2+2,-g/2+2,g*0.35,g*0.35); o.restore(); });
+  var gap=Math.max(2,CW*0.045), tr=CW*0.17;
+  for(var r=0;r<R;r++)for(var cc=0;cc<N;cc++){ if(HOLE[r][cc])continue; var x=BX+cc*CW+gap/2, y=BY+r*CH+gap/2, w=CW-gap, h=CH-gap;
+   var tg=o.createLinearGradient(0,y,0,y+h); tg.addColorStop(0,'#335A99'); tg.addColorStop(1,'#213F75'); o.fillStyle=tg; rr2(x,y,w,h,tr); o.fill();
+   o.strokeStyle='rgba(150,200,255,.45)'; o.lineWidth=1.2; o.stroke();
+   o.fillStyle='rgba(255,255,255,.07)'; rr2(x+2,y+2,w-4,h*0.42,tr*0.8); o.fill(); } }
+ function draw(t,dt){ c.clearRect(0,0,W,H); buildBoard(); c.drawImage(BOARDC,0,0,W,H);
   c.save(); if(shakeT>0){ shakeT-=dt; var sk=shakeT*14; c.translate((Math.random()-.5)*sk,(Math.random()-.5)*sk); }
-  for(var r=0;r<R;r++)for(var cc=0;cc<N;cc++){ if(HOLE[r][cc]){ c.fillStyle='rgba(10,12,40,.85)'; rr(BX+cc*CW+1,BY+r*CH+1,CW-2,CH-2,CW*0.14); c.fill(); continue; } c.fillStyle=(r+cc)%2?'rgba(60,90,200,.35)':'rgba(40,70,180,.35)'; rr(BX+cc*CW+1,BY+r*CH+1,CW-2,CH-2,CW*0.14); c.fill(); }
   if(WHEEL){ var wi0=im('wheel'); if(WHEEL.spin>0)WHEEL.spin-=dt; WHEEL.ang+=dt*(WHEEL.spin>0?6:0.4); if(wi0.complete&&wi0.naturalWidth){ c.save(); c.globalAlpha=0.55; c.translate(BX+(WHEEL.c+0.5)*CW,BY+(WHEEL.r+0.5)*CH); c.rotate(WHEEL.ang); c.drawImage(wi0,-CW*1.75,-CH*1.75,CW*3.5,CH*3.5); c.restore(); } }
   var need=word&&li<word.en.length?word.en[li].toUpperCase():'';
   c.save(); c.beginPath(); c.rect(BX,BY,CW*N,CH*R); c.clip();
@@ -285,7 +303,7 @@ function play(level){
    var fr=r2, fc=c2; if(SWP){ var k=Math.min(1,SWP.t/0.16); var st0=(SWP.a[0]===r2&&SWP.a[1]===c2)?SWP.b:(SWP.b[0]===r2&&SWP.b[1]===c2)?SWP.a:null; if(st0){ fr=st0[0]+(r2-st0[0])*k; fc=st0[1]+(c2-st0[1])*k; } }
    var cx=BX+(fc+0.5)*CW, cy=BY+(fr+0.5+q.y)*CH;
    if(q.card)continue;
-   var img=im(q.t==='special'?'sp_'+q.so:q.t), s=CW*(q.t==='orb'||q.t==='special'?1.0:q.block?0.96:0.94), tc=!q.block&&!q.wild&&q.t!=='special'&&q.t!=='orb'&&TCOL[q.t];
+   var img=im(q.t==='special'?'sp_'+q.so:q.t), s=CW*(q.t==='orb'||q.t==='special'?1.0:q.block?0.96:0.94), tc=false; if(!q.block&&!q.wild&&q.t!=='special'&&q.t!=='orb'){ s=CW*0.84; c.fillStyle='rgba(0,0,0,.22)'; c.beginPath(); c.ellipse(cx,cy+CH*0.34,CW*0.3,CH*0.07,0,0,7); c.fill(); }
    if(tc){ var tx0=cx-CW*0.46, ty0=cy-CH*0.46, tws=CW*0.92, tg=c.createLinearGradient(0,ty0,0,ty0+tws); tg.addColorStop(0,tc[1]); tg.addColorStop(1,tc[2]); c.fillStyle=tg; rr(tx0,ty0,tws,tws,CW*0.2); c.fill();
     c.strokeStyle='rgba(255,255,255,.75)'; c.lineWidth=Math.max(2,CW*0.05); rr(tx0+CW*0.04,ty0+CW*0.04,tws-CW*0.08,tws-CW*0.08,CW*0.16); c.stroke(); s=CW*0.8; }
    if(q.t==='special'){ c.save(); c.shadowColor='#FFF6B0'; c.shadowBlur=12+8*Math.sin(t/110); var ps=1+0.06*Math.sin(t/150); s*=ps; }
