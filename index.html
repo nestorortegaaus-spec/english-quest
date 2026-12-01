@@ -1377,6 +1377,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .lp-card.tapme{animation:prrNx 1s infinite;cursor:pointer;} .lp-card.shrink{transition:transform .4s,opacity .4s;transform:scale(.2)!important;opacity:0;} .lp-card-ov.clear{background:rgba(20,10,60,.25);}
 .lp-wbub{position:absolute;left:0;top:0;width:120px;height:120px;border-radius:50%;border:4px solid rgba(255,255,255,.95);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(200,235,255,.85) 45%,rgba(160,120,255,.75));box-shadow:0 0 24px rgba(180,220,255,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;z-index:10;touch-action:none;}
 .lp-wbub img{width:64%;height:56%;object-fit:contain;pointer-events:none;} .lp-wbub b{font:900 18px 'EQ Baloo',sans-serif;color:#4A1E72;pointer-events:none;} .lp-wbub.pop{transition:transform .3s,opacity .3s;opacity:0;}
+.lp-resc{background:#fff;border-radius:26px;border:5px solid #FFD34D;padding:20px 18px;width:min(80vw,300px);text-align:center;display:flex;flex-direction:column;gap:10px;animation:lpCardIn .4s cubic-bezier(.2,1.6,.4,1) both;} .lp-resc b{font:900 30px 'EQ Baloo',sans-serif;color:#4A1E72;} .lp-resc p{margin:0;font-weight:800;color:#5A4A8A;} .lp-resc .lp-rno{color:#C2358C;} .lp-resc small{color:#8A7AB0;font-weight:800;}
 .lp-card-ov.fade{animation:lpUndim .5s ease-in forwards;}
 @keyframes lpDim{from{background:rgba(20,10,60,0)}} @keyframes lpUndim{to{background:rgba(20,10,60,0)}}
 .lp-card{position:relative;width:min(78vw,300px);background:linear-gradient(180deg,#fff,#F4ECFF);border-radius:30px;border:5px solid #FFD34D;box-shadow:0 0 0 6px rgba(255,211,77,.35),0 18px 40px rgba(0,0,0,.45);text-align:center;padding:78px 10px 14px;margin-top:40px;font-family:'EQ Baloo',sans-serif;}
@@ -3024,7 +3025,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='1/12 · v249';
+var APP_VER='1/12 · v250';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4861,7 +4862,7 @@ if('serviceWorker' in navigator){
 <script src="cloudsync.js?v=4"></script>
 <script src="weekly.js?v=7"></script>
 <script src="maze.js?v=8"></script>
-<script src="lp.js?v=49"></script>
+<script src="lp.js?v=50"></script>
 <script src="guard.js?v=8"></script>
 <script src="prcore.js?v=1"></script>
 <script src="pr_levels.js?v=2"></script>

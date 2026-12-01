@@ -118,7 +118,18 @@ function play(level){
   if(!word)return; var a=art(word.en);
   el.innerHTML='<span class="lp-pic">'+(a?'<img src="'+a+'" alt="">':'')+'</span>'+word.en.split('').map(function(ch,i){ return '<b class="'+(i<li?'on':i===li?'nx':'')+'">'+(i<li?ch.toUpperCase():'')+'</b>'; }).join('')+'<button class="lp-spk" id="lpSpk">🔊</button>';
   document.getElementById('lpSpk').onclick=function(){ try{ say(word.en,0.8); }catch(e){} }; }
- var MV5=false; function hud(){ if(moves<=5&&moves>0&&!MV5){ MV5=true; try{ say(moves+' moves left!'); }catch(_){} bubble('👣 ¡Quedan '+moves+' jugadas!'); } var a=document.getElementById('lpMv'); if(a)a.textContent='👣 '+moves; a=document.getElementById('lpWd'); if(a)a.textContent='📖 '+done.length+'/'+need;
+ /* 💎 RESCATE (dueño 1/12): solo en las pantallas de tarjetas (las normales no tienen límite de jugadas).
+    Si se queda sin jugadas y estaba cerca (falta 1 tarjeta y ya está en la mitad de abajo), una vez por nivel: +5 jugadas por 40 💎. */
+ var RESC=false, RESC_P=40;
+ function rescueOk(){ if(need-cardsOut>1)return false; var cd=CARDS[0]; return !cd||cd.r>=Math.floor(R/2)-1; }
+ function offerMoves(){ var wrap=document.getElementById('lpW'); if(!wrap){ over=true; end(false); return; } var g=S.gems||0, can=g>=RESC_P;
+  var el=document.createElement('div'); el.className='lp-card-ov'; el.innerHTML='<div class="lp-resc"><b>¡Casi! 🃏</b><p>La tarjeta está por llegar al portal.</p>'
+   +(can?'<button class="btn sun" id="lpRy">👣 +5 jugadas · '+RESC_P+' 💎</button>':'<p class="lp-rno">Te faltan '+(RESC_P-g)+' 💎 para 5 jugadas más.<br>¡Estudiá un poquito para juntar!</p>')
+   +'<button class="btn ghost" id="lpRn">'+(can?'No, terminar':'Terminar')+'</button><small>Tenés '+g+' 💎</small></div>';
+  wrap.appendChild(el); try{ say('Almost!'); sGood(); }catch(e){}
+  var y=el.querySelector('#lpRy'); if(y)y.onclick=function(){ if((S.gems||0)<RESC_P)return; S.gems-=RESC_P; save(); moves+=5; MV5=true; el.remove(); busy=false; hud(); try{ sWin(); say('Five more moves!'); }catch(e){} bubble('👣 ¡+5 jugadas! ¡Vamos!'); };
+  el.querySelector('#lpRn').onclick=function(){ el.remove(); over=true; end(false); }; }
+ var MV5=false; function hud(){ if(CARDM&&moves<=5&&moves>0&&!MV5){ MV5=true; try{ say(moves+' moves left!'); }catch(_){} bubble('👣 ¡Quedan '+moves+' jugadas!'); } var a=document.getElementById('lpMv'); if(a)a.textContent='👣 '+moves; a=document.getElementById('lpWd'); if(a)a.textContent='📖 '+done.length+'/'+need;
 }
  var sayT=null; function bubble(t){ var el=document.getElementById('lpSay'); if(!el)return; el.innerHTML=t; el.classList.add('on'); clearTimeout(sayT); sayT=setTimeout(function(){ el.classList.remove('on'); },2200); }
  function hint(){ if(CARDM){ bubble('Break the pieces under the card! 🃏'); return; } if(!word||li>=word.en.length)return; bubble('Match 3 to get the <b>'+word.en[li].toUpperCase()+'</b>!'); }
@@ -221,7 +232,7 @@ function play(level){
  function wordDone(){ if(over)return; var w=word; done.push(w); pts+=100; try{ markWord(w,true); }catch(e){} hud();
   var last=done.length>=need; if(last)over=true;
   wordCard(w,function(){ if(last){ setTimeout(function(){ end(true); },500); return; } if(!over)newWord(); }); }
- function resolve(swapA,swapB){ var runs=findRuns(); if(!runs.length){ if(!over&&wheelTurn()){ setTimeout(function(){ resolve(); },650); return; } busy=false; chain=0; if(!over){ if(moves<=0){ over=true; setTimeout(function(){ end(false); },600); } else if(!anyMove()){ shuffle(true); } } return; }
+ function resolve(swapA,swapB){ var runs=findRuns(); if(!runs.length){ if(!over&&wheelTurn()){ setTimeout(function(){ resolve(); },650); return; } busy=false; chain=0; if(!over){ if(moves<=0&&CARDM){ if(!RESC&&rescueOk()){ RESC=true; busy=true; setTimeout(offerMoves,500); } else { over=true; setTimeout(function(){ end(false); },600); } } else if(!anyMove()){ shuffle(true); } } return; }
   var set={}, make={}, big=0;
   runs.forEach(function(rn){ for(var i=0;i<rn.n;i++){ set[(rn.h?rn.r:rn.r+i)+','+(rn.h?rn.c+i:rn.c)]=1; } big=Math.max(big,rn.n);
    if(rn.n>=4){ /* pieza especial donde se hizo el movimiento (o en el medio) */ var pos=null; [swapA,swapB].forEach(function(s){ if(!s||pos)return; var inRun=rn.h?(s[0]===rn.r&&s[1]>=rn.c&&s[1]<rn.c+rn.n):(s[1]===rn.c&&s[0]>=rn.r&&s[0]<rn.r+rn.n); if(inRun)pos=s; });
@@ -370,7 +381,7 @@ function play(level){
    c.font='900 '+Math.round(sz*0.17)+'px "EQ Baloo",sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillStyle='#4A1E72'; c.fillText(cd.w.en,x0+sz/2,y0+sz*0.76+bob); });
   c.restore();
   /* 👣 contador de jugadas (dueño 1/12): en 9×9 grande entre la palabra y el tablero; en las otras, chiquito abajo a la derecha (al lado de los poderes). Con 5 o menos se pone rojo y late */
-  (function(){ var low=moves<=5, big=CARDM&&(BY-hudB)>=44, pr=low?1+0.08*Math.sin(t/120):1, fs=big?24:17, txt='👣 '+moves, w0, x0, y0, h0=big?40:32;
+  if(CARDM)(function(){ var low=moves<=5, big=CARDM&&(BY-hudB)>=44, pr=low?1+0.08*Math.sin(t/120):1, fs=big?24:17, txt='👣 '+moves, w0, x0, y0, h0=big?40:32;
    c.save(); c.font='900 '+fs+'px "EQ Baloo",sans-serif'; w0=c.measureText(txt).width+(big?30:22); if(big){ x0=W/2; y0=hudB+(BY-12-hudB)/2; } else { x0=W-w0/2-12; y0=Math.min(H-112,BY+CH*R+30); }
    c.translate(x0,y0); c.scale(pr,pr); c.shadowColor='rgba(0,0,0,.35)'; c.shadowBlur=8; c.fillStyle=low?'#FF5A6E':'#FFFFFF'; rr(-w0/2,-h0/2,w0,h0,h0/2); c.fill(); c.shadowBlur=0;
    c.lineWidth=3; c.strokeStyle=low?'#B8202F':'#9F7BE0'; c.stroke(); c.fillStyle=low?'#FFFFFF':'#4A1E72'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(txt,0,1); c.restore(); })();
@@ -407,6 +418,6 @@ function play(level){
   if(SWP){ SWP.t+=dt; if(SWP.t>=0.16){ var cb=SWP.cb; SWP=null; cb&&cb(); } }
   draw(t,dt); GAME.raf=requestAnimationFrame(loop); }
  fill(); while(!anyMove())fill(); hud(); pwHud(); newWord(); GAME.on=true; GAME.raf=requestAnimationFrame(loop);
- window.__lp={wc:function(n,cb){ WCN=n; wordCard(WL[0],cb||function(){ window.__wcDone=1; }); },CARDS:function(){return CARDS;},cardsOut:function(){return cardsOut;},PW:PW,usePw:function(i,p){ PSEL=i; usePower(p); },HOLE:HOLE,WHEEL:WHEEL,B:B,swap:trySwap,state:function(){ return {moves:moves,done:done.length,need:need,li:li,word:word&&word.en,busy:busy,over:over}; },runs:findRuns};
+ window.__lp={offer:function(){ offerMoves(); },mv:function(){ return moves; },wc:function(n,cb){ WCN=n; wordCard(WL[0],cb||function(){ window.__wcDone=1; }); },CARDS:function(){return CARDS;},cardsOut:function(){return cardsOut;},PW:PW,usePw:function(i,p){ PSEL=i; usePower(p); },HOLE:HOLE,WHEEL:WHEEL,B:B,swap:trySwap,state:function(){ return {moves:moves,done:done.length,need:need,li:li,word:word&&word.en,busy:busy,over:over}; },runs:findRuns};
 }
 })();
