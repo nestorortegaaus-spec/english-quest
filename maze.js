@@ -36,7 +36,7 @@ window.startMaze=function(){ var M=st(); ARCADE_RET=true; GAME.stop(); show('s-g
  host.innerHTML='<div class="mz-wrap"><div class="mz-hud"><div class="mz-pill"><img src="'+IMG+head+'_c.webp" alt=""><span id="mzLives"></span></div><div class="mz-pill"><img src="'+IMG+'coin.webp" alt=""><b id="mzPts">0</b></div></div>'
   +'<div class="mz-word" id="mzWord"></div><div class="mz-board" id="mzBoard"><canvas id="mzCv"></canvas></div>'
   +'<div class="mz-gp" id="mzGp"><div class="mz-gpL" id="mzGpL"><img src="'+IMG+'pad_l.webp" alt="" draggable="false"><i class="mz-gl" id="mzGu"></i><i class="mz-gl" id="mzGd"></i><i class="mz-gl" id="mzGl"></i><i class="mz-gl" id="mzGr"></i><i class="mz-knob" id="mzKnob"></i></div>'
-  +'<div class="mz-gpR" id="mzGpR"><img src="'+IMG+'pad_r.webp" alt="" draggable="false"><button class="mz-ab star" id="mzStar"><b id="mzStarN"></b></button><button class="mz-ab run" id="mzRun"></button></div></div></div>';
+  +'<div class="mz-gpR mz-gp4" id="mzGpR">'+[['star','sp_stars','#FF9A3C'],['freeze','fx/pw_freeze','#4FB8FF'],['magnet','magnet','#FF5A7A'],['lantern','fx/pw_lantern','#FFD23F']].map(function(b){ return '<button class="mz-pw" data-p="'+b[0]+'" style="--c:'+b[2]+'"><img src="img/lp/'+b[1]+'.webp" alt=""><b id="mzN_'+b[0]+'"></b></button>'; }).join('')+'</div></div></div>';
  play(M.lv,head); };
 
 function play(level,head){
@@ -99,13 +99,14 @@ function play(level,head){
  function dd(a,b,c2,d2){ return (a-c2)*(a-c2)+(b-d2)*(b-d2); }
  /* controles */
  function want(d,src){ HOLD[src||'x']=d||null; if(!d)return; P.want=d; if(P.dir&&OPP[P.dir]===d)P.dir=d; }
- /* 🎮 gamepad (arte del dueño 29/11): cruceta + ⭐ estrella (asusta a las nubes, 2 por nivel) + 👟 turbo (2 s, recarga 5 s) */
- var gp=document.getElementById('mzGp'), stars=2, turbo=0, turboCd=0, gpT={};
+ /* 🎮 gamepad: cruceta (arte del dueño 29/11) + botonera de 4 poderes */
+ /* 🎮 dueño 1/12: 4 poderes (2 de cada uno por nivel): ⭐ estrella (las nubes escapan y se pueden atrapar) · ❄️ hielo (nubes congeladas 4 s)
+    · 🧲 imán (junta las gemas cercanas 6 s) · 🏮 farol (muestra el camino hasta la letra 6 s). Se sacó el turbo. */
+ var gp=document.getElementById('mzGp'), stars=2, PWN={star:2,freeze:2,magnet:2,lantern:2}, magT=0, lanT=0, frzT=0, gpT={};
  var gL=document.getElementById('mzGpL'), gR=document.getElementById('mzGpR'), knob=document.getElementById('mzKnob');
  function lp(cx2,cy2){ var r=gL.getBoundingClientRect(); return {x:(cx2-r.left)/r.width*410,y:(cy2-r.top)/r.height*334,k:r.width/410}; }
  function gpZone(cx2,cy2){ var q=lp(cx2,cy2), dx=q.x-220, dy=q.y-165; if(dx*dx+dy*dy<215*215){ if(dx*dx+dy*dy<62*62)return 'joy'; return Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'); }
-  var r=gR.getBoundingClientRect(), x=(cx2-r.left)/r.width*512+420, y=(cy2-r.top)/r.height*334;
-  if((x-530)*(x-530)+(y-155)*(y-155)<120*120)return 'star'; if((x-743)*(x-743)+(y-155)*(y-155)<120*120)return 'run'; return null; }
+  var bs=gR.querySelectorAll('.mz-pw'); for(var i=0;i<bs.length;i++){ var br=bs[i].getBoundingClientRect(); if(cx2>=br.left-6&&cx2<=br.right+6&&cy2>=br.top-6&&cy2<=br.bottom+6)return 'p:'+bs[i].dataset.p; } return null; }
  /* 🕹️ palanca del medio: arrastrarla elige la dirección (como el joystick de la play) */
  var joyId=null; function joyMove(cx2,cy2){ var q=lp(cx2,cy2), dx=q.x-220, dy=q.y-165, m=Math.min(105,Math.hypot(dx,dy)), a=Math.atan2(dy,dx);
   knob.style.transform='translate(calc(-50% + '+(Math.cos(a)*m*q.k)+'px),calc(-50% + '+(Math.sin(a)*m*q.k)+'px))';
@@ -114,15 +115,23 @@ function play(level,head){
   SEC=null; if(d){ var other=(d==='l'||d==='r')?ay:ax; if(other>16)SEC=(d==='l'||d==='r')?(dy>0?'d':'u'):(dx>0?'r':'l'); } if(d!==HOLD.joy){ want(d,'joy'); if(d)try{tone(520,.02,'sine',.05,0);}catch(_){} } gpGlow(); }
  function joyEnd(){ joyId=null; knob.style.transform=''; knob.classList.remove('on'); want(null,'joy'); gpGlow(); }
  function gpGlow(){ var on={}; for(var k in gpT)on[gpT[k]]=1; if(HOLD.joy)on[HOLD.joy]=1; ['u','d','l','r'].forEach(function(d){ document.getElementById('mzG'+d).classList.toggle('on',!!on[d]); }); }
- function gpAct(z,id){ if(!z)return; if(z==='star')return useStar(); if(z==='run')return useRun(); want(z,'t'+id); try{tone(520,.03,'sine',.06,0);}catch(_){} }
+ function gpAct(z,id){ if(!z)return; if(z.indexOf('p:')===0)return usePw(z.slice(2)); want(z,'t'+id); try{tone(520,.03,'sine',.06,0);}catch(_){} }
  gp.addEventListener('touchstart',function(e){ e.preventDefault(); [].forEach.call(e.changedTouches,function(t){ var z=gpZone(t.clientX,t.clientY); if(z==='joy'){ joyId=t.identifier; knob.classList.add('on'); joyMove(t.clientX,t.clientY); return; } gpT[t.identifier]=z; gpAct(z,t.identifier); }); gpGlow(); },{passive:false});
  gp.addEventListener('touchmove',function(e){ e.preventDefault(); [].forEach.call(e.changedTouches,function(t){ if(t.identifier===joyId){ joyMove(t.clientX,t.clientY); return; } var z=gpZone(t.clientX,t.clientY); if(z&&z.length===1&&z!==gpT[t.identifier]){ gpT[t.identifier]=z; want(z,'t'+t.identifier); } }); gpGlow(); },{passive:false});
  ['touchend','touchcancel'].forEach(function(n){ gp.addEventListener(n,function(e){ [].forEach.call(e.changedTouches,function(t){ if(t.identifier===joyId){ joyEnd(); return; } delete gpT[t.identifier]; want(null,'t'+t.identifier); }); gpGlow(); }); });
  var mJoy=false; gp.addEventListener('mousedown',function(e){ var z=gpZone(e.clientX,e.clientY); if(z==='joy'){ mJoy=true; knob.classList.add('on'); joyMove(e.clientX,e.clientY); return; } gpT.m=z; gpAct(z,'m'); gpGlow(); });
  window.addEventListener('mousemove',function(e){ if(mJoy)joyMove(e.clientX,e.clientY); }); window.addEventListener('mouseup',function(){ if(mJoy){ mJoy=false; joyEnd(); } if(gpT.m!==undefined){ delete gpT.m; want(null,'tm'); gpGlow(); } });
- function starHud(){ var n=document.getElementById('mzStarN'); if(n)n.textContent=stars; document.getElementById('mzStar').classList.toggle('off',stars<1); document.getElementById('mzRun').classList.toggle('off',turboCd>0); }
- function useStar(){ if(over||stars<1){ try{sBad();}catch(e){} return; } stars--; power=Math.max(power,4); SH.forEach(function(s){ s.dir=OPP[s.dir]||s.dir; }); try{ sWin(); }catch(e){} say('Star power!'); msg='★ Star!'; msgT=1; starHud(); }
- function useRun(){ if(over||turboCd>0)return; turbo=2.2; turboCd=5; try{ tone(660,.05,'square',.05,0); tone(990,.06,'square',.05,.05); }catch(e){} say('Run!'); starHud(); }
+ function starHud(){ Object.keys(PWN).forEach(function(k){ var n=document.getElementById('mzN_'+k); if(n){ n.textContent=PWN[k]; n.parentNode.classList.toggle('off',PWN[k]<1); } }); }
+ function usePw(k){ if(over||paused)return; if(PWN[k]<1){ try{sBad();}catch(e){} msg='0 '+({star:'★',freeze:'❄',magnet:'🧲',lantern:'🏮'}[k]); msgT=0.8; return; } PWN[k]--;
+  if(k==='star'){ power=Math.max(power,4); SH.forEach(function(s){ s.dir=OPP[s.dir]||s.dir; }); try{ sWin(); }catch(e){} say('Star power!'); msg='★ Star!'; }
+  else if(k==='freeze'){ frzT=4; SH.forEach(function(s){ if(!s.dead)s.wait=Math.max(s.wait||0,4); }); try{ tone(1500,.08,'sine',.08,0); tone(1900,.1,'sine',.07,.08); }catch(e){} say('Freeze!'); msg='❄ Freeze!'; }
+  else if(k==='magnet'){ magT=6; try{ tone(500,.1,'square',.05,0); tone(800,.1,'square',.05,.08); }catch(e){} say('Magnet!'); msg='🧲 Magnet!'; }
+  else if(k==='lantern'){ lanT=6; try{ tone(880,.08,'triangle',.08,0); tone(1320,.1,'triangle',.08,.08); }catch(e){} say('Follow the light!'); msg='🏮 Light!'; }
+  msgT=1; starHud(); }
+ /* camino más corto hasta la letra (para el farol) */
+ function pathTo(tx,ty){ var sx=Math.round(P.x), sy=Math.round(P.y), prev={}, q=[[sx,sy]], k0=sx+','+sy; prev[k0]=null;
+  while(q.length){ var cur=q.shift(); if(cur[0]===tx&&cur[1]===ty)break; [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(v){ var nx=cur[0]+v[0], ny=cur[1]+v[1], kk=nx+','+ny; if(!open(nx,ny)||kk in prev)return; prev[kk]=cur; q.push([nx,ny]); }); }
+  var out=[], kk=tx+','+ty; if(!(kk in prev))return out; var c2=[tx,ty]; while(c2){ out.unshift(c2); c2=prev[c2[0]+','+c2[1]]; } return out; }
  starHud();
  [].forEach.call(document.querySelectorAll('.mz-pad button'),function(b){ var f=function(e){ e.preventDefault(); want(b.dataset.d); b.classList.add('on'); try{tone(520,.03,'sine',.06,0);}catch(_){} };
   b.addEventListener('touchstart',f,{passive:false}); b.addEventListener('mousedown',f); var u=function(){ b.classList.remove('on'); }; b.addEventListener('touchend',u); b.addEventListener('mouseup',u); b.addEventListener('mouseleave',u); });
@@ -170,12 +179,15 @@ function play(level,head){
      if(power>0){ c.save(); c.shadowColor='hsl('+(t/5%360)+',90%,60%)'; c.shadowBlur=16; } c.drawImage(bi,hx-bs/2,hy+cell*0.5-bh+(moving?-Math.abs(Math.sin(t/80))*2:0),bs,bh); if(power>0)c.restore(); } }
    else { c.save(); c.translate(hx,hy); if(fc==='l')c.scale(-1,1); var lean=fc==='u'?-0.28:fc==='d'?0.28:0; if(fc==='l')lean=-lean; c.rotate(lean+(moving?Math.sin(t/70)*0.06:0));
    c.drawImage(im(head+(moving&&chomp?'_o':'_c')),-hs/2,-hs/2,hs,hs); c.restore(); } if(power>0)c.restore(); }
+  if(lanT>0&&letter){ var pth=pathTo(letter.x,letter.y); c.save(); c.globalAlpha=Math.min(1,lanT); pth.forEach(function(q2,ii){ if(ii===0)return; var ph=(t/120-ii)%6; c.fillStyle=ph<1&&ph>=0?'#FFF6A0':'rgba(255,214,60,.85)'; c.shadowColor='#FFD23F'; c.shadowBlur=10; c.beginPath(); c.arc((q2[0]+.5)*cell,(q2[1]+.5)*cell,cell*(ph<1&&ph>=0?0.17:0.11),0,7); c.fill(); }); c.restore(); }
+  if(frzT>0){ c.save(); c.globalAlpha=Math.min(0.6,frzT*0.3); SH.forEach(function(s){ if(s.dead)return; c.fillStyle='rgba(170,225,255,.75)'; c.beginPath(); c.arc((s.x+.5)*cell,(s.y+.5)*cell,cell*0.55,0,7); c.fill(); c.font=Math.round(cell*0.5)+'px sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText('❄',(s.x+.5)*cell,(s.y+.5)*cell); }); c.restore(); }
+  if(magT>0){ c.save(); c.strokeStyle='rgba(255,90,122,'+(0.4+0.3*Math.sin(t/100))+')'; c.lineWidth=3; c.setLineDash([6,6]); c.beginPath(); c.arc((P.x+.5)*cell,(P.y+.5)*cell,cell*2.3,0,7); c.stroke(); c.restore(); }
   /* 3) flechita guía: muestra el giro anotado sobre el zorrito */
   var qd=held(); if(qd&&P.dir&&qd!==P.dir&&OPP[P.dir]!==qd){ var ax=(P.x+.5)*cell+D[qd][0]*cell*0.75, ay=(P.y+.5)*cell+D[qd][1]*cell*0.75-(D[qd][1]?0:cell*0.1), ang={r:0,d:Math.PI/2,l:Math.PI,u:-Math.PI/2}[qd], pz=cell*(0.32+0.05*Math.sin(t/90));
    c.save(); c.translate(ax,ay); c.rotate(ang); c.beginPath(); c.moveTo(pz,0); c.lineTo(-pz*0.7,-pz*0.85); c.lineTo(-pz*0.7,pz*0.85); c.closePath(); c.fillStyle='#FFE45C'; c.strokeStyle='#7A3E00'; c.lineWidth=2.5; c.shadowColor='rgba(255,220,80,.9)'; c.shadowBlur=8; c.fill(); c.stroke(); c.restore(); }
   if(msgT>0){ c.save(); c.font='900 '+Math.round(cell*0.9)+'px "EQ Baloo",sans-serif'; c.textAlign='center'; c.lineWidth=5; c.strokeStyle='#4A1E72'; c.fillStyle='#FFE08A'; c.globalAlpha=Math.min(1,msgT); c.strokeText(msg,C*cell/2,R*cell*0.45); c.fillText(msg,C*cell/2,R*cell*0.45); c.restore(); } }
  function loop(t){ if(!GAME.on)return; var dt=Math.min(0.05,(t-last)/1000); last=t;
-  if(!over&&!paused){ corner(); if(P.dir){ LASTD.d=P.dir; LASTD.t=performance.now(); } if(turbo>0)turbo-=dt; if(turboCd>0){ turboCd-=dt; if(turboCd<=0)starHud(); } P.sp=turbo>0?4.8:2.8; /* dueño 1/12: más lento para doblar mejor (antes 3.7 / 6.2) */ step(P,dt,choosePlayer);
+  if(!over&&!paused){ corner(); if(P.dir){ LASTD.d=P.dir; LASTD.t=performance.now(); } if(frzT>0)frzT-=dt; if(lanT>0)lanT-=dt; if(magT>0){ magT-=dt; var px0=Math.round(P.x), py0=Math.round(P.y); for(var gk in gems){ var gp2=gk.split(','), gx=+gp2[0], gy=+gp2[1]; if(Math.abs(gx-px0)+Math.abs(gy-py0)<=2){ delete gems[gk]; nGems--; pts+=1; bump=1; try{ tone(900+Math.random()*300,.03,'triangle',.04,0); }catch(e){} if(nGems<=0){ win(); break; } } } hud(); } P.sp=2.8; /* dueño 1/12: más lento para doblar mejor (antes 3.7) */ step(P,dt,choosePlayer);
    SH.forEach(function(s){ if(s.wait>0){ s.wait-=dt; return; } var sp=s.sp; if(power>0&&!s.dead)s.sp=sp*0.6; if(s.dead)s.sp=sp*1.8; step(s,dt,chooseShadow); s.sp=sp; });
    eat(); hit(); if(power>0)power=Math.max(0,power-dt); if(flash>0)flash=Math.max(0,flash-dt); if(msgT>0)msgT-=dt;
    fruitT+=dt; if(!fruit&&fruitT>14){ fruitT=0; var p=free(); fruit={x:p[0],y:p[1],f:FRUIT[(Math.random()*FRUIT.length)|0],life:9}; } if(fruit){ fruit.life-=dt; if(fruit.life<=0)fruit=null; } }
