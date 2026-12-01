@@ -11,7 +11,8 @@
      cada 50 figuritas = 💎100 + medalla (página: 💎20 + ⭐3; aprender = 5 días; 1 sobre cada 3 paradas, ajustado 29/11) · ✨ brillante (marco dorado): 1 de cada 10 figuritas nuevas.
    Estado: S.alb = {own:{en:1|2(brillante)}, rep:{en:n}, pg:{en:[días,día]}, packs:n, done:{unidad:1}, third:{unidad:1}, m50:n, v:2} */
 (function(){
-var ALB_HAS=('dog cat bird fish horse cow lion rabbit apple banana bread milk egg cheese water cake '
+var ALB_HAS=('koala panda squirrel hedgehog raccoon beaver parrot flamingo peacock toucan ostrich puffin donkey pony kitten hamster turtle lizard cheetah walrus starfish seahorse jellyfish caterpillar '
+ +'dog cat bird fish horse cow lion rabbit apple banana bread milk egg cheese water cake '
  +'red blue green yellow black white orange purple one two three four five six seven eight '
  +'mom dad sister brother baby grandma grandpa family head hand eye ear nose mouth foot hair '
  +'run jump eat sleep play read sing walk house car ball book chair bed door tree '
