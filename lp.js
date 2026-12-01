@@ -270,10 +270,10 @@ function play(level){
   /* ⭐ TOCÁ LA ESTRELLA: una estrella grande brilla en la tarjeta; un toque y la tarjeta estalla en estrellitas */
   if(mode==='star'){ /* ⭐ TOCÁ LA ESTRELLA CORRECTA: 2 estrellas con palabras escritas; hay que leer y tocar la del dibujo */
    setTimeout(function(){ card.classList.add('noword'); var opts=[w,alt||{en:'star'}].sort(function(){ return Math.random()-.5; });
-    ask.innerHTML='<div class="lp-wq">⭐ ¿Qué estrella dice lo que ves?</div><div class="lp-wstars">'+opts.map(function(o){ return '<button class="lp-wstar" data-en="'+o.en+'"><span>'+o.en+'</span></button>'; }).join('')+'</div>';
-    try{ say('Which star says '+w.en+'?',0.9); }catch(e){}
-    [].forEach.call(ask.querySelectorAll('.lp-wstar'),function(bt){ bt.onclick=function(){ if(fin||bt.classList.contains('no'))return;
-     if(bt.dataset.en===w.en){ bt.classList.add('go'); card.classList.remove('noword'); try{ say('Yes! '+w.en,0.9); tone(1200,.08,'triangle',.1,0); tone(1600,.1,'triangle',.1,.07); }catch(e){} finish(900); }
+    var box=document.createElement('div'); box.className='lp-wpick'; box.innerHTML='<div class="lp-wpq">¿Cuál es? ✨</div>'+opts.map(function(o){ return '<button class="lp-wstar" data-en="'+o.en+'"><i>⭐</i>'+o.en+'</button>'; }).join(''); card.appendChild(box);
+    ask.innerHTML=''; try{ say('Which one says '+w.en+'?',0.9); }catch(e){}
+    [].forEach.call(box.querySelectorAll('.lp-wstar'),function(bt){ bt.onclick=function(){ if(fin||bt.classList.contains('no'))return;
+     if(bt.dataset.en===w.en){ bt.classList.add('go'); setTimeout(function(){ box.remove(); card.classList.remove('noword'); },450); try{ say('Yes! '+w.en,0.9); tone(1200,.08,'triangle',.1,0); tone(1600,.1,'triangle',.1,.07); }catch(e){} finish(900); }
      else { bt.classList.add('no'); try{ sBad(); say(w.en,0.8); }catch(e){} } }; }); },1200); return; }
   /* ✍️ ARMAR LA PALABRA: las letras se mezclan y hay que tocarlas en orden */
   if(mode==='spell'){ setTimeout(function(){ card.classList.add('nospell'); var L=w.en.split('').map(function(ch,i){ return {ch:ch,i:i}; }), mx=L.slice().sort(function(){ return Math.random()-.5; }), pos=0;
