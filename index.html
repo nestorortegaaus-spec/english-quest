@@ -1335,6 +1335,21 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 #s-game.arc .rn-hud{left:48px;} #s-game.arc .kq-hud{left:50px;} #s-game.arc .mz-hud{padding-left:40px;box-sizing:border-box;}
 #s-game.lp{background:linear-gradient(180deg,#1B2A7A,#3A1F8A)!important;} #s-game.lp #gameHost{padding:0;max-width:none!important;width:100%!important;}
 /* 💎 Cristales del Caos */
+.cc-scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box;background-size:cover;background-position:center;overflow-y:auto;}
+.cc-logo{display:flex;flex-direction:column;align-items:center;line-height:.9;filter:drop-shadow(0 6px 0 #3A1A7A);} .cc-logo span{font:900 42px 'EQ Baloo',sans-serif;color:#9FE6FF;-webkit-text-stroke:2px #3A1A7A;} .cc-logo small{font:900 18px 'EQ Baloo',sans-serif;color:#fff;} .cc-logo b{font:900 64px 'EQ Baloo',sans-serif;color:#FFD84A;-webkit-text-stroke:3px #6B2FD8;}
+.cc-gem3{display:flex;gap:4px;} .cc-gem3 canvas{width:54px;height:54px;animation:prrNx 1.6s infinite;} .cc-gem3 canvas:nth-child(2){animation-delay:.2s} .cc-gem3 canvas:nth-child(3){animation-delay:.4s} .cc-gem3 canvas:nth-child(4){animation-delay:.6s} .cc-gem3 canvas:nth-child(5){animation-delay:.8s}
+.cc-scr .cw-go{max-width:360px;} .cc-info{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;} .cc-info span{background:rgba(255,255,255,.9);border-radius:14px;padding:4px 12px;font:900 15px 'EQ Baloo',sans-serif;color:#4A1E72;}
+.cc-mapw{justify-content:flex-start;background:linear-gradient(180deg,#3A1A8A,#1E0E50);} .cc-mapw .cc-logo{transform:scale(.7);margin:-10px 0 -16px;}
+.cc-map{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px;} .cc-world{border:3px solid var(--wc);border-radius:20px;min-height:72px;background-size:cover;background-position:center;color:#fff;text-align:left;padding:10px 14px;box-shadow:0 5px 0 rgba(0,0,0,.3);} .cc-world b{display:block;font:900 19px 'EQ Baloo',sans-serif;} .cc-world span{font:800 14px 'EQ Baloo',sans-serif;color:#FFE45C;} .cc-world.lock{filter:grayscale(.8) brightness(.6);}
+.cc-wt{font:900 26px 'EQ Baloo',sans-serif;color:#fff;text-shadow:0 3px 0 #3A1A7A;text-align:center;} .cc-lvls{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:380px;}
+.cc-lvb{aspect-ratio:1;border-radius:20px;border:3px solid #E9AE3E;background:radial-gradient(circle at 40% 30%,#A86BFF,#4A1E9A);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 0 #8A5A10;} .cc-lvb b{font:900 26px 'EQ Baloo',sans-serif;} .cc-lvb i{font-style:normal;color:#FFD84A;font-size:13px;letter-spacing:-1px;} .cc-lvb i u{text-decoration:none;color:rgba(255,255,255,.3);} .cc-lvb.lock{filter:grayscale(1) brightness(.55);} .cc-lvb.boss{background:radial-gradient(circle at 40% 30%,#FF6FE0,#7A1A9A);}
+.cc-pill.coin{background:linear-gradient(180deg,#FFE77A,#FFC21E);border-color:#C98A06;} .cc-top{gap:6px!important;} .cc-pill{font-size:15px!important;padding:3px 10px!important;}
+.cc-grav4{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;} .cc-grav4 span{font:900 14px 'EQ Baloo',sans-serif;color:#fff;text-shadow:0 2px 0 #3A1A7A;margin-right:4px;}
+.cc-grav4 button{width:54px;height:44px;border-radius:14px;border:3px solid #E9AE3E;background:linear-gradient(180deg,#6B3FD8,#3A1A9A);color:#fff;font-size:20px;font-weight:900;box-shadow:0 4px 0 #8A5A10;} .cc-grav4 button.cur{background:linear-gradient(180deg,#9FF2FF,#3FB8E8);color:#0A3A6A;box-shadow:0 0 14px #7CF2FF,0 4px 0 #1A6A8A;}
+.cc-pws{margin-top:2px!important;gap:12px!important;} .cc-pws button{width:56px!important;height:56px!important;} .cc-pws small{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);font:900 10px 'EQ Baloo',sans-serif;color:#fff;white-space:nowrap;text-shadow:0 1px 0 #000;} .cc-pws .arm{box-shadow:0 0 0 4px #FFE45C,0 0 18px #FFE45C!important;transform:scale(1.1);}
+.cc-bot{margin-top:10px;} .cc-btn{flex:none;padding:8px 18px!important;}
+.cw-stat{font:800 14px 'EQ Baloo',sans-serif;color:#fff;text-align:center;}
+
 .cc-bi span b{display:inline;font-size:13px;color:#fff;text-shadow:none;}
 .cc-win{background:rgba(20,10,60,.86)!important;} .cw-box{position:relative;width:min(88vw,360px);display:flex;flex-direction:column;align-items:center;gap:8px;animation:lpCardIn .45s cubic-bezier(.2,1.6,.4,1) both;}
 .cw-lv{background:linear-gradient(180deg,#FFF6DC,#FFE3A0);border:3px solid #E9AE3E;border-radius:18px;padding:2px 16px;font:900 18px 'EQ Baloo',sans-serif;color:#4A1E72;}
@@ -3043,7 +3058,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='1/12 · v270';
+var APP_VER='1/12 · v271';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3060,7 +3075,7 @@ var CARTS=[
  {id:'bricks',n:'Brick Breaker',e:'🧱',p:3500,d:'Rompé los ladrillos con la pelota y aprendé las palabras que esconden'},
  {id:'maze',n:'Maze Quest',e:'🦊',p:3000,d:'Comé las gemas, juntá las letras de la palabra y escapá de las nubecitas'},
  {id:'lp',n:'Letter Pop',e:'✨',p:4000,d:'Combiná piezas mágicas y armá palabras en inglés con sus letras'},
- {id:'cc',n:'Cristales del Caos',e:'💎',p:2500,d:'Cambiá cristales, usá la gravedad y los portales, y vencé al guardián del caos'},
+ {id:'cc',n:'Cristales del Caos',e:'💎',p:2500,d:'Puzles mágicos: gravedad dinámica, portales conectados y ¡CAOS TOTAL!'},
  {id:'pr',hide:1 /* oculto hasta que el dueño diga (1/12); se puede probar desde el panel de padres */,n:'Portal Rush',e:'🌀',p:2000,d:'Volá por el cielo mágico y pasá por los portales con las letras de la palabra'},
 ];
 var CRYS_GAINED=0;
@@ -4880,7 +4895,7 @@ if('serviceWorker' in navigator){
 <script src="maze.js?v=14"></script>
 <script src="lp.js?v=54"></script>
 <script src="prush.js?v=2"></script>
-<script src="chaos.js?v=2"></script>
+<script src="chaos.js?v=3"></script>
 <script src="cert.js?v=5"></script>
 <script src="bricks.js?v=24"></script>
 </body>
