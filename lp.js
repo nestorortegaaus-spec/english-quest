@@ -256,7 +256,7 @@ function play(level){
   setTimeout(function(){ el.classList.add('out'); },1700); setTimeout(function(){ el.remove(); },2100); }
  function wordCardBig(w,cb){ var wrap=document.getElementById('lpW'), goal=document.getElementById('lpGoal'); if(!wrap){ cb(); return; } CARD=true; WCN++;
   var a=art(w.en), pool=WL.filter(function(x){ return x.en!==w.en&&art(x.en); }), alt=pool.length?pool[(Math.random()*pool.length)|0]:null;
-  var MODES=['quiz','catch','star'], mode=!a?'star':MODES[(WCN-1)%3]; if(mode==='quiz'&&!alt)mode='catch'; /* dueño 1/12: solo validaciones rápidas de un toque */
+  var MODES=['quiz','catch','star'], mode=!a?'tap':MODES[(WCN-1)%3]; if((mode==='quiz'||mode==='star')&&!alt)mode='catch'; /* dueño 1/12: solo validaciones rápidas de un toque */
   var el=document.createElement('div'); el.className='lp-card-ov wc-'+mode;
   el.innerHTML='<div class="lp-card"><div class="lp-card-rib">✨ New word! ✨</div><div class="lp-card-pic">'+(a?'<img src="'+a+'" alt="">':'')+'<b class="lp-q">?</b></div>'
    +'<div class="lp-card-tiles">'+w.en.split('').map(function(ch){ return '<b>'+ch.toUpperCase()+'</b>'; }).join('')+'</div><div class="lp-card-en">'+w.en+'</div><div class="lp-card-es">'+(w.es||'')+'</div></div><div class="lp-wch" id="lpWch"></div>';
@@ -268,8 +268,13 @@ function play(level){
    setTimeout(function(){ el.remove(); CARD=false; if(goal){ goal.classList.remove('pop'); void goal.offsetWidth; goal.classList.add('pop'); } cb(); },(delay||700)+500); }
   if(mode==='tap'){ setTimeout(function(){ ask.innerHTML='<div class="lp-wq">👆 Tocá la tarjeta</div>'; card.classList.add('tapme'); card.onclick=function(){ try{ say(w.en,0.85); }catch(e){} finish(900); }; },1200); return; }
   /* ⭐ TOCÁ LA ESTRELLA: una estrella grande brilla en la tarjeta; un toque y la tarjeta estalla en estrellitas */
-  if(mode==='star'){ setTimeout(function(){ ask.innerHTML='<button class="lp-wstar" id="lpWst">⭐</button><div class="lp-wq">¡Tocá la estrella!</div>'; var bt=document.getElementById('lpWst');
-    bt.onclick=function(){ if(fin)return; bt.classList.add('go'); try{ say(w.en,0.85); tone(1200,.08,'triangle',.1,0); tone(1600,.1,'triangle',.1,.07); }catch(e){} finish(700); }; },1100); return; }
+  if(mode==='star'){ /* ⭐ TOCÁ LA ESTRELLA CORRECTA: 2 estrellas con palabras escritas; hay que leer y tocar la del dibujo */
+   setTimeout(function(){ card.classList.add('noword'); var opts=[w,alt||{en:'star'}].sort(function(){ return Math.random()-.5; });
+    ask.innerHTML='<div class="lp-wq">⭐ ¿Qué estrella dice lo que ves?</div><div class="lp-wstars">'+opts.map(function(o){ return '<button class="lp-wstar" data-en="'+o.en+'"><span>'+o.en+'</span></button>'; }).join('')+'</div>';
+    try{ say('Which star says '+w.en+'?',0.9); }catch(e){}
+    [].forEach.call(ask.querySelectorAll('.lp-wstar'),function(bt){ bt.onclick=function(){ if(fin||bt.classList.contains('no'))return;
+     if(bt.dataset.en===w.en){ bt.classList.add('go'); card.classList.remove('noword'); try{ say('Yes! '+w.en,0.9); tone(1200,.08,'triangle',.1,0); tone(1600,.1,'triangle',.1,.07); }catch(e){} finish(900); }
+     else { bt.classList.add('no'); try{ sBad(); say(w.en,0.8); }catch(e){} } }; }); },1200); return; }
   /* ✍️ ARMAR LA PALABRA: las letras se mezclan y hay que tocarlas en orden */
   if(mode==='spell'){ setTimeout(function(){ card.classList.add('nospell'); var L=w.en.split('').map(function(ch,i){ return {ch:ch,i:i}; }), mx=L.slice().sort(function(){ return Math.random()-.5; }), pos=0;
     if(mx.map(function(x){return x.ch;}).join('')===w.en&&w.en.length>1)mx.reverse();
