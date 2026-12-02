@@ -85,13 +85,39 @@ window.startLP=function(replay){ var G=st(); ARCADE_RET=true; GAME.stop(); show(
  if((S.crys||0)<1){ try{sBad();}catch(e){} toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!'); openArcade(); return; }
  S.crys--; save();
  try{ mgSetup('✨ Letter Pop'); }catch(e){} var sc=document.getElementById('s-game'); sc.classList.add('lp'); sc.classList.remove('bk'); sc.classList.remove('mz');
+ if(replay){ lpBoard(replay); return; } lpPath(); };
+/* 🧠 dueño 2/12 "más adictivo": camino de niveles con la mascota, cofre cada 5, racha 🔥, desafío del día y colección de piezas */
+var MODE={daily:false};
+var SKINS=[null,0,1,2,3,4,5,6,7,8]; /* null = las del mundo; los demás son juegos de piezas que se desbloquean cada 10 palabras */
+function dkey2(){ try{ return dkey(); }catch(e){ return new Date().toDateString(); } }
+function lpPath(){ var G=st(), lv=G.lv, pet=''; try{ pet=buddyImg('happy'); }catch(e){}
+ var nodes=[]; for(var l=Math.max(1,lv-2);l<=lv+5;l++)nodes.push(l); nodes.reverse();
+ var unl=Math.min(SKINS.length,1+Math.floor((G.wtotal||0)/10)), sk=G.skin==null?0:SKINS.indexOf(G.skin), dailyDone=G.daily===dkey2();
+ var h='<div class="lpp"><div class="lpp-top"><b>✨ Letter Pop</b>'+((G.streak||0)>0?'<span class="lpp-fire">🔥 '+G.streak+' seguidas'+(G.streak>=3?' · ¡poder extra!':'')+'</span>':'')+'</div><div class="lpp-road">';
+ nodes.forEach(function(l,i){ var chest=l%5===0, cur=l===lv, done=l<lv;
+  h+='<div class="lpp-row '+(i%2?'r':'l')+'"><div class="lpp-n'+(cur?' cur':done?' done':'')+(chest?' chest':'')+'">'+(chest?'<span class="lpp-ch">🎁</span>':'')+'<b>'+l+'</b>'+(done?'<i>⭐</i>':'')+(cur?'<img class="lpp-pet" src="'+pet+'" alt="">':'')+'</div></div>'; });
+ h+='</div><button class="cw-go" id="lppGo">▶ JUGAR · Nivel '+lv+'</button>'
+  +'<div class="lpp-btns"><button class="lpp-b'+(dailyDone?' off':'')+'" id="lppDay">⭐ Desafío del día<small>'+(dailyDone?'¡Ya lo hiciste! Volvé mañana':'Premio doble')+'</small></button><button class="lpp-b" id="lppSk">🎨 Piezas<small>'+unl+' de '+SKINS.length+'</small></button></div></div>';
+ document.getElementById('gameHost').innerHTML=h;
+ var cur=document.querySelector('.lpp-n.cur'); if(cur)setTimeout(function(){ try{ cur.scrollIntoView({block:'center'}); }catch(e){} },50);
+ document.getElementById('lppGo').onclick=function(){ try{sTap();}catch(e){} lpBoard(lv); };
+ document.getElementById('lppDay').onclick=function(){ if(dailyDone){ try{sBad();}catch(e){} return; } try{sTap();}catch(e){} MODE.daily=true; lpBoard(lv); };
+ document.getElementById('lppSk').onclick=function(){ lpSkins(); };
+ try{ say(G.streak>=3?'You are on fire!':'Ready?'); }catch(e){} }
+function lpSkins(){ var G=st(), unl=Math.min(SKINS.length,1+Math.floor((G.wtotal||0)/10)), ov=document.createElement('div'); ov.className='lp-card-ov';
+ ov.innerHTML='<div class="lps"><h3>🎨 Tus piezas</h3><p>Cada 10 palabras que armás se desbloquea un juego nuevo</p><div class="lps-g">'+SKINS.map(function(k,i){ var set=k==null?null:SETS[k], open=i<unl, on=(G.skin==null?null:G.skin)===k;
+   return '<button class="lps-i'+(open?'':' lock')+(on?' on':'')+'" data-i="'+i+'">'+(set?set.slice(0,3).map(function(n){ return '<img src="'+IMG+n+'.webp" alt="">'; }).join(''):'<span>🌍</span>')+'<small>'+(open?(k==null?'Las del mundo':'Juego '+i):'🔒 '+(i*10)+' palabras')+'</small></button>'; }).join('')+'</div><button class="cw-re" id="lpsX">Listo</button></div>';
+ document.getElementById('lpW')?document.getElementById('lpW').appendChild(ov):document.body.appendChild(ov);
+ [].forEach.call(ov.querySelectorAll('.lps-i'),function(b){ b.onclick=function(){ var i=+b.dataset.i; if(i>=unl){ try{sBad();}catch(e){} return; } G.skin=SKINS[i]; save(); try{sGood();}catch(e){} ov.remove(); lpSkins(); }; });
+ ov.querySelector('#lpsX').onclick=function(){ ov.remove(); lpPath(); }; }
+function lpBoard(lv){ var G=st();
  var host=document.getElementById('gameHost');
- host.innerHTML='<div class="lp-wrap" id="lpW"><div class="lp-top"><div class="lp-pill" id="lpMv"></div><div class="lp-pill" id="lpWd"></div><div class="lp-pill">Lv '+(replay||G.lv)+'</div></div>'
+ host.innerHTML='<div class="lp-wrap" id="lpW"><div class="lp-top"><div class="lp-pill" id="lpMv"></div><div class="lp-pill" id="lpWd"></div><div class="lp-pill">Lv '+lv+'</div></div>'
   +'<div class="lp-goal" id="lpGoal"></div>'
   +'<div class="lp-stage" id="lpStage"><canvas id="lpCv"></canvas><div class="lp-say" id="lpSay"></div></div>'
   +'<div class="lp-pw" id="lpPw"><button data-i="0"></button><button data-i="1"></button><button data-i="2"></button><div class="lp-chg"><i id="lpChg"></i></div></div>'
   +'</div>';
- play(replay||G.lv); };
+ play(lv); }
 
 function CARDM_PRE(lv){ return lv%3===0; }
 function play(level){
@@ -103,7 +129,8 @@ function play(level){
  N=CARDM?9:8; /* dueño 2/12: nunca menos de 8×8 */ /* piezas 30% más grandes (dueño 30/11) */ var CW=CARDM?Math.min((W-14)/9,(H-hudB-150)/9):Math.min((W-20)/8,(H-hudB-150)/8,92), CH=CW, R=CARDM?9:Math.max(8,Math.min(10,Math.floor((H-hudB-150)/CH))), BX=(W-CW*N)/2, BY=CARDM?hudB+24:hudB+10+((H-hudB-140)-CH*R)/2;
  var BGN=worldOf(level)>1?'bg/w'+worldOf(level)+(level%2?'a':'b'):BGS[(level-1)%BGS.length]; im(BGN); /* escenario de fondo a pantalla completa, uno distinto por nivel */
  var WL=words(level), wi=0, word=null, li=0, done=[], NEEDC=0, need=CARDM?Math.min(7,3+Math.floor((worldOf(level)>1?3+((level-1)%10):level)/5)):Math.min(5,3+Math.floor(level/8)), moves=CARDM?10+need*6:20+need*5, pts=0, over=false, busy=false, ham=2, mix=2, hamOn=false; NEEDC=need;
- var FXI=[]; var WPOP=[]; var B=[], FX=[], fly=[], PT=[], BEAM=[], RAY=[], COMBO=null, shakeT=0, chain=0; var WN=worldOf(level), WD=WORLDS[WN]; T6=WD?WD.sets[(level-1)%WD.sets.length].slice(0,6):SETS[(level-1)%SETS.length].slice(); if(WD)T6.push(WD.sets[(level-1)%WD.sets.length][6]); else if(level>=8){ var ex=EXTRA.filter(function(x){ return T6.indexOf(x)<0; }); T6.push(ex[(level)%ex.length]); } var TCOL=tileCols(T6);
+ var FXI=[]; var WPOP=[]; var B=[], FX=[], fly=[], PT=[], BEAM=[], RAY=[], COMBO=null, shakeT=0, chain=0; var DAILY=MODE.daily; MODE.daily=false; var G0=st(); var WN=worldOf(level), WD=WORLDS[WN]; T6=WD?WD.sets[(level-1)%WD.sets.length].slice(0,6):SETS[(level-1)%SETS.length].slice(); if(WD)T6.push(WD.sets[(level-1)%WD.sets.length][6]); else if(level>=8){ var ex=EXTRA.filter(function(x){ return T6.indexOf(x)<0; }); T6.push(ex[(level)%ex.length]); } var TCOL=tileCols(T6);
+ if(G0.skin!=null&&SETS[G0.skin]){ var keep7=T6.length>6?T6[6]:null; T6=SETS[G0.skin].slice(0,6); if(keep7&&T6.indexOf(keep7)<0)T6.push(keep7); }
  /* 🗺️ diseño del nivel (dueño 30/11): formas de tablero, obstáculos y rueda giratoria; rota con los niveles */
  var SHAPE=CARDM?'none':['none','corners','diamond','pillars','none','islands','corners','hole'][(level-1)%8];
  var HOLE=[]; for(var hr=0;hr<R;hr++){ HOLE[hr]=[]; for(var hc=0;hc<N;hc++){ var hole=false, mc=(N-1)/2, mr=(R-1)/2;
@@ -329,10 +356,14 @@ function play(level){
    requestAnimationFrame(mv);
    bub.onpointerdown=function(ev){ ev.preventDefault(); if(fin)return; bub.classList.add('pop'); try{ say(w.en,0.85); tone(900,.08,'triangle',.12,0); tone(1350,.1,'triangle',.1,.06); }catch(e){} card.classList.remove('shrink'); el.classList.remove('clear'); finish(1300); setTimeout(function(){ bub.remove(); },350); }; },1200); }
  var LASTDONE=null;
- function wordDone(){ if(over||!word||LASTDONE===word)return; var w=word; LASTDONE=w; done.push(w); pts+=100; try{ markWord(w,true); }catch(e){} hud();
+ function wordDone(){ if(over||!word||LASTDONE===word)return; var w=word; LASTDONE=w; G0.wtotal=(G0.wtotal||0)+1; if(G0.wtotal%10===0&&G0.wtotal/10<SKINS.length){ setTimeout(function(){ try{ toast('🎨 ¡Desbloqueaste un juego de piezas nuevo!'); }catch(e){} },2600); } done.push(w); pts+=100; try{ markWord(w,true); }catch(e){} hud();
   var last=done.length>=need; if(last)over=true;
   wordCard(w,function(){ if(last){ setTimeout(function(){ end(true); },500); return; } if(!over)newWord(); }); }
- function resolve(swapA,swapB){ var runs=findRuns(); if(!runs.length){ if(!over&&wheelTurn()){ setTimeout(function(){ resolve(); },650); return; } busy=false; chain=0; if(!over){ if(moves<=0&&CARDM){ if(!RESC&&rescueOk()){ RESC=true; busy=true; setTimeout(offerMoves,500); } else { over=true; setTimeout(function(){ end(false); },600); } } else if(!anyMove()){ shuffle(true); } } return; }
+ var STORMQ=false, STORMD=false;
+ function doStorm(){ busy=true; var set={}; for(var r=0;r<R;r++)for(var cc=0;cc<N;cc++){ var q=at(r,cc); if(q&&!fixedQ(q)&&q.t!=='card'&&Math.random()<0.4)set[r+','+cc]=1; }
+  COMBO={t:'Magic Storm!',life:1.6}; shakeT=0.8; try{ say('Magic storm!'); sWin(); burst(140); }catch(e){} FXI.push({n:'fx2/bigboom',x:N/2-0.5,y:R/2-0.5,sz:7,life:0.9,max:0.9});
+  setTimeout(function(){ LG=3; clearSet(set,null); setTimeout(function(){ gravity(); setTimeout(function(){ resolve(); },300); },250); },400); }
+ function resolve(swapA,swapB){ var runs=findRuns(); if(!runs.length&&STORMQ&&!over){ STORMQ=false; doStorm(); return; } if(!runs.length){ if(!over&&wheelTurn()){ setTimeout(function(){ resolve(); },650); return; } busy=false; chain=0; if(!over){ if(moves<=0&&CARDM){ if(!RESC&&rescueOk()){ RESC=true; busy=true; setTimeout(offerMoves,500); } else { over=true; setTimeout(function(){ end(false); },600); } } else if(!anyMove()){ shuffle(true); } } return; }
   var set={}, make={}, big=0;
   runs.forEach(function(rn){ for(var i=0;i<rn.n;i++){ set[(rn.h?rn.r:rn.r+i)+','+(rn.h?rn.c+i:rn.c)]=1; } big=Math.max(big,rn.n);
    if(rn.n>=4){ /* pieza especial donde se hizo el movimiento (o en el medio) */ var pos=null; [swapA,swapB].forEach(function(s){ if(!s||pos)return; var inRun=rn.h?(s[0]===rn.r&&s[1]>=rn.c&&s[1]<rn.c+rn.n):(s[1]===rn.c&&s[0]>=rn.r&&s[0]<rn.r+rn.n); if(inRun)pos=s; });
@@ -346,7 +377,8 @@ function play(level){
   var t0=at(runs[0].h?runs[0].r:runs[0].r,runs[0].h?runs[0].c:runs[0].c); var tname=t0?t0.t:'';
   chain++; pwCharge(1+(big>=4?1:0)); Object.keys(set).forEach(function(k){ var p=k.split(','), q=B[+p[0]][+p[1]]; if(q)q.pulse=0.18; });
   try{ var base=520+Math.min(6,chain-1)*110; tone(base,.08,'triangle',.07,0); tone(base*1.25,.08,'triangle',.06,.06); if(big>=4)tone(base*1.5,.12,'sine',.06,.12); }catch(e){}
-  var lbl=big>=4?null:chain>=4?'Amazing!':chain===3?'Super!':chain===2?'Great!':null; if(lbl){ COMBO={t:lbl,life:1.1}; if(chain>=3||big>=5)shakeT=Math.max(shakeT,0.35); }
+  if(chain>=4){ try{ burst(chain>=5?90:40); }catch(e){} } if(chain>=5&&!STORMD){ STORMD=true; STORMQ=true; }
+  var lbl=big>=4?null:chain>=6?'Incredible!':chain===5?'Fantastic!':chain>=4?'Amazing!':chain===3?'Super!':chain===2?'Great!':null; if(lbl){ COMBO={t:lbl,life:1.1}; if(chain>=3||big>=5)shakeT=Math.max(shakeT,0.35); }
   setTimeout(function(){ LG=big>=5?3:big>=4?2:1; clearSet(set,make);
     if(big<4&&(chain===2||chain===3)){ try{ say(lbl); }catch(e){} }
    setTimeout(function(){ gravity(); setTimeout(function(){ resolve(); },300); },200); },180); }
@@ -421,11 +453,20 @@ function play(level){
  cv.addEventListener('pointerup',function(e){ if(!down)return; var p=down.p; down=null;
   if(sel&&Math.abs(sel[0]-p[0])+Math.abs(sel[1]-p[1])===1){ var s=sel; sel=null; trySwap(s,p); } else { sel=(sel&&sel[0]===p[0]&&sel[1]===p[1])?null:p; try{ tone(600,.03,'sine',.05,0); }catch(_){} } });
  /* fin */
- function end(okWin){ GAME.stop(); var G=st(); if(okWin)G.lv=Math.max(G.lv,level+1); G.best=Math.max(G.best||0,pts); save(); var b=document.getElementById('rewBody');
-  b.innerHTML='<div class="chest"><img src="'+IMG+(okWin?'star':'moon')+'.webp" alt="" style="width:110px"></div><h2>'+(okWin?'¡Nivel '+level+' superado!':'¡Casi!')+'</h2><p>'+(okWin?(CARDM?'Bajaste todas las tarjetas al portal.':'Armaste todas las palabras.')+' ¡Se abrió el nivel '+(level+1)+'!':'Te quedaste sin movimientos. ¡Probá otra vez!')+'</p><div class="rewpill">Puntos: '+pts+'</div>'
+ function end(okWin){ GAME.stop(); var G=st(); if(!G.fail)G.fail={};
+  if(okWin){ if(!DAILY)G.lv=Math.max(G.lv,level+1); G.streak=(G.streak||0)+1; delete G.fail[level]; if(DAILY)G.daily=dkey2(); } else { G.streak=0; G.fail[level]=(G.fail[level]||0)+1; }
+  G.best=Math.max(G.best||0,pts); save(); var b=document.getElementById('rewBody');
+  var prog=CARDM?cardsOut:done.length, missing=Math.max(0,need-prog), almost=!okWin?'<div class="lpc-almost"><b>¡Casi! Te '+(missing===1?'faltaba':'faltaban')+' '+missing+' '+(CARDM?(missing===1?'tarjeta':'tarjetas'):(missing===1?'palabra':'palabras'))+'</b><div class="lpc-bar"><i style="width:'+Math.round(prog/Math.max(1,need)*100)+'%"></i></div>'+((G.fail[level]||0)>=2?'<small>💪 La próxima te ayudo: empezás con 2 poderes extra'+(CARDM?' y más movimientos':'')+'</small>':'<small>¡Estuviste muy cerca! Probá otra vez</small>')+'</div>':'';
+  var picks=okWin?(DAILY?2:1):0, bigChest=okWin&&!DAILY&&level%5===0;
+  var chestHTML=okWin?'<div class="lpc-ch"><b>'+(DAILY?'⭐ Premio doble: elegí 2 cofres':'🎁 Elegí un cofre')+'</b><div class="lpc-row">'+[0,1,2].map(function(i){ return '<button class="lpc-c" data-i="'+i+'"><img src="'+IMG+'chest.webp" alt=""></button>'; }).join('')+'</div></div>':'';
+  b.innerHTML='<div class="chest"><img src="'+IMG+(okWin?'star':'moon')+'.webp" alt="" style="width:110px"></div><h2>'+(okWin?'¡Nivel '+level+' superado!':'¡Casi!')+'</h2><p>'+(okWin?(CARDM?'Bajaste todas las tarjetas al portal.':'Armaste todas las palabras.')+' ¡Se abrió el nivel '+(level+1)+'!':'Te quedaste sin movimientos. ¡Probá otra vez!')+'</p><div class="rewpill">Puntos: '+pts+'</div>'+(okWin&&G.streak>=2?'<div class="rewpill">🔥 '+G.streak+' niveles seguidos'+(G.streak>=3?' · ¡empezás el próximo con un poder extra!':'')+'</div>':'')+almost+chestHTML+(bigChest?'<div class="rewpill">🏆 ¡Llegaste a un cofre grande del camino! +2 poderes para el próximo nivel</div>':'')
    +(done.length?'<div class="bk-words gd-words"><small>Words you made</small>'+done.map(function(w2){ var a=art(w2.en); return '<button onclick="say(\''+w2.en+'\')">'+(a?'<b><img src="'+a+'" alt=""></b>':'')+'<span>'+w2.en+'</span><i>'+w2.es+'</i></button>'; }).join('')+'</div>':'')
    +'<div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div><button class="btn teal" onclick="startLP()">'+(okWin?'Siguiente nivel':'Reintentar')+'</button><div style="height:8px"></div><button class="btn ghost" onclick="openArcade()">Volver a la Sala de Juegos</button>';
-  show('s-reward'); if(okWin){ try{ sWin(); burst(160); }catch(e){} } }
+  show('s-reward'); if(okWin){ try{ sWin(); burst(160); }catch(e){} } if(bigChest){ G.boost=(G.boost||0)+2; save(); }
+  var left=picks; [].forEach.call(b.querySelectorAll('.lpc-c'),function(bt){ bt.onclick=function(){ if(left<=0||bt.classList.contains('open'))return; left--; bt.classList.add('open');
+   var r=Math.random(), prize; if(r<0.06){ prize='🎉 ¡PREMIO MAYOR! Un sobre de figuritas'; try{ if(window.albGift)albGift(); }catch(e){} try{ burst(150); }catch(e){} } else if(r<0.3){ prize='⚡⚡ 2 poderes'; G.boost=(G.boost||0)+2; } else if(r<0.55){ prize='💎 '+(5+((Math.random()*6)|0))+' puntos de estrella'; G.best=(G.best||0); try{ S.stars=(S.stars||0)+1; }catch(e){} prize='⭐ +1 estrella'; } else { prize='⚡ 1 poder'; G.boost=(G.boost||0)+1; }
+   save(); bt.innerHTML='<span class="lpc-pr">'+prize+'</span>'; try{ sGood(); tone(1200,.1,'triangle',.1,0); tone(1600,.12,'triangle',.1,.08); }catch(e){}
+   if(left<=0)[].forEach.call(b.querySelectorAll('.lpc-c:not(.open)'),function(o){ o.classList.add('dim'); }); }; }); }
  /* dibujo */
  function rr(x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
  var last=performance.now();
@@ -532,7 +573,15 @@ function play(level){
   if(!busy&&!over&&!SWP&&!CARD){ idleT+=dt; if(idleT>5&&!HINT){ var sp2=spPair(); if(sp2){ HINT=sp2; bubble('✨ ¡Juntá las dos piezas especiales para un <b>Super combo</b>!'); try{ say('Super combo!'); tone(880,.08,'sine',.05,0); tone(1320,.1,'sine',.05,.1); }catch(e){} } } if(idleT>15&&!HINT){ HINT=findMove(); if(HINT)try{ tone(880,.08,'sine',.05,0); tone(1100,.08,'sine',.05,.1); }catch(e){} } } else if(busy)idleT=0;
   if(SWP){ SWP.t+=dt; if(SWP.t>=0.16){ var cb=SWP.cb; SWP=null; cb&&cb(); } }
   draw(t,dt); GAME.raf=requestAnimationFrame(loop); }
- fill(); while(!anyMove())fill(); hud(); pwHud(); newWord(); GAME.on=true; GAME.raf=requestAnimationFrame(loop);
- window.__lp={offer:function(){ offerMoves(); },mv:function(){ return moves; },wc:function(n,cb){ WCN=n; wordCardBig(WL[0],cb||function(){ window.__wcDone=1; }); },wq:function(){ wordCard(WL[0],function(){}); wordCard(WL[1],function(){}); wordCard(WL[2],function(){}); },CARDS:function(){return CARDS;},cardsOut:function(){return cardsOut;},PW:PW,usePw:function(i,p){ PSEL=i; usePower(p); },HOLE:HOLE,WHEEL:WHEEL,B:B,swap:trySwap,state:function(){ return {moves:moves,done:done.length,need:need,li:li,word:word&&word.en,busy:busy,over:over}; },runs:findRuns};
+ var gifts=0, why=[]; if(G0.boost){ gifts+=G0.boost; why.push('🎁 cofre'); G0.boost=0; }
+ if(G0.dayf!==dkey2()){ G0.dayf=dkey2(); gifts+=2; why.push('☀️ primer nivel del día'); }
+ if((G0.streak||0)>=3){ gifts+=1; why.push('🔥 racha de '+G0.streak); }
+ var HELP=((G0.fail||{})[level]||0)>=2; if(HELP){ gifts+=2; why.push('💪 ayuda'); if(CARDM){ moves+=8; need=Math.max(2,need-1); NEEDC=need; } }
+ save(); for(var gi=0;gi<gifts;gi++){ var e0=PW.indexOf(null); if(e0<0)break; PW[e0]=pwPick(); }
+ fill(); while(!anyMove())fill();
+ if(DAILY){ var nsp=0; for(var tr=0;tr<80&&nsp<6;tr++){ var rr0=(Math.random()*R)|0, cc0=(Math.random()*N)|0, q0=at(rr0,cc0); if(q0&&!fixedQ(q0)&&q0.t!=='special'&&q0.t!=='orb'){ B[rr0][cc0]={t:'special',so:['bolt','bomb','stars'][nsp%3],l:'',y:0,vy:0}; nsp++; } } }
+ hud(); pwHud(); newWord(); GAME.on=true; GAME.raf=requestAnimationFrame(loop);
+ setTimeout(function(){ if(DAILY)bubble('⭐ ¡Desafío del día! Premio doble'); else if(gifts)bubble('🎁 ¡'+Math.min(3,gifts)+' poder'+(gifts>1?'es':'')+' de regalo!'); },900);
+ window.__lp={end:function(w){ end(w); },offer:function(){ offerMoves(); },mv:function(){ return moves; },wc:function(n,cb){ WCN=n; wordCardBig(WL[0],cb||function(){ window.__wcDone=1; }); },wq:function(){ wordCard(WL[0],function(){}); wordCard(WL[1],function(){}); wordCard(WL[2],function(){}); },CARDS:function(){return CARDS;},cardsOut:function(){return cardsOut;},PW:PW,usePw:function(i,p){ PSEL=i; usePower(p); },HOLE:HOLE,WHEEL:WHEEL,B:B,swap:trySwap,state:function(){ return {moves:moves,done:done.length,need:need,li:li,word:word&&word.en,busy:busy,over:over}; },runs:findRuns};
 }
 })();
