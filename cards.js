@@ -104,8 +104,8 @@ function battle(L){ var G=st(); css();
  var bossLv=L%5===0, ALL=[], round=1, energy=3, MAXE=10, deck=[], disc=[], hand=[], busy=false, over=false, target=null, enE=3, enDeck=[], enDisc=[], enHand=[], ACT=null;
  function fighter(sp,hp,c,mul,side,pos,nm){ return {sp:sp,nm:nm,el:SP[sp].el,max:hp,hp:hp,c:c,mul:mul,side:side,pos:pos,sh:0,st:{},q:[],spd:SPD[sp]}; }
  var me=G.team.map(mon).filter(Boolean).map(function(m,i){ var f=fighter(m.sp,hpOf(m),m.c,1+0.05*(m.lv-1),'me',i,m.nm); f.spd+=Math.floor((m.lv-1)/3); return f; });
- var en=[]; if(bossLv){ var BO=BOSS[((L/5)-1)%BOSS.length]; en=[{side:'en',pos:0,boss:BO.a,nm:BO.n,el:BO.el,max:Math.round(900*(1+0.12*(L/5-1))),c:BO.c,mul:1+0.06*(L/5),st:{},sh:0,q:[],spd:4}]; en[0].hp=en[0].max; }
- else { var keys=Object.keys(SP); for(var i=0;i<3;i++){ var sp=keys[(L*3+i*5+((Math.random()*2)|0))%keys.length]; en.push(fighter(sp,Math.round(SP[sp].hp*(0.85+0.06*(L-1))),SP[sp].c,0.9+0.05*(L-1),'en',i,SP[sp].n)); } }
+ var en=[]; if(bossLv){ var BO=BOSS[((L/5)-1)%BOSS.length]; en=[{side:'en',pos:0,boss:BO.a,nm:BO.n,el:BO.el,max:Math.round(650*(1+0.12*(L/5-1))),c:BO.c,mul:0.85+0.06*(L/5),st:{},sh:0,q:[],spd:4}]; en[0].hp=en[0].max; }
+ else { var keys=Object.keys(SP); for(var i=0;i<3;i++){ var sp=keys[(L*3+i*5+((Math.random()*2)|0))%keys.length]; en.push(fighter(sp,Math.round(SP[sp].hp*(0.75+0.05*(L-1))),SP[sp].c,0.75+0.04*(L-1),'en',i,SP[sp].n)); } }
  ALL=me.concat(en);
  var BG=window.CB_BG||'img/cb/arena.jpg';
  host().innerHTML='<div class="cbL" id="cbL"><div class="cbL-in" id="cbIn"><div class="cbL-bg" style="background-image:url('+BG+')"></div>'
@@ -182,7 +182,7 @@ function battle(L){ var G=st(); css();
    await Promise.all(hs.map(function(t){ return fly(src,t,cd.k).then(function(){ var v=Math.min(Math.round(C.h*cb),t.max-t.hp); t.hp+=v; pop(t,'+'+v,'#7CF29A'); }); })); snd(900,.12,'sine',.08,0); paint(); }
   await wait(220); }
  function enemyPlan(){ var e=enE; drawN(3,'en'); var ords=shuffle(enHand.slice());
-  ords.sort(function(a,b){ return CD[a.k].c-CD[b.k].c; }).forEach(function(cd){ var f=ALL[cd.o], C=CD[cd.k], lim=f.boss?3:2; if(f.hp<=0||f.st.stun||f.q.length>=lim||C.c>e||Math.random()<0.2)return; if(C.h&&!alive('en').some(function(x){ return x.hp<x.max*0.75; }))return; f.q.push(cd); e-=C.c; });
+  ords.sort(function(a,b){ return CD[a.k].c-CD[b.k].c; }).forEach(function(cd){ var f=ALL[cd.o], C=CD[cd.k], lim=f.boss?2:2; if(f.hp<=0||f.st.stun||f.q.length>=lim||C.c>e||Math.random()<0.2)return; if(C.h&&!alive('en').some(function(x){ return x.hp<x.max*0.75; }))return; f.q.push(cd); e-=C.c; });
   enHand=enHand.filter(function(cd){ return ALL[cd.o].q.indexOf(cd)<0; }); }
  async function fight(){ busy=true; target=target&&target.hp>0?target:null; hand=hand.filter(function(cd){ return ALL[cd.o].q.indexOf(cd)<0; }); enemyPlan(); paint();
   /* primero se ponen los escudos de todas las cartas de la ronda */
