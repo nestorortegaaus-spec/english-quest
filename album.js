@@ -65,6 +65,19 @@ function queueLearned(){ var a=S.alb; if(!a)return 0; var made=0, inQ=function(e
  /* si ya no quedan palabras por aprender, las 1 o 2 que sobran salen igual en un último sobre (así el álbum se puede completar) */
  if(a.ready.length&&allW().every(function(w){ return a.own[w.en]||inTray(w.en)||inQ(w.en); })){ a.packQ.push(a.ready.splice(0)); made++; }
  return made; }
+/* 🎁 SOBRES DIARIOS (dueño 2/12: "que le dé por lo menos 3 sobres por día, espaciados"): además de los sobres por palabras aprendidas,
+   cada día gana hasta 3 sobres por avanzar en el camino: en la 1ª, 3ª y 5ª parada NUEVA del día, con al menos 30 min entre uno y otro
+   (si todavía no pasaron, sale en la parada siguiente). Cada sobre trae 3 figuritas de palabras que YA PRACTICÓ (acertó al menos 1 vez). */
+var DAY_MAX=3, DAY_GAP=30*60000, DAY_AT=[1,3,5];
+function dayPack(){ var a=A(), d=(window.dkey?dkey():new Date().toDateString()); if(a.dd!==d){ a.dd=d; a.dn=0; a.ds=0; }
+ a.ds++; if(a.dn>=DAY_MAX)return false; var due=a.ds>=DAY_AT[a.dn]; if(!due)return false; if(a.dlast&&Date.now()-a.dlast<DAY_GAP)return false;
+ var h=S.hist||{}, inQ=function(en){ return a.packQ.some(function(pk){return pk.indexOf(en)>=0;}); };
+ var pool=allW().filter(function(w){ var x=h[w.en]; return x&&x[0]>=1&&!a.own[w.en]&&!inTray(w.en)&&!inQ(w.en)&&a.ready.indexOf(w.en)<0; });
+ pool.sort(function(){ return Math.random()-.5; }); var pick=pool.slice(0,3).map(function(w){ return w.en; });
+ if(pick.length<3){ var rep=allW().filter(function(w){ return a.own[w.en]&&pick.indexOf(w.en)<0; }).sort(function(){ return Math.random()-.5; }); while(pick.length<3&&rep.length)pick.push(rep.shift().en); }
+ if(!pick.length)return false; a.packQ.push(pick); a.dn++; a.dlast=Date.now(); try{ save(); albBadge(); }catch(e){}
+ setTimeout(function(){ try{ toast('🎁 ¡Ganaste un sobre de figuritas! ('+a.dn+'/'+DAY_MAX+' de hoy) Abrilo en la Casa 📖'); }catch(e){} },900); return true; }
+window.albDayPack=dayPack;
 function packN(){ var a=S.alb; return a?a.packQ.length:0; }
 function count(){ var a=S.alb||{own:{}}; return allW().filter(function(w){return a.own[w.en];}).length; }
 function pageCount(P){ var a=S.alb||{own:{}}; return P.w.filter(function(w){return a.own[w.en];}).length; }
@@ -171,7 +184,7 @@ function draw(){ if(!OV)return; var a=A(), P=pages(), h='';
  if(nx)nx.onclick=function(){ for(var i=CUR+1;i<P.length;i++)if(pageOpen(P[i])){CUR=i;draw();return;} toast('🔒 Las páginas que siguen se abren avanzando en el camino'); };
 }
 /* 🎁 abrir un sobre: 3 figuritas de palabras que ya practicó (más chance de las que le faltan) */
-function openPack(){ var a=A(); if(!a.packQ.length){ try{sBad();}catch(e){} toast('🎁 Cada '+PACK_N+' palabras que aprendés (acertándolas en '+LEARN_DAYS+' días distintos) ganás un sobre. Vas '+a.ready.length+'/'+PACK_N); return; }
+function openPack(){ var a=A(); if(!a.packQ.length){ try{sBad();}catch(e){} toast('🎁 Ganás hasta 3 sobres por día avanzando en el camino (y uno extra cada '+PACK_N+' palabras que aprendés). Hoy: '+((a.dd===(window.dkey?dkey():''))?(a.dn||0):0)+'/3'); return; }
  var got=a.packQ.shift().map(function(en){ var w=allW().find(function(x){return x.en===en;}); return w?{w:w,r:give(w)}:null; }).filter(Boolean);
  try{save();}catch(e){}
  var box=document.createElement('div'); box.className='ab-pack';

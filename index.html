@@ -2501,7 +2501,7 @@ function dkey(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1
 function yesterdayKey(){var d=new Date();d.setDate(d.getDate()-1);return dkey(d);}
 function todayCount(){return (S.days&&S.days[dkey()])||0;}
 function curStreak(){ if(!S.streak)return 0; if(window.streakAlive)return streakAlive()?S.streak:0; return (S.lastGoal===dkey()||S.lastGoal===yesterdayKey())?S.streak:0; }
-function countActivity(){ if(REPLAY)return; if(window.wkInc)wkInc('stops');
+function countActivity(){ if(REPLAY)return; if(window.wkInc)wkInc('stops'); try{ if(window.albDayPack)albDayPack(); }catch(e){}
  if(!S.days)S.days={}; var k=dkey(); S.days[k]=(S.days[k]||0)+1;
  S.crysAcc=(S.crysAcc||0)+1; if(S.crysAcc>=3){S.crysAcc=0;addCrys(1);}
  var ks=Object.keys(S.days).sort(); while(ks.length>90){delete S.days[ks.shift()];}
@@ -3090,7 +3090,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='2/12 · v289';
+var APP_VER='2/12 · v290';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4927,7 +4927,7 @@ if('serviceWorker' in navigator){
 <script src="food.js?v=15"></script>
 <script src="toys.js?v=1"></script>
 <script src="petfx.js?v=1"></script>
-<script src="album.js?v=30"></script>
+<script src="album.js?v=31"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=4"></script>
 <script src="weekly.js?v=7"></script>
