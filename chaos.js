@@ -26,12 +26,12 @@ function sayW(t,rt){ try{ say(t,rt||0.9); }catch(e){} }
 var RUN=0;
 /* ---------- definición de niveles (tutorial al principio; cada mundo suma dificultad) ---------- */
 function levelDef(n){ var w=Math.floor((n-1)/10), k=(n-1)%10+1, tgt=(n*2+1)%5, D={n:n,w:w,k:k,tgt:tgt,obs:{},pairs:[],moves:20};
- var TYPES=['A','B','D','C','BOSS','F','A','C','B','BOSS'], T=TYPES[k-1]; D.type=T; D.mini=(k===5);
+ var T='BOSS'; D.type=T; D.mini=(k!==10); D.big=(k===10); /* dueño 2/12: "cambiar Cristales del Caos por el juego de duelo": TODOS los niveles son duelos por turnos */
  if(T==='A'){ D.need=Math.min(30,10+w*3+k); D.moves=18+Math.floor(w/2); }
  if(T==='B'){ D.need=Math.min(12,3+w+Math.floor(k/3)); D.moves=18+Math.floor(w/2); }
  if(T==='D'){ D.need=Math.min(6,2+Math.floor(w/2)); D.moves=20; }
  if(T==='F'){ D.need=w>=3?2:1; D.moves=22+w; }
- if(T==='BOSS'){ D.need=D.mini?32+w*10:55+w*15; D.moves=(D.mini?20:25)+w; }
+ if(T==='BOSS'){ D.need=D.big?55+w*15:(k===5?32+w*10:Math.min(40,16+w*6+k*2)); D.moves=(D.mini?20:25)+w; }
  /* obstáculos: se enseñan de a uno (cadenas → hielo → cajas → rocas) */
  var lvO=w*10+k; if(k===4||lvO>=14)D.obs.chain=Math.min(8,2+w+(k===4?2:0)); if(k===6||lvO>=16)D.obs.ice=Math.min(10,3+w+(k===6?2:0)); if(k===8||lvO>=18)D.obs.box=Math.min(8,2+w+(k===8?2:0)); if(w>=2)D.obs.rock=Math.min(4,w-1);
  if(n===4){ D.obs={chain:5}; } if(n===6){ D.obs={ice:6}; } if(n===8){ D.obs={box:5}; }
@@ -41,11 +41,11 @@ function levelDef(n){ var w=Math.floor((n-1)/10), k=(n-1)%10+1, tgt=(n*2+1)%5, D
  if(n===1||n===3||n===5)D.pairs=[];
  /* 🎲 dueño 2/12 "siempre es igual": cada nivel con FORMA de tablero distinta y una MECÁNICA especial */
  var SH=['none','heart','cross','diamond','holes','islands','corners','bars','diamond','heart','cross','holes'];
- D.shape=(n<=3)?'none':(T==='BOSS'?(D.mini?'holes':'none'):SH[(n*5+w)%SH.length]);
+ D.shape=(n<=3||D.big)?'none':SH[(n*5+w)%SH.length];
  var MECH=['stars','gift','bomb','conveyor','spread','timer'];
  D.mech=null; if(n>=6&&T!=='BOSS'){ if(w===0){ D.mech={6:'stars',7:'gift',8:'bomb',9:'conveyor'}[k]||null; } else D.mech=MECH[(n*7)%MECH.length]; }
  if(D.mech==='timer'&&(T==='B'||T==='F'))D.mech='stars'; if(D.mech==='spread'&&T==='C')D.mech='gift';
- D.boss=(w===0&&D.mini)?GOLEM:BOSSES[w%BOSSES.length];
+ var cand=[GOLEM].concat(BOSSES.slice(0,Math.max(1,w))); D.boss=(k===5&&w===0)?GOLEM:(k===5||k===10)?BOSSES[w%BOSSES.length]:cand[(k+w)%cand.length]; /* niveles comunes: rivales que van rotando; 5 y 10: el jefe del mundo */
  return D; }
 /* 🗿 JEFES (uno por mundo, cada uno con sus ataques): mini-jefe en el nivel 5 y jefe grande en el 10 */
 /* 🗿 JEFES con arte propio (hojas ChatGPT del dueño 2/12): uno por mundo. Mini jefe (nivel 5) y jefe grande (nivel 10). Poses: 0 normal · 1 ataca · 2 golpeado · 3 vencido */
@@ -75,7 +75,7 @@ function goalText(D){ var c=COL[D.tgt];
  if(D.type==='C')return ['Break all the obstacles!','Rompé todos los obstáculos'];
  if(D.type==='D')return ['Make '+NUM[D.need]+' special crystals!','Creá '+D.need+' cristales especiales (4 en línea, L o T)'];
  if(D.type==='F')return ['Fill the chaos meter '+(D.need>1?NUM[D.need]+' times':'')+'!','Llená el Medidor de Caos'+(D.need>1?' '+D.need+' veces':'')+' y tocá ¡CAOS!'];
- return ['Defeat the '+(D.mini?'mini ':'')+'boss!','Duelo por turnos contra '+D.boss.n]; }
+ return [(D.big||D.k===5?'Defeat the '+(D.k===5?'mini ':'')+'boss!':'Win the duel!'),'Duelo por turnos contra '+D.boss.n]; }
 
 /* ---------- pantallas: inicio · mapa · niveles ---------- */
 window.startCC=function(){ ARCADE_RET=true; GAME.stop(); show('s-game');
@@ -148,7 +148,7 @@ function play(level){
  var DUEL=D.type==='BOSS', TOPH=0, BOTH=0;
  if(DUEL){ var wr=document.getElementById('ccW'), stg=document.getElementById('ccStage'); wr.classList.add('duel'); TOPH=Math.round(Math.min(230,window.innerHeight*0.27)); BOTH=Math.round(Math.min(175,window.innerHeight*0.22));
   var tp=document.createElement('div'); tp.className='cd-top'; tp.style.height=TOPH+'px';
-  tp.innerHTML='<div class="cd-bw"><img id="cdBoss" src="'+bossSrc(D.boss,'idle')+'" alt=""><img class="cd-fx" id="cdFx" alt=""></div><div class="cd-name">'+(D.mini?'MINI JEFE · ':'')+D.boss.n+'</div><div class="cd-bar boss"><span>❤️</span><div class="cd-hp"><i id="cdHpI"></i></div></div>';
+  tp.innerHTML='<div class="cd-bw"><img id="cdBoss" src="'+bossSrc(D.boss,'idle')+'" alt=""><img class="cd-fx" id="cdFx" alt=""></div><div class="cd-name">'+(D.big?'JEFE · ':D.k===5?'MINI JEFE · ':'DUELO · ')+D.boss.n+'</div><div class="cd-bar boss"><span>❤️</span><div class="cd-hp"><i id="cdHpI"></i></div></div>';
   var hpI=document.getElementById('ccHp'); var nb=document.getElementById('ccBN'); tp.querySelector('.cd-hp').replaceChild(hpI,tp.querySelector('#cdHpI')); tp.querySelector('.cd-bar').appendChild(nb); tp.appendChild(document.getElementById('ccMv'));
   wr.insertBefore(tp,stg);
   var bt=document.createElement('div'); bt.className='cd-bot'; bt.style.height=BOTH+'px';
@@ -490,7 +490,7 @@ function play(level){
   if(MECH)tip=MECHI[MECH][0]+' '+MECHI[MECH][2]; bubble(tip||T[1],4200); },400);
  var PAUSE=false;
  (function intro(){ var wrap=document.getElementById('ccW'), el=null;
-  if(boss){ PAUSE=true; el=document.createElement('div'); el.className='lp-card-ov cc-intro'; el.innerHTML='<div class="ci-box boss"><div class="ci-tag">'+(D.mini?'⚠️ MINI JEFE':'⚠️ ¡JEFE!')+'</div><img src="'+bossSrc(BO,'atk')+'" alt=""><b>'+D.boss.n+'</b><span>Ataques: '+D.boss.atk.slice(0,D.mini?1:9).map(function(a){ return ATK[a][0].split(' ')[0]; }).join(' ')+'</span><small>⚔️ Duelo por turnos: jugás vos y después él. Lo que rompe cada uno le baja la vida al otro. Poderes y combos le rompen el escudo 🛡️</small><button class="cw-go">⚔️ ¡A PELEAR!</button></div>';
+  if(boss){ PAUSE=true; el=document.createElement('div'); el.className='lp-card-ov cc-intro'; el.innerHTML='<div class="ci-box boss"><div class="ci-tag">'+(D.big?'⚠️ ¡JEFE!':D.k===5?'⚠️ MINI JEFE':'⚔️ ¡DUELO!')+'</div><img src="'+bossSrc(BO,'atk')+'" alt=""><b>'+D.boss.n+'</b><span>Ataques: '+D.boss.atk.slice(0,D.mini?1:9).map(function(a){ return ATK[a][0].split(' ')[0]; }).join(' ')+'</span><small>⚔️ Duelo por turnos: jugás vos y después él. Lo que rompe cada uno le baja la vida al otro. Poderes y combos le rompen el escudo 🛡️</small><button class="cw-go">⚔️ ¡A PELEAR!</button></div>';
    snd(110,.5,'sawtooth',.1,0); snd(80,.6,'square',.08,.2); setTimeout(function(){ sayW(BO.hi||'You cannot beat me!'); },400); }
   else if(MECH&&!(G.seen||{})[MECH]){ PAUSE=true; if(!G.seen)G.seen={}; G.seen[MECH]=1; save(); el=document.createElement('div'); el.className='lp-card-ov cc-intro'; el.innerHTML='<div class="ci-box"><div class="ci-tag">✨ ¡NUEVO!</div><div class="ci-ic">'+MECHI[MECH][0]+'</div><b>'+MECHI[MECH][1]+'</b><small>'+MECHI[MECH][2]+'</small><button class="cw-go">¡Dale! ▶</button></div>'; snd(880,.1,'triangle',.1,0); snd(1320,.14,'triangle',.1,.1); }
   if(el){ wrap.appendChild(el); el.querySelector('button').onclick=function(){ el.remove(); PAUSE=false; last=performance.now(); }; } })();
