@@ -55,8 +55,12 @@ function home(){ GAME.stop(); var G=st(); var tm=G.team.map(mon).filter(Boolean)
   +'<div class="cb-row"><button class="cb-b2" id="cbTeam">🛡️ Mi equipo</button><button class="cb-b2" id="cbNest"><img src="'+I+'ui/'+(G.egg?'egg':'nest')+'.webp" alt="">Nido</button></div>'
   +'<div class="cb-info">🪙 '+G.coins+' monedas · ⚔️ Te quedan '+RUN+' pelea'+(RUN===1?'':'s')+' de esta 🔮</div>'
   +(G.egg?'<div class="cb-info">🥚 Hay un huevo en el nido: nace cuando ganes una pelea</div>':'')+'</div>';
- document.getElementById('cbFight').onclick=function(){ if(RUN<=0){ noRuns(); return; } battle(G.lv); };
+ document.getElementById('cbFight').onclick=function(){ if(RUN<=0){ noRuns(); return; } land(true); battle(G.lv); };
  document.getElementById('cbTeam').onclick=team; document.getElementById('cbNest').onclick=nest; }
+function land(on){ try{ var d=document.documentElement;
+  if(on){ if(!document.fullscreenElement&&d.requestFullscreen){ d.requestFullscreen({navigationUI:'hide'}).then(function(){ if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){}); }).catch(function(){}); }
+   else if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){}); }
+  else { try{ screen.orientation.unlock(); }catch(e){} if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){}); } }catch(e){} }
 function noRuns(){ if((S.crys||0)<1){ toast('Se terminaron las peleas. ¡Estudiá un poco para ganar 🔮!'); openArcade(); return; }
  host().innerHTML='<div class="cb-scr"><div class="cb-logo"><b>¿OTRA RONDA?</b></div><div class="cb-info">Usá 1 🔮 para 3 peleas más (tenés '+S.crys+')</div><button class="cb-go" id="cbMore">🔮 ¡Sí, a pelear!</button><button class="cb-b2" id="cbOut">Salir</button></div>';
  document.getElementById('cbMore').onclick=function(){ S.crys--; save(); RUN=3; home(); }; document.getElementById('cbOut').onclick=function(){ openArcade(); }; }
@@ -103,12 +107,13 @@ function battle(L){ var G=st(); css();
   +'<button class="cbV-play" id="cbPlay">▶</button><button class="cbV-end" id="cbEnd">Pasar turno ⏭️</button><span id="cbTm" hidden></span><span id="cbTr" hidden></span>'
   +'<button class="cbL-x" id="cbX">✕</button><div class="cbL-rot"><div>📱</div><b>¡Girá el celular!</b><span>Arena Mágica se juega con el celu acostado</span><button id="cbX2">← Salir</button></div><div class="cbL-lv">Nivel '+L+(bossLv?' 👑':'')+'</div><span id="cbDk" style="display:none"></span></div></div>';
  var IN=document.getElementById('cbIn');
- function fit(){ if(!document.getElementById('cbIn'))return window.removeEventListener('resize',fit); var w=window.innerWidth, h=window.innerHeight, port=h>w, W=w, H=h; /* dueño 2/12: solo se juega con el celu ACOSTADO (horizontal) */
-  document.getElementById('cbL').classList.toggle('port',port); if(port)return;
-  if(W/H>2.2)W=H*2.2; IN.style.width=W+'px'; IN.style.height=H+'px'; IN.style.left=((w-W)/2)+'px'; IN.style.setProperty('--u',(H/100)+'px'); IN.style.setProperty('--w',(W/100)+'px'); }
- fit(); window.addEventListener('resize',fit);
- document.getElementById('cbX').onclick=document.getElementById('cbX2').onclick=function(){ over=true; try{ screen.orientation.unlock(); }catch(e){} home(); };
- try{ if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){}); }catch(e){}
+ function fit(){ if(!document.getElementById('cbIn'))return window.removeEventListener('resize',fit); var w=window.innerWidth, h=window.innerHeight, rot=h>w, W=rot?h:w, H=rot?w:h;
+  /* dueño 2/12: se juega con el celu ACOSTADO. Si la pantalla no gira (rotación automática apagada), la escena se dibuja girada:
+     al acostar el celular se ve derecha. */
+  if(W/H>2.2)W=H*2.2; IN.style.width=W+'px'; IN.style.height=H+'px'; IN.style.left=rot?(w+'px'):((w-W)/2)+'px'; IN.style.top=rot?(((h-W)/2))+'px':'0';
+  IN.style.transformOrigin='0 0'; IN.style.transform=rot?'rotate(90deg)':'none'; IN.style.setProperty('--u',(H/100)+'px'); IN.style.setProperty('--w',(W/100)+'px'); }
+ fit(); window.addEventListener('resize',fit); window.addEventListener('orientationchange',function(){ setTimeout(fit,250); });
+ document.getElementById('cbX').onclick=document.getElementById('cbX2').onclick=function(){ over=true; land(false); home(); };
  document.getElementById('cbPlay').onclick=function(){ if(SEL<0){ document.getElementById('cbEnd').onclick(); return; } var cs=document.querySelectorAll('.cbV-card'); play(SEL,cs[SEL]); };
  var ar=document.getElementById('cbAr');
  ALL.forEach(function(f){ var d=document.createElement('div'); d.className='cb-f '+f.side+' p'+f.pos+(f.boss?' boss':''); d.innerHTML='<div class="cb-hp"><img src="'+I+'ui/el_'+(f.el==='neutral'?'fire':f.el)+'.webp" alt=""'+(f.el==='neutral'?' style="filter:hue-rotate(220deg)"':'')+'><div><i></i></div><b></b></div><div class="cb-stt"></div><img class="cb-im" src="'+(f.boss?bimg(f.boss):fimg(f.sp))+'" alt=""><div class="cb-shd"></div><div class="cb-tg">🎯</div>'; ar.appendChild(d); f.el2=d;
@@ -189,9 +194,9 @@ function battle(L){ var G=st(); css();
   var el=document.createElement('div'); el.className='cb-ov'; el.innerHTML='<div class="cb-win"><img class="cb-trophy" src="'+I+'ui/trophy.webp" alt=""><b>¡GANASTE!</b><div class="cb-info">🪙 +'+coins+' monedas · tu equipo subió de nivel ⭐</div>'+txt
    +(hk?'<div class="cb-new hatch"><img src="'+I+'ui/egg2.webp" alt="" class="eg"><img src="'+fimg(hk.kid.sp)+'" alt="" class="kd"><b>¡Nació '+hk.kid.nm+'! (Gen '+hk.kid.gen+')</b><span>'+hk.kid.c.map(function(k,i){ return '<img src="'+I+'c/'+k+'.webp" class="'+(i===hk.mut?'mut':'')+'" alt="">'; }).join('')+'</span>'+(hk.mut>=0?'<small>✨ ¡Mutación! Tiene una carta nueva: '+CD[hk.kid.c[hk.mut]].n+'</small>':'<small>Heredó cartas de sus dos papás</small>')+'</div>':'')
    +'<button class="cb-go" id="cbNext">CONTINUAR ▶</button></div>';
-  document.getElementById('cbIn').appendChild(el); try{ sWin(); burst(100); }catch(e){} sayW(hk?'A baby is born!':'You win!'); document.getElementById('cbNext').onclick=home; }
+  document.getElementById('cbIn').appendChild(el); try{ sWin(); burst(100); }catch(e){} sayW(hk?'A baby is born!':'You win!'); document.getElementById('cbNext').onclick=function(){ land(false); home(); }; }
  function lose(){ RUN--; var G=st(); G.coins+=10; save(); var el=document.createElement('div'); el.className='cb-ov'; el.innerHTML='<div class="cb-win"><b>¡Casi!</b><div class="cb-info">El rival ganó esta vez. 🪙 +10 por intentarlo.<br>💡 Probá otro equipo o tener una cría con mejores cartas.</div><button class="cb-go" id="cbNext">CONTINUAR ▶</button></div>';
-  document.getElementById('cbIn').appendChild(el); try{ sBad(); }catch(e){} sayW('Almost!'); document.getElementById('cbNext').onclick=home; }
+  document.getElementById('cbIn').appendChild(el); try{ sBad(); }catch(e){} sayW('Almost!'); document.getElementById('cbNext').onclick=function(){ land(false); home(); }; }
  window.__cb={all:ALL,hand:function(){ return hand; },play:function(i){ play(i,document.querySelectorAll('.cbV-card')[i]); },end:function(){ document.getElementById('cbEnd').onclick(); },state:function(){ return {turn:turn,energy:energy,maxE:maxE,busy:busy,over:over,me:alive('me').length,en:alive('en').length,hand:hand.length}; }};
  paint(); GAME.stop(); bubble(bossLv?'👑 ¡Jefe! '+en[0].nm:'⚔️ ¡A pelear!',1600); sayW(bossLv?'Boss battle!':'Fight!'); startTurn(); }
 
