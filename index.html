@@ -1753,9 +1753,18 @@ function hearReveal(el,w,miss){ if(!el||!w)return; var en=String(w.en||''); el.i
 function sayBoth(en,es){ if(muted)return; say(en,0,function(){ try{ var u=new SpeechSynthesisUtterance(es.replace(/\s*\(.*?\)\s*/g,' ')); var v=esVoice(); u.lang=v?v.lang:'es-AR'; if(v)u.voice=v; u.rate=1.12; speechSynthesis.speak(u); }catch(e){} }); }
 function speechBusy(){ try{return speechSynthesis.speaking||speechSynthesis.pending||Date.now()-LAST_SAY<250;}catch(e){return false;} }
 var SAY_TOK=0;
-function say(t,rate,after){if(muted)return;LAST_SAY=Date.now();try{var tok=++SAY_TOK, busy=speechSynthesis.speaking||speechSynthesis.pending; if(busy)speechSynthesis.cancel(); speechSynthesis.resume();var c=vChar();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=Math.min(2,(rate||0.85)*c.r);u.pitch=c.p;var v=curVoice();if(v){try{u.voice=v;u.lang=v.lang;}catch(e){}}
- var go=function(){ if(tok!==SAY_TOK)return; try{speechSynthesis.speak(u);}catch(e){} if(after)after(); };
- /* en Android, hablar justo después de cancelar a veces se pierde: esperar un poquito */ if(busy)setTimeout(go,150); else go();}catch(e){}}
+/* 🔊 VOZ (arreglo dueño 2/12): antes, si el motor de voz del celular quedaba "trabado" creyendo que seguía hablando,
+   say() cancelaba y esperaba 150 ms para hablar → en iPhone eso pierde el permiso del toque y en Android a veces se tragaba la frase:
+   el parlante no hacía nada. Ahora habla EN EL MISMO TOQUE, guarda la frase para que el navegador no la descarte,
+   y si en 0,8 s no empezó a sonar, reinicia el motor y lo intenta otra vez (la 2ª vez con la voz por defecto del teléfono). */
+var SAY_KEEP=[];
+function say(t,rate,after){if(muted)return;LAST_SAY=Date.now();try{var tok=++SAY_TOK;
+ function mk(useV){ var c=vChar(), u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=Math.min(2,(rate||0.85)*c.r); u.pitch=c.p; var v=useV?curVoice():null; if(v){try{u.voice=v;u.lang=v.lang;}catch(e){}} return u; }
+ var started=false, u=mk(true); u.onstart=function(){ started=true; }; SAY_KEEP.push(u); if(SAY_KEEP.length>6)SAY_KEEP.shift();
+ try{ speechSynthesis.cancel(); }catch(e){} try{ speechSynthesis.resume(); }catch(e){} try{ speechSynthesis.speak(u); }catch(e){}
+ if(after)after();
+ setTimeout(function(){ if(started||tok!==SAY_TOK)return; try{ speechSynthesis.cancel(); speechSynthesis.resume(); }catch(e){} var u2=mk(false); u2.onstart=function(){ started=true; }; SAY_KEEP.push(u2); try{ speechSynthesis.speak(u2); }catch(e){} },800);
+}catch(e){}}
 var VPREV='screen';
 function openVoice(){sTap();unlockSpeech();var on=document.querySelector('.screen.on');VPREV=on?on.id:'s-path';renderVoice();show('s-voice');}
 function closeVoice(){sTap();renderPath();show(VPREV==='s-voice'?'s-path':VPREV);}
@@ -3081,7 +3090,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='2/12 · v287';
+var APP_VER='2/12 · v288';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
