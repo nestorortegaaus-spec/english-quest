@@ -1207,6 +1207,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .ab-book{position:relative;width:100%;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;}
 .ab-bk{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;} .ab-bk-art{position:relative;width:40%;max-height:70%;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2));transform:rotate(-4deg);}
 .ab-lock{position:absolute;font-size:34px;} .ab-rib{position:absolute;right:-2px;top:-6px;width:40%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));}
+.ab-pg.pend{box-shadow:0 0 0 4px #FFD34D,0 0 18px rgba(255,200,60,.8),0 6px 0 rgba(60,30,120,.28);animation:abPend 1.2s ease-in-out infinite;} @keyframes abPend{50%{transform:scale(1.04)}} .ab-pend{position:absolute;top:8px;right:8px;z-index:3;background:linear-gradient(180deg,#FF6FB5,#E0328A);color:#fff;font:900 14px 'EQ Baloo',sans-serif;border-radius:12px;padding:2px 8px;box-shadow:0 3px 0 #9A1A5A;}
 .ab-pg b{font-size:16px;color:#3A2A6E;line-height:1.1;text-align:center;font-family:'EQ Baloo',sans-serif;} .ab-pg small{font-size:13px;font-weight:900;color:#8C7BB8;}
 .ab-pg em{position:absolute;left:12px;right:12px;bottom:6px;height:6px;background:#EEE8FA;border-radius:4px;overflow:hidden;} .ab-pg em i{display:block;height:100%;background:linear-gradient(90deg,#FFB21A,#FF6FB5);}
 .ab-pg.lock{background:rgba(255,255,255,.6);} .ab-pg.lock .ab-bk-art{filter:brightness(0) opacity(.18);}
@@ -3090,7 +3091,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='2/12 · v291';
+var APP_VER='2/12 · v292';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4927,7 +4928,7 @@ if('serviceWorker' in navigator){
 <script src="food.js?v=15"></script>
 <script src="toys.js?v=1"></script>
 <script src="petfx.js?v=1"></script>
-<script src="album.js?v=32"></script>
+<script src="album.js?v=33"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=4"></script>
 <script src="weekly.js?v=7"></script>

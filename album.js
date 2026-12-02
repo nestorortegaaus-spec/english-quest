@@ -87,7 +87,7 @@ function packN(){ var a=S.alb; return a?a.packQ.length:0; }
 function count(){ var a=S.alb||{own:{}}; return allW().filter(function(w){return a.own[w.en];}).length; }
 function pageCount(P){ var a=S.alb||{own:{}}; return P.w.filter(function(w){return a.own[w.en];}).length; }
 function practiced(w){ return !!(S.hist&&S.hist[w.en]); }
-function pageOpen(P){ var a=S.alb||{own:{}}; return P.w.some(function(w){ return practiced(w)||a.own[w.en]; }); }
+function pageOpen(P){ var a=S.alb||{own:{}}; return P.w.some(function(w){ return practiced(w)||a.own[w.en]||inTray(w.en); }); } /* si tiene una figurita para pegar ahí, la página se abre */
 function repTotal(){ var r=A().rep; return Object.keys(r).reduce(function(s,k){return s+r[k];},0); }
 function q(t){ return String(t).replace(/'/g,''); }
 function sticker(w,shiny){ return '<div class="ab-st'+(shiny?' shiny':'')+'"><img class="ab-fr" src="'+UI+(shiny?'gold':'frame')+'.webp" alt=""><img class="ab-art" src="'+artSrc(w)+'" alt=""><span class="ab-w">'+w.en+'</span>'+(shiny?'<i class="ab-glint"></i>':'')+'</div>'; }
@@ -125,7 +125,11 @@ window.openAlbum=function(){ try{sTap();}catch(e){} A(); queueLearned(); try{sav
 /* ✋ ARRASTRAR (o tocar figurita + tocar lugar) */
 var SEL=null;
 function tryPaste(en,slot){ var a=A();
- if(slot&&slot.dataset.en===q(en)){ SEL=null; paste(en); try{sGood();burst(30);}catch(e){} say(en,0.85); draw(); var s2=OV.querySelector('.ab-slot[data-k="'+slot.dataset.k+'"]'); if(s2){ s2.classList.add('stick'); } setTimeout(flushQueue,900); return true; }
+ if(slot&&slot.dataset.en===q(en)){ SEL=null; paste(en); try{sGood();burst(30);}catch(e){} say(en,0.85); draw(); var s2=OV.querySelector('.ab-slot[data-k="'+slot.dataset.k+'"]'); if(s2){ s2.classList.add('stick'); } setTimeout(flushQueue,900);
+  /* 🧭 dueño 2/12: si ya no quedan figuritas de esta página pero sí de otras, la lleva sola a la próxima página */
+  var P0=pages(), left=a.tray.filter(function(t){ return P0[CUR].w.some(function(w){ return w.en===t.en; }); });
+  if(!left.length&&a.tray.length){ var ni=pageIdx(a.tray[0].en); if(ni>=0)setTimeout(function(){ if(!OV)return; toast('📖 ¡Vamos a "'+P0[ni].n+'" a pegar la que sigue!'); CUR=ni; VIEW='page'; draw(); },1300); }
+  return true; }
  a.miss[en]=(a.miss[en]||0)+1; try{save();sBad();}catch(e){} SEL=null;
  if(a.miss[en]>=2){ toast('💡 Mirá el lugar que brilla'); } else toast('¡Casi! Leé bien la palabra 🙂 (tocá un lugar para escucharla)');
  draw(); return false; }
@@ -157,8 +161,9 @@ function draw(){ if(!OV)return; var a=A(), P=pages(), h='';
   h+=head('Mi álbum');
   if(a.tray.length)h+='<button class="ab-paste-bn" id="abGoTray"><span class="ab-pb-st">'+a.tray.slice(0,3).map(function(t){ return '<img src="'+artSrc({en:t.en})+'" alt="">'; }).join('')+'</span><b>¡Tenés '+a.tray.length+' figurita'+(a.tray.length>1?'s':'')+' para pegar!</b><small>Tocá acá 👆</small></button>';
   h+='<div class="ab-cover"><img src="'+UI+'cover.webp" alt=""><div class="ab-cv-t"><b>'+n+'</b><span>de '+T+' figuritas</span><div class="ab-bar"><i style="width:'+Math.round(n/Math.max(1,T)*100)+'%"></i></div><small>¡Pronto llegan figuritas nuevas!</small></div></div>';
-  h+='<div class="ab-pages">'+P.map(function(Pg,i){ var c=pageCount(Pg), open=pageOpen(Pg), done=a.done[Pg.u];
-   return '<button class="ab-pg'+(open?'':' lock')+(done?' done':'')+'" data-i="'+i+'"><div class="ab-book"><img class="ab-bk" src="'+UI+'paper.webp" alt=""><img class="ab-bk-art" src="'+artSrc(Pg.w[0])+'" alt="">'+(open?'':'<span class="ab-lock">🔒</span>')+(done?'<img class="ab-rib" src="'+UI+'badge.webp" alt="">':'')+'</div><b>'+Pg.n+'</b><small>'+(open?c+' / '+Pg.w.length:'Llegá a este tema')+'</small><em><i style="width:'+Math.round(c/Pg.w.length*100)+'%"></i></em></button>'; }).join('')+'</div>';
+  var pend=function(Pg){ return a.tray.filter(function(t){ return Pg.w.some(function(w){ return w.en===t.en; }); }).length; }, ord=P.map(function(_,i){ return i; }).sort(function(x,y){ return (pend(P[y])>0)-(pend(P[x])>0)||x-y; });
+  h+='<div class="ab-pages">'+ord.map(function(i){ var Pg=P[i], c=pageCount(Pg), open=pageOpen(Pg), done=a.done[Pg.u], pn=pend(Pg);
+   return '<button class="ab-pg'+(open?'':' lock')+(done?' done':'')+(pn?' pend':'')+'" data-i="'+i+'">'+(pn?'<span class="ab-pend">🃏 '+pn+'</span>':'')+'<div class="ab-book"><img class="ab-bk" src="'+UI+'paper.webp" alt=""><img class="ab-bk-art" src="'+artSrc(Pg.w[0])+'" alt="">'+(open?'':'<span class="ab-lock">🔒</span>')+(done?'<img class="ab-rib" src="'+UI+'badge.webp" alt="">':'')+'</div><b>'+Pg.n+'</b><small>'+(open?c+' / '+Pg.w.length:'Llegá a este tema')+'</small><em><i style="width:'+Math.round(c/Pg.w.length*100)+'%"></i></em></button>'; }).join('')+'</div>';
  } else { var Pg=P[CUR], c=pageCount(Pg);
   h+=head(Pg.n+' <small>'+c+'/'+Pg.w.length+'</small>');
   /* opción B: el lugar vacío muestra la PALABRA en inglés (en el mundo 1 también la silueta suave); tras 2 errores, la silueta y titila */
@@ -169,7 +174,7 @@ function draw(){ if(!OV)return; var a=A(), P=pages(), h='';
   if(a.tray.length){ var here=a.tray.filter(function(t){ return Pg.w.some(function(w){return w.en===t.en;}); }), other=a.tray.filter(function(t){ return here.indexOf(t)<0; });
    h+='<div class="ab-tray"><div class="ab-tray-h">🃏 Para pegar: <b>arrastrá</b> cada figurita a su palabra</div><div class="ab-tray-row">'
     +here.map(function(t){ return '<div class="ab-ti" data-en="'+q(t.en)+'"><div class="ab-st'+(t.sh?' shiny':'')+'"><img class="ab-fr" src="'+UI+(t.sh?'gold':'frame')+'.webp" alt=""><img class="ab-art" src="'+artSrc({en:t.en})+'" alt=""></div></div>'; }).join('')
-    +other.map(function(t){ var pi=pageIdx(t.en); return '<button class="ab-ti other" data-go="'+pi+'"><img src="'+artSrc({en:t.en})+'" alt=""><small>📖 '+(P[pi]?P[pi].n:'')+'</small></button>'; }).join('')
+    +other.map(function(t){ var pi=pageIdx(t.en); return '<button class="ab-ti other" data-go="'+pi+'"><img src="'+artSrc({en:t.en})+'" alt=""><small>👉 '+(P[pi]?P[pi].n:'')+'</small></button>'; }).join('')
     +'</div><button class="ab-all" id="abAll">Pegar todas</button></div>'; }
  }
  OV.innerHTML='<div class="ab-box'+(VIEW==='page'&&a.tray.length?' wtray':'')+'">'+h+'</div>';
