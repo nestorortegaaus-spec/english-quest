@@ -3081,7 +3081,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='1/12 · v286';
+var APP_VER='2/12 · v287';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3599,6 +3599,7 @@ function bitePoly(p){ var a=100-p, b=Math.max(0,a-9); return 'polygon(0 0,'+a+'%
 function petScene(k,it,done){
  var B=petBox(); if(!B){done();return;} var room=B.room, T=[], add=function(ms,fn){T.push(setTimeout(fn,ms));};
  var mx=B.x+B.w*0.06, my=B.y+B.h*0.36, fs=Math.max(44,B.w*0.34);
+ if(k!=='med'&&window.petFX&&petFX(k,it,B,T,add,done)){ window._sceneT=T; return; } /* 🎬 efecto propio de cada objeto (petfx.js) */
  if(k==='med'){
   if(it[1]==='vet'){ var doc=sprite(room,'🧑‍⚕️','hm-held',B.x-B.w*1.1,B.y+B.h*0.1,fs*1.3); var st=sprite(room,'🩺','hm-held scrub',B.x-fs*0.2,B.y+B.h*0.45,fs*0.6);
     add(300,function(){homeSay('Hello, doctor!','¡Hola, doctor!');}); add(1600,function(){st.remove();pop(room,'Ahh!',B.x+B.w*0.4,B.y);homeSay('Say ahh!','¡Decí ahh!');setPose&&setPose('open',800,true);});
@@ -4916,6 +4917,7 @@ if('serviceWorker' in navigator){
 <script src="homemusic.js?v=8"></script>
 <script src="food.js?v=15"></script>
 <script src="toys.js?v=1"></script>
+<script src="petfx.js?v=1"></script>
 <script src="album.js?v=30"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=4"></script>
