@@ -1253,6 +1253,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .ab-slot.hint{border-color:#FFB21A;animation:abglow 1s ease-in-out infinite;} .ab-slot.hint .ab-sil{opacity:.25;} @keyframes abglow{50%{box-shadow:0 0 0 6px rgba(255,178,26,.45);}}
 .ab-slot.over{border-color:#2BA36B;background:#E6FFF2;transform:scale(1.05);} .ab-slot.stick .ab-st{animation:abstick .6s ease;} @keyframes abstick{0%{transform:scale(1.4) rotate(-12deg);opacity:.4}60%{transform:scale(.92) rotate(2deg)}100%{transform:scale(1) rotate(-2deg)}}
 .ab-box.wtray{padding-bottom:210px;} .ab-tray{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:520px;box-sizing:border-box;bottom:0;z-index:4;background:#fff;border-radius:22px 22px 0 0;padding:10px 10px 14px;box-shadow:0 -6px 18px rgba(50,20,120,.3);}
+.ab-tray{transition:transform .25s,opacity .25s;} .ab-ov.ab-drag .ab-tray{transform:translate(-50%,calc(100% - 26px));opacity:.55;}
 .ab-tray-h{font-weight:800;color:#4E33A8;font-size:14px;margin-bottom:8px;text-align:center;} .ab-tray-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 6px;}
 .ab-ti{flex:none;width:86px;aspect-ratio:1/1.08;touch-action:none;cursor:grab;animation:abwig 2.6s ease-in-out infinite;} .ab-ti .ab-st{transform:rotate(-4deg);} .ab-ti .ab-art{margin-bottom:4%;}
 .ab-ti.lift{opacity:.3;} .ab-ti.sel{outline:4px solid #2BA36B;border-radius:14px;} .ab-ti.ghost{position:fixed;z-index:80;pointer-events:none;animation:none;transform:scale(1.1) rotate(-6deg);filter:drop-shadow(0 10px 10px rgba(0,0,0,.35));}
@@ -3105,7 +3106,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='2/12 · v296';
+var APP_VER='2/12 · v297';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4942,7 +4943,7 @@ if('serviceWorker' in navigator){
 <script src="food.js?v=15"></script>
 <script src="toys.js?v=1"></script>
 <script src="petfx.js?v=1"></script>
-<script src="album.js?v=33"></script>
+<script src="album.js?v=34"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=4"></script>
 <script src="weekly.js?v=7"></script>

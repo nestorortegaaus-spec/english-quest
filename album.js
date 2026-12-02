@@ -135,10 +135,10 @@ function tryPaste(en,slot){ var a=A();
  draw(); return false; }
 function dragSetup(el){ var en=el.dataset.en, ghost=null, sx=0, sy=0, moved=false;
  el.addEventListener('pointerdown',function(e){ e.preventDefault(); sx=e.clientX; sy=e.clientY; moved=false; try{el.setPointerCapture(e.pointerId);}catch(_){}
-  ghost=el.cloneNode(true); ghost.className='ab-ti ghost'; var r=el.getBoundingClientRect(); ghost.style.width=r.width+'px'; ghost.style.left=(e.clientX-r.width/2)+'px'; ghost.style.top=(e.clientY-r.height/2)+'px'; document.body.appendChild(ghost); el.classList.add('lift'); });
- el.addEventListener('pointermove',function(e){ if(!ghost)return; var H=window.innerHeight; if(e.clientY>H-230)OV.scrollTop+=12; else if(e.clientY<130)OV.scrollTop-=12; /* se desplaza solo al llevarla arriba o abajo */ if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8)moved=true; var w=ghost.offsetWidth; ghost.style.left=(e.clientX-w/2)+'px'; ghost.style.top=(e.clientY-w/2)+'px';
+  ghost=el.cloneNode(true); ghost.className='ab-ti ghost'; var r=el.getBoundingClientRect(); ghost.style.width=r.width+'px'; ghost.style.left=(e.clientX-r.width/2)+'px'; ghost.style.top=(e.clientY-r.height/2)+'px'; document.body.appendChild(ghost); el.classList.add('lift'); OV.classList.add('ab-drag'); });
+ el.addEventListener('pointermove',function(e){ if(!ghost)return; var H=window.innerHeight; if(e.clientY>H-50)OV.scrollTop+=10; else if(e.clientY<90)OV.scrollTop-=10; /* la bandeja se esconde al arrastrar: solo baja si toca el borde */ /* se desplaza solo al llevarla arriba o abajo */ if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8)moved=true; var w=ghost.offsetWidth; ghost.style.left=(e.clientX-w/2)+'px'; ghost.style.top=(e.clientY-w/2)+'px';
   OV.querySelectorAll('.ab-slot.over').forEach(function(s){s.classList.remove('over');}); ghost.style.display='none'; var tr=OV.querySelector('.ab-tray'); if(tr)tr.style.pointerEvents='none'; var t=document.elementFromPoint(e.clientX,e.clientY); if(tr)tr.style.pointerEvents=''; ghost.style.display=''; var sl=t&&t.closest&&t.closest('.ab-slot.word'); if(sl)sl.classList.add('over'); });
- function end(e){ if(!ghost)return; ghost.style.display='none'; var t=document.elementFromPoint(e.clientX,e.clientY); ghost.remove(); ghost=null; el.classList.remove('lift');
+ function end(e){ if(!ghost)return; ghost.style.display='none'; var tr2=OV.querySelector('.ab-tray'); if(tr2)tr2.style.pointerEvents='none'; var t=document.elementFromPoint(e.clientX,e.clientY); if(tr2)tr2.style.pointerEvents=''; OV.classList.remove('ab-drag'); ghost.remove(); ghost=null; el.classList.remove('lift'); /* dueño 2/12: la bandeja ya no tapa los lugares de abajo */
   var sl=t&&t.closest&&t.closest('.ab-slot.word');
   if(!moved){ SEL=en; OV.querySelectorAll('.ab-ti').forEach(function(x){x.classList.remove('sel');}); el.classList.add('sel'); try{sTap();}catch(_){} toast('Ahora tocá el lugar con su palabra 👆'); return; }
   if(sl)tryPaste(en,sl); else { OV.querySelectorAll('.ab-slot.over').forEach(function(s){s.classList.remove('over');}); } }
@@ -188,7 +188,7 @@ function draw(){ if(!OV)return; var a=A(), P=pages(), h='';
  var gt=OV.querySelector('#abGoTray'); if(gt)gt.onclick=function(){ try{sTap();}catch(e){} goTray(); };
  OV.querySelectorAll('.ab-ti.other').forEach(function(b){ b.onclick=function(){ try{sTap();}catch(e){} CUR=+b.dataset.go; draw(); }; });
  var all=OV.querySelector('#abAll'); if(all)all.onclick=function(){ if(!confirm('¿Pegar todas las figuritas solas? Es más divertido pegarlas vos 😉'))return; a.tray.slice().forEach(function(t){ paste(t.en); }); try{sWin();burst(80);}catch(e){} draw(); setTimeout(flushQueue,400); };
- OV.querySelectorAll('.ab-ti:not(.other)').forEach(dragSetup);
+ OV.querySelectorAll('.ab-ti:not(.other)').forEach(dragSetup); var trh=OV.querySelector('.ab-tray'), bxh=OV.querySelector('.ab-box.wtray'); if(trh&&bxh)setTimeout(function(){ bxh.style.paddingBottom=(trh.offsetHeight+30)+'px'; },30);
  var pv=OV.querySelector('#abPrev'), nx=OV.querySelector('#abNext');
  if(pv)pv.onclick=function(){ for(var i=CUR-1;i>=0;i--)if(pageOpen(P[i])){CUR=i;draw();return;} toast('Esta es la primera página 📖'); };
  if(nx)nx.onclick=function(){ for(var i=CUR+1;i<P.length;i++)if(pageOpen(P[i])){CUR=i;draw();return;} toast('🔒 Las páginas que siguen se abren avanzando en el camino'); };
