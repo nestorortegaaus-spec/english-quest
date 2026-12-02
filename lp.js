@@ -81,7 +81,7 @@ function lpDoor(){ var G=st(), lv=G.lv, pr=doorPrice(lv), g=S.gems||0, can=g>=pr
  document.getElementById('lpDr').onclick=function(){ startLP(lv-1); };
  document.getElementById('lpDx').onclick=function(){ openArcade(); }; }
 window.startLP=function(replay){ var G=st(); ARCADE_RET=true; GAME.stop(); show('s-game');
- if(!replay&&doorAt(G.lv)&&(G.doors||[]).indexOf(G.lv)<0){ lpDoor(); return; }
+ var DOORS_PAID=false; /* dueño 2/12: todos los niveles son gratis, sin puertas con gemas */ if(DOORS_PAID&&!replay&&doorAt(G.lv)&&(G.doors||[]).indexOf(G.lv)<0){ lpDoor(); return; } if(!replay&&doorAt(G.lv)&&(G.doors||[]).indexOf(G.lv)<0){ if(!G.doors)G.doors=[]; G.doors.push(G.lv); save(); try{ toast('🚪 ¡Llegaste a un mundo nuevo!'); }catch(e){} }
  if((S.crys||0)<1){ try{sBad();}catch(e){} toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!'); openArcade(); return; }
  S.crys--; save();
  try{ mgSetup('✨ Letter Pop'); }catch(e){} var sc=document.getElementById('s-game'); sc.classList.add('lp'); sc.classList.remove('bk'); sc.classList.remove('mz');
