@@ -169,7 +169,7 @@ function battle(L){ var G=st(); css();
   return new Promise(function(r){ an.onfinish=function(){ e.remove(); r(); }; }); }
  function shakeF(f){ f.el2.querySelector('.cbR-body').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(-3px)'},{transform:'none'}],{duration:300}); }
  function mult(src,tgt,C){ var m=1; if(BEAT[C.el]===tgt.el)m*=1.3; else if(BEAT[tgt.el]===C.el)m*=0.8; if(C.el===src.el)m*=1.1; return m; }
- function hurt(src,tgt,C,base,cb){ var m=mult(src,tgt,C), dmg=Math.round(base*m*src.mul*cb*1.55) /* peleas de ~5-7 rondas */, blk=Math.min(tgt.sh,dmg); tgt.sh-=blk; dmg-=blk; tgt.hp=Math.max(0,tgt.hp-dmg);
+ function hurt(src,tgt,C,base,cb){ var m=mult(src,tgt,C), dmg=Math.round(base*m*src.mul*cb*1.8) /* peleas de ~5-7 rondas */, blk=Math.min(tgt.sh,dmg); tgt.sh-=blk; dmg-=blk; tgt.hp=Math.max(0,tgt.hp-dmg);
   pose(tgt,2,500); shakeF(tgt); pop(tgt,dmg>0?'−'+dmg:'🛡️',m>1.2?'#FFE45C':'#FF6B7A'); snd(150,.1,'square',.07,0);
   if(m>1.2){ bubble('¡Súper efectivo! '+ELI[C.el]+' > '+ELI[tgt.el],1300); sayW('Super effective!'); }
   if(C.stun&&tgt.hp>0)tgt.st.stun=1; if(C.poison&&tgt.hp>0)tgt.st.poison=(tgt.st.poison||0)+C.poison; if(C.burn&&tgt.hp>0)tgt.st.burn=(tgt.st.burn||0)+C.burn;
