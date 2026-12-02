@@ -3084,13 +3084,13 @@ function renderParents(){ setTimeout(paReport,0);
   +'<div class="pa-h" style="font-size:15px;margin-top:14px">Juegos de la Sala</div><div class="pa-tgames">'+CARTS.filter(function(c){return !c.soon&&!c.hide;}).map(function(c){ return '<button class="pa-pin" onclick="testGame(\''+c.id+'\')">'+c.e+' '+c.n+'</button>'; }).join('')+'</div>'
   +'<div class="pa-h" style="font-size:15px;margin-top:14px">Juegos nuevos: aprobación</div><div class="pa-note" style="margin:0 0 8px">No aparecen en la Sala de Juegos hasta que los publiques. Probalos arriba primero.</div>'
   +NEED_OK.map(function(id){ var c=CARTS.find(function(x){return x.id===id;}); if(!c)return ''; var okk=(S.gamesOk||[]).indexOf(id)>=0; return '<div class="pa-apr"><span>'+c.e+' '+c.n+'<small>'+(okk?'✅ Publicado':'🔒 Oculto')+'</small></span><button class="pa-pin" onclick="toggleGameOk(\''+id+'\')">'+(okk?'Ocultar':'Publicar')+'</button></div>'; }).join('')
-  +'<div class="pa-h" style="font-size:15px;margin-top:14px">Álbum de figuritas</div><button class="pa-pin" onclick="albumDemo()">🎁 Abrir un sobre de prueba</button></div>';
+  +'<div class="pa-h" style="font-size:15px;margin-top:14px">Álbum de figuritas</div><button class="pa-pin" onclick="albumDemo()">🎁 Abrir un sobre de prueba</button><button class="pa-pin" style="margin-top:8px" onclick="albGift()">💝 Regalarle un sobre (de verdad)</button></div>';
  out+='<div class="pa-card pa-danger"><div class="pa-h">Avance guardado</div><div class="pa-note" style="margin:0 0 10px">Todo se guarda solo en este teléfono.</div><button class="pa-reset" onclick="if(confirm(\'¿Empezar de cero? Se borra todo el avance.\')){try{localStorage.removeItem(\'englishQuest\');}catch(e){}location.reload();}">Empezar de cero</button></div>';
  out+='<div class="pa-card"><div class="pa-h">Versión de la app</div><div class="pa-note" style="margin:0 0 10px">Tenés la versión <b>'+APP_VER+'</b>. Si no ves los últimos cambios, tocá el botón: baja la versión nueva (no borra el avance).</div><button class="pa-pin" onclick="forceUpdate()">🔄 Buscar actualización</button></div>';
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='2/12 · v290';
+var APP_VER='2/12 · v291';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4927,7 +4927,7 @@ if('serviceWorker' in navigator){
 <script src="food.js?v=15"></script>
 <script src="toys.js?v=1"></script>
 <script src="petfx.js?v=1"></script>
-<script src="album.js?v=31"></script>
+<script src="album.js?v=32"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=4"></script>
 <script src="weekly.js?v=7"></script>
