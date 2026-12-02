@@ -123,7 +123,7 @@ function CARDM_PRE(lv){ return lv%3===0; }
 function play(level){
  var wrap=document.getElementById('lpW'), stage=document.getElementById('lpStage'), cv=document.getElementById('lpCv'), c=cv.getContext('2d');
  /* pantalla completa (dueño 30/11): el lienzo ocupa todo el celular; el tablero lo más grande posible debajo de la palabra */
- var W=window.innerWidth, H=window.innerHeight, hudB=CARDM_PRE(level)?70:52; /* dueño 1/12: sin el rectángulo de letras de arriba → tablero más grande */
+ var gh=document.getElementById('gameHost'), W=Math.min(window.innerWidth,(gh&&gh.clientWidth)||window.innerWidth), H=Math.min(window.innerHeight,(gh&&gh.clientHeight)||window.innerHeight), hudB=CARDM_PRE(level)?70:52; /* dueño 1/12: sin el rectángulo de letras de arriba → tablero más grande */
  var DPR=Math.min(2,window.devicePixelRatio||1); cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; stage.style.width=W+'px'; stage.style.height=H+'px'; c.setTransform(DPR,0,0,DPR,0,0);
  var CARDM=level%3===0; /* 🃏 cada 3 niveles: pantalla 9×9 cuadrada con tarjetas que caen al portal (dueño 30/11) */
  N=CARDM?9:8; /* dueño 2/12: nunca menos de 8×8 */ /* piezas 30% más grandes (dueño 30/11) */ var CW=CARDM?Math.min((W-14)/9,(H-hudB-150)/9):Math.min((W-20)/8,(H-hudB-150)/8,92), CH=CW, R=CARDM?9:Math.max(8,Math.min(10,Math.floor((H-hudB-150)/CH))), BX=(W-CW*N)/2, BY=CARDM?hudB+24:hudB+10+((H-hudB-140)-CH*R)/2;
