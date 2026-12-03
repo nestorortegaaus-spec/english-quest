@@ -376,6 +376,38 @@ body.mic-on .screen.on{box-shadow:inset 0 0 0 7px #2FBF5B;transition:box-shadow 
 .kq-btn{position:absolute;bottom:60px;width:84px;height:84px;border-radius:50%;border:4px solid rgba(255,255,255,.8);background:rgba(0,0,0,.28);color:#fff;font-size:34px;font-weight:900;touch-action:none;}
 .kq-btn.l{left:12px;} .kq-btn.r{right:12px;} .kq-btn:active{background:rgba(255,255,255,.35);}
 /* CASA DE AMIGOS */
+.isl-ov{position:fixed;inset:0;z-index:70;background:#5ec8ea;display:flex;justify-content:center;align-items:center;overflow:hidden;font-family:'EQ Baloo',sans-serif;}
+.isl-w{position:relative;background:url(img/isla/bg.jpg) center/cover;flex:none;overflow:hidden;}
+.isl-gr{position:absolute;left:0;right:0;top:34%;bottom:14%;}
+.isl-o{position:absolute;transform:translate(-50%,-78%);cursor:pointer;} .isl-o img{width:100%;display:block;filter:drop-shadow(0 4px 4px rgba(40,60,40,.25));}
+.isl-o.bld:active img,.isl-o.plot:active img{transform:scale(.95);} .isl-o.ripe img{animation:islBob 1.4s ease-in-out infinite;} .isl-o.plot.glow img{filter:drop-shadow(0 0 10px #7cff6a) drop-shadow(0 0 4px #fff);animation:islBob 1s infinite;}
+.isl-o.home img{filter:drop-shadow(0 0 8px rgba(255,220,120,.9)) drop-shadow(0 4px 4px rgba(40,60,40,.25));}
+@keyframes islBob{50%{transform:translateY(-3px)}}
+.isl-tag{position:absolute;transform:translateX(-50%);background:#fff;border-radius:10px;padding:0 8px;font-size:12px;font-weight:900;color:#c2476b;box-shadow:0 2px 3px rgba(0,0,0,.2);pointer-events:none;white-space:nowrap;}
+.isl-tm{position:absolute;transform:translate(-50%,-100%);background:#fff;border-radius:10px;padding:1px 8px;font-weight:900;font-size:12px;color:#6b3fd8;box-shadow:0 2px 4px rgba(0,0,0,.2);pointer-events:none;white-space:nowrap;}
+.isl-np,.isl-fox{position:absolute;transform:translate(-50%,-85%);transition:left 2.6s linear,top 2.6s linear;cursor:pointer;} .isl-np{width:10.5%;} .isl-fox{width:15%;pointer-events:none;} .isl-np img,.isl-fox img{width:100%;display:block;filter:drop-shadow(0 3px 2px rgba(0,0,0,.22));}
+.isl-np.flip img,.isl-fox.flip img{transform:scaleX(-1);} .isl-bang{position:absolute;left:50%;top:-55%;width:80%;transform:translateX(-50%);animation:islBob .9s infinite;} .isl-bang img{width:100%;}
+.isl-lbl{position:absolute;transform:translateX(-50%);background:#fff;border-radius:12px;padding:2px 10px;font-weight:900;font-size:15px;color:#1468b8;box-shadow:0 3px 6px rgba(0,0,0,.2);pointer-events:none;animation:islIn .3s ease-out;white-space:nowrap;z-index:6;}
+@keyframes islIn{from{opacity:0;margin-top:8px}}
+.isl-pop{position:absolute;transform:translateX(-50%);font-weight:900;font-size:22px;color:#fff;text-shadow:0 2px 0 #c46a10,0 0 6px #ff9a2a;pointer-events:none;animation:islPop 1.3s ease-out forwards;z-index:7;white-space:nowrap;} @keyframes islPop{to{margin-top:-40px;opacity:0}}
+.isl-fly{position:absolute;width:9%;transform:translate(-50%,-50%);transition:left 1s ease-in,top 1s ease-in,opacity 1s;z-index:7;pointer-events:none;}
+.isl-top{position:fixed;left:0;right:0;top:8px;display:flex;justify-content:space-between;align-items:center;padding:0 10px;z-index:3;pointer-events:none;} .isl-top>*{pointer-events:auto;}
+.isl-x{width:40px;height:40px;border-radius:50%;border:3px solid #fff;background:rgba(80,60,150,.85);color:#fff;font-size:18px;font-weight:900;} .isl-nm{background:rgba(255,255,255,.9);border-radius:16px;padding:3px 14px;font-weight:900;color:#e0791a;font-size:17px;box-shadow:0 2px 4px rgba(0,0,0,.15);}
+.isl-gm{background:rgba(80,60,150,.88);border-radius:16px;padding:4px 12px;color:#fff;font-weight:900;font-size:16px;}
+.isl-mis{position:fixed;right:8px;top:58px;width:128px;background:#fff8ea;border:2px solid #e8c98f;border-radius:14px;padding:5px 7px;z-index:3;box-shadow:0 3px 6px rgba(0,0,0,.15);font-size:11px;font-weight:800;color:#6a4a1a;}
+.isl-mis div{display:flex;align-items:center;gap:4px;} .isl-mis img{width:28px;} .isl-mis span{flex:1;line-height:1.1;} .isl-mis em{font-style:normal;color:#1468b8;} .isl-mis small{color:#8a6a2a;}
+.isl-say{position:fixed;left:50%;top:118px;transform:translateX(-50%);background:rgba(255,255,255,.96);border-radius:16px;padding:6px 14px;font-weight:800;color:#4a3a6a;font-size:14px;z-index:4;box-shadow:0 3px 8px rgba(0,0,0,.2);text-align:center;max-width:78%;opacity:0;transition:opacity .2s;pointer-events:none;} .isl-say.on{opacity:1;} .isl-say small{color:#8a6ac8;}
+.isl-bar{position:fixed;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:14px;z-index:3;}
+.isl-bar button{width:84px;height:74px;border-radius:22px;border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.2);font:900 13px 'EQ Baloo',sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-shadow:0 1px 1px rgba(0,0,0,.3);}
+.isl-bar button span{font-size:28px;line-height:1.1;} .isl-bar button img{height:38px;} #islBuild{background:#ffb347;} #islHome{background:#f28ab8;} #islBack{background:#7fc9ef;}
+.isl-pan{position:fixed;left:8px;right:8px;bottom:8px;max-width:540px;margin:0 auto;background:#fffaf0;border:3px solid #d9c3f5;border-radius:22px;padding:22px 8px 10px;z-index:5;box-shadow:0 -4px 12px rgba(0,0,0,.18);}
+.isl-tab{position:absolute;top:-18px;left:50%;transform:translateX(-50%);background:#a98ae8;border-radius:14px 14px 6px 6px;padding:2px 18px;font-size:20px;}
+.isl-cards{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;} .isl-cd{flex:none;width:86px;background:#fff;border:2px solid #eee;border-radius:14px;padding:4px;text-align:center;font-family:'EQ Baloo',sans-serif;}
+.isl-cd img{width:100%;height:62px;object-fit:contain;} .isl-cd small{display:block;font-size:11px;font-weight:800;color:#6a5a8a;} .isl-cd b{display:block;background:#efe7fb;border-radius:10px;font-size:12px;color:#5a3a9a;}
+.isl-cd.sel{border-color:#f5c53a;background:#fff8d8;} .isl-cd.off{background:#ececf0;opacity:.75;}
+.isl-hint{text-align:center;font-weight:800;color:#6a5a8a;font-size:13px;margin-top:6px;} .isl-cancel{position:absolute;right:8px;top:-16px;width:36px;height:36px;border-radius:50%;border:3px solid #fff;background:#ff6b6b;color:#fff;font-weight:900;}
+#s-path.pt .hm-entries.three .pt-sq{min-height:92px;padding:6px 4px 8px!important;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;font-size:15px;} #s-path.pt .hm-entries.three .pt-sq .pt-ic{position:static;width:52px;height:52px;margin-bottom:2px;transform:none;} #s-path.pt .hm-entries.three .pt-sq>span{position:absolute;top:4px;right:6px;font-size:12px;}
+.hm-entry.isl{background:linear-gradient(90deg,#3FC6E8,#3FCF8B)!important;box-shadow:0 4px 0 #1E8F7A!important;}
 .hm-entries{display:flex;gap:8px;margin:0 14px 6px;} .hm-entries .ar-entry{margin:0;flex:1;font-size:13px;padding:8px 10px;}
 .hm-entry{background:linear-gradient(90deg,#FF9A3C,#F25F8B)!important;box-shadow:0 4px 0 #C2476B!important;}
 .hm-body{flex:1;overflow-y:auto;padding:4px 14px 24px;width:100%;max-width:480px;margin:0 auto;}
@@ -1589,7 +1621,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
     <div class="pt-row2">
     <button class="ar-entry dc-entry pt-big" id="hDay" onclick="openDaily()"><em class="pt-ic pt-cal"><img src="img/ui/ic_cal.webp" alt=""><small id="hCalM">JUL</small><big id="hCalD">17</big></em><b>Desafío del día</b><span id="hDayR"><q>💎 +25</q></span></button>
     </div>
-    <div class="hm-entries"><button class="ar-entry hm-entry pt-sq" id="hHome" onclick="openHome()"><em class="pt-ic"><img src="img/ui/ic_house.webp" alt=""></em><b>Casa de Amigos</b></button><button class="ar-entry pt-sq" id="hArc" onclick="openArcade()"><em class="pt-ic"><img src="img/ui/ic_pad.webp" alt=""></em><b>Sala de Juegos</b><span>🔮 <i id="hCrys">0</i></span></button></div>
+    <div class="hm-entries three"><button class="ar-entry hm-entry pt-sq" id="hHome" onclick="openHome()"><em class="pt-ic"><img src="img/ui/ic_house.webp" alt=""></em><b>Casa de Amigos</b></button><button class="ar-entry hm-entry isl pt-sq" id="hIsl" onclick="openIsland()"><em class="pt-ic"><img src="img/isla/house.webp" alt=""></em><b>Mi Isla</b></button><button class="ar-entry pt-sq" id="hArc" onclick="openArcade()"><em class="pt-ic"><img src="img/ui/ic_pad.webp" alt=""></em><b>Sala de Juegos</b><span>🔮 <i id="hCrys">0</i></span></button></div>
     <div class="path-scroll" id="pathScroll"><div id="pathNodes"></div></div>
   </section>
 
@@ -3157,7 +3189,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='3/12 · v322';
+var APP_VER='3/12 · v323';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -5004,7 +5036,8 @@ if('serviceWorker' in navigator){
 <script src="prush.js?v=2"></script>
 <script src="chaos.js?v=10"></script>
 <script src="cards.js?v=14"></script>
-<script src="i18n.js?v=1"></script>
+<script src="isla.js?v=2"></script>
+<script src="i18n.js?v=2"></script>
 <script src="lessonx.js?v=2"></script>
 <script src="cert.js?v=7"></script>
 <script src="bricks.js?v=24"></script>
