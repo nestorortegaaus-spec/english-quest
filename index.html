@@ -3139,6 +3139,7 @@ function renderParents(){ setTimeout(paReport,0);
   +paSeg('🎯 Meta diaria (paradas)',[[3,'3'],[5,'5'],[8,'8'],[10,'10']],DAILY_GOAL,'paSetGoal')
   +paSeg('⏱️ Límite de tiempo por día',[[30,'30 min'],[45,'45'],[60,'60'],[90,'90'],[150,'2:30 h'],[210,'3:30 h'],[270,'4:30 h'],[0,'Sin límite']],L,'paSetLimit')
   +paSeg('☕ Descanso de 5 min cada',[[10,'10 min'],[15,'15'],[20,'20'],[25,'25'],[30,'30'],[40,'40'],[45,'45'],[60,'60'],[0,'Sin descanso']],sessMin(),'paSetSess')
+  +paSeg('🌐 Botones de la app',[['auto','Día por medio'],['es','Castellano'],['en','Inglés']],S.uiLang||'auto','paSetUiL')
   +paSeg('🎵 Música de la Sala de Juegos',[['on','Prendida'],['off','Apagada']],S.hmOff?'off':'on','paSetHm')
   +paSeg('🕹️ Sala de Juegos (cristales 🔮 máximos)',[[3,'3'],[5,'5'],[8,'8'],['off','Apagada']],S.arcadeOff?'off':crysMax(),'paSetCrys')
   +'<div class="pa-note">'+(sessMin()>0?'El descanso también aparece antes si nota que está cansada (muchos errores seguidos).':'Descansos apagados: no aparece el descanso de 5 min (ni siquiera si nota cansancio).')+' La Sala de Juegos se abre después de 2 paradas del día. Hoy tiene '+(S.crys||0)+' 🔮.</div></div>';
@@ -3156,7 +3157,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='3/12 · v321';
+var APP_VER='3/12 · v322';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -5003,6 +5004,7 @@ if('serviceWorker' in navigator){
 <script src="prush.js?v=2"></script>
 <script src="chaos.js?v=10"></script>
 <script src="cards.js?v=14"></script>
+<script src="i18n.js?v=1"></script>
 <script src="lessonx.js?v=2"></script>
 <script src="cert.js?v=7"></script>
 <script src="bricks.js?v=24"></script>
