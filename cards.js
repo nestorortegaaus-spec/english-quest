@@ -26,6 +26,8 @@ var CD={fireball:{n:'Fire Ball',el:'fire',c:1,a:65,d:0,t:'Golpe de fuego fuerte'
  tornado:{n:'Tornado',el:'nature',c:1,k:'back',a:50,d:0,t:'Pega al de más atrás'},sun:{n:'Sun Flower',el:'nature',c:2,k:'healall',a:0,d:0,h:45,t:'Cura a todo el equipo'},
  shield:{n:'Big Shield',el:'neutral',c:1,a:0,d:100,t:'Escudo enorme'},punch:{n:'Double Punch',el:'neutral',c:1,a:28,hits:2,d:10,t:'Pega 2 veces'},
  moon:{n:'Sleepy Moon',el:'neutral',c:1,a:20,d:20,stun:1,t:'Hace dormir: pierde la ronda 💤'},poison:{n:'Poison Drop',el:'neutral',c:1,k:'weak',a:20,d:20,poison:3,t:'Veneno 3 rondas ☠️'}};
+/* ⚔️ poder de ataque por especie (multiplica el daño): los de atrás pegan más, la tortuga menos */
+var ATK={fox:1.15,dragon:1.3,lion:1.05,penguin:1,turtle:0.8,otter:1.05,owl:1.3,bunny:0.95};
 var SPD={fox:7,dragon:5,lion:6,penguin:6,turtle:3,otter:7,owl:8,bunny:6};
 var ELI={fire:'🔥',water:'💧',nature:'🌿',neutral:'✨'}, BEAT={fire:'nature',nature:'water',water:'fire'};
 var BOSS=[{a:'cloud',n:'Nube Traviesa',el:'water',c:['wave','whirl','moon','bubble']},{a:'witch',n:'Bruja del Musgo',el:'nature',c:['vine','poison','tornado','leaf']},
@@ -111,15 +113,58 @@ function tile(m,extra){ return '<div class="cb-tile el-'+SP[m.sp].el+' st'+stg(m
 function hpOf(m){ return Math.round((m.gen?m.hp:SP[m.sp].hp)*(1+0.05*(m.lv-1))*[1,1,1.3,1.6][stg(m)]); }
 function team(){ var G=st(), sel=G.team.slice();
  function draw(){ host().innerHTML='<div class="cb-scr"><div class="cb-h">🛡️ Mi equipo</div><div class="cb-info">Tocá 3 peleadores en orden. El 1 va ADELANTE y recibe los golpes: poné al de más ❤️ vida (como la tortuga 🐢). Atrás, los de ataque fuerte y menos vida.</div><div class="cb-grid">'
-   +G.mons.map(function(m){ var i=sel.indexOf(m.id); return tile(m,i>=0?'<i class="cb-num">'+(i+1)+'</i>':''); }).join('')+'</div><button class="cb-go" id="cbOk">✔ Listo</button></div>';
+   +G.mons.map(function(m){ var i=sel.indexOf(m.id); return tile(m,(i>=0?'<i class="cb-num">'+(i+1)+'</i>':'')+'<a class="cb-ii" data-m="'+m.id+'">ℹ️</a>'); }).join('')+'</div><button class="cb-go" id="cbOk">✔ Listo</button></div>'; icss();
+  [].forEach.call(document.querySelectorAll('.cb-ii[data-m]'),function(x){ x.onclick=function(e){ e.stopPropagation(); var m=mon(+x.dataset.m); info(m.sp,m); }; });
   [].forEach.call(document.querySelectorAll('.cb-tile'),function(t){ t.onclick=function(){ var id=+t.dataset.id, i=sel.indexOf(id); if(i>=0)sel.splice(i,1); else if(sel.length<3)sel.push(id); else { sel.shift(); sel.push(id); } try{sTap();}catch(e){} draw(); }; });
   document.getElementById('cbOk').onclick=function(){ if(sel.length<3){ toast('Elegí 3 peleadores'); return; } G.team=sel.slice(); save(); home(); }; }
  draw(); }
+/* 📋 Ficha del guerrero (dueño 5/12): tocar la carta muestra vida, ataque, velocidad, rol, cartas y evolución */
+var ICSS=".cbI{position:fixed;inset:0;z-index:200;background:rgba(25,12,60,.78);display:flex;align-items:center;justify-content:center;font-family:'EQ Baloo',sans-serif;animation:cbIi .2s ease-out;}@keyframes cbIi{from{opacity:0}}"
++".cbI-b{position:relative;width:min(96vw,860px);max-height:94vh;overflow:auto;background:linear-gradient(180deg,#FFFBEA,#FFEFC8);border:4px solid #F5C53A;border-radius:22px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:cbIp .3s cubic-bezier(.2,1.4,.4,1);}@keyframes cbIp{from{transform:scale(.7)}}"
++".cbI-x{position:absolute;right:8px;top:6px;width:38px;height:38px;border-radius:50%;border:none;background:#E8556A;color:#fff;font:900 20px 'EQ Baloo',sans-serif;}"
++".cbI-top{display:flex;gap:14px;align-items:center;}.cbI-pic{flex:none;width:34%;max-width:250px;aspect-ratio:1/1;border-radius:18px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}"
++".cbI-pic img{width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3));animation:cbIf 2.4s ease-in-out infinite;}@keyframes cbIf{50%{transform:translateY(-4%)}}"
++".cbI-pic.fire{background:radial-gradient(circle,#FFE9A0,#FF9A3D);}.cbI-pic.water{background:radial-gradient(circle,#D8F4FF,#5FA8FF);}.cbI-pic.nature{background:radial-gradient(circle,#E8FFC8,#5CC95A);}"
++".cbI-inf{flex:1;min-width:0;}.cbI-inf h2{margin:0;font-size:28px;color:#2A1A62;line-height:1.1;}.cbI-inf h2 small{font-size:16px;color:#7A5AB0;}"
++".cbI-tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;}.cbI-tags i{font-style:normal;font-weight:900;font-size:14px;color:#fff;border-radius:10px;padding:1px 9px;}"
++".cbI-st{display:grid;grid-template-columns:auto 1fr auto;gap:5px 8px;align-items:center;font-weight:900;font-size:15px;color:#3A2A6A;}"
++".cbI-st u{text-decoration:none;height:14px;border-radius:8px;background:rgba(60,40,120,.15);overflow:hidden;}.cbI-st u b{display:block;height:100%;border-radius:8px;}"
++".cbI-st em{font-style:normal;min-width:44px;text-align:right;}.cbI-tip{margin-top:6px;font-size:14px;font-weight:800;color:#6A4A1A;background:#FFF4D0;border-radius:10px;padding:4px 8px;}"
++".cbI h3{margin:10px 0 4px;font-size:18px;color:#C2476B;}.cbI-cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}"
++".cbI-c{display:flex;gap:6px;align-items:center;background:#fff;border-radius:12px;padding:5px;border:2px solid #EADBB0;}.cbI-c img{width:52px;height:52px;object-fit:contain;flex:none;}"
++".cbI-c b{display:block;font-size:14px;color:#2A1A62;line-height:1.1;}.cbI-c small{display:block;font-size:12px;font-weight:800;color:#6A5A80;line-height:1.15;}.cbI-c span{font-size:12px;font-weight:900;}"
++".cb-tile .cb-ii{position:absolute;right:4px;top:4px;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #F5C53A;font-style:normal;font-size:16px;line-height:26px;text-align:center;z-index:2;box-shadow:0 2px 0 rgba(0,0,0,.15);cursor:pointer;}"
++".cbI-c.evo{border-color:#B26BFF;background:#F6EEFF;}"
++".cbI-ev{display:flex;align-items:flex-end;justify-content:center;gap:6px;}.cbI-ev div{text-align:center;font-weight:900;font-size:13px;color:#3A2A6A;}.cbI-ev img{display:block;margin:0 auto;object-fit:contain;}.cbI-ev s{text-decoration:none;font-size:24px;color:#B26BFF;align-self:center;}";
+function role(sp){ var cs=baseCards(sp), heal=cs.filter(function(k){ return CD[k].h; }).length, h=SP[sp].hp;
+ if(h>=360)return ['🛡️ Tanque','#3E8EE8','Ponelo ADELANTE: aguanta muchos golpes.'];
+ if(heal>=2)return ['💚 Apoyo','#3FAF4A','Va al medio o atrás: cura a su equipo.'];
+ if(h<=290)return ['⚔️ Atacante','#E8556A','Ponelo ATRÁS: pega fuerte pero tiene poca vida.'];
+ return ['⚖️ Equilibrado','#B26BFF','Sirve en cualquier lugar del equipo.']; }
+function atkOf(sp,cs){ var t=0,n=0; (cs||baseCards(sp)).forEach(function(k){ var C=CD[k]; if(C.a){ t+=C.a*(C.hits||1)*(C.k==='all'?1.6:1); n++; } }); return n?Math.round(t/n):0; }
+function icss(){ if(!document.getElementById('cbICss')){ var st2=document.createElement('style'); st2.id='cbICss'; st2.textContent=ICSS; document.head.appendChild(st2); } }
+function info(sp,m){ icss();
+ var S0=SP[sp], el=S0.el, lv=m?m.lv:1, sg=m?stg(m):1, hp=m?hpOf(m):S0.hp, cs=m?cardsOf(m):baseCards(sp), mul=(1+0.05*(lv-1))*[1,1,1.1,1.2][sg], atk=Math.round(100*(ATK[sp]||1)*mul), spd=SPD[sp]+Math.floor((lv-1)/3), R0=role(sp);
+ var mxH=0,mxA=130;  Object.keys(SP).forEach(function(k){ mxH=Math.max(mxH,SP[k].hp); });
+ var beat=BEAT[el], lose=Object.keys(BEAT).filter(function(k){ return BEAT[k]===el; })[0], EN={fire:'Fuego',water:'Agua',nature:'Naturaleza'};
+ function bar(lbl,v,mx,col){ return '<span>'+lbl+'</span><u><b style="width:'+Math.min(100,v/mx*100)+'%;background:'+col+'"></b></u><em>'+v+'</em>'; }
+ function crd(k,evo){ var C=CD[k]; return '<div class="cbI-c'+(evo?' evo':'')+'"><img src="'+cart(k,sp)+'" alt=""><div><b>'+C.n+'</b><span style="color:#B8860B">⚡'+C.c+'</span> '+(C.a?'<span style="color:#E8556A">⚔️'+C.a+(C.hits?'×'+C.hits:'')+'</span> ':'')+(C.d?'<span style="color:#3E8EE8">🛡️'+C.d+'</span> ':'')+(C.h?'<span style="color:#3FAF4A">💚'+C.h+'</span>':'')+'<small>'+(evo?'🆕 '+evo+' · ':'')+C.t+'</small></div></div>'; }
+ var d=document.createElement('div'); d.className='cbI';
+ d.innerHTML='<div class="cbI-b"><button class="cbI-x">✕</button><div class="cbI-top"><div class="cbI-pic '+el+'"><img src="'+fimg(sp,0,sg)+'" alt=""></div><div class="cbI-inf">'
+  +'<h2>'+(m?m.nm:S0.n)+' <small>'+S0.es+' · '+'⭐'.repeat(sg)+' '+STN[sg]+(m?' · Nivel '+lv:'')+'</small></h2>'
+  +'<div class="cbI-tags"><i style="background:'+R0[1]+'">'+R0[0]+'</i><i style="background:'+{fire:'#FF8A3D',water:'#5FA8FF',nature:'#5CC95A'}[el]+'">'+ELI[el]+' '+EN[el]+'</i><i style="background:#7A5AB0">💪 le gana a '+ELI[beat]+'</i><i style="background:#9A8AB0">😟 pierde con '+ELI[lose]+'</i></div>'
+  +'<div class="cbI-st">'+bar('❤️ Vida',hp,mxH*1.6,'linear-gradient(90deg,#7CBF5A,#B3DE8E)')+bar('⚔️ Ataque',atk,mxA*1.3,'linear-gradient(90deg,#E8556A,#FF9A7A)')+bar('⚡ Velocidad',spd,11,'linear-gradient(90deg,#F5B83A,#FFE45C)')+'</div>'
+  +'<div class="cbI-tip">💡 '+R0[2]+' Velocidad '+spd+': '+(spd>=7?'ataca de los primeros.':spd<=4?'ataca de los últimos.':'ataca en el medio.')+'</div></div></div>'
+  +'<h3>🃏 Sus cartas</h3><div class="cbI-cs">'+cs.map(function(k){ return crd(k); }).join('')+EVO[sp].map(function(k,i){ return cs.indexOf(k)<0?crd(k,i?'Maestro':'Guerrero'):''; }).join('')+'</div>'
+  +'<h3>✨ Cómo evoluciona</h3><div class="cbI-ev">'+[1,2,3].map(function(g,i){ return (i?'<s>➜</s>':'')+'<div><img src="'+fimg(sp,0,g)+'" alt="" style="width:'+(60+g*18)+'px;height:'+(60+g*18)+'px">'+'⭐'.repeat(g)+' '+STN[g]+'<br><small>'+['Nivel 1-3','Nivel 4-7 · +30% vida','Nivel 8+ · +60% vida'][i]+'</small></div>'; }).join('')+'</div></div>';
+ document.body.appendChild(d); try{ sTap(); }catch(e){}
+ d.onclick=function(e){ if(e.target===d||e.target.classList.contains('cbI-x'))d.remove(); }; }
 function house(){ var G=st();
- host().innerHTML='<div class="cb-scr house"><div class="cb-h">🏰 Casa de Guerreros</div><div class="cb-info">Adoptá un peleador bebé con tus 💎 (las que ganás estudiando). Crece y <b>evoluciona</b> ganando peleas: ⭐ Bebé → ⭐⭐ Guerrero (nv 4) → ⭐⭐⭐ Maestro (nv 8)</div><div class="cb-info">Tenés 💎 '+(S.gems||0)+'</div><div class="cb-grid">'
-  +Object.keys(SP).map(function(sp){ var n=G.mons.filter(function(m){ return m.sp===sp; }).length; return '<div class="cb-tile el-'+SP[sp].el+'"><i class="cb-stars">⭐ Bebé</i><img src="'+fimg(sp)+'" alt=""><b>'+SP[sp].n+' '+ELI[SP[sp].el]+'</b><small>'+SP[sp].es+' · ❤️'+SP[sp].hp+(n?' · tenés '+n:'')+'</small><span>'+baseCards(sp).map(function(k){ return '<img src="'+cart(k)+'" alt="">'; }).join('')+'</span><button class="cb-buy" data-sp="'+sp+'">💎 '+PRICE[sp]+'</button></div>'; }).join('')+'</div><button class="cb-b2" id="cbBack">← Volver</button></div>';
- document.getElementById('cbBack').onclick=home;
- [].forEach.call(document.querySelectorAll('.cb-buy'),function(b){ b.onclick=function(){ var sp=b.dataset.sp, pr=PRICE[sp]; if((S.gems||0)<pr){ toast('💎 Te faltan '+(pr-(S.gems||0))+' gemas. ¡Estudiá para ganar más!'); try{sBad();}catch(e){} return; }
+ host().innerHTML='<div class="cb-scr house"><div class="cb-h">🏰 Casa de Guerreros</div><div class="cb-info">Adoptá un peleador bebé con tus 💎 (las que ganás estudiando). Crece y <b>evoluciona</b> ganando peleas: ⭐ Bebé → ⭐⭐ Guerrero (nv 4) → ⭐⭐⭐ Maestro (nv 8). <b>Tocá un guerrero para ver su ficha.</b></div><div class="cb-info">Tenés 💎 '+(S.gems||0)+'</div><div class="cb-grid">'
+  +Object.keys(SP).map(function(sp){ var n=G.mons.filter(function(m){ return m.sp===sp; }).length; return '<div class="cb-tile el-'+SP[sp].el+'" data-sp="'+sp+'"><i class="cb-stars">⭐ Bebé</i><a class="cb-ii">ℹ️</a><img src="'+fimg(sp)+'" alt=""><b>'+SP[sp].n+' '+ELI[SP[sp].el]+'</b><small>'+SP[sp].es+' · ❤️'+SP[sp].hp+(n?' · tenés '+n:'')+'</small><span>'+baseCards(sp).map(function(k){ return '<img src="'+cart(k)+'" alt="">'; }).join('')+'</span><button class="cb-buy" data-sp="'+sp+'">💎 '+PRICE[sp]+'</button></div>'; }).join('')+'</div><button class="cb-b2" id="cbBack">← Volver</button></div>';
+ icss(); document.getElementById('cbBack').onclick=home;
+ [].forEach.call(document.querySelectorAll('.house .cb-tile'),function(t){ t.onclick=function(e){ if(e.target.closest('.cb-buy'))return; info(t.dataset.sp); }; });
+ [].forEach.call(document.querySelectorAll('.cb-buy'),function(b){ b.onclick=function(e){ e.stopPropagation(); var sp=b.dataset.sp, pr=PRICE[sp]; if((S.gems||0)<pr){ toast('💎 Te faltan '+(pr-(S.gems||0))+' gemas. ¡Estudiá para ganar más!'); try{sBad();}catch(e){} return; }
   if(!confirm('¿Adoptar un '+SP[sp].n+' bebé por '+pr+' 💎?'))return; S.gems-=pr; var m=mk(sp,++G.uid); G.mons.push(m); save(); try{ sWin(); burst(80); }catch(e){} sayW('Welcome, little '+SP[sp].n.toLowerCase()+'!'); toast('🎉 ¡'+SP[sp].n+' es tuyo! Ponelo en tu equipo'); house(); }; }); }
 function nest(){ var G=st(), sel=[];
  function draw(){ var h='<div class="cb-scr"><div class="cb-h"><img src="'+I+'ui/nest.webp" alt=""> Nido</div>';
@@ -148,7 +193,7 @@ function hatch(){ var G=st(), a=mon(G.egg.a), b=mon(G.egg.b); G.egg=null; var sp
    Combo: 2 o más cartas en el mismo peleador → +10% por carta. Elementos: 🔥 > 🌿 > 💧 > 🔥 (+30% / −20%). */
 function battle(L){ var G=st(); css();
  var bossLv=L%5===0, ALL=[], round=1, energy=3, MAXE=10, deck=[], disc=[], hand=[], busy=false, over=false, target=null, enE=3, enDeck=[], enDisc=[], enHand=[], ACT=null;
- function fighter(sp,hp,c,mul,side,pos,nm){ return {sp:sp,nm:nm,el:SP[sp].el,max:hp,hp:hp,c:c,mul:mul,side:side,pos:pos,sh:0,st:{},q:[],spd:SPD[sp]}; }
+ function fighter(sp,hp,c,mul,side,pos,nm){ return {sp:sp,nm:nm,el:SP[sp].el,max:hp,hp:hp,c:c,mul:mul*(ATK[sp]||1),side:side,pos:pos,sh:0,st:{},q:[],spd:SPD[sp]}; }
  var me=G.team.map(mon).filter(Boolean).map(function(m,i){ var f=fighter(m.sp,hpOf(m),cardsOf(m),(1+0.05*(m.lv-1))*[1,1,1.1,1.2][stg(m)],'me',i,m.nm); f.spd+=Math.floor((m.lv-1)/3); f.stg=stg(m); return f; });
  var en=[]; if(bossLv){ var BO=BOSS[((L/5)-1)%BOSS.length]; en=[{side:'en',pos:0,boss:BO.a,nm:BO.n,el:BO.el,max:Math.round(650*(1+0.12*(L/5-1))),c:BO.c,mul:0.85+0.06*(L/5),st:{},sh:0,q:[],spd:4}]; en[0].hp=en[0].max; }
  else { var keys=Object.keys(SP); for(var i=0;i<3;i++){ var sp=keys[(L*3+i*5+((Math.random()*2)|0))%keys.length]; en.push(fighter(sp,Math.round(SP[sp].hp*(0.75+0.05*(L-1))),baseCards(sp),0.75+0.04*(L-1),'en',i,SP[sp].n)); } }
