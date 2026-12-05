@@ -12,7 +12,11 @@ var PLOTS={tl:[24,41],tc:[55,38],r:[79,44],l:[20,50],c:[54,51],bl:[25,64],br:[73
 var B={home:{img:'house',en:'pet house',es:'Casa de mascotas',free:1},garden:{img:'garden',en:'vegetable garden',es:'Huerta',free:1},
  bakery:{img:'bakery',en:'bakery',es:'Panadería',p:60,d:2},fountain:{img:'fountain',en:'fountain',es:'Fuente',p:50,d:1},mill:{img:'mill',en:'windmill',es:'Molino',p:80,d:3},
  petshop:{img:'petshop',en:'pet shop',es:'Tienda de mascotas',p:80,d:2},school:{img:'school',en:'school',es:'Escuela',p:100,d:3},barn:{img:'barn',en:'barn',es:'Granero',p:100,d:3},
- light:{img:'light',en:'lighthouse',es:'Faro',p:120,need:20,d:3}};
+ light:{img:'light',en:'lighthouse',es:'Faro',p:120,need:20,d:3},
+ aqua:{img:'sea_aqua',en:'aquarium',es:'Acuario',p:120,d:3},blight:{img:'sea_light',en:'blue lighthouse',es:'Faro azul',p:100,d:2},surf:{img:'sea_surf',en:'surf shop',es:'Tienda de surf',p:80,d:2},
+ ice:{img:'sea_ice',en:'ice cream stand',es:'Heladería',p:60,d:1},fish:{img:'sea_fish',en:'fishing hut',es:'Cabaña de pesca',p:70,d:2},bhouse:{img:'sea_house',en:'beach house',es:'Casa de playa',p:90,d:2},
+ dock:{img:'sea_dock',en:'boat dock',es:'Muelle',p:70,d:1},food:{img:'sea_food',en:'seafood restaurant',es:'Restaurante',p:110,d:3},castle:{img:'sea_castle',en:'sandcastle',es:'Castillo de arena',p:50,d:1},
+ dive:{img:'sea_dive',en:'diving center',es:'Centro de buceo',p:120,d:3},volley:{img:'sea_volley',en:'volleyball court',es:'Cancha de vóley',p:60,d:1},chest:{img:'sea_chest',en:'treasure chest',es:'Cofre del tesoro',p:150,d:3}};
 var SHOPL=['bakery','fountain','mill','petshop','school','barn','light'];
 var DECO=[['tree',8,33,16],['bench',40,73,11],['lamp',68,52,8],['fpink',90,57,12],['mail',37,42,8],['pot',44,72,9],['palm',92,40,13],['rock',6,70,10]];
 var TALK=[['Hi! Can you help me?','¡Hola! ¿Me ayudás?'],['What a beautiful day!','¡Qué lindo día!'],['I love this island!','¡Me encanta esta isla!'],['The carrots are ready!','¡Las zanahorias están listas!'],['Let\'s build a school!','¡Construyamos una escuela!'],['Good job!','¡Buen trabajo!']];
@@ -27,8 +31,26 @@ var FARM={chicken:['chicken',20,'🥚','egg'],pig:['pig',30,'',''],sheep:['sheep
 var FARMPOS=[[-13,9],[13,9],[-7,15],[7,15],[0,19]], PROD=4*3600e3;
 var TREATS=[['f_cookie','cookie',8,25],['f_cupcake','cupcake',12,40],['f_cake','cake',20,70]];
 var DPICK=null;
+/* 🎄 Navidad (aparecen en la tienda de decorar en diciembre) */
+var XMAS={x_tree:['Christmas tree',30,14],x_snowman:['snowman',25,12],x_gifts:['presents',20,12],x_cane:['candy cane lamp',20,9],x_reindeer:['reindeer',35,12],x_sleigh:['sleigh',40,15],x_ginger:['gingerbread house',45,15],
+ x_wreath:['wreath',15,9],x_pine:['snowy pine tree',15,12],x_skate:['ice rink',40,17],x_cocoa:['hot chocolate stand',35,14],x_bench:['snowy bench',15,12],x_lights:['Christmas lights',20,14],x_elf:['elf',30,10],
+ x_mail:['letters to Santa',20,9],x_ball:['Christmas ball',15,10],x_lantern:['lantern',15,8],x_snow:['snow pile',10,11],x_penguin:['penguin',30,10],x_arch:['Christmas arch',35,15]};
+Object.keys(XMAS).forEach(function(k){ var x=XMAS[k]; DECOS[k]=[x[0],x[1],x[2],1]; });
+function isXmas(){ return new Date().getMonth()===11; }
+/* 👕 ropa de los vecinos */
+var OUTF={boy:[['o_b0','pirate'],['o_b1','astronaut'],['o_b2','chef'],['o_b3','soccer player'],['o_b4','wizard'],['o_b5','cowboy'],['o_b6','superhero'],['o_b7','winter clothes']],
+ girl:[['o_g0','princess'],['o_g1','doctor'],['o_g2','ballerina'],['o_g3','firefighter'],['o_g4','fairy'],['o_g5','scientist'],['o_g6','rock star'],['o_g7','swimsuit']]}, OUTP=15, DTAB='deco';
+function wearOf(w){ var W=st().wear||{}; return W[w]||null; }
+/* 🔥 hornear en la panadería: ingredientes en inglés → horno → se junta en la isla */
+var RECIPES=[['bk_tray','cookies',5,1],['bx_bread','bread',8,2],['bx_donut','donuts',12,3],['bx_cake','cake',15,4],['bx_basket','pastry basket',20,6]];
+var INGR=[['i_flour','flour'],['i_eggs','eggs'],['i_milk','milk'],['i_sugar','sugar']];
+/* 🌊 ISLA DEL MAR: se cruza el puente cuando tiene 3 edificios y paga 150 💎 */
+var PLOTS1=null, PLOTS2={s1:[32,26],s2:[68,25.5],s3:[21,39.5],s4:[81,38],s5:[26,57],s6:[72,59],s7:[43.5,73]}, BRIDGE=150;
+var SHOPL2=['castle','ice','dock','volley','fish','surf','bhouse','blight','food','aqua','dive','chest'];
 var GROW=20*60*1000, DAY=864e5, BOOST=2*3600e3; /* dueño 3/12: la obra tarda de 1 a 3 días; cada lección la adelanta 2 horas */
 var OV=null, MODE=null, PICK=null, TK=null, FOX=null;
+function isle(){ return (S.isl&&S.isl.isle)||1; }
+function swapIsle(){ var I=st(), o=I.other||{b:{},u:{},us:{},dec:[]}; I.other={b:I.b,u:I.u,us:I.us||{},dec:I.dec||[]}; I.b=o.b; I.u=o.u; I.us=o.us; I.dec=o.dec; I.isle=isle()===2?1:2; FOX=null; sv(); draw(); sayE(I.isle===2?'Welcome to Sea Island!':'Back home!'); }
 function st(){ if(!S.isl)S.isl={b:{tl:'home',br:'garden'},u:{},h:0,car:0,talk:0,built:0,m:{i:0,base:0}}; return S.isl; }
 function sv(){ try{save();}catch(e){} }
 function sayE(t,r){ try{ say(t,r||0.9); }catch(e){} }
@@ -41,15 +63,18 @@ window.openIsland=function(){ try{sTap();}catch(e){} st(); if(OV)OV.remove(); OV
 function close(){ clearInterval(TK); if(OV){ OV.remove(); OV=null; } }
 function fit(){ var w=window.innerWidth, h=window.innerHeight; return Math.min(Math.max(w,h*9/16),h*0.75); } /* llena la pantalla (recorta un poco los costados del mar) */
 function draw(){ var I=st(), W=fit(), now=Date.now(), h='';
- h+='<div class="isl-w" style="width:'+W+'px;height:'+(W*16/9)+'px">';
+ if(!PLOTS1)PLOTS1=PLOTS; var SEA=isle()===2; PLOTS=SEA?PLOTS2:PLOTS1;
+ h+='<div class="isl-w'+(SEA?' sea':'')+'" style="width:'+W+'px;height:'+(W*16/9)+'px">';
  h+='<div class="isl-gr" id="islGr"></div>';
- DECO.forEach(function(d){ h+=obj('',A+d[0]+'.webp',d[1],d[2],d[3],'deco'); });
+ if(!SEA)DECO.forEach(function(d){ h+=obj('',A+d[0]+'.webp',d[1],d[2],d[3],'deco'); });
+ h+=SEA?'<button class="isl-bridge up" id="islBr">⬆️ '+(window.uiLang&&uiLang()==='en'?'My Island':'Mi Isla')+'</button>':'<button class="isl-bridge'+(I.bridge?'':' lock')+'" id="islBr">'+(I.bridge?'🌊 ':'🔒 ')+(window.uiLang&&uiLang()==='en'?'Sea Island':'Isla del Mar')+'</button>';
  Object.keys(PLOTS).forEach(function(k){ var p=PLOTS[k], b=I.b[k], u=I.u[k];
   if(b&&u&&u>now){ var s0=(I.us&&I.us[k])||(u-B[b].d*DAY), fr=Math.max(0,Math.min(1,(now-s0)/(u-s0))), stg=fr<1/3?0:fr<2/3?1:2;
    h+=obj(k,A+'st'+stg+'.webp',p[0],p[1],24,'site')+'<div class="isl-o deco2" style="left:'+(p[0]+12)+'%;top:'+(p[1]-3)+'%;width:9%"><img src="'+A+(stg===0?'m_bricks':stg===1?'m_wood':'m_cement')+'.webp" alt=""></div>'
     +'<div class="isl-wk" data-w="b" style="left:'+(p[0]+11)+'%;top:'+(p[1]+5)+'%"><img src="'+A+'w_b0.webp" alt=""></div><div class="isl-wk" data-w="r" style="left:'+(p[0]+8)+'%;top:'+(p[1]-5)+'%"><img src="'+A+'w_r0.webp" alt=""></div>'
     +'<div class="isl-tm" style="left:'+p[0]+'%;top:'+(p[1]-16)+'%" data-u="'+k+'">🏗️ '+left(u-now)+'</div>'; return; }
   if(b){ var img=B[b].img; if(b==='garden'&&now-I.h<GROW)img='soil'; h+=obj(k,A+img+'.webp',p[0],p[1],b==='fountain'?31:30,'bld'+(b==='garden'&&img==='garden'?' ripe':'')+(b==='home'?' home':''));
+   if(b==='bakery'&&I.bake){ var bl=I.bake.end-now; h+=bl>0?'<div class="isl-tm" style="left:'+p[0]+'%;top:'+(p[1]-24)+'%" data-bk="1">🔥 '+left(bl)+'</div>':'<div class="isl-bk" style="left:'+p[0]+'%;top:'+(p[1]-22)+'%"><img src="'+A+RECIPES[I.bake.i][0]+'.webp" alt=""></div>'; }
    if(b==='garden'&&img==='soil')h+='<div class="isl-tm" style="left:'+p[0]+'%;top:'+(p[1]-12)+'%" data-g="1">🥕 '+Math.ceil((GROW-(now-I.h))/60000)+' min</div>';
    if(b==='home')h+='<div class="isl-tag" style="left:'+p[0]+'%;top:'+(p[1]-20)+'%">🏠 '+(window.uiLang&&uiLang()==='en'?'My pet':'Mi mascota')+'</div>'; return; }
   h+=obj(k,A+'plot.webp',p[0],p[1],25,'plot'+(MODE==='place'?' glow':'')); });
@@ -57,18 +82,19 @@ function draw(){ var I=st(), W=fit(), now=Date.now(), h='';
  var bp=null; Object.keys(I.b).forEach(function(k){ if(I.b[k]==='barn'&&!(I.u[k]>now))bp=PLOTS[k]; });
  if(bp)Object.keys(I.farm||{}).forEach(function(a,i){ var o=FARMPOS[i%5], F=FARM[a], rd=F[2]&&now-I.farm[a]>=PROD; h+='<div class="isl-an farm" data-a="'+a+'" style="left:'+(bp[0]+o[0])+'%;top:'+(bp[1]+o[1])+'%"><img src="'+A+'a_'+a+'.webp" alt="">'+(rd?'<i class="isl-prod">'+F[2]+'</i>':'')+'</div>'; });
  (I.pets||[]).forEach(function(a,i){ h+='<div class="isl-an pet" data-a="'+a+'" style="left:'+((30+i*11)%70+15)+'%;top:'+(58+(i%3)*5)+'%"><img src="'+A+'a_'+a+'.webp" alt=""></div>'; });
- h+='<div class="isl-np" id="islBoy" style="left:30%;top:60%"><img src="'+A+'boy0.webp" alt=""><i class="isl-bang"><img src="'+A+'bang.webp" alt=""></i></div>';
- h+='<div class="isl-np" id="islGirl" style="left:66%;top:56%"><img src="'+A+'girl0.webp" alt=""></div>';
+ h+='<div class="isl-np" id="islBoy" style="left:30%;top:60%"><img src="'+A+(wearOf('boy')||'boy0')+'.webp" alt=""><i class="isl-bang"><img src="'+A+'bang.webp" alt=""></i></div>';
+ h+='<div class="isl-np" id="islGirl" style="left:66%;top:56%"><img src="'+A+(wearOf('girl')||'girl0')+'.webp" alt=""></div>';
  h+='<div class="isl-fox" id="islFox" style="left:'+(FOX?FOX[0]:45)+'%;top:'+(FOX?FOX[1]:66)+'%"><img src="'+A+'fox0.webp" alt=""></div>';
  h+='</div>';
  /* barra de arriba */
  var av=''; try{ av=buddyImg('idle'); }catch(e){ av=A+'fox0.webp'; } var M=mis(), mp=misProg();
- h+='<div class="isl-top"><button class="isl-x" id="islX">✕</button><div class="isl-nm">🌴 '+(window.uiLang&&uiLang()==='en'?'My Island':'Mi Isla')+'</div><div class="isl-gm">💎 '+(S.gems||0)+'</div></div>';
+ h+='<div class="isl-top"><button class="isl-x" id="islX">✕</button><div class="isl-nm">'+(SEA?'🌊 '+(window.uiLang&&uiLang()==='en'?'Sea Island':'Isla del Mar'):'🌴 '+(window.uiLang&&uiLang()==='en'?'My Island':'Mi Isla'))+'</div><div class="isl-gm">💎 '+(S.gems||0)+'</div></div>';
  h+='<div class="isl-mis" id="islMis"><b>📋 '+(window.uiLang&&uiLang()==='en'?'Mission':'Misión')+'</b><div><img src="'+A+M.ic+'.webp" alt=""><span>'+(window.uiLang&&uiLang()==='en'?M.en:M.t)+'</span><em>'+mp+'/'+M.n+'</em></div><small>🎁 +10 💎</small></div>';
  h+='<div class="isl-say" id="islSay"></div>';
- if(MODE==='deco'){ h+='<div class="isl-pan"><div class="isl-tab">🛍️</div><div class="isl-cards">'+Object.keys(DECOS).map(function(k){ var D=DECOS[k]; return '<button class="isl-cd dk'+(DPICK&&DPICK.k===k?' sel':'')+'" data-d="'+k+'"><img src="'+A+k+'.webp" alt=""><small>'+D[0]+'</small><b>'+(DPICK&&DPICK.k===k&&DPICK.free?'✋':'💎 '+D[1])+'</b></button>'; }).join('')+'</div>'
+ if(MODE==='deco'&&DTAB==='wear'){ var Wr=I.wear||{}, Ow=I.outf||[]; h+='<div class="isl-pan"><div class="isl-tabs"><button data-t="deco">🌳 Deco</button><button class="on" data-t="wear">👕 '+(window.uiLang&&uiLang()==='en'?'Clothes':'Ropa')+'</button></div><div class="isl-cards">'+['boy','girl'].map(function(w){ return OUTF[w].map(function(o){ var own=Ow.indexOf(o[0])>=0, on=Wr[w]===o[0]; return '<button class="isl-cd ow'+(on?' sel':'')+'" data-o="'+o[0]+'" data-w="'+w+'"><img src="'+A+o[0]+'.webp" alt=""><small>'+o[1]+'</small><b>'+(on?'✔ puesto':own?'Poner':'💎 '+OUTP)+'</b></button>'; }).join(''); }).join('')+'</div><div class="isl-hint">Vestí a Tom y a Mia · tocá de nuevo para sacarlo</div><button class="isl-cancel" id="islCan">✔</button></div>'; }
+ else if(MODE==='deco'){ h+='<div class="isl-pan"><div class="isl-tabs"><button class="on" data-t="deco">🌳 Deco</button><button data-t="wear">👕 '+(window.uiLang&&uiLang()==='en'?'Clothes':'Ropa')+'</button></div><div class="isl-cards">'+Object.keys(DECOS).filter(function(k){ return !DECOS[k][3]||isXmas(); }).sort(function(a,b){ return (DECOS[b][3]||0)-(DECOS[a][3]||0); }).map(function(k){ var D=DECOS[k]; return '<button class="isl-cd dk'+(DECOS[k][3]?' xm':'')+(DPICK&&DPICK.k===k?' sel':'')+'" data-d="'+k+'"><img src="'+A+k+'.webp" alt=""><small>'+D[0]+'</small><b>'+(DPICK&&DPICK.k===k&&DPICK.free?'✋':'💎 '+D[1])+'</b></button>'; }).join('')+'</div>'
    +'<div class="isl-hint">'+(DPICK?'👆 Tocá el pasto donde lo querés poner':'Elegí una decoración · o tocá una tuya para moverla')+'</div><button class="isl-cancel" id="islCan">✔</button></div>'; }
- else if(MODE){ h+='<div class="isl-pan"><div class="isl-tab">🔨</div><div class="isl-cards">'+SHOPL.map(function(k){ var b=B[k], lock=b.need&&(S.prog||0)<b.need, own=Object.keys(I.b).some(function(x){ return I.b[x]===k; });
+ else if(MODE){ h+='<div class="isl-pan"><div class="isl-tab">🔨</div><div class="isl-cards">'+(SEA?SHOPL2:SHOPL).map(function(k){ var b=B[k], lock=b.need&&(S.prog||0)<b.need, own=Object.keys(I.b).some(function(x){ return I.b[x]===k; });
    return '<button class="isl-cd'+(PICK===k?' sel':'')+(lock||own?' off':'')+'" data-k="'+k+'"><img src="'+A+b.img+'.webp" alt=""><small>'+b.en+'</small><b>'+(own?'✔':lock?'🔒 📖':'💎 '+b.p)+'</b></button>'; }).join('')+'</div>'
    +'<div class="isl-hint">'+(PICK?'👆 Tocá un lugar libre que brilla':'Elegí un edificio')+'</div><button class="isl-cancel" id="islCan">✖</button></div>'; }
  else h+='<div class="isl-bar"><button id="islBuild"><span>🔨</span>'+(window.uiLang&&uiLang()==='en'?'Build':'Construir')+'</button><button id="islDeco"><span>🛍️</span>'+(window.uiLang&&uiLang()==='en'?'Decorate':'Decorar')+'</button><button id="islHome"><img src="'+A+'house.webp" alt="">'+(window.uiLang&&uiLang()==='en'?'Pet house':'Casa')+'</button><button id="islBack"><span>🗺️</span>'+(window.uiLang&&uiLang()==='en'?'Path':'Camino')+'</button></div>';
@@ -84,7 +110,17 @@ function wire(){ var I=st();
  var hm=document.getElementById('islHome'); if(hm)hm.onclick=goHome;
  var bd=document.getElementById('islBuild'); if(bd)bd.onclick=function(){ try{sTap();}catch(e){} MODE='pick'; PICK=null; draw(); };
  var cn=document.getElementById('islCan'); if(cn)cn.onclick=function(){ if(DPICK&&DPICK.free){ (I.dec=I.dec||[]).push([DPICK.k,DPICK.x,DPICK.y]); sv(); } MODE=null; PICK=null; DPICK=null; draw(); };
- var dc=document.getElementById('islDeco'); if(dc)dc.onclick=function(){ try{sTap();}catch(e){} MODE='deco'; DPICK=null; draw(); bubble('🛍️ ¡Decorá tu isla! Elegí algo y tocá el pasto',2600); };
+ var br=document.getElementById('islBr'); if(br)br.onclick=function(){ if(isle()===2){ swapIsle(); return; }
+  if(I.bridge){ swapIsle(); return; } var nb=Object.keys(I.b).filter(function(k){ return ['home','garden'].indexOf(I.b[k])<0&&!(I.u[k]>Date.now()); }).length;
+  if(nb<3){ bubble('🌉 Para cruzar a la Isla del Mar necesitás 3 edificios terminados (tenés '+nb+')',3200); sayE('Sea Island'); return; }
+  if((S.gems||0)<BRIDGE){ bubble('🌉 Arreglar el puente cuesta 💎 '+BRIDGE+'. ¡Te faltan '+(BRIDGE-(S.gems||0))+'!',3000); return; }
+  if(window.confirm&&!confirm('¿Arreglar el puente a la Isla del Mar por '+BRIDGE+' 💎?'))return; S.gems-=BRIDGE; I.bridge=1; sv(); try{ sWin(); burst(90); }catch(e){} swapIsle(); };
+ [].forEach.call(OV.querySelectorAll('.isl-tabs button'),function(t){ t.onclick=function(){ if(DPICK&&DPICK.free){ (I.dec=I.dec||[]).push([DPICK.k,DPICK.x,DPICK.y]); DPICK=null; } DTAB=t.dataset.t; draw(); }; });
+ [].forEach.call(OV.querySelectorAll('.isl-cd.ow'),function(c){ c.onclick=function(){ var o=c.dataset.o, w=c.dataset.w, nm=OUTF[w].filter(function(x){ return x[0]===o; })[0][1]; I.wear=I.wear||{}; I.outf=I.outf||[];
+  if(I.wear[w]===o){ I.wear[w]=null; sv(); draw(); return; }
+  if(I.outf.indexOf(o)<0){ if((S.gems||0)<OUTP){ bubble('💎 Te faltan '+(OUTP-(S.gems||0))+' gemas'); try{sBad();}catch(e){} return; } S.gems-=OUTP; I.outf.push(o); try{ sGood(); }catch(e){} }
+  I.wear[w]=o; sv(); draw(); sayE((w==='boy'?'Tom':'Mia')+' is a '+nm+'!'); }; });
+ var dc=document.getElementById('islDeco'); if(dc)dc.onclick=function(){ try{sTap();}catch(e){} MODE='deco'; DTAB='deco'; DPICK=null; draw(); bubble('🛍️ ¡Decorá tu isla! Elegí algo y tocá el pasto',2600); };
  [].forEach.call(OV.querySelectorAll('.isl-cd.dk'),function(c){ c.onclick=function(){ var k=c.dataset.d, D=DECOS[k]; if(DPICK&&DPICK.free){ (I.dec=I.dec||[]).push([DPICK.k,DPICK.x,DPICK.y]); }
   if((S.gems||0)<D[1]){ bubble('💎 Te faltan '+(D[1]-(S.gems||0))+' gemas. ¡Estudiá para ganar más!'); try{sBad();}catch(e){} return; } DPICK={k:k}; sayE(D[0]); draw(); }; });
  [].forEach.call(OV.querySelectorAll('.isl-o.mydeco'),function(o){ o.onclick=function(ev){ ev.stopPropagation(); var d=(I.dec||[])[+o.dataset.i], D=DECOS[d[0]];
@@ -94,7 +130,7 @@ function wire(){ var I=st();
   e.classList.remove('hop'); void e.offsetWidth; e.classList.add('hop');
   if(farm&&F[2]&&Date.now()-I.farm[a]>=PROD){ I.farm[a]=Date.now(); S.gems=(S.gems||0)+1; I.prod=(I.prod||0)+1; sv(); try{sGood();}catch(_){} var x=parseFloat(e.style.left), y=parseFloat(e.style.top); pop(x,y-12,F[2]+' +1 💎'); sayE('The '+F[0]+' gives '+F[3]+'!'); setTimeout(function(){ draw(); checkMis(); },900); return; }
   var x=parseFloat(e.style.left), y=parseFloat(e.style.top); label(x,y,F[0]); pop(x,y-8,'💕'); sayE(farm?F[0]:'My '+F[0]+'!'); if(farm&&F[2])bubble(F[2]+' En '+left(PROD-(Date.now()-I.farm[a]))+' vas a poder juntar '+F[3]); }; });
- [].forEach.call(OV.querySelectorAll('.isl-cd:not(.dk)'),function(c){ c.onclick=function(){ var k=c.dataset.k, b=B[k];
+ [].forEach.call(OV.querySelectorAll('.isl-cd:not(.dk):not(.ow)'),function(c){ c.onclick=function(){ var k=c.dataset.k, b=B[k];
   if(c.classList.contains('off')){ if(b.need&&(S.prog||0)<b.need){ bubble('📖 Seguí con las lecciones para desbloquear el '+b.en); } else bubble('Ya tenés '+b.en+' ✔'); return; }
   if((S.gems||0)<b.p){ bubble('💎 Te faltan '+(b.p-(S.gems||0))+' gemas. ¡Estudiá para ganar más!'); try{sBad();}catch(e){} return; }
   PICK=k; MODE='place'; sayE(b.en); draw(); }; });
@@ -106,13 +142,16 @@ function wire(){ var I=st();
   if(!b)return; walkTo(p[0],p[1]+6);
   if(b==='home'){ label(p[0],p[1],'pet house'); sayE('Pet house!'); setTimeout(goHome,700); return; }
   if(b==='garden'){ if(o.classList.contains('ripe'))harvest(k); else { label(p[0],p[1],'carrots'); sayE('The carrots are growing'); bubble('🥕 Las zanahorias están creciendo'); } return; }
+  if(b==='bakery'&&I.bake&&I.bake.end<=Date.now()){ var R0=RECIPES[I.bake.i]; I.bake=null; I.baked=(I.baked||0)+1; S.stars=(S.stars||0)+3; try{ var P=pet(); P.nd.food=Math.min(100,(P.nd.food||0)+50); P.nd.love=Math.min(100,(P.nd.love||0)+25); }catch(e){} sv();
+   try{ sWin(); burst(50); }catch(e){} pop(p[0],p[1]-20,'🧺 '+R0[1]+'!'); setTimeout(function(){ pop(p[0]+6,p[1]-28,'+3 ⭐ · 🐾 😋'); },350); sayE('Fresh '+R0[1]+' for my pet!'); bubble('🧺 ¡Tus '+R0[1]+' están listos! Se los llevaste a tu mascota 🐾 +3 ⭐',3000); setTimeout(draw,1300); return; }
+  if(b==='chest'){ var td=new Date().toDateString(); if(I.chest!==td){ I.chest=td; S.gems=(S.gems||0)+3; sv(); try{ sWin(); }catch(e){} pop(p[0],p[1]-20,'💰 +3 💎'); sayE('Treasure!'); bubble('🏴‍☠️ ¡Tesoro! Volvé mañana para abrirlo de nuevo',2600); setTimeout(draw,1200); } else { label(p[0],p[1],'treasure chest'); sayE('treasure chest'); bubble('🏴‍☠️ Ya abriste el tesoro hoy. ¡Volvé mañana!'); } return; }
   if(ROOM[b]){ label(p[0],p[1],B[b].en); sayE(B[b].en); setTimeout(function(){ enter(b); },650); return; }
   label(p[0],p[1],B[b].en); sayE(B[b].en); bubble(B[b].es+' = <b>'+B[b].en+'</b>',2200); }; });
  var gr=document.getElementById('islGr'); if(gr)gr.onclick=function(ev){ var r=OV.querySelector('.isl-w').getBoundingClientRect(), x=(ev.clientX-r.left)/r.width*100, y=(ev.clientY-r.top)/r.height*100;
   if(MODE==='deco'&&DPICK){ var D=DECOS[DPICK.k]; y=y+6; if(!DPICK.free){ if((S.gems||0)<D[1]){ bubble('💎 Te faltan gemas'); return; } S.gems-=D[1]; try{sGood();}catch(e){} }
    if(!DPICK.free)I.decN=(I.decN||0)+1; (I.dec=I.dec||[]).push([DPICK.k,Math.round(x*10)/10,Math.round(y*10)/10]); var k2=DPICK.k; setTimeout(checkMis,600); DPICK=DPICK.free?null:{k:k2}; sv(); draw(); pop(x,y-10,'✨'); sayE(D[0]); return; }
   if(MODE)return; walkTo((ev.clientX-r.left)/r.width*100,(ev.clientY-r.top)/r.height*100); };
- [['islBoy','Tom'],['islGirl','Mia']].forEach(function(x,i){ var e=document.getElementById(x[0]); if(e)e.onclick=function(ev){ ev.stopPropagation(); var T=TALK[(Math.random()*TALK.length)|0]; if(i===0&&!st().ta){ T=TALK[0]; }
+ [['islBoy','Tom'],['islGirl','Mia']].forEach(function(x,i){ var e=document.getElementById(x[0]); if(e)e.onclick=function(ev){ ev.stopPropagation(); var T=TALK[(Math.random()*TALK.length)|0]; if(i===0&&!st().ta){ T=TALK[0]; } var wo=wearOf(i?'girl':'boy'); if(wo&&Math.random()<.6){ var nmw=OUTF[i?'girl':'boy'].filter(function(z){ return z[0]===wo; })[0][1]; T=['Look! I am a '+nmw+'!','¡Mirá! Soy '+nmw+'']; }
    bubble('<b>'+x[1]+':</b> "'+T[0]+'"<br><small>'+T[1]+'</small>',3000); sayE(T[0]); var I2=st(); I2.talk++; if(i===0)I2.ta=1; sv(); var bg=e.querySelector('.isl-bang'); if(bg)bg.remove(); checkMis(); }; }); }
 function goHome(){ close(); try{ openHome(); }catch(e){} }
 function place(k){ var I=st(), b=B[PICK]; if((S.gems||0)<b.p){ bubble('💎 Te faltan gemas'); return; } S.gems-=b.p; I.b[k]=PICK; if(!I.us)I.us={}; I.us[k]=Date.now(); I.u[k]=Date.now()+b.d*DAY; I.built++; var nm=b.en; MODE=null; PICK=null; sv();
@@ -127,11 +166,12 @@ function walkTo(x,y){ var f=document.getElementById('islFox'); if(!f)return; x=M
 function workers(){ [].forEach.call(OV.querySelectorAll('.isl-wk'),function(e){ var im=e.querySelector('img'), w=e.dataset.w, f=0; var t=setInterval(function(){ if(!document.body.contains(e))return clearInterval(t); f=(f+1)%4; im.src=A+'w_'+w+f+'.webp'; e.classList.remove('hop'); void e.offsetWidth; e.classList.add('hop'); if(w==='b'&&f===0)snd(500+Math.random()*200,.04,'square',.03,0); },900+Math.random()*400); }); }
 function petsWalk(){ [].forEach.call(OV.querySelectorAll('.isl-an.pet'),function(e){ function step(){ if(!document.body.contains(e))return; var x=15+Math.random()*70, y=50+Math.random()*24, cx=parseFloat(e.style.left); e.classList.toggle('flip',x<cx); e.style.left=x+'%'; e.style.top=y+'%'; setTimeout(step,3500+Math.random()*3000); } setTimeout(step,800+Math.random()*2000); }); }
 function walkers(){ [['islBoy','boy',[[30,60],[40,57],[36,66]]],['islGirl','girl',[[66,56],[60,62],[70,60]]]].forEach(function(x){ var e=document.getElementById(x[0]); if(!e)return; var i=0, im=e.querySelector('img'), fr=0;
-  function step(){ if(!document.body.contains(e))return; i=(i+1)%x[2].length; var p=x[2][i], cx=parseFloat(e.style.left); e.classList.toggle('flip',p[0]<cx); e.style.left=p[0]+'%'; e.style.top=p[1]+'%'; var t=setInterval(function(){ fr=1-fr; im.src=A+x[1]+fr+'.webp'; },220); setTimeout(function(){ clearInterval(t); setTimeout(step,1800+Math.random()*2500); },2600); }
+  function step(){ if(!document.body.contains(e))return; i=(i+1)%x[2].length; var p=x[2][i], cx=parseFloat(e.style.left); e.classList.toggle('flip',p[0]<cx); e.style.left=p[0]+'%'; e.style.top=p[1]+'%'; var t=setInterval(function(){ fr=1-fr; if(!wearOf(x[1]))im.src=A+x[1]+fr+'.webp'; else e.classList.toggle('bnc'); },220); setTimeout(function(){ clearInterval(t); setTimeout(step,1800+Math.random()*2500); },2600); }
   setTimeout(step,1000+Math.random()*1500); }); }
 function tick(){ if(!OV){ clearInterval(TK); return; } var I=st(), now=Date.now(), redraw=false;
  [].forEach.call(OV.querySelectorAll('[data-u]'),function(e){ var u=I.u[e.dataset.u]; if(!u||u<=now){ redraw=true; } else e.textContent='🏗️ '+left(u-now); });
  if(redraw){ var done=Object.keys(I.u).filter(function(k){ return I.u[k]<=now; }); done.forEach(function(k){ delete I.u[k]; }); sv(); if(MODE)return; draw(); done.forEach(function(k){ var p=PLOTS[k]; pop(p[0],p[1]-12,'✨ '+B[I.b[k]].en+'!'); sayE('The '+B[I.b[k]].en+' is ready!'); }); try{sWin();}catch(e){} }
+ var bk=OV.querySelector('[data-bk]'); if(bk&&I.bake){ if(I.bake.end<=now){ if(!MODE)draw(); } else bk.textContent='🔥 '+left(I.bake.end-now); }
  var g=OV.querySelector('[data-g]'); if(g&&now-I.h>=GROW&&!MODE)draw(); }
 
 /* 🚪 ADENTRO DE LOS EDIFICIOS (dueño 3/12): cada uno tiene su actividad con las palabras de su tema. 3 rondas; +5 💎 la primera visita del día. */
@@ -170,17 +210,27 @@ function enter(b){ var R=ROOM[b], I=st(); if(!R)return; var RV=document.createEl
   if(RSHOP[b]){ setTimeout(function(){ document.getElementById('irShop').classList.add('pulse'); roomShop(b,RV); },2200); if(OV)checkMis(); } else setTimeout(function(){ RV.remove(); if(OV){ draw(); checkMis(); } },2600); }
  setTimeout(next,500); }
 /* 🛒 tiendas adentro de los edificios */
+function bake(ri,RV){ var I=st(), R0=RECIPES[ri], order=shuffle(INGR.slice()), k=0, who=document.getElementById('irWho'), ask=document.getElementById('irAsk'), sh=document.getElementById('irShelf'), bs=document.getElementById('irBask');
+ if(!who)return; who.src=A+'bk_mix.webp'; bs.innerHTML=''; sh.innerHTML=''; var g=document.getElementById('irGm'); if(g)g.textContent='💎 '+S.gems;
+ shuffle(INGR.slice()).forEach(function(it){ var e=document.createElement('button'); e.className='isl-it'; e.innerHTML='<img src="'+A+it[0]+'.webp" alt="">'; e.onclick=function(){ sayE(it[1]);
+   if(it!==order[k]){ e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); try{sBad();}catch(_){} return; }
+   try{sGood();}catch(_){} e.style.visibility='hidden'; var sl=document.createElement('i'); sl.innerHTML='<img src="'+A+it[0]+'.webp" alt="">'; bs.appendChild(sl); k++; step(); }; sh.appendChild(e); });
+ function step(){ if(k>=order.length){ who.src=A+'bk_oven.webp'; ask.innerHTML='<b>Into the oven! 🔥</b><small>¡Al horno! Vuelve en '+R0[3]+' h: juntalo en la isla tocando la panadería</small>'; sayE('Into the oven!');
+   I.bake={i:ri,end:Date.now()+R0[3]*3600e3}; sv(); try{ sWin(); }catch(_){} setTimeout(function(){ who.src=A+'bk_give.webp'; },1800); return; }
+  var q='Add the '+order[k][1]+'!'; ask.innerHTML='<b>'+q+'</b><small>¡Agregá: '+order[k][1]+'!</small>'; sayE(q); }
+ step(); }
 var RSHOP={petshop:{t:'Adoptar',h:'🐾 Adoptá una mascota: va a pasear por tu isla'},barn:{t:'Animales',h:'🐄 Comprá animales: viven al lado del granero y te dan huevos, leche y lana'},
- bakery:{t:'Golosinas',h:'🍰 Comprale una golosina a tu mascota: se pone contenta y llena la pancita'},school:{t:'Figuritas',h:'📒 Comprá un sobre de figuritas para tu álbum'}};
+ bakery:{t:'Hornear',h:'🔥 Horneá con el oso (tarda unas horas) o comprá una golosina para tu mascota'},school:{t:'Figuritas',h:'📒 Comprá un sobre de figuritas para tu álbum'}};
 function roomShop(b,RV){ var I=st(), old=RV.querySelector('.isl-shop'); if(old)old.remove(); var d=document.createElement('div'); d.className='isl-shop'; var L=[];
  if(b==='petshop')L=Object.keys(PETS).map(function(k){ var own=(I.pets||[]).indexOf(k)>=0; return {k:k,img:'a_'+k,en:PETS[k][0],p:PETS[k][1],own:own}; });
  if(b==='barn')L=Object.keys(FARM).map(function(k){ var own=I.farm&&I.farm[k]!=null; return {k:k,img:'a_'+k,en:FARM[k][0],p:FARM[k][1],own:own,x:FARM[k][2]}; });
- if(b==='bakery')L=TREATS.map(function(t){ return {k:t[1],img:t[0],en:t[1],p:t[2],fd:t[3]}; });
+ if(b==='bakery')L=RECIPES.map(function(r,i){ return {k:'r'+i,img:r[0],en:r[1],p:r[2],bake:i,x:'🔥'+r[3]+'h',own:!!I.bake}; }).concat(TREATS.map(function(t){ return {k:t[1],img:t[0],en:t[1],p:t[2],fd:t[3]}; }));
  if(b==='school')L=[{k:'pack',img:'s_book',en:'sticker pack',p:40}];
- d.innerHTML='<div class="isl-shb"><b>'+RSHOP[b].h+'</b><div class="isl-shg">'+L.map(function(x,i){ return '<button class="isl-sh'+(x.own?' own':'')+'" data-i="'+i+'"><img src="'+A+x.img+'.webp" alt="">'+(x.x?'<i>'+x.x+'</i>':'')+'<small>'+x.en+'</small><em>'+(x.own?'✔ '+(b==='petshop'?'adoptado':'tuyo'):'💎 '+x.p)+'</em></button>'; }).join('')+'</div><button class="isl-shx">Listo ✔</button></div>';
+ d.innerHTML='<div class="isl-shb"><b>'+RSHOP[b].h+'</b><div class="isl-shg">'+L.map(function(x,i){ return '<button class="isl-sh'+(x.own?' own':'')+'" data-i="'+i+'"><img src="'+A+x.img+'.webp" alt="">'+(x.x?'<i>'+x.x+'</i>':'')+'<small>'+x.en+'</small><em>'+(x.own?(x.bake!=null?'🔥 horneando':'✔ '+(b==='petshop'?'adoptado':'tuyo')):'💎 '+x.p)+'</em></button>'; }).join('')+'</div><button class="isl-shx">Listo ✔</button></div>';
  RV.appendChild(d); d.querySelector('.isl-shx').onclick=function(){ d.remove(); };
  [].forEach.call(d.querySelectorAll('.isl-sh'),function(e){ e.onclick=function(){ var x=L[+e.dataset.i]; sayE(x.en); if(x.own){ return; }
   if((S.gems||0)<x.p){ e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); try{sBad();}catch(_){} return; }
+  if(x.bake!=null){ if(window.confirm&&!confirm('¿Hornear '+x.en+' por '+x.p+' 💎? Tarda '+RECIPES[x.bake][3]+' h'))return; S.gems-=x.p; sv(); d.remove(); bake(x.bake,RV); return; }
   if(window.confirm&&!confirm('¿Comprar '+x.en+' por '+x.p+' 💎?'))return; S.gems-=x.p;
   if(b==='petshop'){ (I.pets=I.pets||[]).push(x.k); sayE('Welcome home, little '+x.en+'!'); }
   if(b==='barn'){ I.farm=I.farm||{}; I.farm[x.k]=Date.now()-PROD; sayE('A '+x.en+' for the farm!'); }
@@ -188,6 +238,6 @@ function roomShop(b,RV){ var I=st(), old=RV.querySelector('.isl-shop'); if(old)o
   if(b==='school'){ try{ albGift(); }catch(_){} sayE('A sticker pack!'); }
   sv(); try{ sWin(); burst(50); }catch(_){} var g=document.getElementById('irGm'); if(g)g.textContent='💎 '+S.gems; roomShop(b,RV); }; }); }
 /* 📖 cada actividad/lección terminada adelanta 2 horas todas las obras */
-(function(){ var oc=window.countActivity; if(typeof oc!=='function')return; window.countActivity=function(){ try{ var I=S.isl; if(typeof REPLAY!=='undefined'&&REPLAY)I=null; if(I&&I.u){ var any=false; Object.keys(I.u).forEach(function(k){ I.u[k]-=BOOST; any=true; }); if(any){ sv(); setTimeout(function(){ try{ toast('🏗️ ¡Tu obra en la isla avanzó 2 horas!'); }catch(e){} },1800); } } }catch(e){} return oc.apply(this,arguments); }; })();
+(function(){ var oc=window.countActivity; if(typeof oc!=='function')return; window.countActivity=function(){ try{ var I=S.isl; if(typeof REPLAY!=='undefined'&&REPLAY)I=null; if(I&&I.u){ var any=false; Object.keys(I.u).forEach(function(k){ I.u[k]-=BOOST; any=true; }); if(I.other&&I.other.u)Object.keys(I.other.u).forEach(function(k){ I.other.u[k]-=BOOST; any=true; }); if(any){ sv(); setTimeout(function(){ try{ toast('🏗️ ¡Tu obra en la isla avanzó 2 horas!'); }catch(e){} },1800); } } }catch(e){} return oc.apply(this,arguments); }; })();
 window.__isl={finish:function(){ var I=st(); Object.keys(I.u).forEach(function(k){ I.u[k]=Date.now()-1; }); sv(); },enter:function(b){ enter(b); },st:st,place:function(k,b){ PICK=b; place(k); },harvest:function(){ harvest('br'); },draw:draw};
 })();
