@@ -201,7 +201,7 @@ function battle(L){ var G=st(); css();
   if(f.hp<=0)return; if(f.st.stun){ bubble('💤 '+f.nm+' está dormido esta ronda'); return; }
   if(f.q.length>=4){ bubble('Máximo 4 cartas por peleador'); return; }
   if(C.c>energy){ el.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:240}); bubble('⚡ Te falta energía'); try{sBad();}catch(e){} return; }
-  f.q.push(cd); energy-=C.c; try{sTap();}catch(e){} sayW(C.n,1); bubble(C.n+' · '+C.t,1500); paint(); }
+  f.q.push(cd); energy-=C.c; try{sTap();}catch(e){} bubble(C.n+' · '+C.t,1500); paint(); }
  function center(f){ var b=f.el2.querySelector('.cbR-body'); return [f.el2.offsetLeft+b.offsetLeft+b.offsetWidth/2,f.el2.offsetTop+b.offsetTop+b.offsetHeight/2]; }
  function pop(f,txt,col){ var c=center(f), p=document.createElement('div'); p.className='cb-pop'; p.style.left=c[0]+'px'; p.style.top=(c[1]-30)+'px'; p.style.color=col; p.textContent=txt; ar.appendChild(p); setTimeout(function(){ p.remove(); },1100); }
  function pose(f,k,ms){ var im=f.el2.querySelector('.cb-im'); if(f.hp<=0)return; im.src=f.boss?bimg(f.boss,k):fimg(f.sp,k,f.stg); if(ms)setTimeout(function(){ if(f.hp>0)im.src=f.boss?bimg(f.boss,0):fimg(f.sp,0); },ms); }
@@ -261,7 +261,7 @@ function battle(L){ var G=st(); css();
   pose(tgt,2,500); boom(tgt,C.el,m>1.2); if(!C._mel)anim(tgt,CARDFX[C._k]||HITFX[C.el]||'star',m>1.2?1.9:1.6,520); if(dmg>0){ knock(tgt); bigNum(tgt,'−'+dmg,m>1.2?'#FFE45C':'#fff',m>1.2?'💥 ¡SÚPER EFECTIVO!':null); } if(blk>0)setTimeout(function(){ crack(tgt,blk); },dmg>0?250:0); snd(150,.1,'square',.07,0); snd(90,.12,'sawtooth',.05,.04);
   
   if(C.stun&&tgt.hp>0){ tgt.st.stun=1; statusFx(tgt,'stun'); } if(C.poison&&tgt.hp>0){ tgt.st.poison=(tgt.st.poison||0)+C.poison; statusFx(tgt,'poison'); } if(C.burn&&tgt.hp>0){ tgt.st.burn=(tgt.st.burn||0)+C.burn; statusFx(tgt,'burn'); }
-  if(tgt.hp<=0){ snd(90,.4,'sawtooth',.09,0); koFx(tgt); sfx('ko'); pop(tgt,'K.O.','#fff'); if(target===tgt)target=null; } }
+  if(tgt.hp<=0){ snd(90,.4,'sawtooth',.09,0); koFx(tgt); sfx('ko'); if(target===tgt)target=null; } }
  async function doCard(src,cd,cb){ CD[cd.k]._k=cd.k; var C=CD[cd.k], foe=src.side==='me'?'en':'me'; if(src.hp<=0||over)return; pose(src,1,650);
   src.el2.querySelector('.cbR-body').animate([{transform:'none'},{transform:'translateX('+(src.side==='me'?6:-6)+'%)'},{transform:'none'}],{duration:320,easing:'ease-out'});
   if(C.a){ var tg=C.k==='all'?alive(foe):[C.k==='back'?back(foe):C.k==='weak'?weak(foe):front(foe)]; tg=tg.filter(Boolean);
@@ -292,7 +292,7 @@ function battle(L){ var G=st(); css();
    for(var j=0;j<f.q.length;j++){ await doCard(f,f.q[j],cb); if(check()){ show.remove(); ACT=null; return; } }
    show.remove(); (f.side==='me'?disc:enDisc).push.apply(f.side==='me'?disc:enDisc,f.q); f.q=[]; f.dn=1; ACT=null; paint(); await wait(250); }
   /* fin de ronda */
-  ALL.forEach(function(f){ if(f.hp<=0)return; var d=0; if(f.st.poison){ d+=15; f.st.poison--; } if(f.st.burn){ d+=20; f.st.burn--; } if(round>=10)d+=20*(round-9); f.sh=0; if(d){ f.hp=Math.max(0,f.hp-d); pop(f,'−'+d,'#C46BFF'); if(f.hp<=0)pop(f,'K.O.','#fff'); } });
+  ALL.forEach(function(f){ if(f.hp<=0)return; var d=0; if(f.st.poison){ d+=15; f.st.poison--; } if(f.st.burn){ d+=20; f.st.burn--; } if(round>=10)d+=20*(round-9); f.sh=0; if(d){ f.hp=Math.max(0,f.hp-d); pop(f,'−'+d,'#C46BFF');  } });
   if(check())return; round++; energy=Math.min(MAXE,energy+2); enE=Math.min(MAXE,enE+2); drawN(3); busy=false; paint();
   bubble('Ronda '+round+' · elegí tus cartas',1400); if(round===10)bubble('🌕 ¡Luna roja! Todos pierden vida al final de cada ronda',2600); }
  document.getElementById('cbBook').onclick=function(){ var l=hand.slice().sort(function(a,b){ return order().indexOf(ALL[a.o])-order().indexOf(ALL[b.o]); }); if(!l.length){ bubble('No tenés cartas en la mano'); return; } zoom(l); };
