@@ -172,6 +172,7 @@ function battle(L){ var G=st(); css();
  function front(side){ return alive(side).sort(function(x,y){ return x.pos-y.pos; })[0]; }
  function weak(side){ return alive(side).sort(function(x,y){ return x.hp/x.max-y.hp/y.max; })[0]; }
  function back(side){ return alive(side).sort(function(x,y){ return y.pos-x.pos; })[0]; }
+ function rank(f){ return order().filter(function(x){ return x.hp>0; }).indexOf(f)+1; } /* numeración 1,2,3… solo entre los que siguen en pie */
  function order(){ return ALL.slice().sort(function(a,b){ return (b.spd-a.spd)||(a.side==='me'?-1:1)||(a.pos-b.pos); }); }
  function build(side){ var d=[]; ALL.forEach(function(f,i){ if(f.side!==side)return; f.c.forEach(function(k){ d.push({k:k,o:i}); d.push({k:k,o:i}); }); if(f.boss)f.c.forEach(function(k){ d.push({k:k,o:i}); }); }); return shuffle(d); }
  deck=build('me'); enDeck=build('en');
@@ -188,7 +189,7 @@ function battle(L){ var G=st(); css();
   if(C.burn)L.push('🔥 Quemadura: le saca 20 por ronda durante <b>'+C.burn+' rondas</b>');
   if(C.el!=='neutral'){ var EN={fire:'Fuego',water:'Agua',nature:'Naturaleza'}, beats=BEAT[C.el], lose=Object.keys(BEAT).filter(function(x){ return BEAT[x]===C.el; })[0]; L.push(ELI[C.el]+' Es de <b>'+EN[C.el]+'</b>: pega <b>más fuerte</b> a '+ELI[beats]+' '+EN[beats]+' y más flojo a '+ELI[lose]+' '+EN[lose]); }
   if(C.el===f.el)L.push('✨ Es del mismo elemento que '+f.nm+': <b>+10%</b>');
-  L.push('🃏 La juega <b>'+f.nm+'</b> (ataca '+(order().indexOf(f)+1)+'º)');
+  L.push('🃏 La juega <b>'+f.nm+'</b> (ataca '+rank(f)+'º)');
   L.push('💡 Si un peleador juega 2 o más cartas en la ronda hace <b>¡Combo!</b> y pega más fuerte');
   return L; }
  function zoom(list,at){ var i=at||0, Z=document.createElement('div'); Z.className='cbR-zoom'; IN.appendChild(Z);
@@ -201,12 +202,12 @@ function battle(L){ var G=st(); css();
  function card(cd,cls){ var C=CD[cd.k]; return '<span class="cost">'+C.c+'</span><b class="nm">'+C.n+'</b><img class="art" src="'+cart(cd.k)+'" alt=""><span class="av">'+(C.a?'<i class="a">'+C.a+(C.hits?'×'+C.hits:'')+'</i>':'')+(C.d?'<i class="d">'+C.d+'</i>':'')+(C.h?'<i class="h">'+C.h+'</i>':'')+'</span><small class="tx">'+C.t+'</small>'+tgChip(C); }
  function tgChip(C){ if(C.a)return '<em class="tg">'+({all:'🎯 Todos',back:'🎯 El de atrás',weak:'🎯 El más débil'}[C.k]||'🎯 El de adelante')+'</em>'; if(C.h)return '<em class="tg h">'+(C.k==='healall'?'💚 Todo tu equipo':'💚 Tu más herido')+'</em>'; return '<em class="tg d">🛡️ Para sí mismo</em>'; }
  function paint(){ var ord=order();
-  ALL.forEach(function(f){ var d=f.el2; d.querySelector('.cb-hp div i').style.width=Math.max(0,f.hp/f.max*100)+'%'; d.classList.toggle('ko',f.hp<=0); d.classList.toggle('tgt',target===f&&f.hp>0); d.classList.toggle('active',ACT===f); var oi=ord.indexOf(f); d.querySelector('.cbR-num').textContent=f.hp>0?(oi+1)+'º':''; d.classList.toggle('done',!!f.dn&&busy); var wk=f.hp>0&&f.hp<=f.max*0.1; if(wk&&!f.wk){ f.wk=1; try{ tone(70,.18,'sine',.12,0); tone(70,.18,'sine',.12,.28); }catch(e){} } if(!wk)f.wk=0; d.classList.toggle('weak',wk);
+  ALL.forEach(function(f){ var d=f.el2; d.querySelector('.cb-hp div i').style.width=Math.max(0,f.hp/f.max*100)+'%'; d.classList.toggle('ko',f.hp<=0); d.classList.toggle('tgt',target===f&&f.hp>0); d.classList.toggle('active',ACT===f); d.querySelector('.cbR-num').textContent=f.hp>0?rank(f)+'º':''; d.classList.toggle('done',!!f.dn&&busy); var wk=f.hp>0&&f.hp<=f.max*0.1; if(wk&&!f.wk){ f.wk=1; try{ tone(70,.18,'sine',.12,0); tone(70,.18,'sine',.12,.28); }catch(e){} } if(!wk)f.wk=0; d.classList.toggle('weak',wk);
    d.classList.toggle('shld',f.sh>0); var sb=d.querySelector('.x-shield'); if(f.sh>0){ if(!sb){ d.querySelector('.cbR-body').insertAdjacentHTML('beforeend','<div class="x-shield"><b></b></div>'); sb=d.querySelector('.x-shield'); } sb.querySelector('b').textContent='🛡️ '+f.sh; } else if(sb)sb.remove(); d.querySelector('.cbR-sh').textContent=f.sh>0?f.sh:''; d.querySelector('.cbR-sh').style.display=f.sh>0?'':'none';
    var s=''; if(f.st.poison)s+='☠️'+f.st.poison; if(f.st.burn)s+='🔥'+f.st.burn; if(f.st.stun)s+='💤'; d.querySelector('.cb-stt').textContent=s;
    d.querySelector('.cbR-q').innerHTML=f.side==='me'&&!busy?f.q.map(function(cd){ return '<img src="'+cart(cd.k)+'" alt="">'; }).join(''):'';
    if(f.hp<=0&&!d.querySelector('.cb-im.rig')){ var im=d.querySelector('.cb-im'), ko=f.boss?bimg(f.boss,3):fimg(f.sp,3,f.stg); if(im.getAttribute('src')!==ko)im.src=ko; } });
-  document.getElementById('cbOrd').innerHTML=ord.map(function(f,i){ return (i?'<span class="cbR-ar">›</span>':'')+'<div class="cbR-o '+f.side+(f.hp<=0?' ko':'')+(ACT===f?' on':'')+(f.dn&&busy?' dn':'')+'"><img src="'+(f.boss?bimg(f.boss):fimg(f.sp,0,f.stg))+'" alt=""><b>'+(i+1)+'º</b>'+(ACT===f?'<i>▼</i>':'')+'</div>'; }).join('');
+  document.getElementById('cbOrd').innerHTML=ord.filter(function(x){ return x.hp>0; }).concat(ord.filter(function(x){ return x.hp<=0; })).map(function(f,i){ return (i?'<span class="cbR-ar">›</span>':'')+'<div class="cbR-o '+f.side+(f.hp<=0?' ko':'')+(ACT===f?' on':'')+(f.dn&&busy?' dn':'')+'"><img src="'+(f.boss?bimg(f.boss):fimg(f.sp,0,f.stg))+'" alt="">'+(f.hp>0?'<b>'+rank(f)+'º</b>':'')+(ACT===f?'<i>▼</i>':'')+'</div>'; }).join('');
   document.getElementById('cbRd').textContent='Ronda '+round+' · Nv '+L+(round>=10?' 🌕':'');
   document.getElementById('cbE').textContent=energy; document.getElementById('cbDk').textContent='🂠 '+deck.length;
   /* mano agrupada por peleador, en el orden en que juegan */
@@ -216,7 +217,7 @@ function battle(L){ var G=st(); css();
    cards.forEach(function(cd){ var C=CD[cd.k], qd=f.q.indexOf(cd)>=0, can=!busy&&!over&&f.hp>0&&!f.st.stun&&(qd||C.c<=energy)&&(qd||f.q.length<4);
     var b=document.createElement('button'); b.className='cbR-k el-'+C.el+(qd?' sel':'')+(can?'':' no'); b.innerHTML=card(cd);
     b.insertAdjacentHTML('beforeend','<span class="cbR-inf">?</span>'); b.onclick=function(ev){ if(ev.target.classList.contains('cbR-inf')){ ev.stopPropagation(); zoom([cd]); return; } pick(cd,b); }; row.appendChild(b); });
-   g.appendChild(row); g.insertAdjacentHTML('beforeend','<div class="cbR-gl"><img src="'+fimg(f.sp,0,f.stg)+'" alt=""><b>'+(ord.indexOf(f)+1)+'</b>'+(f.st.stun?'💤':'')+'</div>'); h.appendChild(g); });
+   g.appendChild(row); g.insertAdjacentHTML('beforeend','<div class="cbR-gl"><img src="'+fimg(f.sp,0,f.stg)+'" alt=""><b>'+(f.hp>0?rank(f):'')+'</b>'+(f.st.stun?'💤':'')+'</div>'); h.appendChild(g); });
   var eb=document.getElementById('cbEnd'); eb.disabled=busy||over; try{ aimLayer(); }catch(e){} }
  function pick(cd,el){ if(busy||over)return; var f=ALL[cd.o], C=CD[cd.k], i=f.q.indexOf(cd);
   if(i>=0){ f.q.splice(i,1); energy+=C.c; try{sTap();}catch(e){} paint(); return; }
@@ -314,8 +315,8 @@ function battle(L){ var G=st(); css();
   /* 📣 presenta el orden de la ronda: los números aparecen uno por uno */
   banner('⚔️ ¡Empieza la ronda '+round+'!','Atacan en este orden','go'); for(var z=0;z<ord.length;z++){ var fz=ord[z]; if(fz.hp<=0)continue; var nb=fz.el2.querySelector('.cbR-num'); nb.classList.remove('pp'); void nb.offsetWidth; nb.classList.add('pp'); try{ tone(500+z*90,.07,'triangle',.06,0); }catch(e){} await wait(260); }
   await wait(350);
-  for(var i=0;i<ord.length;i++){ var f=ord[i]; if(over)return; if(f.hp<=0){ f.q=[]; f.dn=1; continue; } if(f.st.stun){ banner((i+1)+'º · '+f.nm,'💤 Está dormido: pierde su turno',f.side); pop(f,'💤','#fff'); f.st.stun=0; f.q=[]; f.dn=1; paint(); await wait(900); continue; } if(!f.q.length){ f.dn=1; paint(); continue; }
-   ACT=f; paint(); banner((i+1)+'º · '+(f.side==='me'?'💙 ':'❤️ ')+f.nm+(f.side==='me'?' (tu equipo)':' (rival)'),f.q.length+' carta'+(f.q.length>1?'s':''),f.side); await wait(650); var show=document.createElement('div'); show.className='cbR-show'; show.className='cbR-show '+f.side; show.innerHTML='<div class="cbR-who"><img src="'+(f.boss?bimg(f.boss):fimg(f.sp,0,f.stg))+'" alt=""><b>'+f.nm+'</b></div>'+f.q.map(function(cd,qi){ return '<div class="cbR-k big2 el-'+CD[cd.k].el+'" data-q="'+qi+'">'+card(cd)+'</div>'; }).join('');
+  for(var i=0;i<ord.length;i++){ var f=ord[i]; if(over)return; if(f.hp<=0){ f.q=[]; f.dn=1; continue; } if(f.st.stun){ banner(rank(f)+'º · '+f.nm,'💤 Está dormido: pierde su turno',f.side); pop(f,'💤','#fff'); f.st.stun=0; f.q=[]; f.dn=1; paint(); await wait(900); continue; } if(!f.q.length){ f.dn=1; paint(); continue; }
+   ACT=f; paint(); banner(rank(f)+'º · '+(f.side==='me'?'💙 ':'❤️ ')+f.nm+(f.side==='me'?' (tu equipo)':' (rival)'),f.q.length+' carta'+(f.q.length>1?'s':''),f.side); await wait(650); var show=document.createElement('div'); show.className='cbR-show'; show.className='cbR-show '+f.side; show.innerHTML='<div class="cbR-who"><img src="'+(f.boss?bimg(f.boss):fimg(f.sp,0,f.stg))+'" alt=""><b>'+f.nm+'</b></div>'+f.q.map(function(cd,qi){ return '<div class="cbR-k big2 el-'+CD[cd.k].el+'" data-q="'+qi+'">'+card(cd)+'</div>'; }).join('');
    IN.appendChild(show); var bn=document.getElementById('cbBan'); if(bn)setTimeout(function(){ bn.classList.remove('on'); },600);
    var cb=f.q.length>=2?1+0.1*(f.q.length-1):1; if(cb>1){ pop(f,'¡Combo!','#FFE45C'); }
    await wait(500);
