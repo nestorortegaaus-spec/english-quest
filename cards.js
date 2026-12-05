@@ -64,7 +64,7 @@ var XTRA={fox:['firedash','flameguard'],dragon:['breath','scales'],lion:['roar',
 function baseCards(sp,c){ var b=(c||SP[sp].c).slice(); (XTRA[sp]||[]).forEach(function(k){ if(b.indexOf(k)<0)b.push(k); }); return b; }
 function cardsOf(m){ var c=baseCards(m.sp,m.c), e=EVO[m.sp]||[], s=stg(m); if(s>=2&&e[0])c.push(e[0]); if(s>=3&&e[1])c.push(e[1]); return c; }
 /* 🎨 arte de carta con el protagonista haciendo el poder: img/cb/c/p/<especie>_<carta>.webp (se lista en PART cuando la imagen existe) */
-var PART={};
+var PART={"dragon_breath":1,"dragon_claw":1,"dragon_fireball":1,"dragon_lava":1,"dragon_phoenix":1,"dragon_scales":1,"dragon_star":1,"fox_claw":1,"fox_fireball":1,"fox_firedash":1,"fox_flameguard":1,"fox_lava":1,"fox_phoenix":1,"fox_punch":1,"fox_shield":1,"lion_claw":1,"lion_fireball":1,"lion_phoenix":1,"lion_pounce":1,"lion_punch":1,"lion_roar":1,"lion_shield":1,"lion_star":1,"otter_bubble":1,"otter_bubbles":1,"otter_ice":1,"otter_punch":1,"otter_splash":1,"otter_tsunami":1,"otter_wave":1,"otter_whirl":1,"penguin_bubble":1,"penguin_ice":1,"penguin_icewall":1,"penguin_moon":1,"penguin_snowball":1,"penguin_tsunami":1,"penguin_wave":1,"penguin_whirl":1,"turtle_bubble":1,"turtle_ice":1,"turtle_leaf":1,"turtle_rain":1,"turtle_shellbash":1,"turtle_shield":1,"turtle_tsunami":1,"turtle_wave":1};
 function cart(k,sp){ if(sp&&PART[sp+'_'+k])return I+'c/p/'+sp+'_'+k+'.webp'; return I+'c/'+((CD[k]&&CD[k].art)||k)+'.webp'; }
 var PRICE={fox:180,bunny:180,penguin:200,turtle:200,lion:220,otter:220,owl:240,dragon:250};
 var UNLOCK={2:'dragon',4:'turtle',6:'owl',8:'lion',10:'otter'};
