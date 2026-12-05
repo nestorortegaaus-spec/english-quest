@@ -144,6 +144,10 @@ function wire(){ var I=st();
   if(b==='garden'){ if(o.classList.contains('ripe'))harvest(k); else { label(p[0],p[1],'carrots'); sayE('The carrots are growing'); bubble('🥕 Las zanahorias están creciendo'); } return; }
   if(b==='bakery'&&I.bake&&I.bake.end<=Date.now()){ var R0=RECIPES[I.bake.i]; I.bake=null; I.baked=(I.baked||0)+1; S.stars=(S.stars||0)+3; try{ var P=pet(); P.nd.food=Math.min(100,(P.nd.food||0)+50); P.nd.love=Math.min(100,(P.nd.love||0)+25); }catch(e){} sv();
    try{ sWin(); burst(50); }catch(e){} pop(p[0],p[1]-20,'🧺 '+R0[1]+'!'); setTimeout(function(){ pop(p[0]+6,p[1]-28,'+3 ⭐ · 🐾 😋'); },350); sayE('Fresh '+R0[1]+' for my pet!'); bubble('🧺 ¡Tus '+R0[1]+' están listos! Se los llevaste a tu mascota 🐾 +3 ⭐',3000); setTimeout(draw,1300); return; }
+  if(b==='fountain'){ if((S.gems||0)<3){ bubble('⛲ Tirá una moneda (3 💎) y pedí un deseo. ¡Te faltan gemas!'); sayE('wishing fountain'); return; }
+   S.gems-=3; var r=Math.random(), msg; try{ sTap(); }catch(e){} pop(p[0],p[1]-22,'🪙');
+   if(r<.15){ try{ albGift(); }catch(e){} msg='📒 ¡Un sobre de figuritas!'; } else if(r<.45){ var fr=['fpink','fyel','pot','tree','palm','bath'][(Math.random()*6)|0]; (I.dec=I.dec||[]).push([fr,Math.round((p[0]+(Math.random()<.5?-14:14))*10)/10,p[1]+6]); msg='🌸 ¡Apareció un '+DECOS[fr][0]+' al lado de la fuente!'; }
+   else { S.stars=(S.stars||0)+4; msg='⭐ ¡+4 estrellas!'; } sv(); setTimeout(function(){ try{ sWin(); burst(40); }catch(e){} sayE('Your wish came true!'); bubble('✨ Your wish came true! <br><small>'+msg+'</small>',3200); draw(); },700); return; }
   if(b==='chest'){ var td=new Date().toDateString(); if(I.chest!==td){ I.chest=td; S.gems=(S.gems||0)+3; sv(); try{ sWin(); }catch(e){} pop(p[0],p[1]-20,'💰 +3 💎'); sayE('Treasure!'); bubble('🏴‍☠️ ¡Tesoro! Volvé mañana para abrirlo de nuevo',2600); setTimeout(draw,1200); } else { label(p[0],p[1],'treasure chest'); sayE('treasure chest'); bubble('🏴‍☠️ Ya abriste el tesoro hoy. ¡Volvé mañana!'); } return; }
   if(ROOM[b]){ label(p[0],p[1],B[b].en); sayE(B[b].en); setTimeout(function(){ enter(b); },650); return; }
   label(p[0],p[1],B[b].en); sayE(B[b].en); bubble(B[b].es+' = <b>'+B[b].en+'</b>',2200); }; });
@@ -184,28 +188,49 @@ var ROOM={
   ask:function(x){ return ['I want a '+x+', please!','¡Quiero un '+x+'!']; }},
  barn:{bg:'in_barn',who:'girl',items:[['a_cow','cow','Moo'],['a_pig','pig','Oink oink'],['a_sheep','sheep','Baa'],['a_horse','horse','Neigh'],['a_chicken','chicken','Cluck cluck']],
   ask:function(x,n,it){ return ['Who says "'+it[2]+'"?','¿Quién dice "'+it[2]+'"?']; },snd:true}};
-var WHO={bear:['bear0','bear1','bear2','bear3'],owl:['s_owl','s_owl','s_owl','s_owl'],boy:['boy0','boy1','boy0','boy1'],girl:['girl0','girl1','girl0','girl1']};
-function enter(b){ var R=ROOM[b], I=st(); if(!R)return; var RV=document.createElement('div'); RV.className='isl-room'; var W=fit(); var round=0, need=0, got=0, cur=null, fails=0;
- var pick=shuffle(R.items).slice(0,R.many?6:5);
+/* 🆕 interiores nuevos (dueño 5/12) */
+ROOM.dive={bg:'in_dive',who:'boy',items:[['d_mask','diving mask'],['d_fins','flippers'],['d_snorkel','snorkel'],['d_board','surfboard'],['d_glasses','sunglasses']],ask:function(x){ return ['Give me the '+x+', please!','¡Dame: '+x+'!']; }};
+ROOM.food={bg:'in_food',who:'girl',items:[['d_fishchips','fish and chips'],['d_shrimp','shrimp'],['d_lobster','lobster'],['q_crab','crab'],['m_bread','bread']],ask:function(x){ return ['Can I have the '+x+', please?','¿Me das: '+x+'?']; }};
+ROOM.surf={bg:'in_surf',who:'boy',items:[['d_board','surfboard'],['d_hat','sun hat'],['d_glasses','sunglasses'],['d_flipflops','flip-flops'],['d_fins','flippers']],ask:function(x){ return ['I want the '+x+'!','¡Quiero: '+x+'!']; }};
+ROOM.aqua={bg:'in_aqua',who:'peng',items:[['q_clown','clownfish'],['q_octo','octopus'],['q_seahorse','seahorse'],['q_jelly','jellyfish'],['q_turtle','sea turtle'],['q_star','starfish'],['q_crab','crab']],ask:function(x){ return ['Feed the '+x+'!','¡Dale de comer: '+x+'!']; },tank:true};
+ROOM.light={bg:'in_light',who:'turt',find:true,items:[['l_boat','sailboat'],['l_whale','whale'],['l_dolphin','dolphin'],['l_pirate','pirate ship'],['l_gull','seagull'],['l_bottle','bottle'],['l_buoy','buoy'],['l_isle','little island'],['l_sub','submarine']],ask:function(x){ return ['Find the '+x+'!','🔭 ¡Encontrá: '+x+'!']; }};
+ROOM.blight=ROOM.light;
+ROOM.ice={bg:'in_ice',who:'seal',seq:function(){ var base=Math.random()<.5?['ic_cone','cone']:['ic_cup','cup'], sc=shuffle([['ic_straw','strawberry'],['ic_choc','chocolate'],['ic_van','vanilla'],['ic_mint','mint']]).slice(0,2), tp=shuffle([['ic_spr','sprinkles'],['ic_cherry','cherry'],['ic_sauce','chocolate sauce']])[0];
+  var ES={strawberry:'frutilla',chocolate:'chocolate',vanilla:'vainilla',mint:'menta',sprinkles:'confites',cherry:'cereza','chocolate sauce':'salsa de chocolate'};
+  return {q:['A '+base[1]+' with '+sc[0][1]+' and '+sc[1][1]+', and '+tp[1]+' on top, please!','Un '+(base[1]==='cone'?'cucurucho':'vasito')+' de '+ES[sc[0][1]]+' y '+ES[sc[1][1]]+', con '+ES[tp[1]]+' arriba'],steps:[base,sc[0],sc[1],tp]}; },
+ items:[['ic_cone','cone'],['ic_cup','cup'],['ic_straw','strawberry'],['ic_choc','chocolate'],['ic_van','vanilla'],['ic_mint','mint'],['ic_spr','sprinkles'],['ic_cherry','cherry'],['ic_sauce','chocolate sauce']]};
+ROOM.mill={bg:'in_mill',who:'mouse',seq:function(){ return {q:['Let\'s make flour!','¡Hagamos harina!'],steps:[['m_wheat','wheat','Bring the wheat!','¡Traé el trigo!'],['m_stone','millstone','Put it on the millstone!','¡Ponelo en la piedra!'],['m_bucket','bucket','Now the bucket!','¡Ahora el balde!'],['m_flour','flour','Fill the flour bag!','¡Llená la bolsa de harina!']]}; },
+ items:[['m_wheat','wheat'],['m_stone','millstone'],['m_bucket','bucket'],['m_flour','flour'],['m_grain','grain'],['m_bread','bread']],rounds:2};
+var TANK=[['q_clown','clownfish',15],['q_seahorse','seahorse',20],['q_star','starfish',15],['q_jelly','jellyfish',25],['q_octo','octopus',30],['q_turtle','sea turtle',35],['q_shark','shark',40],['q_whale','whale',50]];
+var WHO={peng:['q_peng','q_peng','q_peng','q_peng'],turt:['l_turtle','l_turtle','l_turtle','l_turtle'],seal:['ic_seal','ic_seal','ic_seal','ic_seal'],mouse:['m_mouse0','m_mouse1','m_mouse0','m_mouse2'],bear:['bear0','bear1','bear2','bear3'],owl:['s_owl','s_owl','s_owl','s_owl'],boy:['boy0','boy1','boy0','boy1'],girl:['girl0','girl1','girl0','girl1']};
+function enter(b){ var R=ROOM[b], I=st(); if(!R)return; var RV=document.createElement('div'); RV.className='isl-room'+(R.find?' find':'')+(R.seq?' seq':''); var W=fit(); var round=0, need=0, got=0, cur=null, fails=0;
+ var pick=R.seq?R.items.slice():shuffle(R.items).slice(0,R.find?7:R.many?6:5), steps=null, si=0, ROUNDS=R.rounds||3;
  RV.innerHTML='<div class="isl-rw" style="width:'+W+'px;height:'+(W*16/9)+'px"><div class="isl-rbg" style="background-image:url('+A+R.bg+'.jpg)"></div>'
   +'<div class="isl-who"><img id="irWho" src="'+A+WHO[R.who][0]+'.webp" alt=""><div class="isl-ask" id="irAsk"></div></div>'
-  +'<div class="isl-shelf" id="irShelf"></div><div class="isl-bask" id="irBask"></div><div class="isl-rst" id="irSt"></div></div>'
+  +'<div class="isl-tank" id="irTank"></div><div class="isl-findl" id="irFind"></div><div class="isl-shelf" id="irShelf"></div><div class="isl-bask" id="irBask"></div><div class="isl-rst" id="irSt"></div></div>'
   +'<div class="isl-top"><button class="isl-x" id="irX">←</button><div class="isl-nm">'+(window.uiLang&&uiLang()==='en'?B[b].en:B[b].es)+'</div><div class="isl-gm" id="irGm">💎 '+(S.gems||0)+'</div></div><div class="isl-say" id="irSay"></div>'+(RSHOP[b]?'<button class="isl-rsb" id="irShop">🛒<small>'+RSHOP[b].t+'</small></button>':'');
- document.body.appendChild(RV);
+ document.body.appendChild(RV); var ovf=Math.max(0,(W-window.innerWidth)/2); ['irShelf','irBask'].forEach(function(id){ var e=document.getElementById(id); if(e&&id==='irShelf'){ e.style.left=(ovf+8)+'px'; e.style.right=(ovf+8)+'px'; } }); var wh=RV.querySelector('.isl-who'); if(wh&&ovf)wh.style.left=(ovf+6)+'px'; var ak=document.getElementById('irAsk'); if(wh&&ak&&!R.find){ var ww=wh.offsetWidth; ak.style.width=Math.max(150,window.innerWidth-(ovf+6)-ww*0.92-12)+'px'; }
  function who(k){ document.getElementById('irWho').src=A+WHO[R.who][k]+'.webp'; }
  function say2(t,ms){ var e=document.getElementById('irSay'); e.innerHTML=t; e.classList.add('on'); clearTimeout(say2.t); say2.t=setTimeout(function(){ e.classList.remove('on'); },ms||2000); }
  document.getElementById('irX').onclick=function(){ RV.remove(); if(OV)draw(); }; var sb=document.getElementById('irShop'); if(sb)sb.onclick=function(){ roomShop(b,RV); };
- var sh=document.getElementById('irShelf'); pick.forEach(function(it){ var e=document.createElement('button'); e.className='isl-it'; e.innerHTML='<img src="'+A+it[0]+'.webp" alt="">'; e.onclick=function(){ tap(it,e); }; sh.appendChild(e); });
- function next(){ if(round>=3){ done(); return; } round++; got=0; fails=0; cur=pick[(Math.random()*pick.length)|0]; need=R.many&&Math.random()<.5?2:1; var Q=R.ask(cur[1],need,cur);
+ if(R.tank)(I.tank||[]).forEach(function(k,i){ var T=TANK.filter(function(t){ return t[0]===k; })[0]; if(!T)return; var f=document.createElement('img'); f.src=A+k+'.webp'; f.className='isl-swim'; f.style.top=(12+(i*13)%38)+'%'; f.style.animationDuration=(9+Math.random()*6)+'s'; f.style.animationDelay=(-Math.random()*8)+'s'; f.onclick=function(){ sayE(T[1]); }; document.getElementById('irTank').appendChild(f); });
+ var sh=document.getElementById(R.find?'irFind':'irShelf'), SPOT=shuffle([[14,22],[34,30],[60,24],[82,30],[24,48],[50,44],[74,52],[40,58],[86,14]]); pick.forEach(function(it,ii){ var e=document.createElement('button'); e.className='isl-it'; if(R.find){ e.style.left=SPOT[ii][0]+'%'; e.style.top=SPOT[ii][1]+'%'; } e.innerHTML='<img src="'+A+it[0]+'.webp" alt="">'; e.onclick=function(){ tap(it,e); }; sh.appendChild(e); });
+ function next(){ if(round>=ROUNDS){ done(); return; } round++; got=0; fails=0;
+  if(R.seq){ var O=R.seq(); steps=O.steps.map(function(x){ return pick.filter(function(it){ return it[0]===x[0]; })[0].concat([x[2],x[3]]); }); si=0; cur=steps[0]; need=steps.length; who(2);
+   document.getElementById('irAsk').innerHTML='<b>'+(cur[2]||O.q[0])+'</b><small>'+(cur[3]||O.q[1])+'</small>'; sayE(cur[2]||O.q[0],0.85); R._q=O.q;
+   document.getElementById('irBask').innerHTML=Array.apply(null,Array(need)).map(function(){ return '<i></i>'; }).join(''); document.getElementById('irSt').textContent='⭐ '+round+' / '+ROUNDS; return; }
+  cur=pick[(Math.random()*pick.length)|0]; need=R.many&&Math.random()<.5?2:1; var Q=R.ask(cur[1],need,cur);
   who(2); document.getElementById('irAsk').innerHTML=(R.snd?'🔊 ':'')+'<b>'+Q[0]+'</b><small>'+Q[1]+'</small>'; sayE(Q[0],0.85);
   document.getElementById('irBask').innerHTML=R.many?Array.apply(null,Array(need)).map(function(){ return '<i></i>'; }).join(''):'';
-  document.getElementById('irSt').textContent='⭐ '+round+' / 3'; }
+  document.getElementById('irSt').textContent='⭐ '+round+' / '+ROUNDS; }
  function tap(it,el){ sayE(it[1]); var r=el.getBoundingClientRect(); 
-  if(it!==cur){ fails++; el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); who(0); say2(it[1]+' ✗ · '+(fails>=2?'💡 '+cur[1]:'¡Probá otra vez!'),1600); try{sBad();}catch(e){} if(fails>=2){ [].forEach.call(sh.children,function(c,i){ if(pick[i]===cur)c.classList.add('hint'); }); } return; }
+  if(R.seq&&steps&&!cur[2]){ var rem=steps.slice(si); var hit=rem.filter(function(x){ return x[0]===it[0]; })[0]; if(hit){ steps.splice(steps.indexOf(hit),1); steps.splice(si,0,hit); cur=hit; } } /* helado: cualquier orden */
+  if(it[0]!==cur[0]){ fails++; el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); who(0); say2(it[1]+' ✗ · '+(fails>=2?'💡 '+cur[1]:'¡Probá otra vez!'),1600); try{sBad();}catch(e){} if(fails>=2){ [].forEach.call(sh.children,function(c,i){ if(pick[i][0]===cur[0])c.classList.add('hint'); }); } return; }
   [].forEach.call(sh.children,function(c){ c.classList.remove('hint'); });
-  got++; try{sGood();}catch(e){} var sl=document.querySelectorAll('#irBask i')[got-1]; if(sl)sl.innerHTML='<img src="'+A+it[0]+'.webp" alt="">';
-  if(got>=need){ who(3); var ok=R.snd?'Yes! The '+cur[1]+' says '+cur[2].toLowerCase()+'!':'Thank you!'; say2('✔ '+ok,1600); sayE(ok); setTimeout(next,1700); } }
- function done(){ var today=new Date().toDateString(), first=!(I.vis&&I.vis[b]===today); if(!I.vis)I.vis={}; I.vis[b]=today; if(first){ S.gems=(S.gems||0)+5; } I.visit=(I.visit||0)+1; sv();
+  got++; try{sGood();}catch(e){} var sl=document.querySelectorAll('#irBask i')[got-1]; if(sl)sl.innerHTML='<img src="'+A+it[0]+'.webp" alt="">'; if(R.find){ el.classList.add('found'); }
+  if(R.seq&&got<need){ si++; cur=steps[si]; if(cur[2]){ document.getElementById('irAsk').innerHTML='<b>'+cur[2]+'</b><small>'+cur[3]+'</small>'; sayE(cur[2],0.85); } who(got%2?1:2); return; }
+  if(got>=need){ who(3); var ok=R.snd?'Yes! The '+cur[1]+' says '+cur[2].toLowerCase()+'!':b==='mill'?'Fresh flour!':b==='ice'?'Yummy! Thank you!':R.find?'You found the '+cur[1]+'!':'Thank you!'; if(b==='mill'){ I.flour=Math.min(5,(I.flour||0)+1); sv(); } say2('✔ '+ok,1600); sayE(ok); setTimeout(next,1700); } }
+ function done(){ var today=new Date().toDateString(), first=!(I.vis&&I.vis[b]===today); if(!I.vis)I.vis={}; I.vis[b]=today; if(first){ S.gems=(S.gems||0)+5; } I.visit=(I.visit||0)+1; sv(); if(b==='mill')setTimeout(function(){ say2('🌾 Tenés '+(I.flour||0)+' bolsa'+((I.flour||0)>1?'s':'')+' de harina: ¡la panadería hornea en la mitad de tiempo!',3200); },300);
   try{ sWin(); burst(70); }catch(e){} who(3); sayE('Great job!'); document.getElementById('irAsk').innerHTML='<b>🎉 Great job!</b><small>¡Muy bien!'+(first?' +5 💎':'')+'</small>'; document.getElementById('irBask').innerHTML='';
   if(RSHOP[b]){ setTimeout(function(){ document.getElementById('irShop').classList.add('pulse'); roomShop(b,RV); },2200); if(OV)checkMis(); } else setTimeout(function(){ RV.remove(); if(OV){ draw(); checkMis(); } },2600); }
  setTimeout(next,500); }
@@ -216,16 +241,18 @@ function bake(ri,RV){ var I=st(), R0=RECIPES[ri], order=shuffle(INGR.slice()), k
    if(it!==order[k]){ e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); try{sBad();}catch(_){} return; }
    try{sGood();}catch(_){} e.style.visibility='hidden'; var sl=document.createElement('i'); sl.innerHTML='<img src="'+A+it[0]+'.webp" alt="">'; bs.appendChild(sl); k++; step(); }; sh.appendChild(e); });
  function step(){ if(k>=order.length){ who.src=A+'bk_oven.webp'; ask.innerHTML='<b>Into the oven! 🔥</b><small>¡Al horno! Vuelve en '+R0[3]+' h: juntalo en la isla tocando la panadería</small>'; sayE('Into the oven!');
-   I.bake={i:ri,end:Date.now()+R0[3]*3600e3}; sv(); try{ sWin(); }catch(_){} setTimeout(function(){ who.src=A+'bk_give.webp'; },1800); return; }
+   var fl=(I.flour||0)>0; if(fl)I.flour--; I.bake={i:ri,end:Date.now()+R0[3]*3600e3*(fl?0.5:1)}; if(fl)setTimeout(function(){ ask.innerHTML='<b>Into the oven! 🔥</b><small>🌾 Con la harina del molino: ¡tarda la mitad! ('+(R0[3]/2)+' h)</small>'; },50); sv(); try{ sWin(); }catch(_){} setTimeout(function(){ who.src=A+'bk_give.webp'; },1800); return; }
   var q='Add the '+order[k][1]+'!'; ask.innerHTML='<b>'+q+'</b><small>¡Agregá: '+order[k][1]+'!</small>'; sayE(q); }
  step(); }
-var RSHOP={petshop:{t:'Adoptar',h:'🐾 Adoptá una mascota: va a pasear por tu isla'},barn:{t:'Animales',h:'🐄 Comprá animales: viven al lado del granero y te dan huevos, leche y lana'},
+var RSHOP={aqua:{t:'Peces',h:'🐠 Comprá animales para el acuario: van a nadar en el tanque'},ice:{t:'Helados',h:'🍦 Comprale un helado a tu mascota'},petshop:{t:'Adoptar',h:'🐾 Adoptá una mascota: va a pasear por tu isla'},barn:{t:'Animales',h:'🐄 Comprá animales: viven al lado del granero y te dan huevos, leche y lana'},
  bakery:{t:'Hornear',h:'🔥 Horneá con el oso (tarda unas horas) o comprá una golosina para tu mascota'},school:{t:'Figuritas',h:'📒 Comprá un sobre de figuritas para tu álbum'}};
 function roomShop(b,RV){ var I=st(), old=RV.querySelector('.isl-shop'); if(old)old.remove(); var d=document.createElement('div'); d.className='isl-shop'; var L=[];
  if(b==='petshop')L=Object.keys(PETS).map(function(k){ var own=(I.pets||[]).indexOf(k)>=0; return {k:k,img:'a_'+k,en:PETS[k][0],p:PETS[k][1],own:own}; });
  if(b==='barn')L=Object.keys(FARM).map(function(k){ var own=I.farm&&I.farm[k]!=null; return {k:k,img:'a_'+k,en:FARM[k][0],p:FARM[k][1],own:own,x:FARM[k][2]}; });
  if(b==='bakery')L=RECIPES.map(function(r,i){ return {k:'r'+i,img:r[0],en:r[1],p:r[2],bake:i,x:'🔥'+r[3]+'h',own:!!I.bake}; }).concat(TREATS.map(function(t){ return {k:t[1],img:t[0],en:t[1],p:t[2],fd:t[3]}; }));
  if(b==='school')L=[{k:'pack',img:'s_book',en:'sticker pack',p:40}];
+ if(b==='aqua')L=TANK.map(function(t){ return {k:t[0],img:t[0],en:t[1],p:t[2],own:(I.tank||[]).indexOf(t[0])>=0}; });
+ if(b==='ice')L=[{k:'i1',img:'ic_cone',en:'ice cream cone',p:6,fd:20},{k:'i2',img:'ic_cup',en:'ice cream cup',p:9,fd:30},{k:'i3',img:'ic_cherry',en:'super sundae',p:15,fd:50}];
  d.innerHTML='<div class="isl-shb"><b>'+RSHOP[b].h+'</b><div class="isl-shg">'+L.map(function(x,i){ return '<button class="isl-sh'+(x.own?' own':'')+'" data-i="'+i+'"><img src="'+A+x.img+'.webp" alt="">'+(x.x?'<i>'+x.x+'</i>':'')+'<small>'+x.en+'</small><em>'+(x.own?(x.bake!=null?'🔥 horneando':'✔ '+(b==='petshop'?'adoptado':'tuyo')):'💎 '+x.p)+'</em></button>'; }).join('')+'</div><button class="isl-shx">Listo ✔</button></div>';
  RV.appendChild(d); d.querySelector('.isl-shx').onclick=function(){ d.remove(); };
  [].forEach.call(d.querySelectorAll('.isl-sh'),function(e){ e.onclick=function(){ var x=L[+e.dataset.i]; sayE(x.en); if(x.own){ return; }
@@ -236,6 +263,8 @@ function roomShop(b,RV){ var I=st(), old=RV.querySelector('.isl-shop'); if(old)o
   if(b==='barn'){ I.farm=I.farm||{}; I.farm[x.k]=Date.now()-PROD; sayE('A '+x.en+' for the farm!'); }
   if(b==='bakery'){ try{ var P=pet(); P.nd.food=Math.min(100,(P.nd.food||0)+x.fd); P.nd.love=Math.min(100,(P.nd.love||0)+15); }catch(_){} sayE('Yummy! A '+x.en+' for my pet!'); }
   if(b==='school'){ try{ albGift(); }catch(_){} sayE('A sticker pack!'); }
+  if(b==='aqua'){ (I.tank=I.tank||[]).push(x.k); sayE('A '+x.en+' for the aquarium!'); var f=document.createElement('img'); f.src=A+x.k+'.webp'; f.className='isl-swim'; f.style.top='30%'; document.getElementById('irTank').appendChild(f); }
+  if(b==='ice'){ try{ var P2=pet(); P2.nd.food=Math.min(100,(P2.nd.food||0)+x.fd); P2.nd.love=Math.min(100,(P2.nd.love||0)+20); }catch(_){} sayE('Yummy! Ice cream for my pet!'); }
   sv(); try{ sWin(); burst(50); }catch(_){} var g=document.getElementById('irGm'); if(g)g.textContent='💎 '+S.gems; roomShop(b,RV); }; }); }
 /* 📖 cada actividad/lección terminada adelanta 2 horas todas las obras */
 (function(){ var oc=window.countActivity; if(typeof oc!=='function')return; window.countActivity=function(){ try{ var I=S.isl; if(typeof REPLAY!=='undefined'&&REPLAY)I=null; if(I&&I.u){ var any=false; Object.keys(I.u).forEach(function(k){ I.u[k]-=BOOST; any=true; }); if(I.other&&I.other.u)Object.keys(I.other.u).forEach(function(k){ I.other.u[k]-=BOOST; any=true; }); if(any){ sv(); setTimeout(function(){ try{ toast('🏗️ ¡Tu obra en la isla avanzó 2 horas!'); }catch(e){} },1800); } } }catch(e){} return oc.apply(this,arguments); }; })();

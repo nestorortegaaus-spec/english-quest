@@ -437,6 +437,11 @@ body.mic-on .screen.on{box-shadow:inset 0 0 0 7px #2FBF5B;transition:box-shadow 
 .isl-cd.xm{background:linear-gradient(180deg,#fff,#e8f6ff);border-color:#ff8a8a;} .isl-cd.xm:before{content:'🎄';position:absolute;margin:-6px 0 0 -6px;font-size:14px;} .isl-cd{position:relative;}
 .isl-np.bnc img{transform:translateY(-3px);} .isl-np.flip.bnc img{transform:scaleX(-1) translateY(-3px);}
 .isl-bk{position:absolute;width:12%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;animation:islBob .8s infinite;filter:drop-shadow(0 0 8px #ffe45c);} .isl-bk img{width:100%;}
+.isl-room.find .isl-who{top:64%;left:2%;width:30%;} .isl-room.find .isl-ask{left:100%;top:10%;width:190%;}
+.isl-findl{position:absolute;left:0;right:0;top:0;height:62%;z-index:2;} .isl-findl .isl-it{position:absolute;width:15%;aspect-ratio:1/1;background:none;box-shadow:none;padding:0;transform:translate(-50%,-50%);animation:islBob 2.4s ease-in-out infinite;}
+.isl-findl .isl-it.found{filter:drop-shadow(0 0 10px #ffe45c);transform:translate(-50%,-50%) scale(1.25);} .isl-findl .isl-it.hint{box-shadow:none;filter:drop-shadow(0 0 12px #ffd34d);}
+.isl-tank{position:absolute;left:14%;right:6%;top:9%;height:44%;z-index:2;overflow:hidden;pointer-events:none;} .isl-swim{position:absolute;width:15%;left:-20%;animation:islSwim 12s linear infinite;pointer-events:auto;} @keyframes islSwim{0%{left:-20%;transform:translateY(0)}25%{transform:translateY(-8px)}50%{transform:translateY(6px)}75%{transform:translateY(-4px)}100%{left:105%;transform:translateY(0)}}
+.isl-room.seq .isl-bask{top:50%;} .isl-room.seq .isl-shelf{gap:1.5%;} .isl-room.seq .isl-it{width:17.5%;padding:2.5%;margin-bottom:1.5%;}
 .hm-entry.isl{background:linear-gradient(90deg,#3FC6E8,#3FCF8B)!important;box-shadow:0 4px 0 #1E8F7A!important;}
 .hm-entries{display:flex;gap:8px;margin:0 14px 6px;} .hm-entries .ar-entry{margin:0;flex:1;font-size:13px;padding:8px 10px;}
 .hm-entry{background:linear-gradient(90deg,#FF9A3C,#F25F8B)!important;box-shadow:0 4px 0 #C2476B!important;}
@@ -3219,7 +3224,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='5/12 · v327';
+var APP_VER='5/12 · v328';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -5066,7 +5071,7 @@ if('serviceWorker' in navigator){
 <script src="prush.js?v=2"></script>
 <script src="chaos.js?v=10"></script>
 <script src="cards.js?v=14"></script>
-<script src="isla.js?v=6"></script>
+<script src="isla.js?v=11"></script>
 <script src="i18n.js?v=2"></script>
 <script src="lessonx.js?v=2"></script>
 <script src="cert.js?v=7"></script>
