@@ -621,3 +621,4 @@ le acepte la voz a la nena.
 - 📖 Álbum: +48 figuritas (lugares de la ciudad, partes de la casa, paisajes, cielo, animales bebés del bosque) → 1215 dibujadas (v400).
 - 📖 Álbum: +24 figuritas de VERBOS como escenitas (see, hear, smell, kick, sweep, yawn, whisper…) → 1239 dibujadas (v401).
 - 📖 Álbum: +24 figuritas de SENTIMIENTOS (proud, brave, jealous, nervous, curious, lonely, grumpy, amazed, homesick, lucky…) → 1263 dibujadas (v402).
+- 📖 Álbum: +24 figuritas de verbos 2 (cocina, compartir, moverse) → 1287 dibujadas (v403).

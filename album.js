@@ -47,7 +47,8 @@ var ALB_HAS=('koala panda squirrel hedgehog raccoon beaver parrot flamingo peaco
  +'son daughter uncle aunt cousin tourist flight_attendant diver astronomer actor lawyer architect engineer marine_biologist game_designer youtuber magician juggler jester hero villain skeleton cyclops sea_monster '
  +'post_office police_station fire_station train_station toy_store theater restaurant market supermarket palace skate_park classroom playground garden garage bathroom living_room basement balcony chimney mailbox waterfall valley jungle glacier canyon meadow stream pebble branch sunset dawn moonlight thunderstorm constellation hurricane chipmunk bear_cub doe owlet fox_cub guinea_pig termite flea turkey_hen whiskers mane termite_mound '
  +'see hear smell taste touch hide kick throw catch sit stand crawl carry fall push pull sweep feed yawn snore blink giggle stretch whisper '
- +'proud brave jealous embarrassed grateful nervous curious disappointed friendly lazy lonely grumpy hopeful relaxed cheerful sleepy stressed amazed furious delighted homesick relieved lucky thirsty').split(' '); /* hojas 7, 8 y 9 (dueño 3/12) */
+ +'proud brave jealous embarrassed grateful nervous curious disappointed friendly lazy lonely grumpy hopeful relaxed cheerful sleepy stressed amazed furious delighted homesick relieved lucky thirsty '
+ +'mix bake pour peel stir chop squeeze spread give share wait knock fold fix float melt grow shake spin bounce tiptoe nod hop twirl').split(' '); /* hojas 7, 8 y 9 (dueño 3/12) */
 var UI='img/alb/ui_';
 function slug(en){ return String(en).toLowerCase().replace(/[^a-z0-9]+/g,'_'); }
 function hasArt(w){ return ALB_HAS.indexOf(slug(w.en))>=0; }
