@@ -119,11 +119,11 @@ function noRuns(){ if((S.crys||0)<1){ toast('Se terminaron las peleas. ¡Estudi�
  host().innerHTML='<div class="cb-scr"><div class="cb-logo"><b>¿OTRA RONDA?</b></div><div class="cb-info">Usá 1 🔮 para 3 peleas más (tenés '+S.crys+')</div><button class="cb-go" id="cbMore">🔮 ¡Sí, a pelear!</button><button class="cb-b2" id="cbOut">Salir</button></div>';
  document.getElementById('cbMore').onclick=function(){ S.crys--; save(); RUN=3; home(); }; document.getElementById('cbOut').onclick=function(){ openArcade(); }; }
 /* ---------------- mapa de aventura ---------------- */
-var MAPP=[[[43,90],[30,70],[68,50],[48,35],[55,14]],[[48,90],[37,70],[58,52],[62,36],[50,13]],[[52,92],[56,74],[47,57],[28,40],[68,22]],[[55,90],[38,72],[62,52],[52,34],[62,14]],[[50,90],[37,72],[57,55],[30,38],[57,22]],[[42,90],[55,72],[45,56],[50,38],[33,14]],[[55,90],[50,72],[70,55],[45,38],[55,22]]], ZN=['Pradera Arcoíris','Bosque de Musgo','Costa de Coral','Montañas de Hielo','Bosque de las Sombras','Portales Flotantes','Castillo Real'], ZBG={2:'img/cb/bg/z2.jpg'}, MI='img/cb/map/';
+var MAPP=[[[48,90],[28,70],[66,48],[36,29],[68,13]],[[40,90],[27,66],[64,43],[42,27],[68,14]],[[50,90],[30,68],[60,48],[32,29],[62,14]],[[55,90],[38,72],[62,52],[52,34],[62,14]],[[34,90],[62,68],[33,49],[63,32],[58,21]],[[52,90],[57,70],[30,43],[73,32],[70,18]],[[46,90],[55,72],[48,55],[60,40],[64,27]]], ZN=['Pradera Arcoíris','Bosque de Musgo','Costa de Coral','Montañas de Hielo','Bosque de las Sombras','Portales Flotantes','Castillo Real'], ZBG={2:'img/cb/bg/z2.jpg'}, MI='img/cb/map/', MAR=['2/3','2/3','2/3','480/1347','2/3','2/3','2/3'];
 function zoneOf(L){ return (Math.ceil(L/5)-1)%7; }
 function mapScr(walk){ GAME.stop(); css(); var G=st(), lap=Math.floor((G.lv-1)/35), base=lap*35, cur=G.lv-base, lead=mon(G.team[0]);
  var h='<div class="cbM" id="cbM"><div class="cbM-hd"><button class="cbM-bk" id="cbMb">◀</button><b id="cbMt"></b><small>⚔️ '+RUN+' · 🪙 '+G.coins+'</small></div><div class="cbM-col" id="cbMc">';
- for(var z=6;z>=0;z--){ h+='<div class="cbM-z" style="background-image:url('+MI+'z'+(z+1)+'.jpg)">';
+ for(var z=6;z>=0;z--){ h+='<div class="cbM-z" style="aspect-ratio:'+MAR[z]+';background-image:url('+MI+'z'+(z+1)+'.jpg)">';
   var BO=BOSS[z%BOSS.length];
   MAPP[z].forEach(function(p,k){ var n=z*5+k+1, L=base+n, boss=k===4, s=n<cur?'d':n===cur?'c':'l', im=boss?(s==='d'?'n_bossok':'n_boss'):(s==='d'?'n_done':s==='c'?'n_cur':s==='l'?'n_lock':'n_normal');
    if(k>0&&n<=cur){ var q=MAPP[z][k-1]; h+='<img class="cbM-paw" src="'+MI+'paws.webp" alt="" style="left:'+((p[0]+q[0])/2)+'%;top:'+((p[1]+q[1])/2)+'%">'; }
