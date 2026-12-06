@@ -3254,7 +3254,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='5/12 · v370';
+var APP_VER='5/12 · v371';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3272,7 +3272,7 @@ var CARTS=[
  {id:'maze',n:'Maze Quest',e:'🦊',p:3000,d:'Comé las gemas, juntá las letras de la palabra y escapá de las nubecitas'},
  {id:'lp',n:'Letter Pop',e:'✨',p:4000,d:'Combiná piezas mágicas y armá palabras en inglés con sus letras'},
  {id:'cc',n:'Cristales del Caos',e:'💎',p:2500,d:'Puzles mágicos: gravedad dinámica, portales conectados y ¡CAOS TOTAL!'},
- {id:'cb',n:'Arena Mágica',e:'🃏',p:2500,d:'Peleas por turnos con cartas: armá tu equipo de 3, jugá cartas de poder y criá nuevos peleadores'},
+ {id:'cb',n:'Arena Mágica',e:'🃏',p:5000,d:'Peleas por turnos con cartas: armá tu equipo de 3, jugá cartas de poder y criá nuevos peleadores'},
  {id:'pr',n:'Portal Rush',e:'🌀',p:2000,d:'Volá por el cielo mágico y pasá por los portales con las letras de la palabra'},
 ];
 /* ✅ APROBACIÓN DE JUEGOS (dueño 1/12): los juegos nuevos no aparecen en la Sala hasta que el padre los aprueba
