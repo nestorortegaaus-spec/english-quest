@@ -3271,7 +3271,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='6/12 · v406';
+var APP_VER='6/12 · v407';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4048,7 +4048,8 @@ function startBalloons(u,lv){
 /* 👾 MONSTRUO: dale de comer lo que pide */
 function startMonster(u,lv){
  lv=lv||1; var host=gSetup('👾 Monstruo · Nivel '+lv);
- var pool=uniqEmo(wordsOf(u)), R=Math.min(12,7+lv), r=0, NOPT=lv>=2?6:4, two=lv>=3;
+ if((Array.isArray(u)?u:[u]).every(function(i){return UNITS[i]&&UNITS[i].isP;}))u=2; /* frases: "I want a Thank you" no tiene sentido → comida */
+var pool=uniqEmo(wordsOf(u)), R=Math.min(12,7+lv), r=0, NOPT=lv>=2?6:4, two=lv>=3;
  var MONS=['👾','🐲','🦖','🐙','🦕'], mon=MONS[(lv-1)%MONS.length];
  function round(){ if(!GAME.on)return;
   if(r>=R){finishGameNode('👾 ¡Monstruo feliz!','Le diste de comer '+R+' veces 😋');return;}
@@ -4078,7 +4079,7 @@ function startSort(u,lv){
  lv=lv||1; var host=gSetup('🗂️ Ordená · Nivel '+lv);
  var us=Array.isArray(u)?u.slice():[u];
  us=us.filter(function(i){return !UNITS[i].isP;});
- if(us.length<2){var oth=[];for(var i=0;i<12;i++)if(us.indexOf(i)<0&&!UNITS[i].isP)oth.push(i);us.push(pickR(oth));}
+ if(us.length<2){var oth=[];for(var i=0;i<12;i++)if(us.indexOf(i)<0&&!UNITS[i].isP)oth.push(i);oth=shuffle(oth);while(us.length<2&&oth.length)us.push(oth.pop());} /* si la unidad era de frases quedaban menos de 2 cajas → error */
  us=shuffle(us).slice(0,2);
  var A=UNITS[us[0]],B=UNITS[us[1]], items=shuffle(A.w.map(function(w){return {w:w,s:0};}).concat(B.w.map(function(w){return {w:w,s:1};})));
  var GOAL=Math.min(items.length,10+lv), n=0, ok=0, lives=3, speed=Math.min(3.2,1.1+0.3*(lv-1));
