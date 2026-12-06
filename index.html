@@ -3118,7 +3118,7 @@ function askPin(title,ok){ pinPad(title,'Escribí la clave de padres',function(v
 /* 🧪 MODO PRUEBA DE PADRES: jugar cualquier juego de la Sala sin tocar el avance de la nena.
    Se guarda una copia de S, save() no escribe nada y la nube no sube; al salir del juego S vuelve exacto a la copia. */
 var TEST_SNAP=null;
-function testGame(id,prep){ sTap(); TEST_SNAP=JSON.stringify(S); if(prep)try{ prep(); }catch(e){} if(!S.carts)S.carts=[]; if(S.carts.indexOf(id)<0)S.carts.push(id); S.crys=Math.max(S.crys||0,crysMax()); S.arcadeOff=false;
+function testGame(id,prep){ sTap(); TEST_SNAP=JSON.stringify(S); if(prep)try{ prep(); }catch(e){} if(!S.carts)S.carts=[]; if(S.carts.indexOf(id)<0)S.carts.push(id); S.crys=Math.max(S.crys||0,crysMax()); S.gems=Math.max(S.gems||0,9999); S.arcadeOff=false;
  playCart(id); }
 function endTest(){ if(!TEST_SNAP)return; var snap=JSON.parse(TEST_SNAP); TEST_SNAP=null; Object.keys(S).forEach(function(k){ delete S[k]; }); Object.assign(S,snap); ARCADE_RET=false; try{ GAME.stop(); }catch(e){} save(); }
 function openParentsGate(){ sTap(); askPin('Panel para padres',function(){ renderParents(); show('s-parents'); }); }
@@ -3255,7 +3255,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='5/12 · v365';
+var APP_VER='5/12 · v366';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
