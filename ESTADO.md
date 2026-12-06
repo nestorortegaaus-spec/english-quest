@@ -609,3 +609,4 @@ le acepte la voz a la nena.
 ### Pendiente
 - Publicar (o no) Maze Quest, Cristales del Caos y Portal Rush: decide el dueño.
 - Más vocabulario, más frases y más juegos para aprender (backlog de arriba).
+- 📖 Álbum: +48 figuritas (Playa, Estaciones, Cocina, Arte, Tecnología, Viaje, Mar, Insectos, Plaza, Mi Cuarto, Granja, Frutas, empanada) → 831 dibujadas (v391). Recorte nuevo: scratchpad cutblob.py (detecta cada dibujo aunque las filas se toquen). Faltan 1239 palabras sin dibujo.
