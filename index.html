@@ -626,6 +626,12 @@ body.mic-on .screen.on{box-shadow:inset 0 0 0 7px #2FBF5B;transition:box-shadow 
 .gr-ready{background:linear-gradient(160deg,#FFF6DE,#fff);border:3px solid #FFD36B;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px;margin-bottom:10px;text-align:center;}
 .gr-ready b{font-size:15px;color:var(--ink);} .gr-ready span{font-size:12px;font-weight:800;color:var(--muted);}
 .gr-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}
+.gr-ph{position:relative;border:0;font:inherit;cursor:pointer;} .gr-un{position:absolute;top:-8px;right:-6px;background:#FF4D6D;color:#fff;font-style:normal;font-weight:900;font-size:11px;padding:2px 7px;border-radius:10px;box-shadow:0 2px 4px rgba(0,0,0,.25);animation:grPu 1.2s ease-in-out infinite;z-index:2;} @keyframes grPu{50%{transform:scale(1.15);}} .gr-pcn{font-style:normal;font-size:10px;font-weight:900;color:#C9851A;}
+.pc-no{font-size:13px;color:var(--muted);} .gr-img.sm{width:100px;height:100px;} .pcl{max-height:88vh;} .pcl-sub{margin:0;font-weight:800;color:var(--muted);font-size:13px;}
+.pcl-list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px;min-height:0;flex:1;}
+.pcl-it{display:flex;align-items:center;gap:10px;text-align:left;background:#FFFBF0;border:2px dashed #E0A82E;border-radius:14px;padding:8px 10px;font:inherit;position:relative;cursor:pointer;}
+.pcl-it i{font-style:normal;font-size:28px;} .pcl-it span{display:flex;flex-direction:column;gap:2px;} .pcl-it b{font-size:14px;color:var(--ink);} .pcl-it small{font-size:12px;font-weight:700;color:var(--muted);}
+.pcl-it.nw{background:#FFF1C9;border-style:solid;} .pcl-it em{position:absolute;top:-7px;right:8px;background:#FF4D6D;color:#fff;font-style:normal;font-size:10px;font-weight:900;padding:1px 6px;border-radius:8px;}
 .gr-ph{background:#fff;border-radius:12px;padding:6px 4px 8px;box-shadow:0 3px 8px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;transform:rotate(-2deg);}
 .gr-ph:nth-child(even){transform:rotate(2deg);} .gr-ph img{width:100%;height:80px;object-fit:contain;background:#EAF5FF;border-radius:8px;} .gr-ph b{font-size:12px;} .gr-ph small{font-size:10px;font-weight:800;color:var(--muted);}
 .gr-img{width:150px;height:170px;object-fit:contain;margin:0 auto;display:block;}
@@ -3254,7 +3260,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='6/12 · v384';
+var APP_VER='6/12 · v385';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3650,7 +3656,7 @@ function renderHome(){
 function homeRowHTML(h){ var html='';
 html+='<div class="hm-h2"><b>👥 Mis amigos <small>('+h.own.length+'/'+MAX_PETS+')</small></b><button onclick="sTap();var r=document.querySelector(\'.hm-row\');r.classList.toggle(\'all\');this.textContent=r.classList.contains(\'all\')?\'Ver menos ←\':\'Ver todos →\'">Ver todos →</button></div><div class="hm-row">'+FRIENDS.slice().sort(function(a,b){ function rk(x){ return x.id===h.cur?0:h.own.indexOf(x.id)>=0?1:2; } return rk(a)-rk(b)||FRIENDS.indexOf(a)-FRIENDS.indexOf(b); }).map(function(x){var own=h.own.indexOf(x.id)>=0, pp=own?h.pets[x.id]:null, alert=own&&(pp.stage===0||petMood(pp)!=='happy');
    return '<button class="hm-fr'+(x.id===h.cur?' on':'')+(own?'':' lock')+'" onclick="homePick(\''+x.id+'\')">'+(alert?'<em>!</em>':'')+(own&&x.id===buddyId()?'<i class="hm-bag">🎒</i>':'')+(own&&pp.stage===0?'<div class="hm-mini"><b class="fe">🥚</b></div>':own&&petArt(x.id,pp.stage)?'<div class="hm-mini"><img src="'+petArt(x.id,pp.stage)+'_idle.webp" alt=""></div>':own?friendHTML(x,'hm-mini'):'<div class="hm-mini"><img src="'+(NEW_FRIENDS.indexOf(x)>=0?'img/pet/'+x.id+'_1_idle.webp':'img/friend_'+x.id+'.png')+'" alt=""></div>')+'<span>'+(own?x.n:x.ex?(gradHas(x.id)?'🎓 '+x.n:exShop()?friendPrice(x)+' 💎':'🎓 ???'):x.p?x.p+' 💎':'Gratis')+'</span></button>';}).join('')+'</div>';
-  if(h.grads&&h.grads.length)html+='<div class="hm-h">🎓 Amigos que crecieron</div><div class="gr-wall">'+h.grads.map(function(g){return '<div class="gr-ph"><img src="'+gradImg(g.id)+'" alt=""><b>'+g.n+'</b><small>'+g.days+' días cuidado'+'</small></div>';}).join('')+'</div>'; 
+  if(h.grads&&h.grads.length)html+='<div class="hm-h">🎓 Amigos que crecieron <small style="font-weight:700;opacity:.7">· tocá uno para leer sus postales</small></div><div class="gr-wall">'+h.grads.map(function(g,gi){return '<button class="gr-ph" onclick="gradMail('+gi+')">'+(g.un?'<em class="gr-un">💌 '+g.un+'</em>':'')+'<img src="'+gradImg(g.id)+'" alt=""><b>'+g.n+'</b><small>'+g.days+' días cuidado'+'</small><i class="gr-pcn">💌 '+(g.pc||0)+' postal'+((g.pc||0)===1?'':'es')+'</i></button>';}).join('')+'</div>'; 
  return html; }
 /* cuando ya se despidió toda la 1ª generación, se acabaron las sorpresas: los amigos sorpresa que no le tocaron pasan a la tienda */
 function exShop(){ var h=S.home; return !!(h&&h.gen1&&h.gen1.length===0); }
@@ -3700,13 +3706,48 @@ function graduate(){ var h=hData(), f=friendById(h.cur), p=pet(); if(!petReady(p
   document.getElementById('grOk').onclick=function(){ ov.remove(); renderHome(); if(nb){ petAnim('a-hatch',1500); homeSay(nb.egg?'Tap the egg!':'Hello! I am a baby '+nb.en+'!'); } };
  },7000);
 }
-function maybePostcard(){ var h=hData(); if(!h.grads||!h.grads.length)return; if(Date.now()-(h.pcT||0)<20*3600000)return; if(Math.random()<0.4){h.pcT=Date.now()-14*3600000;save();return;}
- h.pcT=Date.now(); var g=h.grads[(Math.random()*h.grads.length)|0]; if(!S.pdeck)S.pdeck={}; var d=S.pdeck.pc||(S.pdeck.pc={q:[]}); if(!d.q.length)d.q=shuffle(POSTCARDS.map(function(_,i){return i;})); var c=POSTCARDS[d.q.shift()]; save();
+/* 💌 POSTALES DE LOS AMIGOS QUE CRECIERON: cada amigo tiene su propia vida (lugar, casa, trabajo, hobby, amigo nuevo, comida)
+   y la va contando en postales que llegan de a una (≈1 por día, por turnos entre los amigos). Quedan guardadas en g.pc (cantidad) y g.un (sin leer). */
+var PC_PL=[['a sunny beach','una playa soleada','🏖️','a little house next to the sea','una casita al lado del mar'],['a snowy village','un pueblo con nieve','🏔️','a warm wooden house','una casa calentita de madera'],['the big jungle','la gran selva','🌴','a house in a tall tree','una casa arriba de un árbol alto'],['a big city','una ciudad grande','🏙️','an apartment on the tenth floor','un departamento en el piso diez'],['a happy farm','una granja alegre','🚜','a red barn with a garden','un granero rojo con jardín'],['a magic forest','un bosque mágico','🌲','a round house under a big tree','una casa redonda debajo de un árbol grande'],['a quiet lake','un lago tranquilo','🏞️','a house on the lake','una casa sobre el lago'],['an island in the sea','una isla en el mar','🏝️','a house with a blue door','una casa con una puerta azul']];
+var PC_NAT={penguin:1,seal:7,turtle:7,frog:6,monkey:2,tiger:2,koala:5,owl:5,panda:5,lion:2,elephant:2,giraffe:2,bear:1,dragon:5,unicorn:5};
+var PC_JB=[['I work at a bakery. I make bread every morning!','Trabajo en una panadería. ¡Hago pan todas las mañanas!','🥖'],['I work at a school. I help the little ones read!','Trabajo en una escuela. ¡Ayudo a los chiquitos a leer!','🏫'],['I work at a hospital. I help sick animals get better!','Trabajo en un hospital. ¡Ayudo a los animales enfermos a curarse!','🏥'],['I work at a zoo. I feed the animals every day!','Trabajo en un zoológico. ¡Les doy de comer a los animales todos los días!','🦒'],['I work at the fire station. I help people every day!','Trabajo en el cuartel de bomberos. ¡Ayudo a la gente todos los días!','🚒'],['I work at a library. I love books!','Trabajo en una biblioteca. ¡Me encantan los libros!','📚'],['I work at a restaurant. I cook pasta and pizza!','Trabajo en un restaurante. ¡Cocino fideos y pizza!','🍝'],['I work in a big garden. I plant flowers and trees!','Trabajo en un jardín grande. ¡Planto flores y árboles!','🌷'],['I drive a school bus! I take children to school!','¡Manejo un micro escolar! ¡Llevo a los chicos a la escuela!','🚌'],['I paint pictures! Today I painted the sky!','¡Pinto cuadros! ¡Hoy pinté el cielo!','🎨']];
+var PC_HB=[['play soccer','playing soccer','jugar al fútbol','⚽'],['dance','dancing','bailar','💃'],['play the guitar','playing the guitar','tocar la guitarra','🎸'],['swim','swimming','nadar','🏊'],['ride my bike','riding my bike','andar en bici','🚲'],['read stories','reading stories','leer cuentos','📖'],['take photos','taking photos','sacar fotos','📷'],['sing songs','singing songs','cantar canciones','🎤'],['fly my kite','flying my kite','remontar mi barrilete','🪁'],['draw','drawing','dibujar','✏️']];
+var PC_FR=[['a funny monkey','un mono divertido','🐒'],['a little duck','un patito','🦆'],['a kind elephant','un elefante bueno','🐘'],['a fast rabbit','un conejo rápido','🐇'],['a big bear','un oso grande','🐻'],['a smart parrot','un loro inteligente','🦜'],['a shy deer','un ciervo tímido','🦌'],['a happy dolphin','un delfín feliz','🐬']];
+var PC_FD=[['pancakes','panqueques','🥞'],['fruit salad','ensalada de frutas','🍓'],['soup','sopa','🍲'],['ice cream','helado','🍦'],['fish','pescado','🐟'],['pizza','pizza','🍕'],['honey','miel','🍯'],['corn','choclo','🌽']];
+function pcLife(g){ var n=0; for(var i=0;i<g.id.length;i++)n=(n*31+g.id.charCodeAt(i))%9973;
+ return {P:PC_PL[PC_NAT[g.id]!=null?PC_NAT[g.id]:n%PC_PL.length],J:PC_JB[(n>>1)%PC_JB.length],H:PC_HB[(n>>2)%PC_HB.length],F:PC_FR[(n>>3)%PC_FR.length],D:PC_FD[(n>>4)%PC_FD.length]}; }
+function pcText(g,i){ var L=pcLife(g), P=L.P, J=L.J, H=L.H, F=L.F, D=L.D, K=(S.name&&S.name!=='Explorador')?S.name:'my friend';
+ var C=[
+  ['Hi '+K+'! I arrived at '+P[0]+'! It is beautiful here.','¡Hola '+K+'! ¡Llegué a '+P[1]+'! Acá es hermoso.',P[2]],
+  ['I live in '+P[3]+'. Come and visit me!','Vivo en '+P[4]+'. ¡Vení a visitarme!','🏠'],
+  ['I have a new friend: '+F[0]+'! We play together every day.','¡Tengo un amigo nuevo: '+F[1]+'! Jugamos juntos todos los días.',F[2]],
+  [J[0],J[1],J[2]],
+  ['On weekends I like to '+H[0]+'. It is so much fun!','Los fines de semana me gusta '+H[2]+'. ¡Es re divertido!',H[3]],
+  ['We eat '+D[0]+' almost every day. Yummy! Do you like '+D[0]+'?','Comemos '+D[1]+' casi todos los días. ¡Qué rico! ¿A vos te gusta?',D[2]],
+  ['Today it rained a lot. I jumped in the puddles with '+F[0]+'!','Hoy llovió mucho. ¡Salté en los charcos con '+F[1]+'!','🌧️'],
+  ['I remember when you gave me food and hugs. Thank you!','Me acuerdo cuando me dabas comida y abrazos. ¡Gracias!','💕'],
+  ['Today is my birthday! My friends made me a big cake!','¡Hoy es mi cumpleaños! ¡Mis amigos me hicieron una torta grande!','🎂'],
+  ['I went on a trip by train. I saw mountains and rivers!','Me fui de viaje en tren. ¡Vi montañas y ríos!','🚂'],
+  ['I won a prize for '+H[1]+'! I am so happy!','¡Gané un premio por '+H[2]+'! ¡Estoy muy feliz!','🏆'],
+  ['How are you, '+K+'? Are you learning a lot of English?','¿Cómo estás, '+K+'? ¿Estás aprendiendo mucho inglés?','💌'],
+  ['At night I look at the stars and I think of you. Good night!','De noche miro las estrellas y pienso en vos. ¡Buenas noches!','🌙'],
+  ['Now I can '+H[0]+' very well. Can you '+H[0]+' too?','Ahora sé '+H[2]+' muy bien. ¿Vos también sabés?',H[3]]];
+ if(i<C.length)return C[i];
+ var k=(i-C.length+((pcLife(g).J[0].length)%POSTCARDS.length))%POSTCARDS.length; return POSTCARDS[k]; }
+function pcShow(g,i,onClose){ var c=pcText(g,i), ov=document.createElement('div'); ov.className='pk-ov';
+ ov.innerHTML='<div class="pk-box pc"><div class="pc-stamp">'+c[2]+'</div><h2>💌 Postal de '+g.n+' <small class="pc-no">#'+(i+1)+'</small></h2><img class="gr-img" src="'+gradImg(g.id)+'" alt=""><div class="pc-en">'+c[0]+'</div><div class="pc-es">'+c[1]+'</div><div style="display:flex;gap:8px;justify-content:center"><button class="btn ghost" id="pcHear">🔊 Escuchar</button><button class="btn teal" id="pcOk">¡Qué lindo!</button></div></div>';
+ document.body.appendChild(ov); setTimeout(function(){ say(c[0]); },400);
+ document.getElementById('pcHear').onclick=function(){ say(c[0],0.75); }; document.getElementById('pcOk').onclick=function(){ ov.remove(); sTap(); if(onClose)onClose(); }; }
+function gradMail(gi){ var h=hData(), g=h.grads[gi]; if(!g)return; var n=g.pc||0, un=g.un||0; g.un=0; save();
  var ov=document.createElement('div'); ov.className='pk-ov';
- ov.innerHTML='<div class="pk-box pc"><div class="pc-stamp">'+c[2]+'</div><h2>💌 ¡Postal de '+g.n+'!</h2><img class="gr-img" src="'+gradImg(g.id)+'" alt=""><div class="pc-en">'+c[0]+'</div><div class="pc-es">'+c[1]+'</div><div style="display:flex;gap:8px"><button class="btn ghost" id="pcHear">🔊 Escuchar</button><button class="btn teal" id="pcOk">¡Qué lindo!</button></div></div>';
- document.body.appendChild(ov); sWin(); setTimeout(function(){say(c[0]);},500);
- document.getElementById('pcHear').onclick=function(){say(c[0],0.75);}; document.getElementById('pcOk').onclick=function(){ov.remove();sTap();}; }
-
+ var list=''; for(var i=n-1;i>=0;i--){ var c=pcText(g,i); list+='<button class="pcl-it'+(i>=n-un?' nw':'')+'" data-i="'+i+'"><i>'+c[2]+'</i><span><b>'+c[0]+'</b><small>'+c[1]+'</small></span>'+(i>=n-un?'<em>NUEVA</em>':'')+'</button>'; }
+ ov.innerHTML='<div class="pk-box pcl"><h2>💌 Postales de '+g.n+'</h2><img class="gr-img sm" src="'+gradImg(g.id)+'" alt=""><p class="pcl-sub">'+(n?'Te mandó '+n+' postal'+(n===1?'':'es')+' contando su vida nueva':'Todavía no llegó ninguna postal. ¡Pronto te va a escribir!')+'</p><div class="pcl-list">'+list+'</div><button class="btn teal" id="pclOk">Cerrar</button></div>';
+ document.body.appendChild(ov); sTap();
+ [].forEach.call(ov.querySelectorAll('.pcl-it'),function(b){ b.onclick=function(){ var i=+b.dataset.i, c=pcText(g,i); b.classList.remove('nw'); var e=b.querySelector('em'); if(e)e.remove(); say(c[0],0.85); }; });
+ document.getElementById('pclOk').onclick=function(){ ov.remove(); renderHome(); }; }
+function maybePostcard(){ var h=hData(); if(!h.grads||!h.grads.length)return; if(Date.now()-(h.pcT||0)<20*3600000)return; if(Math.random()<0.3){h.pcT=Date.now()-14*3600000;save();return;}
+ h.pcT=Date.now(); var g=h.grads.slice().sort(function(a,b){ return (a.pc||0)-(b.pc||0); })[0], i=g.pc||0; g.pc=i+1; g.un=(g.un||0)+1; save();
+ sWin(); pcShow(g,i,function(){ g.un=Math.max(0,(g.un||0)-1); save(); renderHome(); }); }
 function setBuddy(){ var h=hData(), f=friendById(h.cur); if(pet().stage===0)return; h.buddy=f.id; save(); sWin(); burst(60); renderHome(); setPose&&setPose('happy',1200,true); homeSay('Yay! Let\'s go on an adventure!','¡Bien! ¡Vamos de aventura!'); toast('🎒 '+f.n+' te acompaña en el camino y en los juegos'); }
 function homeAct(k){ if(HOME_BUSY)return; var p=pet();
  if(k==='play'&&p&&p.sick){ sBad(); petAnim('a-wiggle',600); homeSay('I feel sick… I can\'t play now.','Me siento mal… ahora no puedo jugar.'); return; }
