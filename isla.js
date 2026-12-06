@@ -62,7 +62,7 @@ function lvUp(L){ var d=document.createElement('div'); d.className='isl-lvup'; v
  d.innerHTML='<div class="lvb"><div class="lvs">⭐</div><b>Level '+L+'!</b><span>¡Tu isla subió al nivel '+L+'!</span><em>🎁 +20 💎</em>'+(u.length?'<div class="lvu"><small>🔓 Nuevo para desbloquear:</small>'+u.map(function(x){ return '<p>'+x+'</p>'; }).join('')+'</div>':'')+'<button>¡Genial! ✔</button></div>';
  document.body.appendChild(d); try{ sWin(); burst(120); }catch(e){} sayE('Level '+L+'! Your island is growing!'); d.querySelector('button').onclick=function(){ d.remove(); if(OV)draw(); }; }
 function isle(){ return (S.isl&&S.isl.isle)||1; }
-function swapIsle(){ var I=st(), o=I.other||{b:{},u:{},us:{},dec:[]}; I.other={b:I.b,u:I.u,us:I.us||{},dec:I.dec||[]}; I.b=o.b; I.u=o.u; I.us=o.us; I.dec=o.dec; I.isle=isle()===2?1:2; FOX=null; sv(); draw(); sayE(I.isle===2?'Welcome to Sea Island!':'Back home!'); }
+function swapIsle(){ var I=st(), o=I.other||{b:{},u:{},us:{},dec:[]}; I.other={b:I.b,u:I.u,us:I.us||{},dec:I.dec||[]}; I.b=o.b; I.u=o.u; I.us=o.us; I.dec=o.dec; I.isle=isle()===2?1:2; FOX=null; sv(); draw(); setTimeout(checkMis,700); sayE(I.isle===2?'Welcome to Sea Island!':'Back home!'); }
 function st(){ if(!S.isl)S.isl={b:{tl:'home',br:'garden'},u:{},h:0,car:0,talk:0,built:0,m:{i:0,base:0}}; return S.isl; }
 function sv(){ try{save();}catch(e){} }
 function sayE(t,r){ try{ say(t,r||0.9); }catch(e){} }
@@ -95,7 +95,7 @@ function ML(){ return isle()===2?MIS2:MIS; } function MS(){ var I=st(); if(isle(
 function cnt(k){ var I=st(); if(MIS2.some(function(m){ return m.k===k; })&&k!=='ord')return I[k]||0; return k==='car'?I.car:k==='talk'?I.talk:k==='visit'?(I.visit||0):k==='deco'?(I.decN||0):k==='ord'?(I.ordN||0):I.built; }
 function mis(){ var L=ML(); return L[MS().i%L.length]; }
 function misProg(){ var M=mis(); return Math.max(0,Math.min(M.n,cnt(M.k)-MS().base)); }
-window.openIsland=function(){ try{sTap();}catch(e){} st(); if(OV)OV.remove(); OV=document.createElement('div'); OV.className='isl-ov'; document.body.appendChild(OV); MODE=null; PICK=null; draw(); clearInterval(TK); TK=setInterval(tick,1000);
+window.openIsland=function(){ try{sTap();}catch(e){} st(); if(OV)OV.remove(); OV=document.createElement('div'); OV.className='isl-ov'; document.body.appendChild(OV); MODE=null; PICK=null; draw(); clearInterval(TK); TK=setInterval(tick,1000); setTimeout(checkMis,900);
  try{ var k='islTip'; if(!localStorage.getItem(k)){ localStorage.setItem(k,1); setTimeout(function(){ bubble('🏝️ ¡Tu isla! Tocá la casita para ir con tu mascota. Con 🔨 construís con tus gemas',4200); },600); } }catch(e){} };
 function close(){ clearInterval(TK); if(OV){ OV.remove(); OV=null; } }
 function fit(){ var w=window.innerWidth, h=window.innerHeight; return Math.min(Math.max(w,h*9/16),h*0.75); } /* llena la pantalla (recorta un poco los costados del mar) */
@@ -267,7 +267,12 @@ function place(k){ var I=st(), b=B[PICK]; if((S.gems||0)<b.p){ bubble('💎 Te f
 function harvest(k){ var I=st(), p=PLOTS[k]; I.h=Date.now(); I.car+=3; addXP(3); S.gems=(S.gems||0)+2; sv(); try{sGood();}catch(e){} sayE('Three carrots!'); pop(p[0],p[1]-10,'+3 🥕'); setTimeout(function(){ pop(p[0]+8,p[1]-18,'+2 💎'); },300);
  var w=OV.querySelector('.isl-w'); for(var i=0;i<3;i++){ var c=document.createElement('img'); c.src=A+'harvest.webp'; c.className='isl-fly'; c.style.left=p[0]+'%'; c.style.top=p[1]+'%'; w.appendChild(c); (function(c,i){ setTimeout(function(){ c.style.left='88%'; c.style.top='12%'; c.style.opacity='.2'; },60+i*120); setTimeout(function(){ c.remove(); },1200); })(c,i); }
  setTimeout(function(){ draw(); checkMis(); },1150); }
-function checkMis(){ var I=st(), M=mis(), Q=MS(), L=ML(); if(cnt(M.k)-Q.base>=M.n){ S.gems=(S.gems||0)+10; addXP(10); Q.i++; Q.base=cnt(L[Q.i%L.length].k); sv(); setTimeout(function(){ try{ sWin(); burst(60); }catch(e){} bubble('🎉 ¡Misión cumplida! +10 💎',2600); sayE('Mission complete!'); draw(); },400); } else { var e=document.querySelector('.isl-mis em'); if(e)e.textContent=misProg()+'/'+M.n; } }
+function checkMis(){ var I=st(), done=0;
+ /* revisa las misiones de LAS DOS islas: un contador (decoraciones, pedidos…) puede subir estando en la otra isla */
+ [1,2].forEach(function(n){ if(n===2&&!I.bridge)return; var L=n===2?MIS2:MIS, Q=n===2?(I.m2||(I.m2={i:0,base:0})):I.m; if(!Q)return;
+  var M=L[Q.i%L.length]; if(cnt(M.k)-Q.base>=M.n){ S.gems=(S.gems||0)+10; addXP(10); Q.i++; Q.base=cnt(L[Q.i%L.length].k); done++; } });
+ if(done){ sv(); setTimeout(function(){ try{ sWin(); burst(60); }catch(e){} bubble('🎉 ¡Misión cumplida! +'+(10*done)+' 💎',2600); sayE('Mission complete!'); draw(); },400); }
+ else { var M=mis(), e=document.querySelector('.isl-mis em'); if(e)e.textContent=misProg()+'/'+M.n; } }
 function walkTo(x,y){ var f=document.getElementById('islFox'); if(!f)return; x=Math.max(8,Math.min(92,x)); y=Math.max(40,Math.min(80,y)); var cx=parseFloat(f.style.left), cy=parseFloat(f.style.top), d=Math.hypot(x-cx,y-cy), ms=Math.max(300,d*45);
  f.style.transition='left '+ms+'ms linear,top '+ms+'ms linear'; f.classList.toggle('flip',x<cx); f.style.left=x+'%'; f.style.top=y+'%'; FOX=[x,y]; var im=f.querySelector('img'), fr=0;
  clearInterval(walkTo.t); walkTo.t=setInterval(function(){ fr=(fr+1)%4; im.src=A+'fox'+fr+'.webp'; },140); setTimeout(function(){ clearInterval(walkTo.t); im.src=A+'fox0.webp'; },ms); }
