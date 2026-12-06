@@ -67,8 +67,7 @@ function st(){ if(!S.isl)S.isl={b:{tl:'home',br:'garden'},u:{},h:0,car:0,talk:0,
 function sv(){ try{save();}catch(e){} }
 function sayE(t,r){ try{ say(t,r||0.9); }catch(e){} }
 function snd(f,d,ty,v,w){ try{ tone(f,d,ty,v,w); }catch(e){} }
-var MIS2=[{k:'chestN',n:1,ic:'sea_chest',t:'Abrí el cofre del tesoro',en:'Open the treasure chest'},{k:'iceN',n:1,ic:'ic_cone',t:'Armá un helado en la heladería',en:'Make an ice cream'},{k:'aquaN',n:1,ic:'q_clown',t:'Alimentá a los peces del acuario',en:'Feed the fish'},
- {k:'build2',n:1,ic:'sea_castle',t:'Construí algo en la Isla del Mar',en:'Build on Sea Island'},{k:'lightN',n:1,ic:'l_turtle',t:'Buscá cosas con el catalejo del faro',en:'Use the spyglass'},{k:'ord',n:1,ic:'girl0',t:'Cumplí 1 pedido de un vecino',en:'Complete 1 neighbor order'},{k:'seaRoom',n:2,ic:'d_mask',t:'Ayudá en 2 negocios del Mar',en:'Help in 2 sea shops'}];
+var MIS2=[{k:'build2',n:1,ic:'sea_castle',t:'Construí algo en la Isla del Mar',en:'Build on Sea Island'},{k:'ord',n:1,ic:'girl0',t:'Cumplí 1 pedido de un vecino',en:'Complete 1 neighbor order'},{k:'iceN',n:1,ic:'ic_cone',t:'Armá un helado en la heladería',en:'Make an ice cream'},{k:'lightN',n:1,ic:'l_turtle',t:'Buscá cosas con el catalejo del faro',en:'Use the spyglass'},{k:'seaRoom',n:2,ic:'d_mask',t:'Ayudá en 2 negocios del Mar',en:'Help in 2 sea shops'},{k:'aquaN',n:1,ic:'q_clown',t:'Alimentá a los peces del acuario',en:'Feed the fish'},{k:'chestN',n:1,ic:'sea_chest',t:'Abrí el cofre del tesoro',en:'Open the treasure chest'}];
 function ML(){ return isle()===2?MIS2:MIS; } function MS(){ var I=st(); if(isle()===2){ if(!I.m2)I.m2={i:0,base:0}; return I.m2; } return I.m; }
 function cnt(k){ var I=st(); if(MIS2.some(function(m){ return m.k===k; })&&k!=='ord')return I[k]||0; return k==='car'?I.car:k==='talk'?I.talk:k==='visit'?(I.visit||0):k==='deco'?(I.decN||0):k==='ord'?(I.ordN||0):I.built; }
 function mis(){ var L=ML(); return L[MS().i%L.length]; }
