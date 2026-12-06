@@ -222,7 +222,7 @@ function ordPhrase(O){ var a=O.items[0], b=O.items[1], s1=art(ordName(a)), en, e
  return [en,es]; }
 function ordPending(id){ var O=orders()[id]; return O&&!O.ok; }
 function ordTick(id,t,k,cb){ var O=orders()[id]; if(!O||O.ok)return; var hit=false; O.items.forEach(function(it,i){ if(!O.done[i]&&it.t===t&&it.k===k){ O.done[i]=true; hit=true; } });
- if(!hit)return; if(O.done.every(Boolean)){ O.ok=true; addXP(15); S.gems=(S.gems||0)+ORD_PAY; S.stars=(S.stars||0)+3; var I=st(); I.ordN=(I.ordN||0)+1; sv(); cb&&cb(true); } else { sv(); cb&&cb(false); } }
+ if(!hit)return; if(O.done.every(Boolean)){ O.ok=true; addXP(15); S.gems=(S.gems||0)+ORD_PAY; S.stars=(S.stars||0)+3; var I=st(); I.ordN=(I.ordN||0)+1; sv(); cb&&cb(true); setTimeout(checkMis,700); try{ var e=document.querySelector('.isl-mis em'), M=mis(); if(e&&M.k==='ord')e.textContent=Math.min(M.n,misProg())+'/'+M.n; }catch(x){} } else { sv(); cb&&cb(false); } }
 function closeUp(id){ var I=st(), C=cw(id), kid=id==='dani'||id==='lina', w=id==='dani'?'boy':'girl', pk=kid?null:id.split(':')[1];
  var NAME=kid?(id==='dani'?'Dani':'Lina'):PETS[pk][0], tab=kid?'wear':'acc';
  var CV=document.createElement('div'); CV.className='isl-cu'; document.body.appendChild(CV);
@@ -238,7 +238,7 @@ function closeUp(id){ var I=st(), C=cw(id), kid=id==='dani'||id==='lina', w=id==
    +'<div class="cu-hap"><span>'+(hp>70?'😄':hp>40?'🙂':'😢')+'</span><div><i style="width:'+hp+'%"></i></div><b>'+hp+'%</b></div><div class="isl-say" id="cuSay"></div>'
    +'<div class="cu-pan"><div class="isl-tabs">'+(kid?'<button data-t="wear" class="'+(tab==='wear'?'on':'')+'">👕 Ropa</button>':'')+'<button data-t="acc" class="'+(tab==='acc'?'on':'')+'">🎀 Accesorios</button><button data-t="food" class="'+(tab==='food'?'on':'')+'">🍎 Comida</button><button data-t="toy" class="'+(tab==='toy'?'on':'')+'">⚽ Jugar</button></div><div class="cu-grid">'+list+'</div></div>';
   var fg=CV.querySelector('#cuFig'), im=fg.querySelector('img'); function sz(){ var H=fg.parentNode.clientHeight*0.96, r=(im.naturalWidth||3)/(im.naturalHeight||4), Wd=Math.min(H*r,CV.clientWidth*0.9); fg.style.width=Wd+'px'; fg.style.height=(Wd/r)+'px'; [].forEach.call(fg.querySelectorAll('.cu-acc'),function(a){ a.style.fontSize=(Wd*a.dataset.w/100*0.85)+'px'; }); } if(im.complete)sz(); else im.onload=sz;
-  CV.querySelector('#cuX').onclick=function(){ CV.remove(); if(OV)draw(); };
+  CV.querySelector('#cuX').onclick=function(){ CV.remove(); if(OV){ draw(); setTimeout(checkMis,350); } };
   [].forEach.call(CV.querySelectorAll('.isl-tabs button'),function(b){ b.onclick=function(){ tab=b.dataset.t; try{sTap();}catch(e){} draw2(); }; });
   CV.querySelector('#cuFig').onclick=function(){ var T=kid?['Hi! I am '+NAME+'!','¡Hola! Soy '+NAME+'!']:['Meow! I love you!','¡Te quiero!']; if(!kid&&pk==='puppy')T=['Woof! I love you!','¡Te quiero!']; if(!kid&&pk==='parrot')T=['Hello! Hello!','¡Hola! ¡Hola!']; jump(); fx('💕'); sayE(T[0]); say2('"'+T[0]+'"<br><small>'+T[1]+'</small>'); setHap(C,hap(C)+2); sv(); };
   [].forEach.call(CV.querySelectorAll('.cu-it'),function(b){ b.onclick=function(){ act(b.dataset.k,b); }; }); }
@@ -385,5 +385,5 @@ function roomShop(b,RV){ var I=st(), old=RV.querySelector('.isl-shop'); if(old)o
   addXP(4); sv(); try{ sWin(); burst(50); }catch(_){} var g=document.getElementById('irGm'); if(g)g.textContent='💎 '+S.gems; roomShop(b,RV); }; }); }
 /* 📖 cada actividad/lección terminada adelanta 2 horas todas las obras */
 (function(){ var oc=window.countActivity; if(typeof oc!=='function')return; window.countActivity=function(){ try{ var I=S.isl; if(typeof REPLAY!=='undefined'&&REPLAY)I=null; if(I&&I.u){ var any=false; Object.keys(I.u).forEach(function(k){ I.u[k]-=BOOST; any=true; }); if(I.other&&I.other.u)Object.keys(I.other.u).forEach(function(k){ I.other.u[k]-=BOOST; any=true; }); if(any){ sv(); setTimeout(function(){ try{ toast('🏗️ ¡Tu obra en la isla avanzó 2 horas!'); }catch(e){} },1800); } } }catch(e){} return oc.apply(this,arguments); }; })();
-window.__isl={lv:function(){ return lvInfo(); },xp:function(n){ addXP(n); },ord:function(){ return orders(); },cu:function(id){ closeUp(id); },finish:function(){ var I=st(); Object.keys(I.u).forEach(function(k){ I.u[k]=Date.now()-1; }); sv(); },enter:function(b){ enter(b); },st:st,place:function(k,b){ PICK=b; place(k); },harvest:function(){ harvest('br'); },draw:draw};
+window.__isl={lv:function(){ return lvInfo(); },xp:function(n){ addXP(n); },ord:function(){ return orders(); },cu:function(id){ closeUp(id); },finish:function(){ var I=st(); Object.keys(I.u).forEach(function(k){ I.u[k]=Date.now()-1; }); sv(); },enter:function(b){ enter(b); },st:st,place:function(k,b){ PICK=b; place(k); },harvest:function(){ harvest('br'); },draw:draw,ordTick:function(id,t,k){ ordTick(id,t,k); }};
 })();
