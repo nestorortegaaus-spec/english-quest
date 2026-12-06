@@ -610,3 +610,4 @@ le acepte la voz a la nena.
 - Publicar (o no) Maze Quest, Cristales del Caos y Portal Rush: decide el dueño.
 - Más vocabulario, más frases y más juegos para aprender (backlog de arriba).
 - 📖 Álbum: +48 figuritas (Playa, Estaciones, Cocina, Arte, Tecnología, Viaje, Mar, Insectos, Plaza, Mi Cuarto, Granja, Frutas, empanada) → 831 dibujadas (v391). Recorte nuevo: scratchpad cutblob.py (detecta cada dibujo aunque las filas se toquen). Faltan 1239 palabras sin dibujo.
+- 📖 Álbum: +96 figuritas (hoja de objetos: Oficina, Bebidas, Comidas del Mundo, Súper, Plaza, Cocina, Jardín, Ropa · hoja de animales: Aves, Australia, Sabana, Selva, Insectos, Mar) → 927 dibujadas (v392). Faltan 1143 palabras sin dibujo.
