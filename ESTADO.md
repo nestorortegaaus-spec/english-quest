@@ -618,3 +618,4 @@ le acepte la voz a la nena.
 - 📖 Álbum: +48 figuritas (formas, música, súper, cine, cocina, invierno, parque de diversiones, ciudad, ciencia, espacio, juguetes, inventos) → 1119 dibujadas (v397). Faltan 951 (muchas son abstractas: verbos, adjetivos, conectores).
 - 📖 Álbum: +24 figuritas de personajes (oficios, pirata, princesa, caballero, príncipe, genio, fénix) → 1143 dibujadas (v398).
 - 📖 Álbum: +24 figuritas de personajes (familia, viajes, oficios, circo, monstruos simpáticos) → 1167 dibujadas (v399).
+- 📖 Álbum: +48 figuritas (lugares de la ciudad, partes de la casa, paisajes, cielo, animales bebés del bosque) → 1215 dibujadas (v400).
