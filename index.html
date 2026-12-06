@@ -3254,7 +3254,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='5/12 · v371';
+var APP_VER='5/12 · v372';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3277,7 +3277,7 @@ var CARTS=[
 ];
 /* ✅ APROBACIÓN DE JUEGOS (dueño 1/12): los juegos nuevos no aparecen en la Sala hasta que el padre los aprueba
    desde el panel ("Juegos de la Sala" → Publicar). Se guarda en S.gamesOk (también viaja en la copia de la nube). */
-var NEED_OK=['maze','cc','pr','cb'];
+var NEED_OK=['maze','cc','pr'];
 function cartOk(c){ return NEED_OK.indexOf(c.id)<0||((S.gamesOk||[]).indexOf(c.id)>=0); }
 function toggleGameOk(id){ if(!S.gamesOk)S.gamesOk=[]; var i=S.gamesOk.indexOf(id); if(i>=0)S.gamesOk.splice(i,1); else S.gamesOk.push(id); save(); try{ sTap(); }catch(e){} toast(i>=0?'🔒 Juego oculto de la Sala':'✅ ¡Juego publicado en la Sala!'); renderParents(); }
 var CRYS_GAINED=0;
