@@ -615,3 +615,4 @@ le acepte la voz a la nena.
 - 📸 Safari (v394): +4 paisajes (Australia, Río, Desierto, Montaña; img/safari_<id>.jpg 720x1209) → 9 paisajes que rotan. Arbustos en [[0.16,0.73],[0.496,0.73],[0.838,0.73]].
 - 📖 Álbum: +96 figuritas (transporte, paseos, juegos, castillos, espacio, inventos, ciencia, pileta, invierno · casa, baño, cocina, juguetes, postres, campamento, costura, escuela) → 1023 dibujadas (v395). Recorte con WT=248 ERODE=1 (cutblob.py) para no comer partes blancas ni dejar borde claro. Faltan 1047.
 - 📖 Álbum: +48 figuritas (comidas argentinas, desayuno, postres, frutos secos, mascotas, granja, arte, energía, escuela, baño, ropa, piglet) → 1071 dibujadas (v396). Faltan 999.
+- 📖 Álbum: +48 figuritas (formas, música, súper, cine, cocina, invierno, parque de diversiones, ciudad, ciencia, espacio, juguetes, inventos) → 1119 dibujadas (v397). Faltan 951 (muchas son abstractas: verbos, adjetivos, conectores).
