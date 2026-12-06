@@ -3263,7 +3263,7 @@ function renderParents(){ setTimeout(paReport,0);
   +'<div class="pa-note" style="margin:0 0 10px">Para probar vos. No gasta sus cristales, no guarda niveles ni palabras y no sube nada a la nube. Al salir, todo queda como estaba.</div>'
   +'<button class="btn teal pa-new" onclick="PA_LATEST.go()">✨ Probar lo último: '+PA_LATEST.e+' '+PA_LATEST.n+'<small>'+PA_LATEST.d+'</small></button>'
   +'<div class="pa-h" style="font-size:15px;margin-top:14px">Juegos de la Sala</div><div class="pa-tgames">'+CARTS.filter(function(c){return !c.soon&&!c.hide;}).map(function(c){ return '<button class="pa-pin" onclick="testGame(\''+c.id+'\')">'+c.e+' '+c.n+'</button>'; }).join('')+'</div>'
-  +'<div class="pa-h" style="font-size:15px;margin-top:14px">Juegos nuevos: aprobación</div><div class="pa-note" style="margin:0 0 8px">No aparecen en la Sala de Juegos hasta que los publiques. Probalos arriba primero.</div>'
+  +(NEED_OK.length?'<div class="pa-h" style="font-size:15px;margin-top:14px">Juegos nuevos: aprobación</div><div class="pa-note" style="margin:0 0 8px">No aparecen en la Sala de Juegos hasta que los publiques. Probalos arriba primero.</div>':'')
   +NEED_OK.map(function(id){ var c=CARTS.find(function(x){return x.id===id;}); if(!c)return ''; var okk=(S.gamesOk||[]).indexOf(id)>=0; return '<div class="pa-apr"><span>'+c.e+' '+c.n+'<small>'+(okk?'✅ Publicado':'🔒 Oculto')+'</small></span><button class="pa-pin" onclick="toggleGameOk(\''+id+'\')">'+(okk?'Ocultar':'Publicar')+'</button></div>'; }).join('')
   +'<div class="pa-h" style="font-size:15px;margin-top:14px">Álbum de figuritas</div><button class="pa-pin" onclick="albumDemo()">🎁 Abrir un sobre de prueba</button><button class="pa-pin" style="margin-top:8px" onclick="albGift()">💝 Regalarle un sobre (de verdad)</button></div>';
  out+='<div class="pa-card pa-danger"><div class="pa-h">Avance guardado</div><div class="pa-note" style="margin:0 0 10px">Todo se guarda solo en este teléfono.</div><button class="pa-reset" onclick="if(confirm(\'¿Empezar de cero? Se borra todo el avance.\')){try{localStorage.removeItem(\'englishQuest\');}catch(e){}location.reload();}">Empezar de cero</button></div>';
@@ -3271,7 +3271,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='6/12 · v407';
+var APP_VER='6/12 · v408';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3286,15 +3286,15 @@ var CARTS=[
  {id:'snow',n:'Snow Rush',e:'🏂',p:900,d:'Próximamente',soon:true},
  {id:'space',n:'Star Pilot',e:'🚀',p:1600,d:'Próximamente',soon:true},
  {id:'bricks',n:'Brick Breaker',e:'🧱',p:3500,d:'Rompé los ladrillos con la pelota y aprendé las palabras que esconden'},
- {id:'maze',n:'Maze Quest',e:'🦊',p:3000,d:'Comé las gemas, juntá las letras de la palabra y escapá de las nubecitas'},
+ {id:'maze',n:'Maze Quest',e:'🦊',p:200,d:'Comé las gemas, juntá las letras de la palabra y escapá de las nubecitas'},
  {id:'lp',n:'Letter Pop',e:'✨',p:4000,d:'Combiná piezas mágicas y armá palabras en inglés con sus letras'},
- {id:'cc',n:'Cristales del Caos',e:'💎',p:2500,d:'Puzles mágicos: gravedad dinámica, portales conectados y ¡CAOS TOTAL!'},
+ {id:'cc',n:'Cristales del Caos',e:'💎',p:200,d:'Puzles mágicos: gravedad dinámica, portales conectados y ¡CAOS TOTAL!'},
  {id:'cb',n:'Arena Mágica',e:'🃏',p:5000,d:'Peleas por turnos con cartas: armá tu equipo de 3, jugá cartas de poder y criá nuevos peleadores'},
- {id:'pr',n:'Portal Rush',e:'🌀',p:2000,d:'Volá por el cielo mágico y pasá por los portales con las letras de la palabra'},
+ {id:'pr',n:'Portal Rush',e:'🌀',p:200,d:'Volá por el cielo mágico y pasá por los portales con las letras de la palabra'},
 ];
 /* ✅ APROBACIÓN DE JUEGOS (dueño 1/12): los juegos nuevos no aparecen en la Sala hasta que el padre los aprueba
    desde el panel ("Juegos de la Sala" → Publicar). Se guarda en S.gamesOk (también viaja en la copia de la nube). */
-var NEED_OK=['maze','cc','pr'];
+var NEED_OK=[]; /* 6/12: maze, cc y pr publicados por el dueño a 200 💎 */
 function cartOk(c){ return NEED_OK.indexOf(c.id)<0||((S.gamesOk||[]).indexOf(c.id)>=0); }
 function toggleGameOk(id){ if(!S.gamesOk)S.gamesOk=[]; var i=S.gamesOk.indexOf(id); if(i>=0)S.gamesOk.splice(i,1); else S.gamesOk.push(id); save(); try{ sTap(); }catch(e){} toast(i>=0?'🔒 Juego oculto de la Sala':'✅ ¡Juego publicado en la Sala!'); renderParents(); }
 var CRYS_GAINED=0;
