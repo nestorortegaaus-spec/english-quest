@@ -623,3 +623,4 @@ le acepte la voz a la nena.
 - 📖 Álbum: +24 figuritas de SENTIMIENTOS (proud, brave, jealous, nervous, curious, lonely, grumpy, amazed, homesick, lucky…) → 1263 dibujadas (v402).
 - 📖 Álbum: +24 figuritas de verbos 2 (cocina, compartir, moverse) → 1287 dibujadas (v403).
 - 📖 Álbum: +24 figuritas de verbos 3 (cocina, ganar/perder, casa, movimientos, deportes, naturaleza) → 1311 dibujadas (v404).
+- 📖 Álbum: +24 figuritas de ADJETIVOS (soft, heavy, empty, tiny, huge, crunchy, sour, spicy, broken, sticky…) → 1335 dibujadas (v405). Faltan ~735 (sobre todo pasados, conectores, días/meses/horas, números grandes).
