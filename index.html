@@ -247,6 +247,7 @@ body{background:linear-gradient(180deg,var(--sky),var(--meadow));color:var(--ink
 .sf-top{position:absolute;top:8px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:10px;z-index:6;}
 .sf-ask{background:#fff;border-radius:14px;padding:8px 14px;font-weight:900;font-size:18px;color:var(--ink);box-shadow:0 3px 0 rgba(120,140,170,.2);}
 .sf-an{position:absolute;left:0;top:0;border:none;background:none;font-size:52px;line-height:1;padding:6px;cursor:pointer;z-index:3;will-change:transform;}
+.sf-an .sf-img{display:block;width:66px;height:66px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));} .sf-ae .sf-img{width:40px;height:40px;object-fit:contain;vertical-align:middle;} .sf-photo b .sf-img{width:28px;height:28px;object-fit:contain;display:block;margin:auto;}
 .sf-an.got{animation:sfgot .4s forwards;} .sf-an.no{filter:drop-shadow(0 0 6px #ff6b6b);}
 @keyframes sfgot{to{opacity:0;filter:brightness(2)}}
 .sf-bush{position:absolute;bottom:13%;line-height:1;z-index:4;pointer-events:none;font-size:92px;}
@@ -3263,7 +3264,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='6/12 · v392';
+var APP_VER='6/12 · v393';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4246,11 +4247,15 @@ var SAFARI_SCENES=[{id:'forest',n:'Bosque',img:'img/safari_bg.jpg',w:941,h:1672,
  {id:'savanna',n:'Sabana',img:'img/safari_savanna.jpg',w:941,h:1672,bush:[[0.155,0.737],[0.50,0.765],[0.845,0.737]],tag:'savanna'},
  {id:'snow',n:'Nieve',img:'img/safari_snow.jpg',w:941,h:1672,bush:[[0.155,0.737],[0.50,0.765],[0.84,0.737]],tag:'snow'}];
 var SAFARI_TAGS={
- farm:'cow pig sheep goat horse chicken chick rooster duck turkey cat dog mouse rabbit goose fly',
- jungle:'monkey parrot tiger snake frog gorilla sloth leopard crocodile butterfly bat ant beetle lizard peacock',
- savanna:'lion zebra giraffe elephant hippo rhino camel kangaroo leopard eagle ant snake ostrich flamingo',
- snow:'polar_bear penguin seal wolf deer fox owl rabbit crow mammoth goose',
- forest:'owl squirrel hedgehog fox deer wolf bear rabbit raccoon skunk badger beaver otter snail ladybug bee butterfly bird frog'};
+ farm:'cow pig sheep goat horse chicken chick rooster duck turkey cat dog mouse rabbit goose fly donkey pony kitten duckling mule alpaca',
+ jungle:'monkey parrot tiger snake frog gorilla sloth leopard crocodile butterfly bat ant beetle lizard peacock toucan chimpanzee orangutan jaguar panther capybara anteater iguana chameleon lemur armadillo',
+ savanna:'lion zebra giraffe elephant hippo rhino camel kangaroo leopard eagle ant snake ostrich flamingo vulture antelope wildebeest buffalo mongoose baboon jackal cheetah',
+ snow:'polar_bear penguin seal wolf deer fox owl rabbit crow mammoth goose walrus puffin elk',
+ australia:'kangaroo koala platypus wombat dingo echidna cockatoo kookaburra emu lizard snake',
+ desert:'camel scorpion snake lizard vulture iguana armadillo jackal ostrich centipede',
+ river:'frog crocodile hippo beaver otter duck swan pelican dragonfly firefly capybara turtle duckling',
+ mountain:'alpaca llama mule eagle goat elk wolf bear puffin deer',
+ forest:'owl squirrel hedgehog fox deer wolf bear rabbit raccoon skunk badger beaver otter snail ladybug bee butterfly bird frog woodpecker sparrow opossum porcupine caterpillar grasshopper'};
 function nextScene(){ var L=SAFARI_SCENES; S.safScene=((S.safScene==null?-1:S.safScene)+1)%L.length; save(); return L[S.safScene]; }
 /* f:1 vuela por el cielo, f:0 se asoma de los arbustos; d: dificultad 1-3 */
 var SAFARI=[
@@ -4272,6 +4277,19 @@ var SAFARI=[
  {en:'hippo',es:'hipopótamo',e:'🦛',f:0,d:3},{en:'rhino',es:'rinoceronte',e:'🦏',f:0,d:3},{en:'crocodile',es:'cocodrilo',e:'🐊',f:0,d:3},{en:'llama',es:'llama',e:'🦙',f:0,d:3},
  {en:'boar',es:'jabalí',e:'🐗',f:0,d:3},{en:'beetle',es:'escarabajo',e:'🪲',f:0,d:3},{en:'cricket',es:'grillo',e:'🦗',f:0,d:3},{en:'worm',es:'gusano',e:'🪱',f:0,d:3},
  {en:'hamster',es:'hámster',e:'🐹',f:0,d:2},{en:'chicken',es:'gallina',e:'🐔',f:0,d:1},{en:'polar bear',es:'oso polar',e:'🐻‍❄️',f:0,d:2},{en:'penguin',es:'pingüino',e:'🐧',f:0,d:1},{en:'seal',es:'foca',e:'🦭',f:0,d:2},{en:'rat',es:'rata',e:'🐀',f:0,d:3},{en:'dodo',es:'dodo',e:'🦤',f:0,d:3},{en:'mammoth',es:'mamut',e:'🦣',f:0,d:3}
+ ,{en:'pelican',es:'pelícano',e:'🐦',f:1,d:2},{en:'seagull',es:'gaviota',e:'🐦',f:1,d:2},{en:'vulture',es:'buitre',e:'🦅',f:1,d:3},{en:'woodpecker',es:'pájaro carpintero',e:'🐦',f:1,d:3},
+ {en:'sparrow',es:'gorrión',e:'🐦',f:1,d:2},{en:'pigeon',es:'paloma de la plaza',e:'🐦',f:1,d:2},{en:'cockatoo',es:'cacatúa',e:'🦜',f:1,d:3},{en:'kookaburra',es:'cucaburra',e:'🐦',f:1,d:3},
+ {en:'toucan',es:'tucán',e:'🐦',f:1,d:2},{en:'puffin',es:'frailecillo',e:'🐧',f:1,d:3},{en:'dragonfly',es:'libélula',e:'🪰',f:1,d:2},{en:'firefly',es:'luciérnaga',e:'✨',f:1,d:2},{en:'wasp',es:'avispa',e:'🐝',f:1,d:2},
+ {en:'donkey',es:'burro',e:'🫏',f:0,d:1},{en:'pony',es:'poni',e:'🐴',f:0,d:1},{en:'kitten',es:'gatito',e:'🐈',f:0,d:1},{en:'duckling',es:'patito',e:'🐥',f:0,d:1},
+ {en:'alpaca',es:'alpaca',e:'🦙',f:0,d:2},{en:'chimpanzee',es:'chimpancé',e:'🐒',f:0,d:2},{en:'buffalo',es:'búfalo',e:'🐃',f:0,d:2},{en:'capybara',es:'carpincho',e:'🦫',f:0,d:2},
+ {en:'armadillo',es:'mulita',e:'🦔',f:0,d:2},{en:'iguana',es:'iguana',e:'🦎',f:0,d:2},{en:'panther',es:'pantera',e:'🐆',f:0,d:2},{en:'jaguar',es:'yaguareté',e:'🐆',f:0,d:2},
+ {en:'cheetah',es:'guepardo',e:'🐆',f:0,d:2},{en:'ostrich',es:'avestruz',e:'🐦',f:0,d:2},{en:'emu',es:'emú',e:'🐦',f:0,d:2},{en:'walrus',es:'morsa',e:'🦭',f:0,d:2},
+ {en:'grasshopper',es:'saltamontes',e:'🦗',f:0,d:2},{en:'caterpillar',es:'oruga',e:'🐛',f:0,d:2},
+ {en:'lemur',es:'lémur',e:'🐒',f:0,d:3},{en:'elk',es:'alce',e:'🦌',f:0,d:3},{en:'mule',es:'mula',e:'🫏',f:0,d:3},{en:'opossum',es:'zarigüeya',e:'🐀',f:0,d:3},
+ {en:'platypus',es:'ornitorrinco',e:'🦫',f:0,d:3},{en:'wombat',es:'wombat',e:'🐻',f:0,d:3},{en:'dingo',es:'dingo',e:'🐕',f:0,d:3},{en:'echidna',es:'equidna',e:'🦔',f:0,d:3},
+ {en:'antelope',es:'antílope',e:'🦌',f:0,d:3},{en:'wildebeest',es:'ñu',e:'🐃',f:0,d:3},{en:'mongoose',es:'mangosta',e:'🦦',f:0,d:3},{en:'baboon',es:'babuino',e:'🐒',f:0,d:3},
+ {en:'jackal',es:'chacal',e:'🐕',f:0,d:3},{en:'anteater',es:'oso hormiguero',e:'🐜',f:0,d:3},{en:'porcupine',es:'puercoespín',e:'🦔',f:0,d:3},{en:'chameleon',es:'camaleón',e:'🦎',f:0,d:3},
+ {en:'orangutan',es:'orangután',e:'🦧',f:0,d:3},{en:'scorpion',es:'escorpión',e:'🦂',f:0,d:3},{en:'centipede',es:'ciempiés',e:'🐛',f:0,d:3},{en:'stick insect',es:'bicho palo',e:'🪵',f:0,d:3}
 ];
 /* elige animales: primero los que nunca fotografió (o le cuestan), algunos conocidos para repasar; siempre con voladores y de tierra */
 function safariPool(NA,lv,tag){ var maxD=Math.min(3,lv), h=(S&&S.hist)||{};
@@ -4283,6 +4301,7 @@ function safariPool(NA,lv,tag){ var maxD=Math.min(3,lv), h=(S&&S.hist)||{};
  if(!pick.some(function(a){return a.f;})){var fl=shuffle(cand.filter(function(a){return a.f;}))[0];if(fl)pick[0]=fl;}
  if(!pick.some(function(a){return !a.f;})){var gr=shuffle(cand.filter(function(a){return !a.f;}))[0];if(gr)pick[pick.length-1]=gr;}
  return shuffle(pick); }
+function sfIco(a){ var src=(typeof albArt==='function')?albArt(a.en):''; return src?'<img class="sf-img" src="'+src+'" alt="" draggable="false">':a.e; }
 function startSafari(u,lv){
  lv=lv||1; var host=gSetup('📸 Safari · Nivel '+lv);
  var SC=nextScene(), NA=Math.min(12,5+lv), pool=safariPool(NA,lv,SC.tag);
@@ -4307,13 +4326,13 @@ function startSafari(u,lv){
   target=(onScr.length&&Math.random()<0.5)?pickR(onScr):pickR(rest);
   tAsk=Date.now(); setAsk(false); say(ask()); }
  function setAsk(full){ var a=document.getElementById('sfAsk'); if(!a||!target)return;
-  a.innerHTML=(showEs||full?'<span class="sf-ae">'+target.e+'</span>':'<span class="sf-ae q">❓</span>')+'<span class="sf-at"><b>'+target.en+'</b>'+(showEs||full?'<small>'+target.es+'</small>':'<small>Escuchá 👂</small>')+'</span>'; }
+  a.innerHTML=(showEs||full?'<span class="sf-ae">'+sfIco(target)+'</span>':'<span class="sf-ae q">❓</span>')+'<span class="sf-at"><b>'+target.en+'</b>'+(showEs||full?'<small>'+target.es+'</small>':'<small>Escuchá 👂</small>')+'</span>'; }
  document.getElementById('sfSay').onclick=function(){if(target)say(ask());};
  function spawn(){ var live=beasts.filter(function(b){return !b.dead;});
   if(live.length>=maxOn)return;
   var hasT=live.some(function(b){return b.a===target;});
   var a=(!hasT&&target&&Math.random()<0.8)?target:pickR(pool);
-  var el=document.createElement('button');el.className='sf-an';el.textContent=a.e;area.insertBefore(el,document.getElementById('sfFlash'));
+  var el=document.createElement('button');el.className='sf-an';el.innerHTML=sfIco(a);area.insertBefore(el,document.getElementById('sfFlash'));
   var W=area.clientWidth,H=area.clientHeight,b={a:a,el:el,t:0};
   if(a.f){var dir=Math.random()<.5?1:-1;b.kind='fly';b.x=dir>0?-60:W+10;b.y=H*(0.18+Math.random()*0.35);b.vx=dir*spd*(0.8+Math.random()*0.5);b.ph=Math.random()*6;if(dir<0)el.classList.add('flip');}
   else if(BG&&holes.length){var hh=pickR(holes);hh.appendChild(el);b.kind='pop';b.x=12;b.base=96;b.y=b.base;b.rise=82;b.life=Math.max(120,230-lv*15);}
@@ -4323,7 +4342,7 @@ function startSafari(u,lv){
  function snap(){var f=document.getElementById('sfFlash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');tone(1200,.04,'square',.1,0);tone(700,.06,'square',.08,.05);}
  function shoot(b){ if(!GAME.on||b.dead||shots<=0)return; shots--; snap();
   if(b.a===target){ b.dead=true; b.el.classList.add('got'); got++; markWord(b.a,true); sGood(); burst(10); say('Click! A '+b.a.en+'!');
-    var ph=document.createElement('div');ph.className='sf-photo';ph.innerHTML='<b>'+b.a.e+'</b><small>'+b.a.en+'</small>';roll.appendChild(ph);roll.scrollLeft=9999;
+    var ph=document.createElement('div');ph.className='sf-photo';ph.innerHTML='<b>'+sfIco(b.a)+'</b><small>'+b.a.en+'</small>';roll.appendChild(ph);roll.scrollLeft=9999;
     setTimeout(function(){b.el.remove();},400); hud();
     if(got>=GOAL){GAME.stop();setTimeout(function(){finishGameNode('📸 ¡Gran fotógrafa!','Sacaste '+GOAL+' fotos de animales en inglés 🦜');},500);return;}
     setTimeout(newTarget,700);
