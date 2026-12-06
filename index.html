@@ -3263,7 +3263,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='6/12 · v386';
+var APP_VER='6/12 · v387';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3718,7 +3718,7 @@ var PC_HB=[['play soccer','playing soccer','jugar al fútbol','⚽'],['dance','d
 var PC_FR=[['a funny monkey','un mono divertido','🐒'],['a little duck','un patito','🦆'],['a kind elephant','un elefante bueno','🐘'],['a fast rabbit','un conejo rápido','🐇'],['a big bear','un oso grande','🐻'],['a smart parrot','un loro inteligente','🦜'],['a shy deer','un ciervo tímido','🦌'],['a happy dolphin','un delfín feliz','🐬']];
 var PC_FD=[['pancakes','panqueques','🥞'],['fruit salad','ensalada de frutas','🍓'],['soup','sopa','🍲'],['ice cream','helado','🍦'],['fish','pescado','🐟'],['pizza','pizza','🍕'],['honey','miel','🍯'],['corn','choclo','🌽']];
 /* dibujos de las postales (img/pc/<clave>.webp): pl_ lugar, ho_ casa, jb_ trabajo, hb_ hobby, fr_ amigo nuevo, fd_ comida, ev_ momentos */
-var PC_IMG={'ev_abc':1,'ev_bday':1,'ev_memory':1,'ev_park':1,'ev_prize':1,'ev_rain':1,'ev_stars':1,'ev_train':1,'fd_6':1,'fd_7':1,'fr_0':1,'fr_1':1,'hb_0':1,'hb_1':1,'hb_2':1,'hb_3':1,'hb_4':1,'hb_5':1,'hb_6':1,'hb_7':1,'hb_8':1,'hb_9':1,'ho_0':1,'ho_1':1,'ho_2':1,'ho_3':1,'ho_4':1,'ho_5':1,'ho_6':1,'ho_7':1,'jb_0':1,'jb_1':1,'jb_2':1,'jb_3':1,'jb_4':1,'jb_5':1,'jb_6':1,'jb_7':1,'jb_8':1,'jb_9':1,'pl_0':1,'pl_1':1,'pl_2':1,'pl_3':1,'pl_4':1,'pl_5':1,'pl_6':1,'pl_7':1};
+var PC_IMG={'ev_abc':1,'ev_bday':1,'ev_memory':1,'ev_park':1,'ev_prize':1,'ev_rain':1,'ev_stars':1,'ev_train':1,'fd_0':1,'fd_1':1,'fd_2':1,'fd_3':1,'fd_4':1,'fd_5':1,'fd_6':1,'fd_7':1,'fr_0':1,'fr_1':1,'fr_2':1,'fr_3':1,'fr_4':1,'fr_5':1,'fr_6':1,'fr_7':1,'hb_0':1,'hb_1':1,'hb_2':1,'hb_3':1,'hb_4':1,'hb_5':1,'hb_6':1,'hb_7':1,'hb_8':1,'hb_9':1,'ho_0':1,'ho_1':1,'ho_2':1,'ho_3':1,'ho_4':1,'ho_5':1,'ho_6':1,'ho_7':1,'jb_0':1,'jb_1':1,'jb_2':1,'jb_3':1,'jb_4':1,'jb_5':1,'jb_6':1,'jb_7':1,'jb_8':1,'jb_9':1,'pl_0':1,'pl_1':1,'pl_2':1,'pl_3':1,'pl_4':1,'pl_5':1,'pl_6':1,'pl_7':1};
 function pcLife(g){ var n=0; for(var i=0;i<g.id.length;i++)n=(n*31+g.id.charCodeAt(i))%9973;
  var pi=PC_NAT[g.id]!=null?PC_NAT[g.id]:n%PC_PL.length, ji=(n>>1)%PC_JB.length, hi=(n>>2)%PC_HB.length, fi=(n>>3)%PC_FR.length, di=(n>>4)%PC_FD.length;
  return {P:PC_PL[pi],J:PC_JB[ji],H:PC_HB[hi],F:PC_FR[fi],D:PC_FD[di],pi:pi,ji:ji,hi:hi,fi:fi,di:di}; }
