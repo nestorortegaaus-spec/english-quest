@@ -584,7 +584,7 @@ le acepte la voz a la nena.
   Posiciones de las paradas en MAPP (cards.js, % del panel). Al ganar vuelve al mapa y el equipo camina a la parada siguiente.
   Después del nivel 35 da otra vuelta ("Vuelta 2").
   Cofre al lado de cada jefe: al vencerlo brilla y al abrirlo da 🪙 monedas de la Arena (150 + 50 por zona), NUNCA gemas
-  (pedido del dueño). Se guarda en S.cb.chests. Pendiente: arte de cofre con monedas (prompt enviado a ChatGPT).
+  (pedido del dueño). Se guarda en S.cb.chests. Arte: cofre con monedas img/cb/map/chestc.webp, pila coins.webp y moneda coin.webp (reemplaza el emoji 🪙 en la Arena, variable CO).
 - **Fondos de batalla por zona:** ZBG en cards.js → img/cb/bg/z2..z7.jpg; zona 1 usa img/cb/arena.jpg.
 - Zona de pruebas del panel de padres: da 💎 de sobra y no guarda nada al salir. "Probar lo último" abre la Arena.
 
@@ -607,6 +607,5 @@ le acepte la voz a la nena.
 - Diploma A4 horizontal, se comparte por WhatsApp como PDF.
 
 ### Pendiente
-- Arte de cofre con monedas para la Arena (prompt enviado).
 - Publicar (o no) Maze Quest, Cristales del Caos y Portal Rush: decide el dueño.
 - Más vocabulario, más frases y más juegos para aprender (backlog de arriba).
