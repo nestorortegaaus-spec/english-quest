@@ -50,7 +50,7 @@ var SHOPL2=['castle','ice','dock','volley','fish','surf','bhouse','blight','food
 var GROW=20*60*1000, DAY=864e5, BOOST=2*3600e3; /* dueño 3/12: la obra tarda de 1 a 3 días; cada lección la adelanta 2 horas */
 var OV=null, MODE=null, PICK=null, TK=null, FOX=null;
 /* ⭐ NIVEL DE LA ISLA (dueño 5/12): todo suma experiencia (XP); al subir de nivel hay festejo, +20 💎 y se desbloquean cosas nuevas. */
-var BLV={bakery:1,fountain:1,petshop:2,mill:2,school:3,barn:3,light:4,castle:5,ice:5,dock:5,volley:5,fish:6,surf:6,bhouse:6,blight:6,food:7,aqua:7,dive:8,chest:8}, DLV={pond:2,swing:2,slide:3,well:3,picnic:3,kite:4,bath:4}, BRIDGE_LV=4;
+var BLV={bakery:1,fountain:1,petshop:2,mill:2,school:3,barn:3,light:4,castle:4,ice:4,dock:4,volley:5,fish:6,surf:6,bhouse:6,blight:6,food:7,aqua:7,dive:8,chest:8}, DLV={pond:2,swing:2,slide:3,well:3,picnic:3,kite:4,bath:4}, BRIDGE_LV=4;
 function needXP(L){ return 50+30*(L-1); }
 function lvInfo(){ var I=st(); if(I.xp==null){ var x=0; Object.keys(I.b).forEach(function(k){ if(['home','garden'].indexOf(I.b[k])<0)x+=20; }); if(I.other&&I.other.b)x+=Object.keys(I.other.b).length*20; x+=(I.dec||[]).length*5+(I.ordN||0)*15+(I.visit||0)*3+(I.car||0); I.xp=x; I.lvSeen=0; }
  var L=1, r=I.xp; while(r>=needXP(L)){ r-=needXP(L); L++; } return {L:L,cur:r,need:needXP(L)}; }
