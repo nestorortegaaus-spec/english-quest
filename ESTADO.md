@@ -1,4 +1,4 @@
-# English Quest — Estado del proyecto (26/11/2026)
+# English Quest — Estado del proyecto (actualizado 6/12/2026 · v382)
 
 ## Qué es
 PWA de inglés estilo Duolingo para una nena de 9 años. Un solo camino guiado,
@@ -560,3 +560,53 @@ le acepte la voz a la nena.
 - 🧱 Brick Breaker más difícil (v170): pelota más rápida (4.2 + 0.25 por nivel, tope 8.2), más filas, ladrillos duros desde el nivel 2, triples desde el 4, de metal desde el 5, paleta más angosta. Velocidad de las flechas fija = la de la barra (sin aceleración), igual en todos los niveles.
 - 🧱 Brick Breaker (v171): barra más larga (33% → mín 22%); niveles pares = los ladrillos forman una figurita del álbum (img/alb) que se desarma al romperlos; poder nuevo 🔵 Pelota gigante (35 💎, 10 s, radio 19, atraviesa y rompe hasta 4 por pasada y los duros de un golpe, metal no); ladrillos duros sin puntitos: borde dorado (más grueso en los de 3, con brillo que pasa), al golpearlos destello + chispas, se oscurecen y aparece una grieta; en los niveles con figura el borde no se dibuja para no tapar el dibujo.
 - 🧱 Brick Breaker (v172): sin puntitos en ningún ladrillo (se sacaron los de los ladrillos con poder). Duros reforzados: marco oscuro + marco dorado interior; los de 3 golpes además con franjas doradas en diagonal.
+
+## Resumen 1/12 → 6/12/2026 (v173 → v382)
+
+### Sala de Juegos (estado actual)
+- Juegos que se compran con 💎 y se juegan con 🔮: Magic Run, Brick Breaker, Buggy Splash (buggy.js), Letter Pop (lp.js, 4000 💎),
+  Maze Quest (maze.js, 3000), Cristales del Caos (chaos.js, 2500), Portal Rush (prush.js, 2000), **Arena Mágica (cards.js, 5000)**.
+- Se sacaron: Dino Adventure, Bubble Lab y Magic Guardians (se devolvieron las gemas a quien los había comprado).
+- Sin barra de título: ✕ flotante. 100 temas gamer de fondo, uno por día.
+- **Aprobación de juegos:** NEED_OK en index.html. Los juegos de esa lista quedan ocultos en la Sala hasta que el dueño los publique
+  desde el panel de padres. Hoy ocultos: Maze Quest, Cristales del Caos y Portal Rush.
+
+### Arena Mágica (cards.js) — juego de cartas por turnos estilo Axie, publicado a 5000 💎 (v372)
+- Equipo de 3 (adelante / al medio / atrás) + banco de suplentes en "Mi equipo". 8 peleadores bebé → Guerrero → Maestro
+  (evolución por nivel, arte propio por etapa en img/cb/f). Casa de Guerreros para adoptar y hacer huevos 🥚 con 🪙 120.
+- Pelea horizontal (si el celular está vertical se dibuja girada): orden por velocidad, cartas que suben desde abajo, energía
+  (empieza 3, +2 por turno, tope 10; etiqueta "Energía" y ventanita explicativa al tocarla), VERSUS con caras antes de cada pelea.
+- Golpes: cuerpo a cuerpo con poses dibujadas (img/cb/m), poses de golpeado (img/cb/h), efectos por elemento (img/cb/x).
+  Sin oscurecer ni mover la pantalla (pedido del dueño).
+- **Mapa de aventura (v377–v382):** el botón 🗺️ AVENTURA abre un camino vertical de 7 zonas × 5 paradas (la 5ª es el jefe):
+  Pradera Arcoíris, Bosque de Musgo, Costa de Coral, Montañas de Hielo, Bosque de las Sombras, Portales Flotantes, Castillo Real.
+  Paneles en img/cb/map/z1..z7.jpg (1024x1536 → 720 px), íconos de paradas/cofre/cartel/pin/huellas/polvo en img/cb/map/.
+  Posiciones de las paradas en MAPP (cards.js, % del panel). Al ganar vuelve al mapa y el equipo camina a la parada siguiente.
+  Después del nivel 35 da otra vuelta ("Vuelta 2").
+  Cofre al lado de cada jefe: al vencerlo brilla y al abrirlo da 🪙 monedas de la Arena (150 + 50 por zona), NUNCA gemas
+  (pedido del dueño). Se guarda en S.cb.chests. Pendiente: arte de cofre con monedas (prompt enviado a ChatGPT).
+- **Fondos de batalla por zona:** ZBG en cards.js → img/cb/bg/z2..z7.jpg; zona 1 usa img/cb/arena.jpg.
+- Zona de pruebas del panel de padres: da 💎 de sobra y no guarda nada al salir. "Probar lo último" abre la Arena.
+
+### Mi Isla (isla.js)
+- Isla con edificios que se construyen con gemas (obras de 1 a 3 días, cada lección adelanta 2 h), interiores con actividades,
+  decoraciones, mascotas adoptadas, Lina y Dani con ropa y pedidos diarios en inglés, nivel de la isla con XP (needXP = 50+30*(nivel-1)).
+- La Casa de Amigos se entra desde la isla (la casita).
+- Isla del Mar (puente en nivel 4): misiones MIS2 reordenadas para no trabarse; BLV con niveles de desbloqueo más bajos;
+  interiores nuevos con actividades: castillo de arena, vóley, muelle, pesca y casa de playa (v376).
+
+### Aprendizaje y otros
+- Lecciones con 8+ mecánicas nuevas mezcladas (¿Dónde está?, ¿Qué falta?, sombras, poción mágica, armar palabra, etc.).
+- Repetir paradas viejas no da gemas ni cristales. Las primeras 30 actividades del día dan gemas completas, después la mitad.
+- Botones y menús en inglés día por medio (i18n.js).
+- Álbum: hoy cuenta como aprendida a los 3 días; hasta 3 sobres por día (paradas 1, 3 y 5); muchas hojas nuevas de figuritas.
+- Sin cuentos semanales (se sacó la Llave arcoíris del inicio).
+- Panel de padres rehecho: nivel por certificados, palabras, tiempo de juego; se abre con huella o clave; sin sección de trofeos;
+  botón para regalar un sobre.
+- Nube: resumen anónimo semanal (summary/{uid}) en el Firebase propio de la app.
+- Diploma A4 horizontal, se comparte por WhatsApp como PDF.
+
+### Pendiente
+- Arte de cofre con monedas para la Arena (prompt enviado).
+- Publicar (o no) Maze Quest, Cristales del Caos y Portal Rush: decide el dueño.
+- Más vocabulario, más frases y más juegos para aprender (backlog de arriba).
