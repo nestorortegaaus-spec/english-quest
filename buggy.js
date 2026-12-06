@@ -283,7 +283,7 @@ function play(host){
     racers.forEach(function(r){ if(o.off>0)return; if(Math.abs(wrapT(r.t)-o.t)<1.4&&Math.abs(r.d-o.d)<1.6)orbGet(r,o); }); });
    updShots(dt);
    /* anunciar la próxima fila de cajas */
-   rows.forEach(function(row){ var dd=wrapT(row.t-me.t); if(!row.said&&dd<55&&dd>5&&started){ row.said=true; var a=document.getElementById('bgAsk'); a.innerHTML='<b>'+row.w.e+'</b><span>🔊 Agarrá: <i>'+row.w.en+'</i></span>'; a.classList.add('on'); a.onclick=function(){say(row.w.en,0.75);}; say(row.w.en,0.85); }
+   rows.forEach(function(row){ var dd=wrapT(row.t-me.t); if(!row.said&&dd<55&&dd>5&&started){ row.said=true; var a=document.getElementById('bgAsk'); a.innerHTML='<b>'+(window.wPic?wPic(row.w):row.w.e)+'</b><span>🔊 Agarrá: <i>'+row.w.en+'</i></span>'; a.classList.add('on'); a.onclick=function(){say(row.w.en,0.75);}; say(row.w.en,0.85); }
     if(row.said&&dd>L-20){ row.said=false; } row.boxes.forEach(function(b){ b.s.position.y=b.y0+Math.sin(t*3+b.d)*0.15; b.s.material.rotation=Math.sin(t*2+b.d)*0.08; }); });
    /* objetos lanzados */
    objs.forEach(function(o){ if(o.dead)return; o.life-=dt;

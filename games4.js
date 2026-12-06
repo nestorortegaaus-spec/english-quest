@@ -114,7 +114,7 @@ window.startBingo=function(u,lv){
   return L.filter(function(l){return l.every(function(x){return marked[x];});}).length; }
  host.innerHTML='<div class="g2 bn"><div class="g2-sub">🎱 Escuchá y marcá la palabra en tu cartón</div>'
   +'<div class="bn-call"><button class="ls-spk" id="bnSay">🔊</button><span id="bnTxt">¡Atenta!</span></div>'
-  +'<div class="bn-card" style="grid-template-columns:repeat('+N+',1fr)">'+card.map(function(w,i){return '<button class="bn-c" data-i="'+i+'"><b>'+w.e+'</b>'+(lv<2?'<small>'+w.en+'</small>':'')+'</button>';}).join('')+'</div>'
+  +'<div class="bn-card" style="grid-template-columns:repeat('+N+',1fr)">'+card.map(function(w,i){return '<button class="bn-c" data-i="'+i+'"><b>'+(window.wPic?wPic(w):w.e)+'</b>'+(lv<2?'<small>'+w.en+'</small>':'')+'</button>';}).join('')+'</div>'
   +'<div class="bn-lines" id="bnL">Líneas: 0</div></div>';
  function call(){ if(!GAME.on||done)return; if(ci>=calls.length){ done=true; GAME.timer=setTimeout(function(){ finishGameNode('🎱 ¡CARTÓN LLENO!','Marcaste las '+card.length+' palabras · '+lines+' líneas de BINGO'+(errs?'':' ¡sin errores!')+' 🎉'); },1400); return; }
   var w=card[calls[ci]]; document.getElementById('bnTxt').textContent=lv>=4?'¿Cuál es?':'Palabra '+(ci+1)+' de '+card.length; say(w.en,0.85); }

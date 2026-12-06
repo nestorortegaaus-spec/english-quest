@@ -19,7 +19,7 @@ window.startMissing=function(u,lv){
   function draw(){ var cur=idx[k], need=word[cur];
    var opts=[need]; shuffle(ABC.split('')).forEach(function(c){ if(opts.length<(lv>=3?4:3)&&opts.indexOf(c)<0)opts.push(c); }); opts=shuffle(opts);
    host.innerHTML='<div class="g2 ms"><div class="g2-sub">🔡 ¿Qué letra falta? · Which letter is missing?</div>'
-    +'<div class="op-card"><b>'+w.e+'</b>'+(lv<3?'<small>'+w.es+'</small>':'')+'</div>'
+    +'<div class="op-card"><b>'+(window.wPic?wPic(w):w.e)+'</b>'+(lv<3?'<small>'+w.es+'</small>':'')+'</div>'
     +'<div class="sp-slots ms-slots">'+word.split('').map(function(c,i){ var hole=idx.indexOf(i)>=k&&idx.indexOf(i)>=0; return '<span class="'+(hole?(i===cur?'ms-gap':'ms-gap2'):'ok')+'">'+(hole?'':c)+'</span>'; }).join('')+'</div>'
     +'<div class="ms-opts">'+opts.map(function(c){return '<button class="ls-card ms-o" data-c="'+c+'">'+c+'</button>';}).join('')+'</div>'
     +'<button class="ls-spk sm" id="msSay">🔊</button></div>';

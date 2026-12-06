@@ -61,7 +61,7 @@ function play(level,head){
  function free(){ var opts=[]; for(var yy=1;yy<R-1;yy++)for(var xx=1;xx<C-1;xx++){ if(G[yy][xx])continue; var d=Math.abs(xx-P.x)+Math.abs(yy-P.y); if(d>5)opts.push([xx,yy]); } return opts[(Math.random()*opts.length)|0]||[1,1]; }
  function newWord(){ word=WL[wi%WL.length]; wi++; li=0; placeLetter(); drawWord(); try{ say(word.en,0.85); }catch(e){} }
  function placeLetter(){ var p=free(); letter={x:p[0],y:p[1],ch:word.en[li].toUpperCase()}; }
- function drawWord(){ var el=document.getElementById('mzWord'); if(!el||!word)return; el.innerHTML='<span class="mz-pic">'+word.e+'</span>'+word.en.split('').map(function(ch,i){ return '<b class="mz-t'+(i<li?' on':i===li?' nx':'')+'">'+(i<li?ch.toUpperCase():'')+'</b>'; }).join(''); }
+ function drawWord(){ var el=document.getElementById('mzWord'); if(!el||!word)return; el.innerHTML='<span class="mz-pic">'+(window.wPic?wPic(word):word.e)+'</span>'+word.en.split('').map(function(ch,i){ return '<b class="mz-t'+(i<li?' on':i===li?' nx':'')+'">'+(i<li?ch.toUpperCase():'')+'</b>'; }).join(''); }
  function hud(){ var l=document.getElementById('mzLives'); if(l)l.innerHTML=Array.apply(null,Array(lives)).map(function(){return '<img src="'+IMG+'life.webp" alt="">';}).join(''); var p=document.getElementById('mzPts'); if(p)p.textContent=pts; }
  /* entidades: posición en celdas (con decimales), dirección, velocidad celdas/seg */
  var D={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0],'':[0,0]}, OPP={u:'d',d:'u',l:'r',r:'l','':''};
@@ -154,7 +154,7 @@ function play(level,head){
  function lose(){ if(over)return; over=true; var M=st(); M.best=Math.max(M.best||0,pts); save(); setTimeout(function(){ end(false); },600); }
  function end(okWin){ GAME.stop(); var b=document.getElementById('rewBody');
   b.innerHTML='<div class="chest">'+(okWin?'🏆':'🦊')+'</div><h2>'+(okWin?'¡Maze '+level+' superado!':'¡Casi!')+'</h2><p>'+(okWin?'Comiste todas las gemas. ¡Se abrió el laberinto '+(level+1)+'! 🎉':'Las nubecitas te atraparon. ¡Probá otra vez! 💪')+'</p><div class="rewpill">🪙 '+pts+' puntos</div>'
-   +(done.length?'<div class="bk-words"><small>Palabras que armaste</small>'+done.map(function(w2){ return '<button onclick="say(\''+w2.en+'\')"><b>'+w2.e+'</b><span>'+w2.en+'</span><i>'+w2.es+'</i></button>'; }).join('')+'</div>':'')
+   +(done.length?'<div class="bk-words"><small>Palabras que armaste</small>'+done.map(function(w2){ return '<button onclick="say(\''+w2.en+'\')"><b>'+(window.wPic?wPic(w2):w2.e)+'</b><span>'+w2.en+'</span><i>'+w2.es+'</i></button>'; }).join('')+'</div>':'')
    +'<div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div><button class="btn teal" onclick="startMaze()">'+(okWin?'Siguiente laberinto':'Reintentar')+'</button><div style="height:8px"></div><button class="btn ghost" onclick="openArcade()">Volver a la Sala de Juegos</button>';
   show('s-reward'); if(okWin){ try{ sWin(); burst(160); }catch(e){} } }
  function draw(t){ var fp=floor(); c.clearRect(0,0,C*cell,R*cell); if(fp){ c.fillStyle=fp; c.fillRect(0,0,C*cell,R*cell); } else { c.fillStyle='#4A1E72'; c.fillRect(0,0,C*cell,R*cell); }

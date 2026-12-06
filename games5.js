@@ -25,7 +25,7 @@ window.startListenCount=function(u,lv){
   while(opts.length<NO&&guard++<40){ var c=Math.random()<0.6?card(w,1+((Math.random()*maxN)|0)):card(pickR(pool),n); if(!opts.some(function(o){return o.w===c.w&&o.n===c.n;}))opts.push(c); }
   opts=shuffle(opts);
   host.innerHTML='<div class="g2 lc"><div class="g2-sub">👂 Escuchá y tocá la tarjeta correcta</div><button class="ls-spk" id="lcSay">🔊</button>'
-   +'<div class="lc-opts">'+opts.map(function(o,i){ return '<button class="ls-card lc-o" data-i="'+i+'">'+Array(o.n+1).join('<b>'+o.w.e+'</b>')+'</button>'; }).join('')+'</div><div class="rv-fb" id="lcF"></div></div>';
+   +'<div class="lc-opts">'+opts.map(function(o,i){ return '<button class="ls-card lc-o" data-i="'+i+'">'+Array(o.n+1).join('<b>'+(window.wPic?wPic(o.w):o.w.e)+'</b>')+'</button>'; }).join('')+'</div><div class="rv-fb" id="lcF"></div></div>';
   document.getElementById('lcSay').onclick=function(){ say(ok.txt,0.75); }; GAME.timer=setTimeout(function(){ say(ok.txt,0.85); },350);
   host.querySelectorAll('.lc-o').forEach(function(b){ b.onclick=function(){ if(!GAME.on||b.disabled)return; var o=opts[+b.dataset.i];
    if(o===ok){ b.classList.add('ok'); host.querySelectorAll('.lc-o').forEach(function(x){x.disabled=true;}); if(!tries)first++; try{markWord({en:w.en,es:w.es,e:w.e},!tries);}catch(e){} sGood(); burst(14);

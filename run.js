@@ -419,7 +419,7 @@ function play(host){
    objs=objs.filter(function(o){return !o.dead;});
    /* puertas de palabras */
    if(gateOpen){ var g=gateOpen, gz=g.lanes[0]?g.lanes[0].z:0;
-    if(!g.announced&&gz>-46){ g.announced=true; var a=document.getElementById('rnAsk'); a.innerHTML='<b>'+g.w.e+'</b><span>🔊 Pasá por la palabra</span>'; a.classList.add('on'); say(g.w.en,0.85); a.onclick=function(){say(g.w.en,0.75);}; }
+    if(!g.announced&&gz>-46){ g.announced=true; var a=document.getElementById('rnAsk'); a.innerHTML='<b>'+(window.wPic?wPic(g.w):g.w.e)+'</b><span>🔊 Pasá por la palabra</span>'; a.classList.add('on'); say(g.w.en,0.85); a.onclick=function(){say(g.w.en,0.75);}; }
     if(g.announced&&!g.said2&&gz>-20){ g.said2=true; say(g.w.en,0.85); }
     if(!g.passed&&gz>-0.1){ passGate(g); gateOpen=null; } }
    /* partículas */

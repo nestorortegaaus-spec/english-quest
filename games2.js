@@ -20,7 +20,7 @@ window.startDictation=function(u,lv){
   function hint(){ var k=document.querySelector('.dt-kb button[data-k="'+word[pos]+'"]'); if(k){k.classList.remove('hint');void k.offsetWidth;k.classList.add('hint');} }
   document.querySelectorAll('.dt-kb button').forEach(function(b){ b.onclick=function(){ if(!GAME.on||pos>=word.length)return; var ch=b.dataset.k;
    if(ch===word[pos]){ slots[pos].textContent=ch; slots[pos].classList.add('ok'); pos++; tone(500+pos*60,.07,'triangle',.15,0);
-    if(pos>=word.length){ markWord(w,!errs); if(!errs)first++; sGood(); burst(16); document.getElementById('dtPic').textContent=w.e; say(w.en);
+    if(pos>=word.length){ markWord(w,!errs); if(!errs)first++; sGood(); burst(16); document.getElementById('dtPic').innerHTML=(window.wPic?wPic(w):w.e); say(w.en);
      var s=document.querySelector('.dt .g2-sub'); if(s)s.innerHTML='<b>'+w.en+'</b> = '+w.es; r++; gScore(r+'/'+R); GAME.timer=setTimeout(round,1700); } }
    else { errs++; sBad(); b.classList.add('no'); setTimeout(function(){b.classList.remove('no');},350); if(errs===2||errs%3===0){ say(w.en,0.6); hint(); } } }; });
   GAME.timer=setTimeout(function(){say(w.en);},400); }

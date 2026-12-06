@@ -287,7 +287,7 @@ function play(level){ var B=st(), T=theme(level); GAME.stop(); GAME.on=true; ARC
  function end(win){ var B2=st(); if(win){ B2.lv=level+1; B2.best=Math.max(B2.best||1,level+1); } save();
   var nx=theme(level+1), b=document.getElementById('rewBody');
   b.innerHTML='<div class="chest">'+(win?'🏆':'🧱')+'</div><h2>'+(win?'¡Nivel '+level+' superado!':'¡Casi!')+'</h2><p>'+(win?'Se abrió el <b>nivel '+(level+1)+'</b> de Brick Breaker: '+nx.n+' 🎉':'Rompiste '+cleared+' de '+total+' ladrillos. ¡Probá otra vez! 💪')+'</p>'
-   +(wDone.length?'<div class="bk-words"><small>Palabras que armaste</small>'+wDone.map(function(w){ return '<button onclick="say(\''+w.en.replace(/\'/g,'')+'\')"><b>'+w.e+'</b><span>'+w.en+'</span><i>'+w.es+'</i></button>'; }).join('')+'</div>':'')
+   +(wDone.length?'<div class="bk-words"><small>Palabras que armaste</small>'+wDone.map(function(w){ return '<button onclick="say(\''+w.en.replace(/\'/g,'')+'\')"><b>'+(window.wPic?wPic(w):w.e)+'</b><span>'+w.en+'</span><i>'+w.es+'</i></button>'; }).join('')+'</div>':'')
    +'<div class="rewpill">🔮 Te quedan '+(S.crys||0)+'</div><button class="btn teal" onclick="startBricksArcade()">'+(win?'Seguir al nivel '+(level+1):'Reintentar')+'</button><div style="height:8px"></div>'
    +'<button class="btn ghost" onclick="openArcade()">Volver a la Sala de Juegos</button>';
   show('s-reward'); if(win){ try{sWin();burst(160);}catch(e){} } }

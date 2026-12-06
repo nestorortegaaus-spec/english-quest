@@ -11,7 +11,8 @@ var INFO={where:['🧸','¿Dónde está?','Arrastrá el dibujo adonde dice la vo
  shadow:['🌑','Sombras','Escuchá y tocá la sombra correcta'],potion:['🧪','Poción mágica','Poné los ingredientes en el orden de la receta'],
  torch:['🔦','Linterna','Mové la luz para buscar en la oscuridad'],zoom:['🔍','Zoom misterioso','Adiviná qué es antes de que se vea entero'],
  fill:['🧩','Completá la frase','Elegí la palabra que falta']};
-function hasPic(w){ return !!w&&!!w.e&&!w.np; }
+function hasPic(w){ return !!w&&((!!w.e&&!w.np)||!!(window.wArt&&wArt(w))); }
+function PIC(w){ return window.wPic?wPic(w):(w&&w.e)||''; }
 function picOthers(u,w,n){ return shuffle(u.w.filter(function(x){ return x.en!==w.en&&hasPic(x); })).slice(0,n); }
 function fits(t,w,u){ if(t==='fill')return w.en.split(' ').length>=3; if(t==='minpair')return true; if(t==='path')return u.w.length>=3;
  var need={where:0,whatmiss:3,shadow:2,potion:3,torch:4,zoom:0}[t]; return hasPic(w)&&picOthers(u,w,9).length>=need&&(t!=='zoom'||u.w.length>=4); }
@@ -46,7 +47,7 @@ window.renderQ=function(){ var q=L.qs[L.i]; if(!q||!q.lx||!INFO[q.type])return o
  /* 🧸 ¿DÓNDE ESTÁ? — arrastrar (o tocar el lugar) según in / on / under / next to */
  if(T==='where'){ var PR=[['on','arriba de'],['under','abajo de'],['next to','al lado de'],['in','adentro de']], P=PR[(Math.random()*4)|0], bad=errs(2,w);
   var txt='Put the '+w.en+' '+P[0]+' the box!'; st.innerHTML='<div class="lx-ord">Put the <b>'+w.en+'</b> <u>'+P[0]+'</u> the box! <button class="lx-rp" id="lxRp">🔊</button></div><div class="lx-scene" id="lxSc"><div class="lx-box">📦</div>'
-   +PR.map(function(x){ return '<div class="lx-zone z-'+x[0].replace(' ','')+'" data-p="'+x[0]+'"></div>'; }).join('')+'<div class="lx-obj" id="lxObj">'+w.e+'</div></div><div class="qsub" id="lxHint">Arrastrá '+w.e+' o tocá el lugar</div>';
+   +PR.map(function(x){ return '<div class="lx-zone z-'+x[0].replace(' ','')+'" data-p="'+x[0]+'"></div>'; }).join('')+'<div class="lx-obj" id="lxObj">'+PIC(w)+'</div></div><div class="qsub" id="lxHint">Arrastrá '+w.e+' o tocá el lugar</div>';
   document.getElementById('lxRp').onclick=function(){ say2(txt,0.8); }; setTimeout(function(){ say2(txt,0.8); },300);
   var sc=document.getElementById('lxSc'), ob=document.getElementById('lxObj');
   function drop(z){ if(answered||!z)return; var r=z.getBoundingClientRect(), rs=sc.getBoundingClientRect(); ob.style.transition='left .3s,top .3s'; ob.style.left=(r.left-rs.left+r.width/2-30)+'px'; ob.style.top=(r.top-rs.top+r.height/2-30)+'px'; ob.classList.toggle('inbox',z.dataset.p==='in');
@@ -61,12 +62,12 @@ window.renderQ=function(){ var q=L.qs[L.i]; if(!q||!q.lx||!INFO[q.type])return o
 
  /* 👀 ¿QUÉ FALTA? — 4 dibujos 3 segundos, se tapan y vuelven con uno menos */
  if(T==='whatmiss'){ var set=shuffle([w].concat(picOthers(u,w,3)));
-  st.innerHTML='<div class="qsub" id="lxMs">👀 Memorizá los dibujos…</div><div class="lx-mem" id="lxMem">'+set.map(function(x){ return '<div class="lx-mc"><span>'+x.e+'</span><small>'+x.en+'</small></div>'; }).join('')+'</div><div class="lx-tbar"><i id="lxTb"></i></div>';
+  st.innerHTML='<div class="qsub" id="lxMs">👀 Memorizá los dibujos…</div><div class="lx-mem" id="lxMem">'+set.map(function(x){ return '<div class="lx-mc"><span>'+PIC(x)+'</span><small>'+x.en+'</small></div>'; }).join('')+'</div><div class="lx-tbar"><i id="lxTb"></i></div>';
   set.forEach(function(x,i){ setTimeout(function(){ if(L.qs[L.i]===q)say2(x.en,0.95); },300+i*900); });
   setTimeout(function(){ var tb=document.getElementById('lxTb'); if(tb){ tb.style.transition='width 3.4s linear'; tb.style.width='0%'; } },60);
   setTimeout(function(){ var m=document.getElementById('lxMem'); if(!m||L.qs[L.i]!==q)return; [].forEach.call(m.children,function(c){ c.classList.add('cov'); }); try{sTap();}catch(e){} },3600);
   setTimeout(function(){ var m=document.getElementById('lxMem'); if(!m||L.qs[L.i]!==q)return; var rest=shuffle(set.filter(function(x){ return x.en!==w.en; }));
-   m.innerHTML=rest.map(function(x){ return '<div class="lx-mc"><span>'+x.e+'</span><small>'+x.en+'</small></div>'; }).join('')+'<div class="lx-mc q"><span>❓</span></div>';
+   m.innerHTML=rest.map(function(x){ return '<div class="lx-mc"><span>'+PIC(x)+'</span><small>'+x.en+'</small></div>'; }).join('')+'<div class="lx-mc q"><span>❓</span></div>';
    document.getElementById('lxMs').innerHTML='<b>What\'s missing?</b> ¿Cuál se escondió?'; say2('What is missing?');
    var tb2=document.querySelector('.lx-tbar'); if(tb2)tb2.remove();
    shuffle(set).forEach(function(x){ op.appendChild(mk(x.en,x.en===w.en,false)); }); },4500);
@@ -112,7 +113,7 @@ window.renderQ=function(){ var q=L.qs[L.i]; if(!q||!q.lx||!INFO[q.type])return o
   document.getElementById('lxRp2').onclick=function(){ say2(txt2,0.8); }; setTimeout(function(){ say2(txt2,0.8); },300);
   var shelf=full(document.createElement('div')); shelf.className='lx-shelf';
   ing.forEach(function(x){ var b=btn('lx-ing',x.e,function(){ if(answered||b.disabled||got>=2)return; say2(x.en,1);
-    if(x.en===rec[got].en){ b.disabled=true; b.classList.add('in'); var sl=st.querySelectorAll('.lx-slot2 i')[got]; sl.textContent=x.e; sl.classList.add('on'); got++; var ca=document.getElementById('lxCa'); ca.classList.remove('bub'); void ca.offsetWidth; ca.classList.add('bub');
+    if(x.en===rec[got].en){ b.disabled=true; b.classList.add('in'); var sl=st.querySelectorAll('.lx-slot2 i')[got]; sl.innerHTML=PIC(x); sl.classList.add('on'); got++; var ca=document.getElementById('lxCa'); ca.classList.remove('bub'); void ca.offsetWidth; ca.classList.add('bub');
      if(got>=2){ ca.classList.add('done'); setTimeout(function(){ good(w); },700); } }
     else { shake(b); bad5(); } }); shelf.appendChild(b); });
   op.appendChild(shelf); return; }
@@ -129,7 +130,7 @@ window.renderQ=function(){ var q=L.qs[L.i]; if(!q||!q.lx||!INFO[q.type])return o
 
  /* 🔍 ZOOM MISTERIOSO — el dibujo empieza muy de cerca y se va alejando */
  if(T==='zoom'){ var ox=35+Math.random()*30, oy=35+Math.random()*30;
-  st.innerHTML='<div class="lx-zw"><div class="lx-zi" id="lxZi" style="transform-origin:'+ox+'% '+oy+'%">'+w.e+'</div></div><div class="qsub">¿Qué es? ¡Adiviná rápido!</div>';
+  st.innerHTML='<div class="lx-zw"><div class="lx-zi" id="lxZi" style="transform-origin:'+ox+'% '+oy+'%">'+PIC(w)+'</div></div><div class="qsub">¿Qué es? ¡Adiviná rápido!</div>';
   var zi=document.getElementById('lxZi'); zi.style.transform='scale(3.6)'; setTimeout(function(){ zi.style.transition='transform 7s linear'; zi.style.transform='scale(1)'; },120);
   shuffle([w].concat(others(u,w.en,3))).forEach(function(x){ var b=mk(x.en,x.en===w.en,false); var oc=b.onclick; b.onclick=function(){ zi.style.transition='transform .3s'; zi.style.transform='scale(1)'; oc(); }; op.appendChild(b); });
   return; }

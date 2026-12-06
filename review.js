@@ -40,13 +40,13 @@ window.openReview=function(u,node){
   gScore((Math.min(qi+1,total))+'/'+total);
   var ask='', grid='', txt=false;
   if(q.t==='listen'){ ask='<div class="dc-step">👂 Escuchá y tocá el dibujo</div><button class="ls-spk" id="rvS">🔊</button>'; }
-  else if(q.t==='read'){ ask='<div class="dc-step">🖼️ ¿Cómo se dice en inglés?</div><div class="rv-big">'+w.e+'</div>'; txt='en'; }
+  else if(q.t==='read'){ ask='<div class="dc-step">🖼️ ¿Cómo se dice en inglés?</div><div class="rv-big">'+(window.wPic?wPic(w):w.e)+'</div>'; txt='en'; }
   else if(q.t==='meaning'){ ask='<div class="dc-step">🤔 ¿Qué significa?</div><div class="dc-word">'+w.en+'</div><button class="ls-spk sm" id="rvS">🔊</button>'; txt='es'; }
   else if(q.t==='toEn'){ ask='<div class="dc-step">🔤 ¿Cómo se dice en inglés…?</div><div class="dc-word rv-es">'+w.es+'</div>'; txt='en'; }
   else { ask='<div class="dc-step">👂 Escuchá y tocá la frase</div><button class="ls-spk" id="rvS">🔊</button>'; txt='en'; }
   host.innerHTML='<div class="dc rv">'+ask+'<div class="'+(txt?'rv-opts':'ls-grid')+'" id="rvO"></div><div class="rv-fb" id="rvF"></div></div>';
   var O=document.getElementById('rvO');
-  opts.forEach(function(o){ var b=document.createElement('button'); b.className=txt?'rv-opt':'ls-card'; b.textContent=txt==='en'?o.en:txt==='es'?o.es:o.e;
+  opts.forEach(function(o){ var b=document.createElement('button'); b.className=txt?'rv-opt':'ls-card'; if(txt)b.textContent=txt==='en'?o.en:o.es; else b.innerHTML=(window.wPic?wPic(o):o.e);
    b.onclick=function(){ if(done||b.disabled)return;
     if(o===w){ done=true; b.classList.add('ok'); sGood(); if(!tries){ markWord(w,true); } burst(tries?6:14);
      document.getElementById('rvF').innerHTML='<b>'+(w.e||'💬')+' '+w.en+'</b> = '+w.es; say(w.en);
