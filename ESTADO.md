@@ -657,3 +657,4 @@ le acepte la voz a la nena.
 - 🌌 Cartas de Glacior: img/cb/c/p/glacior_{cometwave,frostshield,auroraheal,icespikes}.webp (gridcut.py con LT=244 para no transparentar la panza blanca).
 - 🌌 Luna de Hielo: mapa img/cb/map/p_ice.jpg y pelea img/cb/bg/p_ice.jpg. Glacior completo.
 - 🌌 Arte Floralux recortado (8/12): img/cb/f/floralux0-3, m/floralux_a|b, h/floralux_a|b, v/floralux (legcut.py umbral 246).
+- 🌌 Cartas de Floralux: img/cb/c/p/floralux_{starbloom,petalshield,vinewhip,butterflystorm}.webp (gridcut LT=240).
