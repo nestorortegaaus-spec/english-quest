@@ -654,3 +654,4 @@ le acepte la voz a la nena.
 - 🌌 Arte legendario Magmaraptor recortado (8/12, todavía sin usar hasta programar los legendarios): img/cb/f/magma0-3 (parado, poder, golpeado, derrotado), m/magma_a|b (zarpazo, embestida), h/magma_a|b (golpeado, sale volando), v/magma (versus). Recorte: scratchpad legcut.py (hoja 3x3 fondo blanco). Faltan carta Meteor Rain y fondo del Planeta Volcán; luego Glacior, Floralux, Nebulyx.
 - 🌌 Planeta Volcán: mapa img/cb/map/p_volcano.jpg (720x1080) y pelea img/cb/bg/p_volcano.jpg (1600x900); cartas de Magmaraptor img/cb/c/p/magma_{meteor,lavashield,magmabite,crystalburst}.webp (sin usar todavía).
 - 🌌 Arte Glacior recortado (8/12): img/cb/f/glacior0-3, m/glacior_a|b, h/glacior_a|b, v/glacior (legcut.py con umbral 246 para no borrar la panza blanca).
+- 🌌 Cartas de Glacior: img/cb/c/p/glacior_{cometwave,frostshield,auroraheal,icespikes}.webp (gridcut.py con LT=244 para no transparentar la panza blanca).
