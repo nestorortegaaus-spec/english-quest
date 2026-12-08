@@ -2159,7 +2159,16 @@ var WTHEMES=[
  {id:'fairy',ic:'🧚',n:'Bosque de hadas',bg:['#EDE2FF','#E3F3E8','#D8EBDD'],road:['#B9A5E6','#F1EAFF'],fx:'spark',deco:['🧚','🍄','🌸','🦋','✨','🌙','🦄','🪄','🌷','🐞','🌈','🏡']},
  {id:'sky',ic:'☁️',n:'Islas en las nubes',bg:['#BEE3FF','#E2F2FF','#F5FAFF'],road:['#A0704A','#F3D9B5'],fx:'cloud',deco:['☁️','🎈','🪁','🦅','🌈','🛩️','🐦','☀️','🕊️','🏝️','🪂','🌤️']},
  {id:'music',ic:'🎵',n:'Ciudad de la música',bg:['#FFF0D6','#FFE6E6','#F0E2FF'],road:['#7E6BD6','#E6DFFF'],fx:'note',deco:['🎸','🎹','🥁','🎺','🎻','🎷','🎤','🎧','🎵','🎶','📻','🪗']},
- {id:'farm',ic:'🐄',n:'La granja',bg:['#DDF2FF','#E8F7DA','#D8EDC0'],road:['#B08A5C','#EED7AE'],fx:'petal',deco:['🐄','🐖','🐑','🐓','🚜','🌽','🏡','🐴','🥕','🌻','🐐','🦆']}
+ {id:'farm',ic:'🐄',n:'La granja',bg:['#DDF2FF','#E8F7DA','#D8EDC0'],road:['#B08A5C','#EED7AE'],fx:'petal',deco:['🐄','🐖','🐑','🐓','🚜','🌽','🏡','🐴','🥕','🌻','🐐','🦆']},
+ /* 🆕 8/12: mundos nuevos para que no se repitan los escenarios (se agregan SIEMPRE al final: así los mundos ya jugados no cambian) */
+ {id:'xmas',ic:'🎄',n:'El pueblo de Navidad',bg:['#E3F1FF','#F2F8FF','#E6EEF7'],road:['#C0392B','#FFE3E0'],fx:'snow',deco:['🎄','🎅','🦌','🎁','⛄','🔔','🍪','🕯️','🧦','⭐','🛷','🏠']},
+ {id:'pirate',ic:'🏴‍☠️',n:'La isla pirata',bg:['#BFEAFF','#FFF0C9','#F3D99E'],road:['#8B5A2B','#FCEBCB'],fx:'bubble',deco:['🏴‍☠️','🦜','⚓','💰','🗺️','🏝️','⛵','🐙','🦀','🌴','🧭','💎']},
+ {id:'circus',ic:'🎪',n:'El circo',bg:['#FFE9E9','#FFF4DC','#FFE2EC'],road:['#D6455D','#FFE8B8'],fx:'heart',deco:['🎪','🤹','🤡','🎈','🐘','🦁','🎩','🍿','🎠','🥁','🎟️','⭐']},
+ {id:'fair',ic:'🎡',n:'El parque de diversiones',bg:['#DDF1FF','#FFF0F6','#EFE6FF'],road:['#7E6BD6','#F1ECFF'],fx:'spark',deco:['🎡','🎢','🎠','🍭','🎈','🍦','🧸','🎯','🍿','🎟️','🚂','🌭']},
+ {id:'crystal',ic:'💎',n:'La cueva de cristales',dark:1,bg:['#2C2550','#3B2F6E','#1F1A3D'],road:['#6C5CE7','#E4DEFF'],fx:'star',deco:['💎','🔮','🦇','🕯️','⛏️','🪨','✨','🍄','💠','🐉','🗝️','🌟']},
+ {id:'camp',ic:'🏕️',n:'El campamento',bg:['#D6EEFF','#E3F3DD','#CFE6C4'],road:['#8E6B46','#E9D6B5'],fx:'leaf',deco:['🏕️','⛺','🔥','🌲','🦉','🎣','🛶','⛰️','🐻','🍫','🔦','🦌']},
+ {id:'garden',ic:'🐞',n:'El jardín gigante',bg:['#E1F6FF','#E9F8DC','#D5EFC4'],road:['#A0794F','#F0DDB8'],fx:'petal',deco:['🐞','🐌','🐝','🦋','🐛','🌻','🍄','🌷','🐜','🌼','💧','🍓']},
+ {id:'library',ic:'📚',n:'La biblioteca mágica',bg:['#FFF3DE','#F6ECFF','#EADFF7'],road:['#8E5B3A','#F6E6CF'],fx:'spark',deco:['📚','📖','🪄','🦉','🕯️','✒️','🌙','🧙','📜','🔭','🗝️','✨']}
 ];
 /* fondos de ChatGPT que ya están subidos (img/world_<id>.jpg) */
 var WIMG={meadow:1,city:1,nature:1,adventure:1,beach:1,snow:1,space:1,sea:1,jungle:1,candy:1,desert:1,dino:1,fairy:1,sky:1,music:.3,farm:1}; /* 1 = velo normal; un número menor a 1 = velo blanco más fuerte para fondos muy cargados */
@@ -3283,7 +3292,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='8/12 · v415';
+var APP_VER='8/12 · v416';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
