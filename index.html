@@ -1696,6 +1696,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
     </div>
     <div style="padding:0 14px 2px;color:var(--muted);font-weight:800;font-size:13px;" id="hHello">¡Hola!</div>
     <div class="dl" id="hDaily"></div>
+    <div class="hb-strip" id="hbStrip"></div>
     <div class="pt-row2">
     <button class="ar-entry dc-entry pt-big" id="hDay" onclick="openDaily()"><em class="pt-ic pt-cal"><img src="img/ui/ic_cal.webp" alt=""><small id="hCalM">JUL</small><big id="hCalD">17</big></em><b>Desafío del día</b><span id="hDayR"><q>💎 +25</q></span></button>
     </div>
@@ -2489,7 +2490,7 @@ function finishLesson(){
 function afterReward(){ sTap();
  if(CRYS_GAINED>0){toast('+'+CRYS_GAINED+' 🔮 ¡Cristal de energía para la Sala de Juegos!');CRYS_GAINED=0;}
  if(GOAL_DONE){GOAL_DONE=false;var b0=document.getElementById('rewBody');
-   b0.innerHTML='<div class="chest">🔥</div><h2>¡Meta del día cumplida!</h2><p>Llevás <b>'+curStreak()+(curStreak()===1?' día':' días')+' seguidos</b> jugando 🎉<br>¡Volvé mañana para que siga creciendo!</p><div class="rewpill">💎 +20 y 🔮 +2 de regalo</div><button class="btn sun" onclick="afterReward()">¡Genial! →</button>';
+   if(window.goalHTML)b0.innerHTML=goalHTML(); else b0.innerHTML='<div class="chest">🔥</div><h2>¡Meta del día cumplida!</h2><p>Llevás <b>'+curStreak()+(curStreak()===1?' día':' días')+' seguidos</b> jugando 🎉<br>¡Volvé mañana para que siga creciendo!</p><div class="rewpill">💎 +20 y 🔮 +2 de regalo</div><button class="btn sun" onclick="afterReward()">¡Genial! →</button>';
    show('s-reward');sWin();burst(160);return;}
  if(NEW_WORLD){NEW_WORLD=false;var wi=worldInfo(S.world),b=document.getElementById('rewBody');
    b.innerHTML='<div class="chest">'+(wi.ic||'🌍')+'</div><h2>¡Mundo '+S.world+'!</h2><p>Terminaste un mundo entero 🎉<br>Ahora: <b>'+wi.n+'</b>, con palabras nuevas y juegos más difíciles.</p><button class="btn teal" onclick="afterReward()">¡Vamos! →</button>';
@@ -2710,7 +2711,7 @@ function startListen(us,lv){
 }
 
 /* ===== RACHA DIARIA ===== */
-var DAILY_GOAL=(S&&S.goal)||5, GOAL_DONE=false;
+var DAILY_GOAL=(S&&S.goal)||3, /* 🧠 dueño 8/12 (Kahneman): meta chiquita = fácil de empezar */ GOAL_DONE=false;
 function dkey(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function yesterdayKey(){var d=new Date();d.setDate(d.getDate()-1);return dkey(d);}
 function todayCount(){return (S.days&&S.days[dkey()])||0;}
@@ -3309,7 +3310,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='8/12 · v418';
+var APP_VER='8/12 · v419';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3684,7 +3685,7 @@ function renderHome(){
   +'<div class="hm-poops">'+Array.apply(null,Array(p.poop||0)).map(function(_,i){return '<button class="hm-poop" onclick="petClean('+i+')">💩</button>';}).join('')+'</div>'
   +'<div class="hm-rug"></div>'
   +(p.stage>0?'<div class="hm-love" title="Cariño">❤️<span><i style="width:'+p.nd.love+'%"></i></span></div><button class="hm-dressb" onclick="homeDress()" aria-label="Vestir">👒</button>':'')
-  +'<div class="hm-name">'+f.n+' <small>('+f.en+') · '+STAGES[p.stage].n+'</small></div>'
+  +'<div class="hm-name" onclick="petRename(\''+f.id+'\')">'+f.n+' <i class="hb-pen">✏️</i> <small>('+f.en+') · '+STAGES[p.stage].n+'</small></div>'
   +'</div>'
   +(p.stage>0&&p.stage<3?'<div class="hm-grow"><span>🌱 Crece en '+growLeft(p)+' · ¡cuidala todos los días!</span><b><i style="width:'+Math.min(100,Math.round((petAge(p)-GROW_AT[p.stage])/(GROW_AT[p.stage+1]-GROW_AT[p.stage])*100))+'%"></i></b></div>':p.stage===3?'<div class="hm-grow"><span>⭐ ¡Ya es grande! Seguí cuidándola ❤️</span></div>':'');
  if(HOME_SEL==='eat'&&window.eatPickHTML){ html+=eatPickHTML(f);
@@ -5211,7 +5212,7 @@ if('serviceWorker' in navigator){
 <script src="food.js?v=16"></script>
 <script src="toys.js?v=2"></script>
 <script src="petfx.js?v=1"></script>
-<script src="album.js?v=51"></script>
+<script src="album.js?v=52"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=5"></script>
 <script src="weekly.js?v=7"></script>
@@ -5223,6 +5224,7 @@ if('serviceWorker' in navigator){
 <script src="isla.js?v=23"></script>
 <script src="i18n.js?v=3"></script>
 <script src="lessonx.js?v=3"></script>
+<script src="habits.js?v=1"></script>
 <script src="cert.js?v=8"></script>
 <script src="bricks.js?v=25"></script>
 </body>

@@ -103,7 +103,7 @@ window.albDayPack=dayPack;
 window.albGift=function(){ var a=A(), h=S.hist||{}, inQ=function(en){ return a.packQ.some(function(pk){return pk.indexOf(en)>=0;}); };
  var pool=allW().filter(function(w){ var x=h[w.en]; return x&&x[0]>=1&&!a.own[w.en]&&!inTray(w.en)&&!inQ(w.en); }); if(pool.length<3)pool=pool.concat(allW().filter(function(w){ return !a.own[w.en]&&!inTray(w.en)&&!inQ(w.en)&&pool.indexOf(w)<0; }));
  pool.sort(function(){ return Math.random()-.5; }); var pick=pool.slice(0,3).map(function(w){ return w.en; }); if(!pick.length){ toast('Ya tiene todas las figuritas 🎉'); return; }
- a.packQ.push(pick); save(); try{ albBadge(); }catch(e){} toast('🎁 ¡Sobre regalado! Lo abre en la Casa → Álbum'); };
+ a.packQ.push(pick); save(); try{ albBadge(); }catch(e){} if(arguments[0]!=='quiet')toast('🎁 ¡Sobre regalado! Lo abre en la Casa → Álbum'); return pick.length; };
 function packN(){ var a=S.alb; return a?a.packQ.length:0; }
 function count(){ var a=S.alb||{own:{}}; return allW().filter(function(w){return a.own[w.en];}).length; }
 function pageCount(P){ var a=S.alb||{own:{}}; return P.w.filter(function(w){return a.own[w.en];}).length; }
