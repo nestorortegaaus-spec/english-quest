@@ -1799,7 +1799,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 <script src="buggy.js?v=24" defer></script>
 <script src="chat.js?v=11"></script>
 <script src="simon.js?v=2"></script>
-<script src="review.js?v=13"></script>
+<script src="review.js?v=14"></script>
 <script src="ach.js?v=8"></script>
 <script src="games2.js?v=3"></script>
 <script src="games3.js?v=4"></script>
@@ -2706,12 +2706,14 @@ var REST_PENDING=false;
 /* ⏱️ solo cuenta el tiempo de juego ACTIVO: si nadie toca la pantalla por 2 minutos (app abierta y olvidada), deja de contar */
 /* 💰 ECONOMÍA para la revisión semanal (dueño 30/11): gemas ganadas/gastadas por día y en qué pantalla, cristales usados y
    tiempo en la Sala de Juegos. Solo números; se sube en el resumen anónimo. */
-function ecoCtx(){ var on=document.querySelector('.screen.on'), id=on?on.id.replace('s-',''):'?'; if(id==='game'){ var g=document.getElementById('s-game'); if(g&&g.classList.contains('arc'))id='sala:'+(document.getElementById('gTitle')||{}).textContent; else id='camino'; } return String(id).slice(0,40); }
+function ecoCtx(){ if(document.querySelector('.isl-ov'))return 'isla'; /* 7/12: la Isla es una capa encima; antes sus gemas figuraban como 'home' */ var on=document.querySelector('.screen.on'), id=on?on.id.replace('s-',''):'?'; if(id==='game'){ var g=document.getElementById('s-game'); if(g&&g.classList.contains('arc'))id='sala:'+(document.getElementById('gTitle')||{}).textContent; else id='camino'; } return String(id).slice(0,40); }
 function ecoDay(){ if(!S.eco)S.eco={}; var k=dkey(); if(!S.eco[k]){ S.eco[k]={earn:0,spend:0,by:{},from:{},crys:0,arc:0}; var ks=Object.keys(S.eco).sort(); while(ks.length>45)delete S.eco[ks.shift()]; } return S.eco[k]; }
 function ecoNote(){ var g=S.gems||0, c=S.crys||0; if(S._g0==null){ S._g0=g; S._c0=c; return; } var d=g-S._g0, dc=c-S._c0;
  if(d||dc<0){ var e=ecoDay(), x=ecoCtx(); if(d>0){ e.earn+=d; e.from[x]=(e.from[x]||0)+d; } if(d<0){ e.spend-=d; e.by[x]=(e.by[x]||0)-d; } if(dc<0)e.crys-=dc; }
  S._g0=g; S._c0=c; }
 setInterval(function(){ if(document.visibilityState!=='visible'||Date.now()-LAST_ACT>90000)return; var on=document.querySelector('.screen.on'); if(!on)return;
+ if(document.querySelector('.isl-ov')){ try{ var e1=ecoDay(); e1.isl=(e1.isl||0)+10; }catch(e){} return; } /* 7/12: minutos en la Isla y en la Casa, para la revisión semanal */
+ if(on.id==='s-home'){ try{ var e2=ecoDay(); e2.casa=(e2.casa||0)+10; }catch(e){} }
  if(on.id==='s-arcade'||(on.id==='s-game'&&on.classList.contains('arc'))){ try{ ecoDay().arc+=10; }catch(e){} } },10000);
 var LAST_ACT=Date.now(); ['pointerdown','keydown','touchstart'].forEach(function(ev){ document.addEventListener(ev,function(){ LAST_ACT=Date.now(); },{passive:true,capture:true}); });
 setInterval(function(){ try{ if(document.visibilityState!=='visible'||!S.name)return; var on=document.querySelector('.screen.on'); if(!on)return;
@@ -3271,7 +3273,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='8/12 · v410';
+var APP_VER='8/12 · v411';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -5176,7 +5178,7 @@ if('serviceWorker' in navigator){
 <script src="petfx.js?v=1"></script>
 <script src="album.js?v=50"></script>
 <script src="petlove.js?v=1"></script>
-<script src="cloudsync.js?v=4"></script>
+<script src="cloudsync.js?v=5"></script>
 <script src="weekly.js?v=7"></script>
 <script src="maze.js?v=15"></script>
 <script src="lp.js?v=71"></script>

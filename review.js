@@ -56,7 +56,12 @@ window.openReview=function(u,node){
    O.appendChild(b); });
   var sp=document.getElementById('rvS'); if(sp)sp.onclick=function(){ say(w.en,0.7); };
   if(q.t==='listen'||q.t==='listenTxt'||q.t==='meaning')GAME.timer=setTimeout(function(){ say(w.en,0.85); },300); }
- function finish(){ var H=S.hist||{}; list.forEach(function(w){ var x=H[w.en]; if(x&&!miss[w.en])x[0]=Math.max(x[0],x[1]+2); }); /* perfecta en el repaso: deja de ser difícil */
+ function finish(){ var H=S.hist||{}, td=dkey(); if(!S.revOk)S.revOk={};
+  /* 📅 revisión semanal 7/12 (repaso espaciado): una palabra difícil deja de serlo cuando sale perfecta en el repaso en DOS días
+     distintos (antes alcanzaba con una vez). El primer día queda anotada (los aciertos normales igual cuentan); si se equivoca, vuelve a empezar. */
+  list.forEach(function(w){ var x=H[w.en]; if(!x)return; if(miss[w.en]){ delete S.revOk[w.en]; return; }
+   var d0=S.revOk[w.en]; if(d0&&d0!==td){ x[0]=Math.max(x[0],x[1]+2); delete S.revOk[w.en]; } else if(!d0){ S.revOk[w.en]=td; } });
+  Object.keys(S.revOk).forEach(function(k){ var x=H[k]; if(!isHard(x))delete S.revOk[k]; });
   /* dueño 2/12: como parada del camino, al terminar se completa YA (antes, si tocaba "¡Genial!" rápido, la parada no se marcaba y le volvía a pedir el repaso) */
   if(node){ var nb=before, na=hardCount(); S.revN=(S.revN||0)+1; if(window.wkInc)wkInc('rev'); save(); sWin(); burst(140); try{mgGuide('cheer','Great practice!','¡Muy buen repaso!',4000);}catch(e){} finishGameNode('🔁 ¡Muy buen repaso!',na<nb?'Palabras difíciles: '+nb+' → '+na+' 💪':'Repasaste '+list.length+' palabras'); return; }
   var after=hardCount(), today=dkey(), first=!(S.rev&&S.rev.day===today), g=first?50:10, st=first?2:0;
