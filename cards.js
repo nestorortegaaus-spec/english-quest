@@ -30,7 +30,7 @@ var CDT_EN={fireball:'Strong fire hit',claw:'Scratch and cover up',lava:'Hits al
  wise:'Look: puts the back one to sleep 💤',hop:'Little hop: costs no energy',carrot:'Heals the most hurt 🥕',bamboo:'Bamboo hit and cover up',snack:'Eats bamboo: heals the most hurt 🎋'};
 function cdt(k){ var C=CD[k]; return EN()&&CDT_EN[k]?CDT_EN[k]:C.t; }
 function cdtx(k){ var C=CD[k]; return EN()&&CDT_EN[k]?TX(C.t,CDT_EN[k]):C.t; }
-var BOSS_EN={snail:'Rainbow Snail',cloud:'Naughty Cloud',witch:'Moss Witch',octo:'Coral Octopus King',dragon:'Ice Dragon',cat:'Shadow Cat',wizard:'Portal Wizard',king:'Chaos King'};
+var BOSS_EN={snail:'Rainbow Snail',golem:'Moss Golem',cloud:'Naughty Cloud',witch:'Moss Witch',octo:'Coral Octopus King',dragon:'Ice Dragon',cat:'Shadow Cat',wizard:'Portal Wizard',king:'Chaos King'};
 function bossN(B){ return EN()&&BOSS_EN[B.a]?BOSS_EN[B.a]:B.n; }
 var ZN_EN=['Rainbow Meadow','Moss Forest','Coral Coast','Ice Mountains','Shadow Forest','Floating Portals','Royal Castle'];
 function znm(i){ return EN()?ZN_EN[i]:ZN[i]; }
@@ -57,8 +57,8 @@ function realDmg(C,mul,el){ return Math.round(C.a*1.8*mul*(C.el===el?1.1:1)); }
 var SPD={fox:7,dragon:5,lion:6,penguin:6,turtle:3,otter:7,owl:8,bunny:6,panda:4};
 var ELI={fire:'🔥',water:'💧',nature:'🌿',neutral:'✨'}, BEAT={fire:'nature',nature:'water',water:'fire'};
 /* 👹 jefes rediseñados (dueño 8/12: la nube y la bruja "parecen sticker"): arte nuevo en img/cb/boss/<id>0-3.webp (NBOSS) */
-var NBOSS={snail:1};
-var BOSS=[{a:'snail',n:'Caracol Arcoíris',el:'water',c:['wave','whirl','moon','bubble']},{a:'witch',n:'Bruja del Musgo',el:'nature',c:['vine','poison','tornado','leaf']},
+var NBOSS={snail:1,golem:1};
+var BOSS=[{a:'snail',n:'Caracol Arcoíris',el:'water',c:['wave','whirl','moon','bubble']},{a:'golem',n:'Gólem del Musgo',el:'nature',c:['vine','shield','tornado','leaf']},
  {a:'octo',n:'Rey Pulpo de Coral',el:'water',c:['whirl','ice','wave','bubble']},{a:'dragon',n:'Dragón de Hielo',el:'water',c:['ice','wave','whirl','shield']},
  {a:'cat',n:'Gato de las Sombras',el:'neutral',c:['moon','poison','punch','shield']},{a:'wizard',n:'Mago del Portal',el:'neutral',c:['punch','moon','whirl','star']},
  {a:'king',n:'Rey del Caos',el:'neutral',c:['lava','whirl','poison','moon']}];
@@ -176,7 +176,7 @@ function melArt(f,v,on){ if(f.boss||f.stg>1||!MELA[f.sp])return; var bd=f.el2&&f
 function hrtArt(f,v,ms,lock){ if(f.boss||f.stg>1||!MELA[f.sp]||!f.el2)return; var now=Date.now(); if(!lock&&f._hl>now)return; if(lock)f._hl=now+ms; var bd=f.el2.querySelector('.cbR-body'); if(!bd)return; var m=bd.querySelector('.cb-hrt'); if(!m){ m=document.createElement('img'); m.className='cb-hrt'; m.alt=''; bd.appendChild(m); } m.src=I+'h/'+f.sp+'_'+(f.hp<=0?'b':v)+'.webp'; bd.classList.remove('mel'); bd.classList.add('hrt'); clearTimeout(f._ht); f._ht=setTimeout(function(){ bd.classList.remove('hrt'); },f.hp<=0?1200:ms); }
 var FXEL={fire:1,water:1,nature:1,neutral:1};
 function fxSrc(el,t){ return I+'x/'+(FXEL[el]?el:'neutral')+'_'+t+(Math.random()<.5?1:2)+'.webp'; }
-var VSF={snail:1,magma:1,glacior:1,floralux:1,nebulyx:1,panda:1,fox:1,dragon:1,lion:1,penguin:1,turtle:1,otter:1,owl:1,bunny:1,vs:1};
+var VSF={snail:1,golem:1,magma:1,glacior:1,floralux:1,nebulyx:1,panda:1,fox:1,dragon:1,lion:1,penguin:1,turtle:1,otter:1,owl:1,bunny:1,vs:1};
 function vimg(f){ var k=f.boss||f.sp; if(VSF[k])return I+'v/'+k+'.webp'; return f.boss?bimg(f.boss):fimg(f.sp,0,f.stg); }
 function bimg(a,p){ if(LEG[a])return I+'f/'+a+(p||0)+'.webp'; if(NBOSS[a])return I+'boss/'+a+(p||0)+'.webp'; return 'img/cc/boss/'+a+(p||0)+'.webp'; }
 function snd(f,d,ty,v,w){ try{ tone(f,d,ty,v,w); }catch(e){} }
