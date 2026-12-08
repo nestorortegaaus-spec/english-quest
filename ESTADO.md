@@ -609,6 +609,7 @@ le acepte la voz a la nena.
 ### Pendiente
 - Publicar (o no) Maze Quest, Cristales del Caos y Portal Rush: decide el dueño.
 - ⚔️ Arena — dificultad EN COLA (pedido 8/12, a aplicar más adelante): 1) rivales desde 90% en vez de 75%; 2) rivales más inteligentes (no saltean cartas, atacan al más débil); 3) rivales Guerreros desde nivel 10 y Maestros desde 25 con cartas especiales; 4) jefes con más vida y ataque especial.
+- ❤️ Arena — CARIÑO EN COLA (pedido 8/12, opción C elegida): medidor 0-100 por guerrero en su ficha. Se gana mimándolo (+5, 3/día), snack con monedas (+10), entrenamiento en inglés de 3 preguntas con palabras de sus cartas (+15, 1/día), pelear en el equipo (+3, gane o pierda), volver al día siguiente (+5). Perder no quita cariño. Efecto C: cariño alto = +50% XP, y para evolucionar a Maestro (nv 8) además hace falta cariño 100 (Guerrero solo pide nivel 4).
 - Más vocabulario, más frases y más juegos para aprender (backlog de arriba).
 - 📖 Álbum: +48 figuritas (Playa, Estaciones, Cocina, Arte, Tecnología, Viaje, Mar, Insectos, Plaza, Mi Cuarto, Granja, Frutas, empanada) → 831 dibujadas (v391). Recorte nuevo: scratchpad cutblob.py (detecta cada dibujo aunque las filas se toquen). Faltan 1239 palabras sin dibujo.
 - 📖 Álbum: +96 figuritas (hoja de objetos: Oficina, Bebidas, Comidas del Mundo, Súper, Plaza, Cocina, Jardín, Ropa · hoja de animales: Aves, Australia, Sabana, Selva, Insectos, Mar) → 927 dibujadas (v392). Faltan 1143 palabras sin dibujo.
