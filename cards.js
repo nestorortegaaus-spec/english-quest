@@ -48,20 +48,20 @@ CD.tsunami={n:'Tsunami',el:'water',c:2,k:'all',a:60,d:20,stun:1,t:'Ola gigante: 
 CD.bloom={n:'Magic Bloom',el:'nature',c:2,k:'healall',a:0,d:30,h:65,t:'Cura a todos y da escudo 🌸',art:'sun'};
 var STN=['','Bebé','Guerrero','Maestro'];
 function stg(m){ return m.lv>=8&&(m.love||0)>=100?3:m.lv>=4?2:1; }
-/* ⭐ EXPERIENCIA (dueño 8/12: "evolucionan muy rápido; cuanto más peleás, más experiencia"): cada pelea da XP a los del equipo
-   (ganar 30 + nivel del mapa, jefe +20; perder 12). Para subir del nivel n al n+1 hacen falta 50×n XP.
-   Guerrero (nv 4) ≈ 10 peleas ganadas · Maestro (nv 8) ≈ 45. Antes subía 1 nivel por victoria. */
-function xpNeed(lv){ return 50*lv; }
+/* ⭐ EXPERIENCIA (dueño 8/12: "evolucionan muy rápido; cuanto más peleás, más experiencia"; luego "más lento: Guerrero ~1 semana, Maestro ~3-4 semanas"):
+   cada pelea da XP a los del equipo: ganar 8 + nivel del mapa/10 (jefe +5), perder 3. Del nivel n al n+1 hacen falta 100×n XP.
+   Simulado con ~9 peleas por día (1 hora) cuidándolo: Guerrero ≈ 7 días, Maestro ≈ 3 semanas. */
+function xpNeed(lv){ return 100*lv; }
 function giveXP(m,x){ if(!m)return {up:0,ev:false}; var s0=stg(m), up=0; m.xp=(m.xp||0)+x; while(m.lv<10&&m.xp>=xpNeed(m.lv)){ m.xp-=xpNeed(m.lv); m.lv++; up++; } if(m.lv>=10)m.xp=0; return {up:up,ev:stg(m)>s0}; }
 function xpBar(m){ var pc=m.lv>=10?100:Math.min(100,Math.round((m.xp||0)/xpNeed(m.lv)*100)); return '<div class="cb-xp"><i style="width:'+pc+'%"></i><u>'+(m.lv>=10?'MÁX':(m.xp||0)+'/'+xpNeed(m.lv)+' XP')+'</u></div>'; }
-function xpReport(G,x){ var EV=[], rows=G.team.map(mon).filter(Boolean).map(function(m){ var s0=stg(m), bon=(m.love||0)>=LOVE_BON, r=giveXP(m,bon?Math.round(x*1.5):x); addLove(m,3); if(stg(m)>s0)EV.push(m); return '<div class="cb-xr"><img src="'+fimg(m.sp,0,stg(m))+'" alt=""><div><b>'+m.nm+' · Nv '+m.lv+(r.up?' <em>⬆ ¡subió!</em>':'')+'</b>'+xpBar(m)+'<small class="cb-xl">💗 +3'+(bon?' · ⭐ +50% XP':'')+(m.lv>=8&&stg(m)<3?' · falta 💗 para Maestro':'')+'</small></div></div>'; }).join('');
+function xpReport(G,x){ var EV=[], rows=G.team.map(mon).filter(Boolean).map(function(m){ var s0=stg(m), bon=(m.love||0)>=LOVE_BON, r=giveXP(m,bon?Math.round(x*1.25):x), ld=loveDay(m), lg=ld.fi<3?1:0; if(lg){ ld.fi=(ld.fi||0)+1; addLove(m,1); } if(stg(m)>s0)EV.push(m); return '<div class="cb-xr"><img src="'+fimg(m.sp,0,stg(m))+'" alt=""><div><b>'+m.nm+' · Nv '+m.lv+(r.up?' <em>⬆ ¡subió!</em>':'')+'</b>'+xpBar(m)+'<small class="cb-xl">'+(lg?'💗 +1':'')+(bon?(lg?' · ':'')+'⭐ +25% XP':'')+(m.lv>=8&&stg(m)<3?' · falta 💗 para Maestro':'')+'</small></div></div>'; }).join('');
  return {EV:EV,html:'<div class="cb-xps"><small>⭐ +'+x+' XP para tu equipo</small>'+rows+'</div>'}; }
-/* 💗 CARIÑO (dueño 8/12, opción C): medidor 0-100 por guerrero. Se gana mimándolo (+5, 3 por día), con snacks (+10, 30 monedas, 2 por día),
-   entrenando inglés (+5 por respuesta bien, 1 vez por día), peleando en el equipo (+3, gane o pierda) y visitándolo cada día (+5). Nunca baja.
-   Efecto: con 💗70+ gana +50% de XP; para ser ⭐⭐⭐ Maestro hace falta nivel 8 Y 💗100 (Guerrero solo pide nivel 4). */
+/* 💗 CARIÑO (dueño 8/12, opción C): medidor 0-100 por guerrero. Se gana en su ficha (mimar, snack con monedas, entrenar inglés), visitándolo cada día y peleando. Nunca baja.
+   (dueño 8/12, más lento: ~1 semana cuidándolo todos los días) visita +2, mimar +1 ×3, snack +2 ×2, entrenar +1 por acierto, pelear +1 hasta 3 por día.
+   Efecto: con 💗70+ gana +25% de XP; para ser ⭐⭐⭐ Maestro hace falta nivel 8 Y 💗100 (Guerrero solo pide nivel 4). */
 var LOVE_BON=70;
 function addLove(m,v){ m.love=Math.min(100,(m.love||0)+v); }
-function loveDay(m){ var d=(typeof dkey==='function')?dkey():new Date().toDateString(); if(!m.ld||m.ld.d!==d)m.ld={d:d,pet:0,sn:0,tr:0,vis:0}; return m.ld; }
+function loveDay(m){ var d=(typeof dkey==='function')?dkey():new Date().toDateString(); if(!m.ld||m.ld.d!==d)m.ld={d:d,pet:0,sn:0,tr:0,vis:0,fi:0}; return m.ld; }
 function loveBar(m){ var v=m.love||0; return '<div class="cb-lv"><i style="width:'+v+'%"></i><u>💗 '+v+'/100</u></div>'; }
 /* 📈 DIFICULTAD PROGRESIVA (dueño 8/12): todo sube de a poco con el nivel del mapa.
    Vida y ataque de los rivales suben un poco cada nivel · se "olvidan" cartas al principio (22%) y cada vez menos (0% desde el nivel 19) ·
@@ -236,18 +236,18 @@ function icss(){ if(!document.getElementById('cbICss')){ var st2=document.create
 function G0(){ return st(); }
 function loveUI(d,m,reopen){ var L0=loveDay(m), box=d.querySelector('.cbI-lov'), tx=box.querySelector('.cbI-lt'), pic=d.querySelector('.cbI-pic');
  function hearts(n){ for(var i=0;i<n;i++)(function(i){ setTimeout(function(){ var h=document.createElement('i'); h.className='cbI-ht'; h.textContent='💗'; h.style.left=(25+Math.random()*50)+'%'; pic.appendChild(h); setTimeout(function(){ h.remove(); },1300); },i*120); })(i); }
- function txt(){ var v=m.love||0; tx.innerHTML=v>=100?'💗 ¡Te quiere muchísimo!'+(m.lv<8?' Al llegar al nivel 8 evoluciona a ⭐⭐⭐ Maestro.':''):(v>=LOVE_BON?'⭐ Te quiere mucho: gana <b>+50% de experiencia</b>. ':'Con 💗'+LOVE_BON+' gana +50% de experiencia. ')+(v<100?'Para ser ⭐⭐⭐ Maestro necesita 💗100 y nivel 8.':'');
+ function txt(){ var v=m.love||0; tx.innerHTML=v>=100?'💗 ¡Te quiere muchísimo!'+(m.lv<8?' Al llegar al nivel 8 evoluciona a ⭐⭐⭐ Maestro.':''):(v>=LOVE_BON?'⭐ Te quiere mucho: gana <b>+25% de experiencia</b>. ':'Con 💗'+LOVE_BON+' gana +25% de experiencia. ')+(v<100?'Para ser ⭐⭐⭐ Maestro necesita 💗100 y nivel 8.':'');
   var b=box.querySelectorAll('.cbI-lb'); b[0].innerHTML='🤗 Mimar <small>'+(3-L0.pet)+'/3 hoy</small>'; b[1].innerHTML='🍪 Snack · 30 '+CO+' <small>'+(2-L0.sn)+'/2 hoy</small>'; b[2].innerHTML='📚 Entrenar inglés <small>'+(1-L0.tr)+'/1 hoy</small>';
   b[0].classList.toggle('off',L0.pet>=3); b[1].classList.toggle('off',L0.sn>=2); b[2].classList.toggle('off',L0.tr>=1); }
- function give(v,msg){ var s0=stg(m); addLove(m,v); save(); hearts(Math.min(8,2+v/2)); try{ tone(880,.1,'sine',.08,0); tone(1320,.14,'sine',.08,.1); }catch(e){} box.querySelector('.cb-lv').outerHTML=loveBar(m); txt(); if(msg)toast(msg+' 💗 +'+v);
+ function give(v,msg){ var s0=stg(m); addLove(m,v); save(); hearts(Math.min(8,3+v*2)); try{ tone(880,.1,'sine',.08,0); tone(1320,.14,'sine',.08,.1); }catch(e){} box.querySelector('.cb-lv').outerHTML=loveBar(m); txt(); if(msg)toast(msg+' 💗 +'+v);
   if(stg(m)>s0){ setTimeout(function(){ try{ sWin(); burst(140); }catch(e){} sayW(m.nm+' evolved!'); toast('✨ ¡'+m.nm+' evolucionó a ⭐⭐⭐ Maestro por todo tu cariño!'); reopen(); },900); } }
  txt();
- if(!L0.vis){ L0.vis=1; setTimeout(function(){ give(5,'¡Le encanta que lo visites!'); },400); }
+ if(!L0.vis){ L0.vis=1; setTimeout(function(){ give(2,'¡Le encanta que lo visites!'); },400); }
  box.onclick=function(e){ var b=e.target.closest('.cbI-lb'); if(!b)return; e.stopPropagation(); var a=b.dataset.a, G=st();
   if((m.love||0)>=100){ toast('💗 '+m.nm+' ya te quiere al máximo'); return; }
-  if(a==='pet'){ if(L0.pet>=3){ toast('Ya lo mimaste mucho hoy. ¡Volvé mañana! 🤗'); return; } L0.pet++; pic.querySelector('img').animate([{transform:'scale(1)'},{transform:'scale(1.12,.9) rotate(-4deg)'},{transform:'scale(.95,1.08) rotate(4deg)'},{transform:'scale(1)'}],{duration:600}); sayW(['I love you!','Thank you!','So happy!'][L0.pet-1]); give(5,'¡Le encantó!'); }
-  else if(a==='sn'){ if(L0.sn>=2){ toast('Ya comió 2 snacks hoy 🍪'); return; } if(G.coins<30){ toast('Te faltan monedas '+CO+': ganá peleas'); try{sBad();}catch(x){} return; } G.coins-=30; L0.sn++; sayW('Yummy!'); give(10,'¡Ñam ñam!'); }
-  else if(a==='tr'){ if(L0.tr>=1){ toast('Ya entrenaron hoy. ¡Mañana más! 📚'); return; } train(m,function(ok){ L0.tr=1; if(ok)give(ok*5,'¡'+ok+' de 3 bien!'); else { save(); txt(); toast('¡Buen intento! Mañana pueden practicar otra vez'); } }); } }; }
+  if(a==='pet'){ if(L0.pet>=3){ toast('Ya lo mimaste mucho hoy. ¡Volvé mañana! 🤗'); return; } L0.pet++; pic.querySelector('img').animate([{transform:'scale(1)'},{transform:'scale(1.12,.9) rotate(-4deg)'},{transform:'scale(.95,1.08) rotate(4deg)'},{transform:'scale(1)'}],{duration:600}); sayW(['I love you!','Thank you!','So happy!'][L0.pet-1]); give(1,'¡Le encantó!'); }
+  else if(a==='sn'){ if(L0.sn>=2){ toast('Ya comió 2 snacks hoy 🍪'); return; } if(G.coins<30){ toast('Te faltan monedas '+CO+': ganá peleas'); try{sBad();}catch(x){} return; } G.coins-=30; L0.sn++; sayW('Yummy!'); give(2,'¡Ñam ñam!'); }
+  else if(a==='tr'){ if(L0.tr>=1){ toast('Ya entrenaron hoy. ¡Mañana más! 📚'); return; } train(m,function(ok){ L0.tr=1; if(ok)give(ok,'¡'+ok+' de 3 bien!'); else { save(); txt(); toast('¡Buen intento! Mañana pueden practicar otra vez'); } }); } }; }
 /* 📚 entrenamiento: 3 preguntas con palabras que ya aprendió en las lecciones (repaso) */
 function train(m,done){ var pool=[]; try{ UNITS.forEach(function(u){ if(!u.isP)u.w.forEach(function(w){ if(S.hist&&S.hist[w.en]&&w.es&&w.en.indexOf(' ')<0)pool.push(w); }); }); }catch(e){}
  if(pool.length<6)pool=[{en:'fire',es:'fuego',e:'🔥'},{en:'water',es:'agua',e:'💧'},{en:'tree',es:'árbol',e:'🌳'},{en:'sun',es:'sol',e:'☀️'},{en:'star',es:'estrella',e:'⭐'},{en:'moon',es:'luna',e:'🌙'},{en:'cat',es:'gato',e:'🐱'},{en:'dog',es:'perro',e:'🐶'}];
@@ -565,7 +565,7 @@ function koFx(f){ leave(f); var b=f.el2.querySelector('.cbR-body'); b.animate([{
  document.getElementById('cbBook').onclick=function(){ var l=hand.slice().sort(function(a,b){ return order().indexOf(ALL[a.o])-order().indexOf(ALL[b.o]); }); if(!l.length){ bubble('No tenés cartas en la mano'); return; } zoom(l); };
  document.getElementById('cbEnd').onclick=function(){ if(busy||over)return; fight(); };
  function check(){ if(over)return true; if(!alive('en').length){ over=true; setTimeout(win,1500); return true; } if(!alive('me').length){ over=true; setTimeout(lose,700); return true; } return false; }
- function win(){ alive('me').forEach(function(f,i){ setTimeout(function(){ cheer(f); setTimeout(function(){ cheer(f); },900); },i*150); }); RUN--; var G=st(), coins=40+L*5, unl=UNLOCK[L], txt=''; G.coins+=coins; G.lv=Math.max(G.lv,L+1); var XR=xpReport(G,30+L+(L%5===0?20:0)), EV=XR.EV;
+ function win(){ alive('me').forEach(function(f,i){ setTimeout(function(){ cheer(f); setTimeout(function(){ cheer(f); },900); },i*150); }); RUN--; var G=st(), coins=40+L*5, unl=UNLOCK[L], txt=''; G.coins+=coins; G.lv=Math.max(G.lv,L+1); var XR=xpReport(G,8+Math.floor(L/10)+(L%5===0?5:0)), EV=XR.EV;
   if(unl&&!G.mons.some(function(m){ return m.sp===unl&&!m.gen; })){ G.mons.push(mk(unl,++G.uid)); txt+='<div class="cb-new"><img src="'+fimg(unl)+'" alt=""><b>🎁 ¡Regalo: '+SP[unl].n+'!</b><small>'+SP[unl].es+' '+ELI[SP[unl].el]+' · ya podés ponerlo en tu equipo</small></div>'; }
   else if(unl&&!(G.gifted||{})[L]){ if(!G.gifted)G.gifted={}; G.gifted[L]=1; G.coins+=100; txt+='<div class="cb-new"><img src="'+fimg(unl)+'" alt=""><b>🎁 Ya tenías '+SP[unl].n+'</b><small>Te damos '+CO+' +100 monedas de regalo</small></div>'; }
   txt=XR.html+txt;
@@ -577,7 +577,7 @@ function koFx(f){ leave(f); var b=f.el2.querySelector('.cbR-body'); b.animate([{
  function evolveShow(L2,j){ var m=L2[j], s2=stg(m), nk=EVO[m.sp][s2-2], d=document.createElement('div'); d.className='cb-ov evo';
   d.innerHTML='<div class="evo-b"><b>✨ ¡'+m.nm+' evolucionó! ✨</b><div class="evo-row"><div class="evo-f st'+(s2-1)+'"><img src="'+fimg(m.sp,0,s2-1)+'" alt=""><small>'+'⭐'.repeat(s2-1)+' '+STN[s2-1]+'</small></div><span>➜</span><div class="evo-f st'+s2+' new"><img src="'+fimg(m.sp,0,s2)+'" alt=""><small>'+'⭐'.repeat(s2)+' '+STN[s2]+'</small></div><div class="evo-c el-'+CD[nk].el+'"><em>🆕</em><b>'+CD[nk].n+'</b><img src="'+cart(nk)+'" alt=""><small>'+CD[nk].t+'</small></div></div><div class="cb-info">+'+(s2===2?30:60)+'% de vida y una carta nueva</div><button class="cb-go">¡GENIAL! ▶</button></div>';
   IN.appendChild(d); try{ sWin(); burst(140); }catch(e){} sayW(m.nm+' evolved!'); d.querySelector('button').onclick=function(){ d.remove(); if(j+1<L2.length)evolveShow(L2,j+1); else { land(false); mapScr(true); } }; }
- function lose(){ RUN--; var G=st(); G.coins+=10; var XR=xpReport(G,12); save(); var el=document.createElement('div'); el.className='cb-ov'; el.innerHTML='<div class="cb-win"><b>¡Casi!</b><div class="cb-info">El rival ganó esta vez. '+CO+' +10 por intentarlo.</div>'+XR.html+'<div class="cb-info">💡 Cada pelea da experiencia: ¡cuanto más peleás, más fuertes se hacen!</div><button class="cb-go" id="cbNext">CONTINUAR ▶</button></div>';
+ function lose(){ RUN--; var G=st(); G.coins+=10; var XR=xpReport(G,3); save(); var el=document.createElement('div'); el.className='cb-ov'; el.innerHTML='<div class="cb-win"><b>¡Casi!</b><div class="cb-info">El rival ganó esta vez. '+CO+' +10 por intentarlo.</div>'+XR.html+'<div class="cb-info">💡 Cada pelea da experiencia: ¡cuanto más peleás, más fuertes se hacen!</div><button class="cb-go" id="cbNext">CONTINUAR ▶</button></div>';
   IN.appendChild(el); try{ sBad(); }catch(e){} sayW('Almost!'); document.getElementById('cbNext').onclick=function(){ if(XR.EV.length){ el.remove(); evolveShow(XR.EV,0); return; } land(false); mapScr(); }; }
  window.__cb={all:ALL,hand:function(){ return hand; },pick:function(i){ var cd=hand[i]; if(cd)pick(cd,document.body); },end:function(){ document.getElementById('cbEnd').onclick(); },state:function(){ return {round:round,energy:energy,busy:busy,over:over,me:alive('me').length,en:alive('en').length,hand:hand.length}; }};
  function versus(done){ busy=true; paint(); var V=document.createElement('div'); V.className='cbV'+(bossLv?' boss':'');
