@@ -50,7 +50,7 @@ function swapPairs(root){ PAIRS.forEach(function(P){ [].forEach.call((root.query
 function run(root){ if(lang()!=='en'||busy)return; busy=true; try{ var tw=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ var p=n.parentElement; if(!p||/SCRIPT|STYLE|TEXTAREA|INPUT/.test(p.tagName))return 2; if(p.closest('#s-lesson,.lp-word,.no-tr'))return 2; return 1; }}), n; while(n=tw.nextNode())fixNode(n); swapPairs(root||document.body); }catch(e){} busy=false; }
 var obs=new MutationObserver(function(ms){ if(busy||lang()!=='en')return; var seen=[]; ms.forEach(function(m){ var t=m.target.nodeType===3?m.target.parentElement:m.target; if(t&&seen.indexOf(t)<0)seen.push(t); }); seen.forEach(function(t){ if(document.body.contains(t))run(t); }); });
 function start(){ obs.observe(document.body,{childList:true,subtree:true,characterData:true}); run(document.body);
- try{ var k='uiLangTip'+new Date().toDateString(); if(!localStorage.getItem(k)){ localStorage.setItem(k,1); setTimeout(function(){ try{ toast(lang()==='en'?'🇬🇧 Today the buttons are in English!':'🇦🇷 Hoy los botones están en castellano'); }catch(e){} },1500); } }catch(e){} }
+ try{ var k='uiLangTip'+new Date().toDateString(); if(!localStorage.getItem(k)){ localStorage.setItem(k,1); setTimeout(function(){ try{ toast(lang()==='en'?'🇬🇧 Today the buttons are in English!':'🇪🇸 Hoy los botones están en castellano'); }catch(e){} },1500); } }catch(e){} }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start); else start();
 window.paSetUiL=function(v){ S.uiLang=v; try{save();}catch(e){} location.reload(); };
 })();

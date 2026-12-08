@@ -97,7 +97,6 @@ var PART={"panda_vine":1,"panda_leaf":1,"panda_shield":1,"panda_punch":1,"panda_
 function cart(k,sp){ if(sp&&PART[sp+'_'+k])return I+'c/p/'+sp+'_'+k+'.webp'; return I+'c/'+((CD[k]&&CD[k].art)||k)+'.webp'; }
 var PRICE={fox:180,bunny:180,penguin:200,turtle:200,lion:220,otter:220,owl:240,dragon:250,panda:230};
 var UNLOCK={}; /* sin regalos: los personajes nuevos solo se compran con gemas (pedido del dueño) */
-var RUN=0;
 function st(){ if(!S.cb)S.cb={}; var G=S.cb; if(!G.mons){ G.uid=3; G.mons=[mk('fox',1),mk('penguin',2),mk('bunny',3)]; G.team=[1,2,3]; G.lv=1; G.coins=0; G.egg=null; } if(!G.lov1){ G.lov1=1; G.mons.forEach(function(m){ if(m.lv>=8)m.love=100; }); } return G; }
 function mk(sp,id){ return {id:id,sp:sp,nm:SP[sp].n,c:SP[sp].c.slice(),hp:SP[sp].hp,lv:1,gen:0,br:0}; }
 function mon(id){ return st().mons.filter(function(m){ return m.id===id; })[0]; }
@@ -123,7 +122,6 @@ function wait(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
 function css(){ if(document.getElementById('cbCss'))return; var s=document.createElement('style'); s.id='cbCss'; s.textContent=CSS; document.head.appendChild(s); }
 
 window.startCB=function(){ ARCADE_RET=true; GAME.stop(); show('s-game');
- if(RUN<=0){ if((S.crys||0)<1){ try{sBad();}catch(e){} toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!'); openArcade(); return; } S.crys--; save(); RUN=3; }
  try{ mgSetup('🃏 Arena Mágica'); }catch(e){} var sc=document.getElementById('s-game'); sc.classList.add('lp'); sc.classList.remove('bk'); sc.classList.remove('mz'); css(); home(); };
 
 /* ---------------- pantallas ---------------- */
@@ -132,7 +130,7 @@ function home(){ GAME.stop(); var G=st(); var tm=G.team.map(mon).filter(Boolean)
   +'<div class="cb-team3">'+tm.map(function(m){ return '<div><img src="'+fimg(m.sp,0,stg(m))+'" alt=""><small>'+m.nm+'</small></div>'; }).join('')+'</div>'
   +'<button class="cb-go" id="cbFight">🗺️ AVENTURA · Nivel '+G.lv+(G.lv%5===0?' 👑':'')+'</button>'
   +'<div class="cb-row"><button class="cb-b2" id="cbTeam">🛡️ Mi equipo</button><button class="cb-b2" id="cbNest">🏰 Casa de Guerreros</button></div>'
-  +'<div class="cb-info">'+CO+' '+G.coins+' monedas · ⚔️ Te quedan '+RUN+' pelea'+(RUN===1?'':'s')+' de esta 🔮</div>'
+  +'<div class="cb-info">'+CO+' '+G.coins+' monedas · 🔮 '+(S.crys||0)+' · cada pelea usa 1 🔮</div>'
   +(G.egg?'<div class="cb-info">🥚 Hay un huevo en el nido: nace cuando ganes una pelea</div>':'')+'</div>';
  document.getElementById('cbFight').onclick=function(){ mapScr(); };
  document.getElementById('cbTeam').onclick=team; document.getElementById('cbNest').onclick=house; }
@@ -140,14 +138,13 @@ function land(on){ try{ var d=document.documentElement;
   if(on){ if(!document.fullscreenElement&&d.requestFullscreen){ d.requestFullscreen({navigationUI:'hide'}).then(function(){ if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){}); }).catch(function(){}); }
    else if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){}); }
   else { try{ screen.orientation.unlock(); }catch(e){} if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){}); } }catch(e){} }
-function noRuns(){ if((S.crys||0)<1){ toast('Se terminaron las peleas. ¡Estudiá un poco para ganar 🔮!'); openArcade(); return; }
- host().innerHTML='<div class="cb-scr"><div class="cb-logo"><b>¿OTRA RONDA?</b></div><div class="cb-info">Usá 1 🔮 para 3 peleas más (tenés '+S.crys+')</div><button class="cb-go" id="cbMore">🔮 ¡Sí, a pelear!</button><button class="cb-b2" id="cbOut">Salir</button></div>';
- document.getElementById('cbMore').onclick=function(){ S.crys--; save(); RUN=3; home(); }; document.getElementById('cbOut').onclick=function(){ openArcade(); }; }
+/* 🔮 (dueño 8/12): cada 🔮 = 1 pelea (antes 3). Entrar a la Arena es gratis (para cuidar y armar el equipo); el 🔮 se usa al empezar cada pelea. */
+function useRun(){ if((S.crys||0)<1){ try{sBad();}catch(e){} toast('Necesitás 1 🔮 para pelear. ¡Estudiá un poco para ganar cristales!'); return false; } S.crys--; save(); return true; }
 /* ---------------- mapa de aventura ---------------- */
 var CO='<img class="cbCo" src="img/cb/map/coin.webp" alt="">', MAPP=[[[48,90],[28,70],[66,48],[36,29],[68,13]],[[40,90],[27,66],[64,43],[42,27],[68,14]],[[50,90],[30,68],[60,48],[32,29],[62,14]],[[42,90],[25,66],[66,46],[27,30],[62,14]],[[34,90],[62,68],[33,49],[63,32],[58,21]],[[52,90],[57,70],[30,43],[73,32],[70,18]],[[46,90],[55,72],[48,55],[60,40],[64,27]]], ZN=['Pradera Arcoíris','Bosque de Musgo','Costa de Coral','Montañas de Hielo','Bosque de las Sombras','Portales Flotantes','Castillo Real'], ZBG={2:'img/cb/bg/z2.jpg',3:'img/cb/bg/z3.jpg',4:'img/cb/bg/z4.jpg',5:'img/cb/bg/z5.jpg',6:'img/cb/bg/z6.jpg',7:'img/cb/bg/z7.jpg'}, MI='img/cb/map/', MAR=['2/3','2/3','2/3','2/3','2/3','2/3','2/3'];
 function zoneOf(L){ return (Math.ceil(L/5)-1)%7; }
 function mapScr(walk){ GAME.stop(); css(); var G=st(), lap=Math.floor((G.lv-1)/35), base=lap*35, cur=G.lv-base, lead=mon(G.team[0]);
- var h='<div class="cbM" id="cbM"><div class="cbM-hd"><button class="cbM-bk" id="cbMb">◀</button><b id="cbMt"></b><small>⚔️ '+RUN+' · '+CO+' '+G.coins+'</small></div><div class="cbM-col" id="cbMc">';
+ var h='<div class="cbM" id="cbM"><div class="cbM-hd"><button class="cbM-bk" id="cbMb">◀</button><b id="cbMt"></b><small>🔮 '+(S.crys||0)+' · '+CO+' '+G.coins+'</small></div><div class="cbM-col" id="cbMc">';
  for(var z=6;z>=0;z--){ h+='<div class="cbM-z" style="aspect-ratio:'+MAR[z]+'"><div class="cbM-bgi" style="background-image:url('+MI+'z'+(z+1)+'.jpg)"></div>';
   var BO=BOSS[z%BOSS.length];
   MAPP[z].forEach(function(p,k){ var n=z*5+k+1, L=base+n, boss=k===4, s=n<cur?'d':n===cur?'c':'l', im=boss?(s==='d'?'n_bossok':'n_boss'):(s==='d'?'n_done':s==='c'?'n_cur':s==='l'?'n_lock':'n_normal');
@@ -163,14 +160,14 @@ function mapScr(walk){ GAME.stop(); css(); var G=st(), lap=Math.floor((G.lv-1)/3
  function place(n){ var e=nodeEl(n); if(!e)return; me.style.left=(e.offsetLeft+C.offsetLeft)+'px'; me.style.top=(e.offsetTop+e.parentNode.offsetTop+C.offsetTop)+'px'; }
  [].forEach.call(C.querySelectorAll('.cbM-n'),function(e){ e.onclick=function(){ var n=+e.dataset.n;
   if(n<cur){ toast('¡Ya ganaste esta parada! ⭐'); return; } if(n>cur){ toast('🔒 Primero ganá la parada '+(base+cur)); return; }
-  if(RUN<=0){ noRuns(); return; } land(true); battle(G.lv); }; });
+  if(!useRun())return; land(true); battle(G.lv); }; });
  [].forEach.call(C.querySelectorAll('.cbM-ch'),function(e){ e.onclick=function(){
   if(e.classList.contains('l')){ toast('🔒 Vencé al jefe de la zona para abrirlo'); return; }
   if(e.classList.contains('o')){ toast('Ya abriste este cofre 🏆'); return; }
   var k=+e.dataset.k, zz=+e.dataset.z, gain=150+50*zz; if(!G.chests)G.chests={}; G.chests[k]=1; G.coins+=gain; save();
   e.classList.remove('r'); e.classList.add('o'); e.src=MI+'chestc.webp'; try{ sWin(); }catch(x){} sayW('Treasure!');
   var d=document.createElement('div'); d.className='cb-ov cbM-pop'; d.innerHTML='<div class="cb-win"><div class="cbM-prow"><img src="'+MI+'chestc.webp" alt="" class="cbM-pc"><img src="'+MI+'coins.webp" alt="" class="cbM-pco"></div><b>¡TESORO!</b><div class="cb-info">'+CO+' +'+gain+' monedas para la Arena<br><small>Sirven para los huevos 🥚 en la Casa de Guerreros</small></div><button class="cb-go">¡GENIAL! ▶</button></div>';
-  M.appendChild(d); d.querySelector('button').onclick=function(){ d.remove(); var sm=M.querySelector('.cbM-hd small'); if(sm)sm.innerHTML='⚔️ '+RUN+' · '+CO+' '+G.coins; }; }; });
+  M.appendChild(d); d.querySelector('button').onclick=function(){ d.remove(); var sm=M.querySelector('.cbM-hd small'); if(sm)sm.innerHTML='🔮 '+(S.crys||0)+' · '+CO+' '+G.coins; }; }; });
  function go(){ var from=walk&&cur>1?cur-1:cur; place(from); var e=nodeEl(cur); if(e)M.scrollTop=e.offsetTop+e.parentNode.offsetTop+C.offsetTop-M.clientHeight*0.55;
   if(from!==cur){ me.classList.add('walk'); var d=document.createElement('img'); d.className='cbM-dust'; d.src=MI+'dust.webp'; d.style.left=me.style.left; d.style.top=me.style.top; C.parentNode.appendChild(d); setTimeout(function(){ d.remove(); },1200);
    setTimeout(function(){ place(cur); setTimeout(function(){ me.classList.remove('walk'); try{ sayW('Next stop!'); }catch(x){} },1300); },500); } }
@@ -565,7 +562,7 @@ function koFx(f){ leave(f); var b=f.el2.querySelector('.cbR-body'); b.animate([{
  document.getElementById('cbBook').onclick=function(){ var l=hand.slice().sort(function(a,b){ return order().indexOf(ALL[a.o])-order().indexOf(ALL[b.o]); }); if(!l.length){ bubble('No tenés cartas en la mano'); return; } zoom(l); };
  document.getElementById('cbEnd').onclick=function(){ if(busy||over)return; fight(); };
  function check(){ if(over)return true; if(!alive('en').length){ over=true; setTimeout(win,1500); return true; } if(!alive('me').length){ over=true; setTimeout(lose,700); return true; } return false; }
- function win(){ alive('me').forEach(function(f,i){ setTimeout(function(){ cheer(f); setTimeout(function(){ cheer(f); },900); },i*150); }); RUN--; var G=st(), coins=40+L*5, unl=UNLOCK[L], txt=''; G.coins+=coins; G.lv=Math.max(G.lv,L+1); var XR=xpReport(G,8+Math.floor(L/10)+(L%5===0?5:0)), EV=XR.EV;
+ function win(){ alive('me').forEach(function(f,i){ setTimeout(function(){ cheer(f); setTimeout(function(){ cheer(f); },900); },i*150); }); var G=st(), coins=40+L*5, unl=UNLOCK[L], txt=''; G.coins+=coins; G.lv=Math.max(G.lv,L+1); var XR=xpReport(G,8+Math.floor(L/10)+(L%5===0?5:0)), EV=XR.EV;
   if(unl&&!G.mons.some(function(m){ return m.sp===unl&&!m.gen; })){ G.mons.push(mk(unl,++G.uid)); txt+='<div class="cb-new"><img src="'+fimg(unl)+'" alt=""><b>🎁 ¡Regalo: '+SP[unl].n+'!</b><small>'+SP[unl].es+' '+ELI[SP[unl].el]+' · ya podés ponerlo en tu equipo</small></div>'; }
   else if(unl&&!(G.gifted||{})[L]){ if(!G.gifted)G.gifted={}; G.gifted[L]=1; G.coins+=100; txt+='<div class="cb-new"><img src="'+fimg(unl)+'" alt=""><b>🎁 Ya tenías '+SP[unl].n+'</b><small>Te damos '+CO+' +100 monedas de regalo</small></div>'; }
   txt=XR.html+txt;
@@ -577,7 +574,7 @@ function koFx(f){ leave(f); var b=f.el2.querySelector('.cbR-body'); b.animate([{
  function evolveShow(L2,j){ var m=L2[j], s2=stg(m), nk=EVO[m.sp][s2-2], d=document.createElement('div'); d.className='cb-ov evo';
   d.innerHTML='<div class="evo-b"><b>✨ ¡'+m.nm+' evolucionó! ✨</b><div class="evo-row"><div class="evo-f st'+(s2-1)+'"><img src="'+fimg(m.sp,0,s2-1)+'" alt=""><small>'+'⭐'.repeat(s2-1)+' '+STN[s2-1]+'</small></div><span>➜</span><div class="evo-f st'+s2+' new"><img src="'+fimg(m.sp,0,s2)+'" alt=""><small>'+'⭐'.repeat(s2)+' '+STN[s2]+'</small></div><div class="evo-c el-'+CD[nk].el+'"><em>🆕</em><b>'+CD[nk].n+'</b><img src="'+cart(nk)+'" alt=""><small>'+CD[nk].t+'</small></div></div><div class="cb-info">+'+(s2===2?30:60)+'% de vida y una carta nueva</div><button class="cb-go">¡GENIAL! ▶</button></div>';
   IN.appendChild(d); try{ sWin(); burst(140); }catch(e){} sayW(m.nm+' evolved!'); d.querySelector('button').onclick=function(){ d.remove(); if(j+1<L2.length)evolveShow(L2,j+1); else { land(false); mapScr(true); } }; }
- function lose(){ RUN--; var G=st(); G.coins+=10; var XR=xpReport(G,3); save(); var el=document.createElement('div'); el.className='cb-ov'; el.innerHTML='<div class="cb-win"><b>¡Casi!</b><div class="cb-info">El rival ganó esta vez. '+CO+' +10 por intentarlo.</div>'+XR.html+'<div class="cb-info">💡 Cada pelea da experiencia: ¡cuanto más peleás, más fuertes se hacen!</div><button class="cb-go" id="cbNext">CONTINUAR ▶</button></div>';
+ function lose(){ var G=st(); G.coins+=10; var XR=xpReport(G,3); save(); var el=document.createElement('div'); el.className='cb-ov'; el.innerHTML='<div class="cb-win"><b>¡Casi!</b><div class="cb-info">El rival ganó esta vez. '+CO+' +10 por intentarlo.</div>'+XR.html+'<div class="cb-info">💡 Cada pelea da experiencia: ¡cuanto más peleás, más fuertes se hacen!</div><button class="cb-go" id="cbNext">CONTINUAR ▶</button></div>';
   IN.appendChild(el); try{ sBad(); }catch(e){} sayW('Almost!'); document.getElementById('cbNext').onclick=function(){ if(XR.EV.length){ el.remove(); evolveShow(XR.EV,0); return; } land(false); mapScr(); }; }
  window.__cb={all:ALL,hand:function(){ return hand; },pick:function(i){ var cd=hand[i]; if(cd)pick(cd,document.body); },end:function(){ document.getElementById('cbEnd').onclick(); },state:function(){ return {round:round,energy:energy,busy:busy,over:over,me:alive('me').length,en:alive('en').length,hand:hand.length}; }};
  function versus(done){ busy=true; paint(); var V=document.createElement('div'); V.className='cbV'+(bossLv?' boss':'');
