@@ -3186,7 +3186,7 @@ function paHM(sec){ var m=Math.round(sec/60); if(m<60)return m+' min'; return Ma
 function paReport(){ fetch('reports/weekly.json?t='+Date.now()).then(function(r){ if(!r.ok)throw 0; return r.json(); }).then(function(R){ var el=document.getElementById('paRep'); if(!el)return;
   function list(t,a){ return a&&a.length?'<div class="pa-h" style="font-size:15px;margin-top:10px">'+t+'</div><ul class="pa-rl">'+a.map(function(x){ return '<li>'+String(x).replace(/</g,'&lt;')+'</li>'; }).join('')+'</ul>':''; }
   el.innerHTML='<div class="pa-h">📬 Informe de la semana <small>'+(R.fecha||'')+'</small></div>'+list('Cómo le fue',R.resumen)+list('Economía del juego',R.economia)+list('Mejoras que subí',R.mejoras)+list('Te propongo (necesito tu OK)',R.propuestas); })
- .catch(function(){ var el=document.getElementById('paRep'); if(el)el.innerHTML='<div class="pa-h">📬 Informe de la semana</div><div class="pa-note">El primer informe llega el domingo a la noche, después de la revisión automática.</div>'; }); }
+ .catch(function(){ var el=document.getElementById('paRep'); if(el)el.innerHTML='<div class="pa-h">📬 Informe de la semana</div><div class="pa-note">El informe llega los sábados a la noche, después de la revisión automática.</div>'; }); }
 function renderParents(){ setTimeout(paReport,0);
  var h=S.hist||{}, keys=Object.keys(h), tot=0, ok=0, DN=['D','L','M','M','J','V','S'];
  keys.forEach(function(k){ok+=h[k][0];tot+=h[k][0]+h[k][1];});
@@ -3273,7 +3273,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='8/12 · v412';
+var APP_VER='8/12 · v413';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
