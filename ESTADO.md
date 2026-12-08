@@ -660,3 +660,4 @@ le acepte la voz a la nena.
 - 🌌 Cartas de Floralux: img/cb/c/p/floralux_{starbloom,petalshield,vinewhip,butterflystorm}.webp (gridcut LT=240).
 - 🌌 Planeta Selva Estelar: mapa img/cb/map/p_jungle.jpg y pelea img/cb/bg/p_jungle.jpg. Floralux completo. Falta Nebulyx (Nebulosa).
 - 🌌 Arte Nebulyx recortado (8/12): img/cb/f/nebulyx0-3, m/nebulyx_a|b, h/nebulyx_a|b, v/nebulyx (legcut.py ahora separa por componentes conectados a 1/4 de escala, para dibujos que se superponen en la fila).
+- 🌌 Cartas de Nebulyx: img/cb/c/p/nebulyx_{blackhole,ringshield,stardust,cometclaw}.webp (gridcut LT=240).
