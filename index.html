@@ -1800,7 +1800,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 <script src="chat.js?v=11"></script>
 <script src="simon.js?v=2"></script>
 <script src="review.js?v=14"></script>
-<script src="ach.js?v=8"></script>
+<script src="ach.js?v=9"></script>
 <script src="games2.js?v=3"></script>
 <script src="games3.js?v=4"></script>
 <script src="games4.js?v=6"></script>
@@ -2329,7 +2329,7 @@ function buildQ(ui){
  ws.forEach(function(w,idx){ var t=types[idx%types.length]; if(w.np&&!wArt(w)&&(t==='pic'||t==='listen'))t=idx%2?'translate':'say'; out.push({w:w,u:u,type:t});}); /* sin buen dibujo: no se pregunta por el dibujo */
  return out;
 }
-function startLesson(ui){sTap();unlockSpeech();L={ui:ui,qs:buildQ(ui),i:0,ok:0,hearts:5};show('s-lesson'); var sl=document.getElementById('s-lesson'); S.mgBg=((S.mgBg||0)+1)%MG_BGS.length; sl.style.backgroundImage='url(img/ui/'+MG_BGS[S.mgBg]+'.webp)'; renderQ();}
+function startLesson(ui){NODE_ERR=0;NODE_ANS=0;sTap();unlockSpeech();L={ui:ui,qs:buildQ(ui),i:0,ok:0,hearts:5};show('s-lesson'); var sl=document.getElementById('s-lesson'); S.mgBg=((S.mgBg||0)+1)%MG_BGS.length; sl.style.backgroundImage='url(img/ui/'+MG_BGS[S.mgBg]+'.webp)'; renderQ();}
 function renderQ(){
  answered=false; var gi=document.getElementById('lsGi'); if(gi)gi.src=guideImg(L.i===0?'wave':'point');
  var q=L.qs[L.i],w=q.w,u=q.u;
@@ -2440,16 +2440,23 @@ function quitLesson(){ if(confirm('¿Salir? Perdés el avance de esta parada.'))
 /* 💎 gemas por actividad con rendimiento decreciente (dueño 30/11): las primeras 30 actividades del día dan gemas completas;
    después, la mitad. Premia volver cada día más que las maratones. Los premios especiales (álbum, trofeos, desafío, certificados) no cambian. */
 var ACT_FULL=30;
+/* 🎯 PREMIAR ACERTAR (dueño 8/12): parada sin errores = +50% de gemas; acertar una palabra DIFÍCIL = +5 💎 (1 vez por palabra por día, hasta 10 por día).
+   Solo en lecciones y paradas del camino (nunca en la Sala). NODE_ERR/NODE_ANS se reinician al empezar cada parada. */
+var NODE_ERR=0, NODE_ANS=0, HARDB_MAX=10, HARDB_G=5;
+function learnCtx(){ var on=document.querySelector('.screen.on'); if(!on)return false; if(on.id==='s-lesson')return true; return on.id==='s-game'&&!on.classList.contains('arc'); }
+function perfectNode(){ return NODE_ANS>0&&NODE_ERR===0; }
+function hardBonus(w){ try{ if(!learnCtx())return; var x=S.hist&&S.hist[w.en]; if(!(x&&x[1]>0&&x[0]<x[1]+2))return; var d=dkey(); if(!S.hardB||S.hardB.d!==d)S.hardB={d:d,n:0,w:{}};
+ if(S.hardB.w[w.en]||S.hardB.n>=HARDB_MAX)return; S.hardB.w[w.en]=1; S.hardB.n++; S.gems=(S.gems||0)+HARDB_G; toast('💪 ¡Acertaste una palabra difícil: '+w.en+'! +'+HARDB_G+' 💎'); }catch(e){} }
 function actGems(g){ if(REPLAY)return 0; var k=dkey(); if(!S.actG||S.actG.d!==k)S.actG={d:k,n:0}; S.actG.n++; return S.actG.n<=ACT_FULL?g:Math.max(1,Math.ceil(g/2)); }
 function finishLesson(){
  var acc=L.ok/L.qs.length, stars=acc>=1?3:acc>=.75?2:1;
  var ui=L.ui; if(!window._us)window._us={};
- S.stars += stars; var lg=actGems(5+stars*5); S.gems += lg; if(stars===3&&window.wkInc)wkInc('perf'); advance(); /* 10/15/20: siempre hay premio por el esfuerzo */
+ S.stars += stars; var perf=stars===3, lg=actGems(perf?30:5+stars*5); S.gems += lg; /* 10/15 · perfecta 20→30 (+50%, dueño 8/12) */ if(stars===3&&window.wkInc)wkInc('perf'); advance(); /* 10/15/20: siempre hay premio por el esfuerzo */
  // reward screen
  var b=document.getElementById('rewBody');
  b.innerHTML='<div class="chest">🌟</div><h2>'+(stars===3?'¡Parada perfecta!':'¡Parada completada!')+'</h2>'
    +'<div style="font-size:44px;letter-spacing:4px">'+'⭐'.repeat(stars)+'<span style="opacity:.25">'+'⭐'.repeat(3-stars)+'</span></div>'
-   +'<div class="rewpill">⭐ +'+stars+(REPLAY?'':' · 💎 +'+lg)+'</div>'+(REPLAY?'<p class="rew-eff">🔁 Repaso: las gemas y los cristales 🔮 se ganan en las paradas nuevas del camino.</p>':'')+(stars<3&&!REPLAY?'<p class="rew-eff">💪 ¡Cada práctica suma! Repetila para ganar más estrellas.</p>':'')
+   +'<div class="rewpill">⭐ +'+stars+(REPLAY?'':' · 💎 +'+lg)+'</div>'+(perf&&!REPLAY?'<p class="rew-eff">🎯 ¡Sin errores: +50% de gemas!</p>':'')+(REPLAY?'<p class="rew-eff">🔁 Repaso: las gemas y los cristales 🔮 se ganan en las paradas nuevas del camino.</p>':'')+(stars<3&&!REPLAY?'<p class="rew-eff">💪 ¡Cada práctica suma! Repetila para ganar más estrellas.</p>':'')
    +'<button class="btn teal" onclick="afterReward()">Seguir el camino →</button>';
  show('s-reward'); sWin(); burst(120);
 }
@@ -2524,7 +2531,7 @@ function storyNext(){ var st=STORIES[ST.s]; if(ST.p>=st.pages.length-1){ S.stars
 /* ===== GAMES + DANCE ===== */
 var GAME={on:false,raf:0,timer:0,beat:0,stop:function(){try{micStop();}catch(e){}this.on=false;if(this.raf)cancelAnimationFrame(this.raf);if(this.timer)clearTimeout(this.timer);if(this.beat)clearInterval(this.beat);this.raf=0;this.timer=0;this.beat=0;}};
 function exitGame(){ GAME.stop(); sTap(); if(ARCADE_RET){ARCADE_RET=false;renderArcade();show('s-arcade');return;} renderPath(); show('s-path'); }
-function finishGameNode(title,msg){ try{var l=ndeck('win');setTimeout(function(){sayBoth(l[0],l[1]);},350);}catch(e){} GAME.stop(); S.stars+=2; var gg=actGems(12); S.gems+=gg; advance(); var b=document.getElementById('rewBody'); b.innerHTML='<div class="chest">🏆</div><h2>'+title+'</h2><p>'+msg+'</p><div class="rewpill">⭐ +2'+(REPLAY?'':' · 💎 +'+gg)+'</div>'+(REPLAY?'<p class="rew-eff">🔁 Repaso: las gemas y los cristales 🔮 se ganan en las paradas nuevas del camino.</p>':'')+'<button class="btn teal" onclick="afterReward()">Seguir el camino →</button>'; show('s-reward'); sWin(); burst(160); }
+function finishGameNode(title,msg){ try{var l=ndeck('win');setTimeout(function(){sayBoth(l[0],l[1]);},350);}catch(e){} GAME.stop(); S.stars+=2; var perf=perfectNode(), gg=actGems(perf?18:12); S.gems+=gg; advance(); /* sin errores: +50% (dueño 8/12) */ var b=document.getElementById('rewBody'); b.innerHTML='<div class="chest">🏆</div><h2>'+title+'</h2><p>'+msg+'</p><div class="rewpill">⭐ +2'+(REPLAY?'':' · 💎 +'+gg)+'</div>'+(perf&&!REPLAY?'<p class="rew-eff">🎯 ¡Sin errores: +50% de gemas!</p>':'')+(REPLAY?'<p class="rew-eff">🔁 Repaso: las gemas y los cristales 🔮 se ganan en las paradas nuevas del camino.</p>':'')+'<button class="btn teal" onclick="afterReward()">Seguir el camino →</button>'; show('s-reward'); sWin(); burst(160); }
 function gameLose(name,retry,msg){ try{var l=ndeck('lose');setTimeout(function(){sayBoth(l[0],l[1]);},300);}catch(e){} var b=document.getElementById('rewBody'); b.innerHTML='<div class="chest">💛</div><h2>¡Casi!</h2><p>'+(msg||'Se te cayó la bola. ¡Probá de nuevo!')+'</p><button class="btn teal" onclick="_rg()">Reintentar ↻</button><div style="height:8px"></div><button class="btn ghost" onclick="afterReward()">Volver al camino</button>'; window._rg=function(){sTap();retry();}; show('s-reward'); }
 function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function gameCanvas(){ var host=document.getElementById('gameHost');host.innerHTML=''; var W=Math.min((host.clientWidth||360)-4,460), H=Math.max(380,(host.clientHeight||520)-4); var cvs=document.createElement('canvas');cvs.width=W;cvs.height=H;host.appendChild(cvs); return {cvs:cvs,c:cvs.getContext('2d'),W:W,H:H}; }
@@ -2821,7 +2828,7 @@ function openSleep(){ var p=playD(); show('s-sleep'); var host=document.getEleme
  sayBoth('Great job today! See you tomorrow!','¡Muy bien por hoy! ¡Nos vemos mañana!'); }
 function moreTime(){ askPin('Dar más tiempo',function(){ var p=playD(); p.extra=(p.extra||0)+30; p.warned=0; save(); toast('+30 minutos para hoy'); renderPath(); show('s-path'); }); }
 
-function markWord(w,ok){ if(!w||!w.en)return; if(ok&&window.wkInc)wkInc('ok'); try{noteAnswer(ok);}catch(e){} if(!S.hist)S.hist={}; if(!S.hfirst)S.hfirst={}; if(!S.hist[w.en]&&!S.hfirst[w.en])S.hfirst[w.en]=dkey(); var h=S.hist[w.en]||[0,0]; h[ok?0:1]++; S.hist[w.en]=h; if(h[0]>=3&&h[0]>=h[1]*2){ if(!S.learnD)S.learnD={}; if(!S.learnD[w.en])S.learnD[w.en]=dkey(); } }
+function markWord(w,ok){ if(!w||!w.en)return; if(learnCtx()){ NODE_ANS++; if(!ok)NODE_ERR++; else hardBonus(w); } if(ok&&window.wkInc)wkInc('ok'); try{noteAnswer(ok);}catch(e){} if(!S.hist)S.hist={}; if(!S.hfirst)S.hfirst={}; if(!S.hist[w.en]&&!S.hfirst[w.en])S.hfirst[w.en]=dkey(); var h=S.hist[w.en]||[0,0]; h[ok?0:1]++; S.hist[w.en]=h; if(h[0]>=3&&h[0]>=h[1]*2){ if(!S.learnD)S.learnD={}; if(!S.learnD[w.en])S.learnD[w.en]=dkey(); } }
 
 /* ===== TIENDA Y ÁLBUM ===== */
 var ACC_SLOTS=[{k:'head',n:'Cabeza',e:'👒'},{k:'eyes',n:'Cara',e:'🕶️'},{k:'neck',n:'Cuello',e:'📿'},{k:'hand',n:'En la mano',e:'🎈'},{k:'back',n:'Espalda',e:'🦸'}];
@@ -3273,7 +3280,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='8/12 · v413';
+var APP_VER='8/12 · v414';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3657,7 +3664,7 @@ function renderHome(){
  } else if(p.stage>0) {
   var HEN={eat:'Eat',play:'Play',bath:'Wash',med:'Medicine',sleep:'Sleep'};
   html+='<div class="hm-acts">'+Object.keys(HACTS).map(function(k){var A=HACTS[k], v=A.need==='health'?(p.sick?15:100):p.nd[A.need];return '<button class="hm-act'+(done[k]?' done':'')+((A.need==='health'?p.sick:p.nd[A.need]<35)?' need':'')+'" onclick="homeAct(\''+k+'\')"><b>'+A.b+'</b><span>'+A.n+'</span><small>'+(HEN[k]||'')+'</small><u><i class="'+(v<35?'low':v<65?'mid':'')+'" style="width:'+v+'%"></i></u>'+(done[k]?'<i class="ok">✔</i>':'')+'</button>';}).join('')+'</div>';
-  if(petReady(p))html+='<div class="gr-ready"><b>🎓 '+f.n+' ya es grande y está lista para irse a jugar con otros amigos.</b><span>Podés despedirla cuando quieras: te deja 💎 '+GRAD_GEMS+' y ⭐ '+GRAD_STARS+', te manda postales y queda en tu álbum.</span><button class="btn sun" onclick="graduate()">🎓 Despedir a '+f.n+'</button></div>';
+  if(petReady(p))html+='<div class="gr-ready"><b>🎓 '+f.n+' ya es grande y está lista para irse a jugar con otros amigos.</b><span>Podés despedirla cuando quieras: te deja ⭐ '+GRAD_STARS+', te manda postales y queda en tu álbum.</span><button class="btn sun" onclick="graduate()">🎓 Despedir a '+f.n+'</button></div>';
   else if(p.stage===3&&p.bigAt)html+='<div class="hm-tip">🎓 En '+Math.max(1,Math.ceil((GRAD_DAYS*86400000-(Date.now()-p.bigAt))/86400000))+' días '+f.n+' va a estar lista para graduarse</div>';
   if(p.sick||p.poop)html+='<div class="hm-tip'+(p.sick?' sick':'')+'">'+(p.sick?(p.coldNow?'🤧 '+f.n+' se resfrió. ¡Dale un remedio 💊 para que se cure!':'🤒 '+f.n+' está enferma: dale un remedio 💊'):'💩 ¡Limpiá la caca! Tocala para limpiarla')+'</div>';
   html+='<button class="hm-chat2" onclick="if(buddyId()!==hData().cur){toast(\'🎒 Primero llevalo de aventura para charlar\');return;} startChat(0,Math.min(3,(S.world||1)))"><i>💬</i>Charlar en inglés con '+(friendById(buddyId())||{n:''}).n+'</button>';
@@ -3679,7 +3686,7 @@ function growLeft(p){ var d=Math.max(0,GROW_AT[p.stage+1]-petAge(p)); return d>=
 function careUp(p,k){ p.care=(p.care||0)+1; } /* solo estadística: crecer depende del tiempo */
 function growParty(st){ setTimeout(function(){ renderHome(); petAnim('a-hatch',1500); fx(['✨','🌟','⭐'],14,'up'); sWin(); burst(160); var f=friendById(hData().cur); homeSay('Look! I am '+(st===2?'growing up':'big now')+'!'); toast('🌱 ¡'+f.n+' creció! Ahora es '+STAGES[st].n.toLowerCase()); },900); }
 /* ===== 🎓 GRADUACIÓN: ciclo de vida sin muerte ===== */
-var GRAD_DAYS=7, GRAD_GEMS=400, GRAD_STARS=40; /* premio por despedirse (más grande para incentivar liberar lugar) */
+var GRAD_DAYS=7, GRAD_GEMS=0, GRAD_STARS=40; /* premio por despedirse: dueño 8/12 → sin gemas (antes 400); quedan estrellas, medalla y postales */
 var POSTCARDS=[
  ['Hi! I am at the beach with my new friends!','¡Hola! ¡Estoy en la playa con mis nuevos amigos!','🏖️'],
  ['Hello from the mountains! It is cold here!','¡Hola desde las montañas! ¡Acá hace frío!','🏔️'],
@@ -3698,7 +3705,7 @@ function petDays(p){ return Math.max(1,Math.round((Date.now()-(p.born||p.bigAt||
 function gradImg(id){ return POSE_SETS[id]&&POSE_SETS[id][3]?'img/pet/'+id+'_3_happy.webp':'img/friend_'+id+'.png'; }
 function graduate(){ var h=hData(), f=friendById(h.cur), p=pet(); if(!petReady(p)||HOME_BUSY)return;
  var firstG=(h.gen1||[]).indexOf(f.id)>=0; /* solo la 1ª generación trae sorpresa; después se acaban */
- if(!confirm('¿Despedir a '+f.n+'? Ya es grande y se va a jugar con otros amigos. Vas a recibir 💎 '+GRAD_GEMS+', ⭐ '+GRAD_STARS+', una medalla y sus postales 💌. Va a quedar en tu álbum y se libera un lugar en la Casa'+(firstG?' (¡y puede que llegue una sorpresa! 🎁)':'')+'.'))return;
+ if(!confirm('¿Despedir a '+f.n+'? Ya es grande y se va a jugar con otros amigos. Vas a recibir ⭐ '+GRAD_STARS+', una medalla y sus postales 💌. Va a quedar en tu álbum y se libera un lugar en la Casa'+(firstG?' (¡y puede que llegue una sorpresa! 🎁)':'')+'.'))return;
  HOME_BUSY=true; var B=petBox&&petBox(), room=document.querySelector('.hm-room');
  if(room&&B){ var bp=sprite(room,'🎒','hm-held',B.x+B.w*0.15,B.y+B.h*0.35,Math.max(40,B.w*0.35)); setTimeout(function(){bp.remove();},5200); }
  homeSay('I am big now! Thank you for taking care of me!','¡Ya soy grande! ¡Gracias por cuidarme!'); setPose&&setPose('happy',2000,true); petAnim('a-jump',900); burst(120); sWin();
@@ -3714,7 +3721,7 @@ function graduate(){ var h=hData(), f=friendById(h.cur), p=pet(); if(!petReady(p
   if(nb){ h.own.push(nb.id); h.pets[nb.id]={stage:nb.egg?0:1,care:0,nd:{food:70,fun:70,clean:80,energy:80,love:70},t:Date.now(),born:Date.now(),poop:0}; h.cur=nb.id; } else h.cur=h.own[0]||null; h.pcT=Date.now();
   save(); HOME_BUSY=false;
   var ov=document.createElement('div'); ov.className='pk-ov';
-  ov.innerHTML='<div class="pk-box"><h2>🎓 ¡'+f.n+' se graduó!</h2><img class="gr-img" src="'+gradImg(f.id)+'" alt=""><p>La cuidaste <b>'+petDays(p)+' días</b>. Ahora se va a jugar con otros amigos y te va a mandar postales en inglés 💌</p><div class="rewpill">🏅 Medalla · 💎 +'+GRAD_GEMS+' · ⭐ +'+GRAD_STARS+'</div>'+(nb?'<p>🎁 ¡Sorpresa! Llegó un amigo nuevo para cuidar: <b>'+nb.e+' '+nb.n+'</b> '+(nb.egg?'🥚':'🍼')+'</p><button class="btn teal" id="grOk">¡Conocer a '+nb.n+'!</button>':'<p>Quedó en tu álbum 📖 y se liberó un lugar en la Casa 🏡</p><button class="btn teal" id="grOk">¡Chau, '+f.n+'! 👋</button>')+'</div>';
+  ov.innerHTML='<div class="pk-box"><h2>🎓 ¡'+f.n+' se graduó!</h2><img class="gr-img" src="'+gradImg(f.id)+'" alt=""><p>La cuidaste <b>'+petDays(p)+' días</b>. Ahora se va a jugar con otros amigos y te va a mandar postales en inglés 💌</p><div class="rewpill">🏅 Medalla · ⭐ +'+GRAD_STARS+'</div>'+(nb?'<p>🎁 ¡Sorpresa! Llegó un amigo nuevo para cuidar: <b>'+nb.e+' '+nb.n+'</b> '+(nb.egg?'🥚':'🍼')+'</p><button class="btn teal" id="grOk">¡Conocer a '+nb.n+'!</button>':'<p>Quedó en tu álbum 📖 y se liberó un lugar en la Casa 🏡</p><button class="btn teal" id="grOk">¡Chau, '+f.n+'! 👋</button>')+'</div>';
   document.body.appendChild(ov); sWin(); burst(200);
   document.getElementById('grOk').onclick=function(){ ov.remove(); renderHome(); if(nb){ petAnim('a-hatch',1500); homeSay(nb.egg?'Tap the egg!':'Hello! I am a baby '+nb.en+'!'); } };
  },7000);
@@ -3951,7 +3958,7 @@ function homeDress(){ var h=hData(), f=friendById(h.cur), own=(S.owned||[]), w=w
 }
 
 /* ===== JUEGOS NUEVOS ===== */
-function gSetup(title){ if(title.indexOf('Kart')<0)ARCADE_RET=false;sTap();unlockSpeech();GAME.stop();show('s-game'); mgSetup(title);document.getElementById('gTitle').textContent=title;var h=document.getElementById('gameHost');h.innerHTML='';GAME.on=true;GAME.quiet=false;var nc=document.getElementById('narrCap');if(nc)nc.classList.remove('on');return h;}
+function gSetup(title){ NODE_ERR=0;NODE_ANS=0; if(title.indexOf('Kart')<0)ARCADE_RET=false;sTap();unlockSpeech();GAME.stop();show('s-game'); mgSetup(title);document.getElementById('gTitle').textContent=title;var h=document.getElementById('gameHost');h.innerHTML='';GAME.on=true;GAME.quiet=false;var nc=document.getElementById('narrCap');if(nc)nc.classList.remove('on');return h;}
 function gScore(t){document.getElementById('gScore').textContent=t; var m=/(\d+)\s*\/\s*(\d+)/.exec(String(t)), w=document.getElementById('gProgW');
  if(w){ if(m&&+m[2]>0){ w.classList.add('on'); document.getElementById('gProg').style.width=Math.min(100,Math.round(+m[1]/+m[2]*100))+'%'; } else w.classList.remove('on'); } }
 /* 🦊 sistema de minijuegos (referencia design/ref_rediseno_minijuegos.webp): fondo, barra de progreso y zorrito guía */
@@ -5188,7 +5195,7 @@ if('serviceWorker' in navigator){
 <script src="isla.js?v=23"></script>
 <script src="i18n.js?v=3"></script>
 <script src="lessonx.js?v=3"></script>
-<script src="cert.js?v=7"></script>
+<script src="cert.js?v=8"></script>
 <script src="bricks.js?v=25"></script>
 </body>
 </html>

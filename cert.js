@@ -35,11 +35,11 @@ function exam(l){ var pool=shuffle(mastered()), qs=pool.slice(0,NQ), i=0, ok=0;
   if(listen){ setTimeout(function(){say(w.en,0.85);},300); ov.querySelector('#ceS').onclick=function(){ say(w.en,0.75); }; }
   ov.querySelectorAll('.ce-op button').forEach(function(b){ b.onclick=function(){ var good=opts[+b.dataset.k]===w; if(good){ok++;try{sGood();}catch(e){}}else{try{sBad();}catch(e){}} i++; setTimeout(q,350); }; }); }
  function end(){ var pass=ok>=PASS, c=st();
-  if(pass){ var d=new Date(); c[l.k]=d.toLocaleDateString('es-AR'); c[l.k+'_w']=mastered().length; S.gems=(S.gems||0)+100; S.stars=(S.stars||0)+10; try{sWin();burst(220);}catch(e){} } else { c['f_'+l.k]=dkey(); try{sBad();}catch(e){} }
+  if(pass){ var d=new Date(); c[l.k]=d.toLocaleDateString('es-AR'); c[l.k+'_w']=mastered().length; S.stars=(S.stars||0)+10; /* dueño 8/12: el certificado ya no da gemas (antes 100) */ try{sWin();burst(220);}catch(e){} } else { c['f_'+l.k]=dkey(); try{sBad();}catch(e){} }
   try{save();}catch(e){}
   if(pass){ ov.remove(); ceremony(l,ok,qs.length); return; }
   ov.innerHTML='<div class="pk-box"><div class="chest">'+(pass?'🎓':'💪')+'</div><h2>'+(pass?'¡Aprobaste el nivel '+l.n+'!':'¡Casi!')+'</h2><p>Acertaste <b>'+ok+' de '+qs.length+'</b>'+(pass?'':' (hacen falta '+PASS+'). Mañana podés volver a intentar.')+'</p>'
-   +(pass?'<div class="rewpill">💎 +100 · ⭐ +10</div><button class="btn sun" id="ceD">🎓 Ver mi diploma</button>':'')+'<button class="btn ghost" id="ceC">Cerrar</button></div>';
+   +(pass?'<div class="rewpill">⭐ +10 · 🎓 Diploma</div><button class="btn sun" id="ceD">🎓 Ver mi diploma</button>':'')+'<button class="btn ghost" id="ceC">Cerrar</button></div>';
   ov.querySelector('#ceC').onclick=function(){ ov.remove(); }; var dd=ov.querySelector('#ceD'); if(dd)dd.onclick=function(){ ov.remove(); diploma(l); }; }
  q(); }
 /* 🖨️ diploma para imprimir */
@@ -98,7 +98,7 @@ function ceremony(l,ok,n){ var nm=((S.name||'').trim().split(' ')[0]||'Explorado
   +'<h1 class="cer-h">Congratulations!</h1><div class="cer-sub">¡Felicitaciones, '+nm+'!</div>'
   +'<img class="cer-med" src="img/cert/'+l.k+'.webp" alt="">'
   +'<div class="cer-lv">Aprobaste el nivel <b>'+l.n+'</b> 🎉</div>'
-  +'<div class="cer-box">Acertaste <b>'+ok+' de '+n+'</b><br><span>💎 +100 · ⭐ +10</span></div>'
+  +'<div class="cer-box">Acertaste <b>'+ok+' de '+n+'</b><br><span>⭐ +10 · 🎓 Diploma</span></div>'
   +'<img class="cer-fox" src="img/guide/fox_cheer.webp" alt=""><button class="cer-btn" id="cerGo">🎓 Recibir mi diploma</button>';
  document.body.appendChild(ov); try{ sWin(); burst(220); setTimeout(function(){ say('Congratulations, '+nm+'!',0.85); },700); }catch(e){}
  ov.querySelector('#cerGo').onclick=function(){ try{sTap();}catch(e){} ov.classList.add('out'); setTimeout(function(){ ov.remove(); diploma(l); var d=document.querySelector('.ce-dip2'); if(d)d.classList.add('ce-enter'); },350); }; }
