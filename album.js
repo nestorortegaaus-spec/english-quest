@@ -75,7 +75,12 @@ function inTray(en){ var t=(S.alb&&S.alb.tray)||[]; return t.some(function(x){re
 function learned(w){ var a=S.alb||{pg:{}}, p=(a.pg||{})[w.en]; return !!(p&&p[0]>=LEARN_DAYS); } /* 3 días distintos acertándola (dueño 30/11: antes 5) (dueño 29/11) */
 /* 🎁 SOBRES = palabras aprendidas: cada 3 palabras con dibujo que aprende (5 días) se arma 1 sobre con ESAS 3 figuritas */
 var PACK_N=3;
-function queueLearned(){ var a=S.alb; if(!a)return 0; var made=0, inQ=function(en){ return a.ready.indexOf(en)>=0||a.packQ.some(function(pk){return pk.indexOf(en)>=0;}); };
+/* 🕰️ FIGURITAS QUE LLEGAN DE GOLPE (dueño 8/12): si una palabra ya aprendida recibe su dibujo después (hoja nueva de ChatGPT),
+   la figurita llega igual y se festeja, pero NO da gemas (ni las de página completa ni las de cada 50): el premio no fue esfuerzo suyo.
+   a.known = palabras con dibujo que ya vio la app; a.late = palabras aprendidas antes de tener dibujo, todavía sin pegar. */
+function trackArt(){ var a=S.alb; if(!a)return; if(!a.late)a.late={}; var first=!a.known; if(first)a.known={};
+ allW().forEach(function(w){ if(!a.known[w.en]){ if(!first&&learned(w)&&!a.own[w.en]&&!inTray(w.en))a.late[w.en]=1; a.known[w.en]=1; } }); }
+function queueLearned(){ var a=S.alb; if(!a)return 0; trackArt(); var made=0, inQ=function(en){ return a.ready.indexOf(en)>=0||a.packQ.some(function(pk){return pk.indexOf(en)>=0;}); };
  allW().forEach(function(w){ if(learned(w)&&!a.own[w.en]&&!inTray(w.en)&&!inQ(w.en))a.ready.push(w.en); });
  while(a.ready.length>=PACK_N){ a.packQ.push(a.ready.splice(0,PACK_N)); made++; }
  /* si ya no quedan palabras por aprender, las 1 o 2 que sobran salen igual en un último sobre (así el álbum se puede completar) */
@@ -111,19 +116,19 @@ function sticker(w,shiny){ return '<div class="ab-st'+(shiny?' shiny':'')+'"><im
 /* ⭐ entrega de una figurita. Devuelve 'new' | 'rep' */
 /* las figuritas nuevas NO se pegan solas: van a la BANDEJA (a.tray) y la nena las pega arrastrándolas a su lugar */
 function give(w){ var a=A(); if(a.own[w.en]||inTray(w.en)){ a.rep[w.en]=(a.rep[w.en]||0)+1; return 'rep'; }
- var shiny=(count()+a.tray.length+1)%10===0; a.tray.push({en:w.en,sh:shiny?1:0}); return 'new'; }
-function paste(en){ var a=A(), t=a.tray.find(function(x){return x.en===en;}); if(!t)return; a.tray.splice(a.tray.indexOf(t),1); a.own[en]=t.sh?2:1; delete a.miss[en];
- var w=allW().find(function(x){return x.en===en;}); if(w)checkRewards(w); try{save();}catch(e){} }
+ var shiny=(count()+a.tray.length+1)%10===0; a.tray.push({en:w.en,sh:shiny?1:0,lt:(a.late&&a.late[w.en])?1:0}); return 'new'; }
+function paste(en){ var a=A(), t=a.tray.find(function(x){return x.en===en;}); if(!t)return; a.tray.splice(a.tray.indexOf(t),1); a.own[en]=t.sh?2:1; delete a.miss[en]; if(a.late)delete a.late[en];
+ var w=allW().find(function(x){return x.en===en;}); if(w)checkRewards(w,!!t.lt); try{save();}catch(e){} }
 function pageOf(w){ var P=pages(); for(var i=0;i<P.length;i++)if(P[i].w.some(function(x){return x.en===w.en;}))return P[i]; return null; }
 var QUEUE=[], LEARN_DAYS=3, PAGE_GEMS=20, PAGE_STARS=3; /* 30/11: premios bajados (página 50→20, cada 50 figuritas 200→100) */ /* ajustes del dueño 29/11: más días para aprenderla, menos sobres y 1/3 de gemas por página */
-function checkRewards(w){ var a=A(), P=pageOf(w); if(!P)return; var c=pageCount(P);
+function checkRewards(w,late){ var a=A(), P=pageOf(w); if(!P)return; var c=pageCount(P), g=late?0:1; /* late: llegó de golpe por un dibujo nuevo → sin gemas */
  if(!a.third[P.u]&&c>=Math.ceil(P.w.length/3)&&c<P.w.length){ a.third[P.u]=1; QUEUE.push({t:'third',p:P}); }
- if(!a.done[P.u]&&c>=P.w.length){ a.done[P.u]=1; a.third[P.u]=1; S.gems=(S.gems||0)+PAGE_GEMS; S.stars=(S.stars||0)+PAGE_STARS; QUEUE.push({t:'page',p:P}); }
- var m=Math.floor(count()/50); if(m>(a.m50||0)){ a.m50=m; S.gems=(S.gems||0)+100; S.medals=(S.medals||0)+1; QUEUE.push({t:'m50',n:m*50}); } }
+ if(!a.done[P.u]&&c>=P.w.length){ a.done[P.u]=1; a.third[P.u]=1; S.gems=(S.gems||0)+PAGE_GEMS*g; S.stars=(S.stars||0)+PAGE_STARS; QUEUE.push({t:'page',p:P,ng:!g}); }
+ var m=Math.floor(count()/50); if(m>(a.m50||0)){ a.m50=m; S.gems=(S.gems||0)+100*g; S.medals=(S.medals||0)+1; QUEUE.push({t:'m50',n:m*50,ng:!g}); } }
 function flushQueue(){ if(!QUEUE.length)return; var x=QUEUE.shift(); try{save();}catch(e){}
  if(x.t==='third'){ try{sWin();burst(60);}catch(e){} toast('🎉 ¡Ya tenés 1/3 de la página "'+x.p.n+'"!'); if(QUEUE.length)setTimeout(flushQueue,2600); return; }
  var ov=document.createElement('div'); ov.className='ab-prize';
- ov.innerHTML='<div class="ab-prize-in"><img src="'+UI+(x.t==='page'?'badge':'chest')+'.webp" alt=""><h2>'+(x.t==='page'?'¡Página "'+x.p.n+'" completa!':'¡'+x.n+' figuritas!')+'</h2><div class="rewpill">'+(x.t==='page'?'💎 +'+PAGE_GEMS+' · ⭐ +'+PAGE_STARS:'💎 +100 · 🏅 Medalla')+'</div><button class="btn teal" id="abPrOk">¡Genial! 🎉</button></div>';
+ ov.innerHTML='<div class="ab-prize-in"><img src="'+UI+(x.t==='page'?'badge':'chest')+'.webp" alt=""><h2>'+(x.t==='page'?'¡Página "'+x.p.n+'" completa!':'¡'+x.n+' figuritas!')+'</h2><div class="rewpill">'+(x.t==='page'?(x.ng?'':'💎 +'+PAGE_GEMS+' · ')+'⭐ +'+PAGE_STARS:(x.ng?'':'💎 +100 · ')+'🏅 Medalla')+'</div><button class="btn teal" id="abPrOk">¡Genial! 🎉</button></div>';
  document.body.appendChild(ov); try{sWin();burst(160);}catch(e){} ov.querySelector('#abPrOk').onclick=function(){ ov.remove(); if(OV)draw(); setTimeout(flushQueue,300); }; }
 
 /* 🧠 APRENDER: acertar en 3 días distintos → figurita (si ya tiene dibujo) */
