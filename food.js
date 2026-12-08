@@ -1,5 +1,5 @@
 /* 🛒 COMIDA DE LAS MASCOTAS: hay 4 comidas gratis siempre (manzana, banana, zanahoria, leche) y un ALMACÉN con muchas más,
-   que se compran con ⭐ en paquetes de 3 y quedan en la DESPENSA (S.home.pantry = {id: cantidad}).
+   que se compran con 💎 en paquetes de 3 (precio = columna ×5; dueño 8/12: todo con gemas) y quedan en la DESPENSA (S.home.pantry = {id: cantidad}).
    Cada amigo tiene comidas FAVORITAS parecidas a lo que come en la vida real (el pingüino: pescado, camarón, calamar…):
    llenan más la pancita y le dan más cariño. PARA SUMAR: agregar en FOODS (fav = ids de amigos). */
 (function(){
@@ -36,20 +36,20 @@ window.eatPickHTML=function(f){ var items=eatItems(), favs=FOODS.filter(function
 /* al darle de comer: descuenta de la despensa y, si es su favorita, llena más */
 window.eatUse=function(it,p){ if(it[5]){ var P=pantry(); P[it[5]]=Math.max(0,(P[it[5]]||0)-1); if(!P[it[5]])delete P[it[5]]; }
  if(it[7]){ p.nd.food=Math.min(100,p.nd.food+25); p.nd.love=Math.min(100,p.nd.love+10); setTimeout(function(){ try{ toast('💖 ¡Su comida favorita! Le encantó'); }catch(e){} },1200); } };
-var TAB='fav';
+var TAB='fav'; function gp(x){ return x[4]*5; }
 window.openFoodShop=function(){ try{sTap();}catch(e){} var h=hData(), pid=h.cur, fr=friendById(pid)||{n:'tu amigo'};
  var ov=document.createElement('div'); ov.className='pk-ov fd-ov';
  function draw(){ var P=pantry(), list=TAB==='fav'?FOODS.filter(function(x){return isFav(x,pid);}):FOODS.slice();
   if(TAB==='fav'&&!list.length){ TAB='all'; list=FOODS.slice(); }
-  ov.innerHTML='<div class="pk-box fd-box"><h2>🛒 Almacén de comida</h2><div class="fd-bal">Tenés <b>⭐ '+(S.stars||0)+'</b> · cada paquete trae 3</div>'
+  ov.innerHTML='<div class="pk-box fd-box"><h2>🛒 Almacén de comida</h2><div class="fd-bal">Tenés <b>💎 '+(S.gems||0)+'</b> · cada paquete trae 3</div>'
    +'<div class="fd-tabs"><button data-t="fav" class="'+(TAB==='fav'?'on':'')+'">💖 Para '+fr.n+'</button><button data-t="all" class="'+(TAB==='all'?'on':'')+'">🍽️ Todas</button></div>'
-   +'<div class="fd-grid">'+list.map(function(x){ var can=(S.stars||0)>=x[4], fv=x[5].map(function(id){var q=friendById(id);return q?q.e:'';}).join('');
-     return '<button class="fd-it'+(can?'':' poor')+(isFav(x,pid)?' fav':'')+'" data-id="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span><small>'+x[3]+'</small>'+(fv?'<i>'+fv+'</i>':'')+'<em>x3 · ⭐ '+x[4]+'</em>'+(P[x[0]]?'<u>tenés '+P[x[0]]+'</u>':'')+'</button>'; }).join('')+'</div>'
+   +'<div class="fd-grid">'+list.map(function(x){ var can=(S.gems||0)>=gp(x), fv=x[5].map(function(id){var q=friendById(id);return q?q.e:'';}).join('');
+     return '<button class="fd-it'+(can?'':' poor')+(isFav(x,pid)?' fav':'')+'" data-id="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span><small>'+x[3]+'</small>'+(fv?'<i>'+fv+'</i>':'')+'<em>x3 · 💎 '+gp(x)+'</em>'+(P[x[0]]?'<u>tenés '+P[x[0]]+'</u>':'')+'</button>'; }).join('')+'</div>'
    +'<button class="btn ghost" id="fdX">Listo</button></div>';
   ov.querySelectorAll('.fd-tabs button').forEach(function(b){ b.onclick=function(){ TAB=b.dataset.t; try{sTap();}catch(e){} draw(); }; });
   ov.querySelectorAll('.fd-it').forEach(function(b){ b.onclick=function(){ var x=fById(b.dataset.id);
-   say(x[2]); if((S.stars||0)<x[4]){ try{sBad();}catch(e){} toast('Te faltan '+(x[4]-(S.stars||0))+' ⭐. ¡Estudiá para ganar más!'); return; }
-   S.stars-=x[4]; S.spent=(S.spent||0)+x[4]; var P2=pantry(); P2[x[0]]=(P2[x[0]]||0)+3; save(); try{sGood();burst(20);}catch(e){}
+   say(x[2]); if((S.gems||0)<gp(x)){ try{sBad();}catch(e){} toast((isFav(x,pid)?'💖 A '+fr.n+' le encanta '+x[3]+'. ':'')+'Te faltan '+(gp(x)-(S.gems||0))+' 💎. ¡Hacé una lección y ganá gemas para comprarle! 📖'); return; }
+   S.gems-=gp(x); var P2=pantry(); P2[x[0]]=(P2[x[0]]||0)+3; save(); try{sGood();burst(20);}catch(e){}
    toast('🛍️ ¡Compraste 3 de '+x[3]+' ('+x[2]+')! Ya están en tu despensa'); draw(); }; });
   ov.querySelector('#fdX').onclick=function(){ ov.remove(); try{renderHome();}catch(e){} }; }
  draw(); document.body.appendChild(ov); ov.onclick=function(e){ if(e.target===ov){ ov.remove(); try{renderHome();}catch(_){} } }; };

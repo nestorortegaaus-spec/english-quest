@@ -2946,6 +2946,9 @@ function spendStars(n){ if((S.stars||0)<n)return false; S.stars-=n; S.spent=(S.s
 function priceTxt(a){return a.st?a.st+' ⭐':a.p+' 💎';}
 /* 💸 precios en gemas de la tienda: valen la QUINTA PARTE del precio original (pedido del dueño 28/11). Los disfraces bajan solos */
 ACC.forEach(function(a){ if(a.p)a.p=Math.max(5,Math.round(a.p/5/5)*5); });
+/* 💎 UNA SOLA MONEDA (dueño 8/12): las ⭐ ya no se gastan (quedan como puntaje de qué tan bien aprende). La ropa mágica pasa a gemas (⭐×3). */
+ACC.forEach(function(a){ if(a.st){ a.p=a.st*3; a.mag=1; delete a.st; } });
+var CRYS_G=60;
 function canPay(a){return a.st?(S.stars||0)>=a.st:S.gems>=a.p;}
 function missTxt(a){return a.st?'Te faltan '+(a.st-(S.stars||0))+' ⭐. ¡Estudiá para ganar más!':'Te faltan '+(a.p-S.gems)+' 💎. ¡Jugá para juntar más!';}
 /* dónde va cada cosa en cada dibujo: [centro x, arriba de la cabeza, ojos, cuello, ancho de la cabeza] en proporción de la imagen */
@@ -3056,7 +3059,7 @@ function renderShop(){
 }
 function starTabHTML(){ var T=starsTotal(), cur=starTitle(), nx=STAR_GOALS.find(function(g){return T<g.n;}), prev=cur?cur.n:0;
  if(!S.sgot)S.sgot={};
- var h='<div class="st-top"><div class="st-big">⭐ '+(S.stars||0)+'</div><div>estrellas para gastar</div><small>Se ganan estudiando en el camino. Gastarlas <b>no</b> te baja el nivel 🌱.</small>'
+ var h='<div class="st-top"><div class="st-big">⭐ '+starsTotal()+'</div><div>estrellas ganadas</div><small>Muestran qué tan bien te sale cada parada. Ya no se gastan: todo se compra con 💎.</small>'
   +(cur?'<div class="st-title">'+cur.e+' '+cur.t+'</div>':'')+'</div>';
  // trofeos
  h+='<div class="sh-slot">🏆 Trofeos de estrellas <small>juntaste '+T+' ⭐ en total</small></div>';
@@ -3065,23 +3068,23 @@ function starTabHTML(){ var T=starsTotal(), cur=starTitle(), nx=STAR_GOALS.find(
    return '<button class="st-goal'+(ok?' ok':'')+(got?' got':'')+'" onclick="starClaim('+g.n+')"><b>'+(ok?g.e:'🔒')+'</b><small>'+g.t+'</small><span>'+(got?'✓':ok?'¡Abrir! +'+g.g+'💎':g.n+' ⭐')+'</span></button>';}).join('')+'</div>';
  // cristal
  var today=S.scrys===dkey(), full=(S.crys||0)>=crysMax();
- h+='<div class="sh-slot">🔮 Cambiar por cristal <small>1 por día</small></div><div class="st-swap"><div><b>'+STAR_CRYS+' ⭐ → 1 🔮</b><br><small>Los cristales sirven para la 🕹️ Sala de Juegos. Tenés '+(S.crys||0)+'/'+crysMax()+'.</small></div>'
-  +'<button class="btn sun" onclick="starCrys()"'+(today||full||(S.stars||0)<STAR_CRYS?' disabled':'')+'>'+(today?'Mañana otro':full?'Lleno':'Cambiar')+'</button></div>';
+ h+='<div class="sh-slot">🔮 Cambiar por cristal <small>1 por día</small></div><div class="st-swap"><div><b>💎 '+CRYS_G+' → 1 🔮</b><br><small>Los cristales sirven para la 🕹️ Sala de Juegos. Tenés '+(S.crys||0)+'/'+crysMax()+'.</small></div>'
+  +'<button class="btn sun" onclick="starCrys()"'+(today||full||(S.gems||0)<CRYS_G?' disabled':'')+'>'+(today?'Mañana otro':full?'Lleno':'Cambiar')+'</button></div>';
  // ropa mágica
- var bw=wearOf(buddyId()), its=ACC.filter(function(a){return a.st;}), bf=friendById(buddyId()), many=ownedFriends().length>1;
- h+='<div class="sh-slot" id="stMagic">✨ Ropa mágica <small>solo con estrellas</small></div>';
+ var bw=wearOf(buddyId()), its=ACC.filter(function(a){return a.mag;}), bf=friendById(buddyId()), many=ownedFriends().length>1;
+ h+='<div class="sh-slot" id="stMagic">✨ Ropa mágica <small>con gemas</small></div>';
  /* 👀 vista previa: el amigo con la ropa mágica que está probando */
- h+='<div class="sh-stage st-stage">'+foxHTML('sh-fox',SHOP_SEL&&accById(SHOP_SEL)&&accById(SHOP_SEL).st?SHOP_SEL:null)+(many?'<button class="sh-arr l" onclick="shopMate(-1)" aria-label="Amigo anterior">‹</button><button class="sh-arr r" onclick="shopMate(1)" aria-label="Amigo siguiente">›</button>':'')+'</div><div class="sh-cap">Tocá una prenda para ver cómo le queda a '+(bf?bf.n:'tu amigo')+' ✨</div>';
+ h+='<div class="sh-stage st-stage">'+foxHTML('sh-fox',SHOP_SEL&&accById(SHOP_SEL)&&accById(SHOP_SEL).mag?SHOP_SEL:null)+(many?'<button class="sh-arr l" onclick="shopMate(-1)" aria-label="Amigo anterior">‹</button><button class="sh-arr r" onclick="shopMate(1)" aria-label="Amigo siguiente">›</button>':'')+'</div><div class="sh-cap">Tocá una prenda para ver cómo le queda a '+(bf?bf.n:'tu amigo')+' ✨</div>';
  h+='<div class="sh-grid">';
  its.forEach(function(a){var own=(S.owned||[]).indexOf(a.id)>=0, on=bw[a.pos]===a.id;
   h+='<button class="sh-item'+(on?' on':'')+(SHOP_SEL===a.id?' sel':'')+'" onclick="shopPick(\''+a.id+'\')"><b>'+accIcon(a)+'</b><small>'+cap1(a.es)+'</small><em>'+a.en+'</em><span>'+(on?'Puesto ✓':own?'Usar':priceTxt2(a))+'</span></button>';});
- h+='</div><div class="sh-hint" style="margin-top:10px">🍓 En la 🏡 Casa de Amigos también podés usar estrellas para darles comidas ricas a tus amigos.</div>';
+ h+='</div><div class="sh-hint" style="margin-top:10px">🍓 En la 🏡 Casa de Amigos podés comprar con 💎 comidas ricas, juguetes y cosas de baño para tus amigos.</div>';
  return h; }
 function starClaim(n){ var g=STAR_GOALS.find(function(x){return x.n===n;}); if(!S.sgot)S.sgot={};
  if(starsTotal()<n){ sBad(); toast('Te faltan '+(n-starsTotal())+' ⭐ para '+g.t); return; }
  if(S.sgot[n]){ sTap(); say('You are a star!'); return; }
  S.sgot[n]=1; S.gems+=g.g; save(); sWin(); burst(160); sayBoth('Amazing! You are a star!','¡Sos una '+g.t+'!'); toast(g.e+' ¡'+g.t+'! +'+g.g+' 💎'); renderShop(); }
-function starCrys(){ if(S.scrys===dkey()||(S.crys||0)>=crysMax()||!spendStars(STAR_CRYS))return; addCrys(1); S.scrys=dkey(); save(); sWin(); burst(60); toast('🔮 ¡Un cristal nuevo!'); renderShop(); }
+function starCrys(){ if(S.scrys===dkey()||(S.crys||0)>=crysMax()||(S.gems||0)<CRYS_G)return; S.gems-=CRYS_G; addCrys(1); S.scrys=dkey(); save(); sWin(); burst(60); toast('🔮 ¡Un cristal nuevo!'); renderShop(); }
 function cap1(t){ t=String(t||''); return t.charAt(0).toUpperCase()+t.slice(1); }
 function priceTxt2(a){ return a.st?'⭐ '+a.st:'💎 '+a.p; }
 /* flechas de la tienda: elegir a cuál de sus amigos (solo desbloqueados) vestir */
@@ -3280,7 +3283,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='8/12 · v414';
+var APP_VER='8/12 · v415';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3378,16 +3381,16 @@ function startKart(){
   host.querySelectorAll('.kq-ch').forEach(function(b){b.onclick=function(){sel.c=b.dataset.id;sTap();pickChar();};});
   host.querySelectorAll('.kg-car').forEach(function(b){b.onclick=function(){ var k=KCARS.find(function(x){return x.id===b.dataset.k;}); if(S.kart.cars.indexOf(k.id)>=0){ sel.c='car_'+k.id; sTap(); pickChar(); return; } carBuy(k); };});
   document.getElementById('kqNext').onclick=function(){S.kart.ch=sel.c;save();sTap();pickTrack();}; }
- function garageHTML(){ return '<h2 style="margin-top:6px">🏁 Garaje <small style="font-size:14px;color:var(--muted)">autos más rápidos</small></h2><div class="kg-have">Tenés <b>⭐ '+(S.stars||0)+'</b> y <b>💎 '+(S.gems||0)+'</b></div><div class="kg-grid">'+KCARS.map(function(k,i){ var own=S.kart.cars.indexOf(k.id)>=0, on=sel.c==='car_'+k.id;
-   return '<button class="kg-car'+(own?' own':'')+(on?' on':'')+'" data-k="'+k.id+'" style="--c:'+k.c+'"><img src="img/kcar_'+k.id+'.png" alt=""><b>'+k.n+'</b><span class="kg-sp">'+'⚡'.repeat(i+1)+'</span>'+(own?'<em>'+(on?'Elegido ✓':'Usar')+'</em>':'<em class="pr">⭐ '+k.st+' · 💎 '+k.g+'</em>')+'</button>'; }).join('')+'</div>'; }
+ function garageHTML(){ return '<h2 style="margin-top:6px">🏁 Garaje <small style="font-size:14px;color:var(--muted)">autos más rápidos</small></h2><div class="kg-have">Tenés <b>💎 '+(S.gems||0)+'</b></div><div class="kg-grid">'+KCARS.map(function(k,i){ var own=S.kart.cars.indexOf(k.id)>=0, on=sel.c==='car_'+k.id;
+   return '<button class="kg-car'+(own?' own':'')+(on?' on':'')+'" data-k="'+k.id+'" style="--c:'+k.c+'"><img src="img/kcar_'+k.id+'.png" alt=""><b>'+k.n+'</b><span class="kg-sp">'+'⚡'.repeat(i+1)+'</span>'+(own?'<em>'+(on?'Elegido ✓':'Usar')+'</em>':'<em class="pr">💎 '+k.g+'</em>')+'</button>'; }).join('')+'</div>'; }
  function carBuy(k){ sayBoth(k.n,'');
-  var ov=document.createElement('div'); ov.className='pk-ov'; var okS=(S.stars||0)>=k.st, okG=(S.gems||0)>=k.g;
-  ov.innerHTML='<div class="pk-box"><img src="img/kcar_'+k.id+'.png" style="width:160px;display:block;margin:0 auto"><h2>'+k.n+'</h2><p>Más rápido: '+'⚡'.repeat(KCARS.indexOf(k)+1)+'</p><div class="kg-have">Tenés <b>⭐ '+(S.stars||0)+'</b> y <b>💎 '+(S.gems||0)+'</b></div>'
-   +'<button class="btn sun" id="kgS"'+(okS?'':' disabled')+'>Comprar con ⭐ '+k.st+(okS?'':' · te faltan '+(k.st-(S.stars||0)))+'</button><button class="btn teal" id="kgG"'+(okG?'':' disabled')+'>Comprar con 💎 '+k.g+(okG?'':' · te faltan '+(k.g-(S.gems||0)))+'</button>'
-   +(!okS&&!okG?'<p class="sh-need">Te faltan ⭐ o 💎. ¡Estudiá y jugá para juntar más!</p>':'')+'<button class="btn ghost" id="kgX">Cerrar</button></div>';
+  var ov=document.createElement('div'); ov.className='pk-ov'; var okS=false, okG=(S.gems||0)>=k.g;
+  ov.innerHTML='<div class="pk-box"><img src="img/kcar_'+k.id+'.png" style="width:160px;display:block;margin:0 auto"><h2>'+k.n+'</h2><p>Más rápido: '+'⚡'.repeat(KCARS.indexOf(k)+1)+'</p><div class="kg-have">Tenés <b>💎 '+(S.gems||0)+'</b></div>'
+   +'<button class="btn teal" id="kgG"'+(okG?'':' disabled')+'>Comprar con 💎 '+k.g+(okG?'':' · te faltan '+(k.g-(S.gems||0)))+'</button>'
+   +(!okG?'<p class="sh-need">Te faltan 💎. ¡Hacé lecciones para juntar más!</p>':'')+'<button class="btn ghost" id="kgX">Cerrar</button></div>';
   document.body.appendChild(ov);
-  function buy(byStars){ if(byStars){ if(!spendStars(k.st))return; } else { if(S.gems<k.g)return; S.gems-=k.g; } S.kart.cars.push(k.id); sel.c='car_'+k.id; S.kart.ch=sel.c; save(); ov.remove(); sWin(); burst(160); toast('🏎️ ¡'+k.n+' es tuyo!'); pickChar(); }
-  document.getElementById('kgS').onclick=function(){buy(true);}; document.getElementById('kgG').onclick=function(){buy(false);}; document.getElementById('kgX').onclick=function(){ov.remove();sTap();}; }
+  function buy(){ if(S.gems<k.g)return; S.gems-=k.g; S.kart.cars.push(k.id); sel.c='car_'+k.id; S.kart.ch=sel.c; save(); ov.remove(); sWin(); burst(160); toast('🏎️ ¡'+k.n+' es tuyo!'); pickChar(); }
+  document.getElementById('kgG').onclick=function(){buy(false);}; document.getElementById('kgX').onclick=function(){ov.remove();sTap();}; }
  function pickTrack(){ host.innerHTML='<div class="kq-sel"><h2 class="kq-sub">Elegí la pista</h2><div class="kq-tracks">'+KTRACKS.map(function(t,i){var lock=i>=S.kart.unl, cup=S.kart.cup[t.id];
    return '<button class="kq-tr'+(lock?' lock':'')+'" data-i="'+i+'" style="background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.38)),url(img/kart_bg_'+t.id+'.jpg) center/cover,linear-gradient(160deg,'+t.sky[0]+','+t.g[0]+')"><b>'+(lock?'🔒':t.e)+'</b><span>'+t.n+'</span><small>'+(lock?'Salí 1° en la anterior':cup?['','🥇','🥈','🥉'][cup]||'🏁':'¡Nueva!')+'</small></button>';}).join('')
    +'</div><button class="btn ghost" id="kqBack">← Cambiar piloto</button></div>';
@@ -3569,10 +3572,10 @@ var GROW_AT=[0,0,4,8], MAX_PETS=5;
 function petAge(p){ return Math.max(0,(Date.now()-(p.born||Date.now()))/86400000); }
 function petGrow(p){ if(!p||p.stage===0)return; var st=petStage(p); if(st>p.stage){ p.stage=st; p.grew=st; } if(p.stage===3&&!p.bigAt)p.bigAt=Math.min(Date.now(),(p.born||Date.now())+GROW_AT[3]*86400000); }
 var HACTS={
- eat:{b:'🍎',n:'Comer',need:'food',ask:'I am hungry!',items:[['🍎','apple','I love apples!',0],['🍌','banana','Bananas are yummy!',0],['🥕','carrot','Crunchy carrot!',0],['🥛','milk','Milk makes me strong!',0],['🍓','strawberry','Sweet strawberry!',1],['🧀','cheese','I like cheese!',2],['🍪','cookie','Mmm, a cookie!',2],['🍕','pizza','Pizza! My favorite!',3]]},
+ eat:{b:'🍎',n:'Comer',need:'food',ask:'I am hungry!',items:[['🍎','apple','I love apples!',0],['🍌','banana','Bananas are yummy!',0],['🥕','carrot','Crunchy carrot!',0],['🥛','milk','Milk makes me strong!',0],['🍓','strawberry','Sweet strawberry!',0,5],['🧀','cheese','I like cheese!',0,10],['🍪','cookie','Mmm, a cookie!',0,10],['🍕','pizza','Pizza! My favorite!',0,15]]},
  play:{b:'⚽',n:'Jugar',need:'fun',ask:'Let\'s play!',items:[['⚽','ball','I can kick the ball!'],['🪁','kite','My kite can fly!'],['🧸','teddy bear','I love my teddy bear!'],['🎨','paint','Let\'s paint together!'],['🎸','guitar','Listen to my song!'],['🛹','skateboard','Wow, so fast!']]},
  bath:{b:'🛁',n:'Bañar',need:'clean',ask:'I am dirty!',items:[['🧼','soap','Bubbles, bubbles!'],['🧽','sponge','Scrub, scrub!'],['🚿','shower','The water is warm!'],['🦆','rubber duck','Quack quack!']]},
- med:{b:'💊',n:'Remedio',need:'health',ask:'I feel sick…',items:[['🧴','syrup','Yuck! But thank you!',8],['💊','pill','Gulp! Thank you!',12],['🩺','vet','Thank you, doctor!',0,25]]},
+ med:{b:'💊',n:'Remedio',need:'health',ask:'I feel sick…',items:[['🧴','syrup','Yuck! But thank you!',0],['💊','pill','Gulp! Thank you!',0,20],['🩺','vet','Thank you, doctor!',0,40]] /* dueño 8/12: el jarabe es gratis (nunca sufre por falta de gemas); los pagos dan más cariño */},
  sleep:{b:'😴',n:'Dormir',need:'energy',ask:'I am sleepy…',items:[['🛏️','bed','Good night!'],['🧸','teddy bear','Sweet dreams!'],['📖','book','Read me a story, please!'],['🌙','moon','Good night, moon!']]}
 };
 var HOME_SEL=null, HOME_BUSY=false;
@@ -3660,7 +3663,7 @@ function renderHome(){
   +(p.stage>0&&p.stage<3?'<div class="hm-grow"><span>🌱 Crece en '+growLeft(p)+' · ¡cuidala todos los días!</span><b><i style="width:'+Math.min(100,Math.round((petAge(p)-GROW_AT[p.stage])/(GROW_AT[p.stage+1]-GROW_AT[p.stage])*100))+'%"></i></b></div>':p.stage===3?'<div class="hm-grow"><span>⭐ ¡Ya es grande! Seguí cuidándola ❤️</span></div>':'');
  if(HOME_SEL==='eat'&&window.eatPickHTML){ html+=eatPickHTML(f);
  } else if(HOME_SEL&&HACTS[HOME_SEL]){ var A=HACTS[HOME_SEL];
-  html+='<div class="hm-pick"><div class="hm-ph">'+A.b+' Mantené apretado y <b>arrastralo hasta '+f.n+'</b> 👆</div><div class="hm-items">'+actItems(HOME_SEL).map(function(it,i){var pr=it[7]?'✔ Tuyo':it[4]?it[4]+' 💎':it[3]?it[3]+' ⭐':'Gratis';var can=it[4]?S.gems>=it[4]:S.stars>=(it[3]||0);return '<button class="hm-it drag'+(can?'':' poor')+'" data-i="'+i+'"><b>'+it[0]+'</b><span>'+it[1]+'</span><em class="'+(it[3]||it[4]?'':'free')+'">'+pr+'</em></button>';}).join('')+'</div>'+(window.toyShopBtn?toyShopBtn(HOME_SEL):'')+'<button class="btn ghost" onclick="HOME_SEL=null;sTap();renderHome()">← Volver</button></div>';
+  html+='<div class="hm-pick"><div class="hm-ph">'+A.b+' Mantené apretado y <b>arrastralo hasta '+f.n+'</b> 👆</div><div class="hm-items">'+actItems(HOME_SEL).map(function(it,i){var pr=it[7]?(it[6]?'x'+it[6]:'✔ Tuyo'):it[4]?it[4]+' 💎':'Gratis';var can=it[4]?S.gems>=it[4]:true;return '<button class="hm-it drag'+(can?'':' poor')+'" data-i="'+i+'"><b>'+it[0]+'</b><span>'+it[1]+'</span><em class="'+(it[3]||it[4]?'':'free')+'">'+pr+'</em></button>';}).join('')+'</div>'+(window.toyShopBtn?toyShopBtn(HOME_SEL):'')+'<button class="btn ghost" onclick="HOME_SEL=null;sTap();renderHome()">← Volver</button></div>';
  } else if(p.stage>0) {
   var HEN={eat:'Eat',play:'Play',bath:'Wash',med:'Medicine',sleep:'Sleep'};
   html+='<div class="hm-acts">'+Object.keys(HACTS).map(function(k){var A=HACTS[k], v=A.need==='health'?(p.sick?15:100):p.nd[A.need];return '<button class="hm-act'+(done[k]?' done':'')+((A.need==='health'?p.sick:p.nd[A.need]<35)?' need':'')+'" onclick="homeAct(\''+k+'\')"><b>'+A.b+'</b><span>'+A.n+'</span><small>'+(HEN[k]||'')+'</small><u><i class="'+(v<35?'low':v<65?'mid':'')+'" style="width:'+v+'%"></i></u>'+(done[k]?'<i class="ok">✔</i>':'')+'</button>';}).join('')+'</div>';
@@ -3912,10 +3915,9 @@ function petScene(k,it,done){
 function actItems(k){ return k==='eat'&&window.eatItems?eatItems():window.toyItems?toyItems(k):HACTS[k].items; }
 function homeGive(i){ if(HOME_BUSY)return; var h=hData(), f=friendById(h.cur), p=pet(), k=HOME_SEL, A=HACTS[k], it=actItems(k)[i]; if(!it)return;
  var cs=it[3]||0, cg=it[4]||0;
- if(cg&&S.gems<cg){ sBad(); toast('Te faltan '+(cg-S.gems)+' 💎. ¡Jugá para juntar más!'); return; }
- if(cs&&S.stars<cs){ sBad(); toast('Te faltan '+(cs-S.stars)+' ⭐.'+(k==='eat'?' ¡Probá con una comida gratis!':' ¡Estudiá para ganar más!')); return; }
- if(cg)S.gems-=cg; if(cs){S.stars-=cs;S.spent=(S.spent||0)+cs;}
- if(k==='med'){ if(!h.done[f.id])h.done[f.id]={}; HOME_SEL=null; HOME_BUSY=true; p.sick=0; p.coldNow=0; p.nd.love=Math.min(100,p.nd.love+15); careUp(p,'med'); save(); renderHome();
+ if(cg&&S.gems<cg){ sBad(); toast('Te faltan '+(cg-S.gems)+' 💎. ¡Hacé una lección para ganar más! 📖'); return; }
+ if(cg)S.gems-=cg; /* las ⭐ ya no se gastan (cs se ignora) */
+ if(k==='med'){ if(!h.done[f.id])h.done[f.id]={}; HOME_SEL=null; HOME_BUSY=true; p.sick=0; p.coldNow=0; p.nd.love=Math.min(100,p.nd.love+(cg?30:15)); careUp(p,'med'); save(); renderHome();
    petScene('med',it,function(){ sGood(); burst(60); HOME_BUSY=false; renderHome(); }); return; }
  if(!h.done[f.id])h.done[f.id]={}; var first=!h.done[f.id][k]; h.done[f.id][k]=1; HOME_SEL=null; HOME_BUSY=true;
  p.nd[A.need]=Math.min(100,p.nd[A.need]+(k==='bath'?55:k==='sleep'?60:40)); if(k==='play'){p.nd.energy=Math.max(0,p.nd.energy-10);p.nd.love=Math.min(100,p.nd.love+10);} if(k==='eat'){ p.nd.love=Math.min(100,p.nd.love+5); if(window.eatUse)eatUse(it,p); } else if(window.toyUse)toyUse(it,p,k);
@@ -5180,8 +5182,8 @@ if('serviceWorker' in navigator){
 }
 </script>
 <script src="homemusic.js?v=8"></script>
-<script src="food.js?v=15"></script>
-<script src="toys.js?v=1"></script>
+<script src="food.js?v=16"></script>
+<script src="toys.js?v=2"></script>
 <script src="petfx.js?v=1"></script>
 <script src="album.js?v=51"></script>
 <script src="petlove.js?v=1"></script>
