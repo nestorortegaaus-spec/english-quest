@@ -661,3 +661,4 @@ le acepte la voz a la nena.
 - 🌌 Planeta Selva Estelar: mapa img/cb/map/p_jungle.jpg y pelea img/cb/bg/p_jungle.jpg. Floralux completo. Falta Nebulyx (Nebulosa).
 - 🌌 Arte Nebulyx recortado (8/12): img/cb/f/nebulyx0-3, m/nebulyx_a|b, h/nebulyx_a|b, v/nebulyx (legcut.py ahora separa por componentes conectados a 1/4 de escala, para dibujos que se superponen en la fila).
 - 🌌 Cartas de Nebulyx: img/cb/c/p/nebulyx_{blackhole,ringshield,stardust,cometclaw}.webp (gridcut LT=240).
+- 🌌 Nebulosa: mapa img/cb/map/p_nebula.jpg y pelea img/cb/bg/p_nebula.jpg. ✅ TODO EL ARTE DE LOS 4 LEGENDARIOS LISTO (8/12). Falta programarlos: portal nivel 40 + 1 Maestro, 4 zonas-planeta (mapas p_volcano/p_ice/p_jungle/p_nebula, peleas bg/p_*), legendario como jefe de cada planeta, desbloqueo en la Casa y compra 800 💎, elemento ⭐ Estelar para Nebulyx.
