@@ -195,7 +195,7 @@ function wire(){ var I=st();
    if(r<.15){ try{ albGift(); }catch(e){} msg='📒 ¡Un sobre de figuritas!'; } else if(r<.45){ var fr=['fpink','fyel','pot','tree','palm','bath'][(Math.random()*6)|0]; (I.dec=I.dec||[]).push([fr,Math.round((p[0]+(Math.random()<.5?-14:14))*10)/10,p[1]+6]); msg='🌸 ¡Apareció un '+DECOS[fr][0]+' al lado de la fuente!'; }
    else { S.stars=(S.stars||0)+4; msg='⭐ ¡+4 estrellas!'; } sv(); setTimeout(function(){ try{ sWin(); burst(40); }catch(e){} sayE('Your wish came true!'); bubble('✨ Your wish came true! <br><small>'+msg+'</small>',3200); draw(); },700); return; }
   if(b==='chest'){ var td=new Date().toDateString(); if(I.chest!==td){ I.chest=td; I.chestN=(I.chestN||0)+1; addXP(3); setTimeout(checkMis,1400); S.gems=(S.gems||0)+3; sv(); try{ sWin(); }catch(e){} pop(p[0],p[1]-20,'💰 +3 💎'); sayE('Treasure!'); bubble('🏴‍☠️ ¡Tesoro! Volvé mañana para abrirlo de nuevo',2600); setTimeout(draw,1200); } else { label(p[0],p[1],'treasure chest'); sayE('treasure chest'); bubble('🏴‍☠️ Ya abriste el tesoro hoy. ¡Volvé mañana!'); } return; }
-  if(ROOM[b]){ label(p[0],p[1],B[b].en); sayE(B[b].en); setTimeout(function(){ enter(b); },650); return; }
+  if(ROOM[b]){ if(window.__islEnt)return; window.__islEnt=1; o.classList.add('tap'); try{ sTap(); }catch(_){} label(p[0],p[1],B[b].en); sayE(B[b].en); setTimeout(function(){ window.__islEnt=0; o.classList.remove('tap'); enter(b); },260); return; } /* dueño 8/12: entra al primer toque y nunca abre dos veces */
   label(p[0],p[1],B[b].en); sayE(B[b].en); bubble(B[b].es+' = <b>'+B[b].en+'</b>',2200); }; });
  var gr=document.getElementById('islGr'); if(gr)gr.onclick=function(ev){ var r=OV.querySelector('.isl-w').getBoundingClientRect(), x=(ev.clientX-r.left)/r.width*100, y=(ev.clientY-r.top)/r.height*100;
   if(MODE==='deco'&&DPICK){ var D=DECOS[DPICK.k]; y=y+6; if(!DPICK.free){ if((S.gems||0)<D[1]){ bubble('💎 Te faltan gemas'); return; } S.gems-=D[1]; try{sGood();}catch(e){} }
@@ -326,7 +326,7 @@ ROOM.mill={bg:'in_mill',who:'mouse',seq:function(){ return {q:['Let\'s make flou
  items:[['m_wheat','wheat'],['m_stone','millstone'],['m_bucket','bucket'],['m_flour','flour'],['m_grain','grain'],['m_bread','bread']],rounds:2};
 var TANK=[['q_clown','clownfish',15],['q_seahorse','seahorse',20],['q_star','starfish',15],['q_jelly','jellyfish',25],['q_octo','octopus',30],['q_turtle','sea turtle',35],['q_shark','shark',40],['q_whale','whale',50]];
 var WHO={peng:['q_peng','q_peng','q_peng','q_peng'],turt:['l_turtle','l_turtle','l_turtle','l_turtle'],seal:['ic_seal','ic_seal','ic_seal','ic_seal'],mouse:['m_mouse0','m_mouse1','m_mouse0','m_mouse2'],bear:['bear0','bear1','bear2','bear3'],owl:['s_owl','s_owl','s_owl','s_owl'],boy:['boy0','boy1','boy0','boy1'],girl:['girl0','girl1','girl0','girl1']};
-function enter(b){ var R=ROOM[b], I=st(); if(!R)return; var RV=document.createElement('div'); RV.className='isl-room'+(R.find?' find':'')+(R.seq?' seq':''); var W=fit(); var round=0, need=0, got=0, cur=null, fails=0;
+function enter(b){ var R=ROOM[b], I=st(); if(!R||document.querySelector('.isl-room'))return; var RV=document.createElement('div'); RV.className='isl-room'+(R.find?' find':'')+(R.seq?' seq':''); var W=fit(); var round=0, need=0, got=0, cur=null, fails=0;
  var pick=R.seq?R.items.slice():shuffle(R.items).slice(0,R.find?7:R.many?6:5), steps=null, si=0, ROUNDS=R.rounds||3;
  RV.innerHTML='<div class="isl-rw" style="width:'+W+'px;height:'+(W*16/9)+'px"><div class="isl-rbg" style="background-image:url('+A+R.bg+'.jpg)"></div>'
   +'<div class="isl-who"><img id="irWho" src="'+A+WHO[R.who][0]+'.webp" alt=""><div class="isl-ask" id="irAsk"></div></div>'
@@ -337,6 +337,25 @@ function enter(b){ var R=ROOM[b], I=st(); if(!R)return; var RV=document.createEl
  function say2(t,ms){ var e=document.getElementById('irSay'); e.innerHTML=t; e.classList.add('on'); clearTimeout(say2.t); say2.t=setTimeout(function(){ e.classList.remove('on'); },ms||2000); }
  document.getElementById('irX').onclick=function(){ RV.remove(); if(OV)draw(); }; var sb=document.getElementById('irShop'); if(sb)sb.onclick=function(){ roomShop(b,RV); };
  if(R.tank)(I.tank||[]).forEach(function(k,i){ var T=TANK.filter(function(t){ return t[0]===k; })[0]; if(!T)return; var f=document.createElement('img'); f.src=A+k+'.webp'; f.className='isl-swim'; f.style.top=(12+(i*13)%38)+'%'; f.style.animationDuration=(9+Math.random()*6)+'s'; f.style.animationDelay=(-Math.random()*8)+'s'; f.onclick=function(){ sayE(T[1]); }; document.getElementById('irTank').appendChild(f); });
+ if(b==='fish')return fishGame();
+ /* 🎣 PESCA RÁPIDA (dueño 8/12: "más dinámico, con sonido"): las cosas nadan por el agua; el pingüino pide una en inglés,
+    la tocás y sale volando a la canasta con chapuzón. 6 pescas seguidas, sin esperas. */
+ function fishGame(){ var lay=document.getElementById('irFind'); lay.className='isl-fishl'; var bk0=document.getElementById('irBask'); if(bk0){ bk0.style.top='auto'; bk0.style.bottom='3%'; } var st0=document.getElementById('irSt'); if(st0)st0.style.right=(ovf+12)+'px'; var ROUNDS=6, rnd=0, tgt=null, miss=0, busy=false;
+  var IT=R.items.slice(), sw=[];
+  function splash(){ try{ tone(520,.06,'sine',.25,0); tone(880,.09,'triangle',.22,.05); tone(1320,.12,'sine',.18,.12); }catch(e){} }
+  function bonk(){ try{ tone(180,.12,'square',.12,0); tone(140,.14,'square',.1,.08); }catch(e){} }
+  IT.concat(shuffle(IT.slice()).slice(0,3)).forEach(function(it,i){ var e=document.createElement('button'); e.className='isl-sw'; var lane=i%3, dur=7+Math.random()*4+lane;
+   e.style.top=(8+lane*30)+'%'; e.style.animationDuration=dur+'s'; e.style.animationDelay=(-Math.random()*dur)+'s'; if(i%2)e.classList.add('rev');
+   e.innerHTML='<img src="'+A+it[0]+'.webp" alt="">'; e.onpointerdown=function(ev){ ev.preventDefault(); hit(it,e); }; lay.appendChild(e); sw.push(e); });
+  function ask(){ if(rnd>=ROUNDS){ fin(); return; } rnd++; miss=0; busy=false; var t; do{ t=IT[(Math.random()*IT.length)|0]; }while(tgt&&t[0]===tgt[0]&&IT.length>1); tgt=t;
+   sw.forEach(function(e){ e.classList.remove('hint'); }); who(2); document.getElementById('irAsk').innerHTML='<b>Catch the '+tgt[1]+'!</b><small>¡Pescá: '+tgt[1]+'!</small>'; sayE('Catch the '+tgt[1]+'!',0.95);
+   document.getElementById('irSt').textContent='🎣 '+rnd+' / '+ROUNDS; }
+  function hit(it,e){ if(busy)return; if(it[0]!==tgt[0]){ miss++; bonk(); e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); sayE(it[1]); who(0);
+    if(miss>=2)sw.forEach(function(x){ if(x.querySelector('img').src.indexOf('/'+tgt[0]+'.webp')>=0)x.classList.add('hint'); }); return; }
+   busy=true; splash(); try{ sGood(); }catch(_){} who(3); e.classList.add('caught'); var bk=document.getElementById('irBask'); var sl=document.createElement('i'); sl.innerHTML='<img src="'+A+it[0]+'.webp" alt="">'; bk.appendChild(sl);
+   say2('✔ You caught the '+it[1]+'!',900); sayE('Yes!'); setTimeout(function(){ e.classList.remove('caught'); },700); setTimeout(ask,750); }
+  function fin(){ busy=true; done(); }
+  setTimeout(ask,300); }
  var sh=document.getElementById(R.find?'irFind':'irShelf'), SPOT=R.spots?shuffle(R.spots.slice()):shuffle([[14,22],[34,30],[60,24],[82,30],[24,48],[50,44],[74,52],[40,58],[86,14]]); pick.forEach(function(it,ii){ var e=document.createElement('button'); e.className='isl-it'; if(R.find){ e.style.left=SPOT[ii][0]+'%'; e.style.top=SPOT[ii][1]+'%'; } e.innerHTML='<img src="'+A+it[0]+'.webp" alt="">'; e.onclick=function(){ tap(it,e); }; sh.appendChild(e); });
  function next(){ if(round>=ROUNDS){ done(); return; } round++; got=0; fails=0;
   if(R.seq){ var O=R.seq(); steps=O.steps.map(function(x){ return pick.filter(function(it){ return it[0]===x[0]; })[0].concat([x[2],x[3]]); }); si=0; cur=steps[0]; need=steps.length; who(2);
