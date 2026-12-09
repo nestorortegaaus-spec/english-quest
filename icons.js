@@ -7,7 +7,8 @@
 var IC={'⭐':'star','💎':'gem','🔮':'crystal','🔥':'fire','🏆':'trophy','🎓':'cap','🎙':'mic','🌱':'sprout','🏝':'island',
  '🏪':'shop','📒':'album','🎁':'gift','🏅':'medal','🚀':'rocket','❤':'heart','🎮':'img/ui/ic_pad.webp','🏠':'img/ui/ic_house.webp','📅':'img/ui/ic_cal.webp',
  '👂':'ear','🧩':'puzzle','💬':'bubble','👾':'monster','🕵':'magnifier','🎒':'backpack','🐾':'paw','🎈':'balloon','🎱':'bingo','🧱':'bricks',
- '🗣':'chat','🔢':'abacus','✏':'pencil','✍':'notebook','🧠':'brain','🕐':'clock'};
+ '🗣':'chat','🔢':'abacus','✏':'pencil','✍':'notebook','🧠':'brain','🕐':'clock',
+ '↔':'opp','🎨':'paint','🎵':'notes','❓':'question','📸':'camera','🔠':'search','🙋':'hand','🗂':'folders','🔤':'abc','✅':'checkx','🔡':'blockpiece','🛡':'shield','🪙':'coin','🎉':'party','👑':'crown','🎯':'target'};
 var KEYS=Object.keys(IC).sort(function(a,b){return b.length-a.length;});
 var RX=new RegExp('('+KEYS.join('|')+')\uFE0F?(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?','g'), TEST=new RegExp(RX.source);
 var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,OPTION:1,SELECT:1,CANVAS:1,svg:1,SVG:1,TITLE:1,NOSCRIPT:1};

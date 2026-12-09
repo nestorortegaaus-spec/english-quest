@@ -1666,7 +1666,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .bk-spd-t input{width:100%;height:34px;accent-color:#5B6CFF;margin:0;} .bk-spd-t i{position:absolute;top:30px;width:2px;height:8px;background:#FF7A00;transform:translateX(-50%);margin-left:0;} .bk-spd-t small{position:absolute;top:36px;transform:translateX(-50%);font-size:10px;font-weight:900;color:#FF7A00;}
 #s-game.bk .bk-bar{gap:3px;padding:6px 6px;} #s-game.bk .bk-b{width:min(36px,9vw);height:min(36px,9vw);flex:none;} #s-game.bk .bk-b b{font-size:min(17px,4.4vw);} /* entran los 9 poderes */
 </style>
-<script src="icons.js?v=2"></script>
+<script src="icons.js?v=3"></script>
 </head>
 <body>
 <canvas id="cf"></canvas>
@@ -3311,7 +3311,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='9/12 · v447';
+var APP_VER='9/12 · v448';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
