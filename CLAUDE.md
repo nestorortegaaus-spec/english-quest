@@ -39,3 +39,4 @@ Es una app **estática** (PWA: `index.html` + `img/` + `sw.js`), publicada con *
 - `sw.js` — service worker (offline; HTML/JSON van network-first, el resto cache-first).
   Si se cambia una imagen existente sin cambiarle el nombre, subir la versión de `CACHE` en `sw.js`.
 - `ESTADO.md` — resumen del estado del proyecto y backlog.
+- `ARTE.md` — guía de estilo (dirección de arte): un solo estilo 3D, prioridades y texto base para prompts.
