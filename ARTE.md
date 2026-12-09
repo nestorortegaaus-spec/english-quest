@@ -19,7 +19,7 @@ Concepto:
   bebé de ese mismo personaje (mismos colores y marcas). Pendiente: hoy el pingüino mascota es gris y el de la Pandilla azul.
 - **Criaturas, jefes y legendarios** = los "otros habitantes" de los mundos (rivales). Mismo estilo, nunca personas.
 
-Historia en una línea: *"Zorrito y su pandilla recorren mundos mágicos aprendiendo inglés, y vos sos parte del equipo."*
+Historia en una línea: *"Zorrito y su pandilla recorren mundos mágicos aprendiendo inglés, y vos sos parte del equipo."* — ✅ aprobado por el dueño (9/12).
 
 ## El estilo único: "3D cartoon brillante"
 
