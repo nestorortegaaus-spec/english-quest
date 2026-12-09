@@ -79,7 +79,8 @@ section{padding:84px 0;}
 .difs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
 .dif{display:block;text-decoration:none;color:inherit;background:#fff;border:3px solid var(--line);border-radius:28px;padding:24px 22px;transition:transform .15s,box-shadow .15s,border-color .15s;}
 .dif:hover{transform:translateY(-4px);border-color:var(--lila);box-shadow:0 14px 30px rgba(108,75,232,.18);}
-.dif .ic{font-size:50px;line-height:1;margin-bottom:10px;}
+.dif .ic{font-size:50px;line-height:1;margin-bottom:12px;height:110px;display:flex;align-items:center;}
+.dif .ic img{max-height:110px;max-width:150px;width:auto;height:auto;filter:drop-shadow(0 8px 10px rgba(40,20,110,.18));}
 .dif h3{margin:0 0 4px;font-size:24px;font-weight:800;line-height:1.1;}
 .dif p{margin:0;color:var(--ink2);font-weight:700;font-size:16px;}
 .dif .new{display:inline-block;background:#FFF1D6;color:#9A5B00;font-size:12px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:8px;}
@@ -181,7 +182,8 @@ footer{text-align:center;padding:26px 18px;color:var(--ink2);font-weight:700;fon
 #distinta .h2 p{color:#CFC4FF;} #distinta .tag{background:rgba(255,255,255,.12);color:#FFD66B;}
 #distinta .dif{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff;text-align:center;}
 #distinta .dif p{color:#CFC4FF;}
-#distinta .dif .ic{width:92px;height:92px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#7E5CF5,#22C7E8);box-shadow:0 10px 24px rgba(0,0,0,.35);}
+#distinta .dif .ic{justify-content:center;}
+#distinta .dif .ic img{filter:drop-shadow(0 10px 16px rgba(0,0,0,.45));}
 /* celulares en abanico: el del medio grande */
 @media (min-width:901px){
  .shots{display:flex;justify-content:center;align-items:center;gap:0;}
@@ -208,7 +210,8 @@ footer{text-align:center;padding:26px 18px;color:var(--ink2);font-weight:700;fon
   .h2{margin-bottom:28px;}
   .difs{grid-template-columns:1fr 1fr;gap:12px;}
   .dif{padding:16px 14px;border-radius:22px;}
-  .dif .ic{font-size:38px;}
+  .dif .ic{font-size:38px;height:76px;}
+  .dif .ic img{max-height:76px;max-width:110px;}
   .dif h3{font-size:19px;}
   .dif p{font-size:14px;}
   /* phones: big, swipeable, almost full width */
@@ -276,12 +279,12 @@ footer{text-align:center;padding:26px 18px;color:var(--ink2);font-weight:700;fon
   <div class="wrap">
     <div class="h2"><span class="tag">Lo que la hace distinta</span><h2>No es otra app de inglés</h2><p>Todo lo que una app de vocabulario no tiene.</p></div>
     <div class="difs">
-      <a class="dif" href="#gemas"><div class="ic">💎</div><h3>Economía de juegos</h3><p>Estudiar da gemas. Las gemas desbloquean juegos.</p></a>
-      <a class="dif" href="#mascotas"><div class="ic">🐾</div><h3>Mascotas que crecen</h3><p>Las cuidan todos los días y crecen con ellos.</p></a>
-      <a class="dif" href="#mundos"><div class="ic">🌍</div><h3>Mundos temáticos</h3><p>Cada tema es un mundo nuevo para explorar.</p></a>
-      <a class="dif" href="#diploma"><div class="ic">🎓</div><h3>Diploma para imprimir</h3><p>Con su nombre, en cada nivel que aprueban.</p></a>
-      <a class="dif" href="#arena"><div class="ic">⚔️</div><h3>Batallas de cartas</h3><p>Una arena épica que se gana estudiando.</p></a>
-      <a class="dif" href="#app"><div class="ic">📱</div><h3>Celular y tablet</h3><p>Se instala como app, en Android y iPhone.</p></a>
+      <a class="dif" href="#gemas"><div class="ic"><img src="img/d_gems.webp" alt="" loading="lazy"></div><h3>Economía de juegos</h3><p>Estudiar da gemas. Las gemas desbloquean juegos.</p></a>
+      <a class="dif" href="#mascotas"><div class="ic"><img src="img/d_pets.webp" alt="" loading="lazy"></div><h3>Mascotas que crecen</h3><p>Las cuidan todos los días y crecen con ellos.</p></a>
+      <a class="dif" href="#mundos"><div class="ic"><img src="img/d_worlds.webp" alt="" loading="lazy"></div><h3>Mundos temáticos</h3><p>Cada tema es un mundo nuevo para explorar.</p></a>
+      <a class="dif" href="#diploma"><div class="ic"><img src="img/d_diploma.webp" alt="" loading="lazy"></div><h3>Diploma para imprimir</h3><p>Con su nombre, en cada nivel que aprueban.</p></a>
+      <a class="dif" href="#arena"><div class="ic"><img src="img/d_cards.webp" alt="" loading="lazy"></div><h3>Batallas de cartas</h3><p>Una arena épica que se gana estudiando.</p></a>
+      <a class="dif" href="#app"><div class="ic"><img src="img/d_devices.webp" alt="" loading="lazy"></div><h3>Celular y tablet</h3><p>Se instala como app, en Android y iPhone.</p></a>
     </div>
   </div>
 </section>
@@ -466,6 +469,6 @@ footer{text-align:center;padding:26px 18px;color:var(--ink2);font-weight:700;fon
   if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('../sw.js'); }catch(e){} }
 })();
 </script>
-<div style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:#1F2350;color:#fff;border-radius:999px;padding:6px;display:flex;gap:4px;font:800 14px system-ui;box-shadow:0 8px 20px rgba(0,0,0,.3)"><a href="a.html" style="color:#fff;text-decoration:none;padding:7px 14px;border-radius:999px;">Versión A</a><a href="b.html" style="color:#fff;text-decoration:none;padding:7px 14px;border-radius:999px;">Versión B</a><a href="c.html" style="color:#fff;text-decoration:none;padding:7px 14px;border-radius:999px;background:#FFB020;color:#3A2400">Versión C</a></div>
+<div style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:#1F2350;color:#fff;border-radius:999px;padding:6px;display:flex;gap:4px;font:800 14px system-ui;box-shadow:0 8px 20px rgba(0,0,0,.3)"><a href="a.html" style="color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;white-space:nowrap;">Versión A</a><a href="b.html" style="color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;white-space:nowrap;">Versión B</a><a href="c.html" style="color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;white-space:nowrap;background:#FFB020;color:#3A2400">Versión C</a></div>
 </body>
 </html>
