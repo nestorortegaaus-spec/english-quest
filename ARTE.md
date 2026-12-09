@@ -3,6 +3,24 @@
 Decisión del dueño (9/12/2026): todo el arte se rehace con IA (ChatGPT), sin pagar ilustradores ni diseñadores.
 Claude hace de director de arte. Objetivo: que la app **no se note hecha con IA** → un solo estilo de punta a punta.
 
+## Identidad: un protagonista y una pandilla fija
+
+Pedido del dueño (9/12): hoy no hay identidad (dos chicos en la portada, después muchas mascotas distintas).
+Concepto:
+
+- **Zorrito es la cara de la app** (zorro naranja con pañuelo violeta). Es el guía y el amigo: aparece en la portada,
+  el logo, los consejos, los premios y los juegos. Siempre el mismo diseño (`img/guide/fox_*.webp`).
+- **El jugador es el chico/la chica, y no se dibuja.** Nada de personas en las ilustraciones: "vos y Zorrito exploran
+  los mundos del inglés". (Además cumple la regla de no mostrar a la nena.)
+- **La Pandilla**: un elenco fijo de amigos de Zorrito, con el diseño de la Arena (`img/cb/f/`): pingüino azul,
+  conejita rosa, panda, búho, león, tortuga, nutria (y el dragoncito). Son los mismos en la portada, la Arena,
+  las carreras y los juegos.
+- **Mascotas para cuidar** = bebés. Si una especie ya está en la Pandilla, el bebé tiene que verse como la versión
+  bebé de ese mismo personaje (mismos colores y marcas). Pendiente: hoy el pingüino mascota es gris y el de la Pandilla azul.
+- **Criaturas, jefes y legendarios** = los "otros habitantes" de los mundos (rivales). Mismo estilo, nunca personas.
+
+Historia en una línea: *"Zorrito y su pandilla recorren mundos mágicos aprendiendo inglés, y vos sos parte del equipo."*
+
 ## El estilo único: "3D cartoon brillante"
 
 La referencia es lo mejor logrado que ya existe:
@@ -30,7 +48,7 @@ Agregar siempre al final de cada prompt de ChatGPT:
 
 ## Prioridades (lo que un padre ve en los primeros 10 segundos)
 
-1. **Portada / pantalla de inicio** (`img/cover.jpg`): hoy es chibi plano tipo sticker → rehacer con la mascota y amigos en 3D, sin texto (el título va en HTML).
+1. **Portada / pantalla de inicio** (`img/cover.jpg`): hoy son dos chicos chibi tipo sticker → rehacer con Zorrito protagonista y la Pandilla detrás, en 3D, sin texto (el título va en HTML).
 2. **Íconos de monedas** (⭐ estrellas, 💎 gemas, 🔮 cristales, 🔥 racha): aparecen en todas las pantallas → íconos 3D propios.
 3. **Íconos de la pantalla principal y la barra de abajo** (🌱 nivel, 🏆 trofeos, 🎓 certificados, 🎙️ voz, 🏠, 🎮 Juegos, 🏝️ Mi Isla, 🏪 Tienda, 📒 Colección…).
 4. **Íconos de las paradas del camino** (tipos de lección: 👂 Escuchá, 🧩 Frases, 💬 Pregunta y respuesta, etc.).
