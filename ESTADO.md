@@ -125,7 +125,7 @@ le acepte la voz a la nena.
   - Más producción: "¿Cómo se dice?" pasó a "✍️ Escribila" (armar la palabra con letras); en frases, a "Armá la frase".
     "Ya lo dije ✓" aparece recién después de intentar con el micrófono.
   - Tope de 2 lecciones nuevas por día (S.newCap, panel de padres → Ajustes; 0 = sin tope).
-  - Misiones de hoy en el inicio: 🧠 Repaso · 📖 Cuento del día · 🗣️ Charla con la mascota (sobre las palabras nuevas de hoy).
+  - Misiones de hoy: botón 🎯 Misiones (misma fila que Mi Isla y la Sala, v468) que abre Desafío del día · 🧠 Repaso · 📖 Cuento · 🗣️ Charla.
     💎15 cada una, las 3 = sobre de figuritas. S.mis / S.misLog.
   - Panel de padres: tarjeta "🧠 Cómo aprende" (firmes, nuevas, flojas, minutos estudio vs juego desde S.tml, misiones de la semana).
 - 📖 Elegí tu historia (tale.js, v466): cuentos para leerle a su mascota antes de dormir. Protagonistas = sus mascotas

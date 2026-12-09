@@ -106,15 +106,27 @@ function misDone(k){ var m=mis(); if(m[k])return false; m[k]=1; misLog(k); S.gem
  sv(); try{ toast('✅ ¡Misión cumplida! +'+MIS_G+' 💎'); }catch(e){} return true; }
 function petName(){ try{ return (friendById(buddyId())||{n:'Zorrito'}).n; }catch(e){ return 'Zorrito'; } }
 function petImg(p){ try{ return buddyImg(p||'happy'); }catch(e){ return 'img/friend_fox.png'; } }
-function misHTML(){ var m=mis(), due=dueList().length, sd=storyDone()||m.story, revOk=m.rev||!due;
- function chip(id,ic,t,sub,ok,fn){ return '<button class="lq-m'+(ok?' ok':'')+'" id="'+id+'" onclick="'+fn+'"><i>'+ic+'</i><b>'+t+'</b><small>'+(ok?'✅ ¡Hecho!':sub)+'</small></button>'; }
- return '<div class="lq-mt">🎯 Misiones de hoy <small>💎'+MIS_G+' cada una · las 3 = 🎁</small></div><div class="lq-mr">'
-  +chip('lqMr','🧠','Repaso',due?due+' palabra'+(due>1?'s':''):'al día',revOk,'lqReview()')
-  +chip('lqMs','📖','Cuento','para '+esc(petName()),sd,'lqStory()')
-  +chip('lqMc','🗣️','Charla','con '+esc(petName()),!!m.chat,'lqChat()')+'</div>'; }
-function misRender(){ try{ var p=document.querySelector('#s-path .pt-row2'); if(!p)return; var el=document.getElementById('lqMis');
- if(!el){ el=document.createElement('div'); el.id='lqMis'; el.className='lq-mis'; p.parentNode.insertBefore(el,p.nextSibling); }
- if(storyDone()&&!mis().story)misDone('story'); el.innerHTML=misHTML(); }catch(e){} }
+/* dueño 9/12: la pantalla del camino quedaba chica → el Desafío y las 3 misiones van adentro de un solo botón "🎯 Misiones",
+   en la misma fila que Mi Isla y la Sala (más bajita). */
+function petN(){ return esc(petName()); }
+function hoyItems(){ var m=mis(), due=dueList().length, dch=window.dchState?dchState():{done:1};
+ return [['📅','Desafío del día','3 palabras nuevas · 💎25',!!dch.done,'openDaily()',0],
+  ['🧠','Repaso',due?due+' palabra'+(due>1?'s':'')+' para no olvidar':'¡Estás al día!',m.rev||!due,'lqReview()',1],
+  ['📖','Cuento','Leele un cuento a '+petN(),storyDone()||!!m.story,'lqStory()',1],
+  ['🗣️','Charla','Charlá en inglés con '+petN(),!!m.chat,'lqChat()',1]]; }
+function misHTML(){ return ''; }
+window.lqHoy=function(){ try{ sTap(); }catch(e){} var it=hoyItems(), ov=document.createElement('div'); ov.className='lq-ov';
+ ov.innerHTML='<div class="lq-card lq-hoyc"><h2>🎯 Misiones de hoy</h2><p class="lq-sub">💎'+MIS_G+' cada misión · las 3 misiones = 🎁 sobre de figuritas</p>'
+  +it.map(function(x,k){ return '<button class="lq-hi'+(x[3]?' ok':'')+'" data-k="'+k+'"><b>'+x[0]+'</b><span><strong>'+x[1]+'</strong><small>'+(x[3]?'✓ ¡Hecho!':x[2])+'</small></span><em>'+(x[3]?'✅':'▶')+'</em></button>'; }).join('')
+  +'<button class="btn ghost" id="lqHx">Volver</button></div>';
+ document.body.appendChild(ov); ov.querySelector('#lqHx').onclick=function(){ ov.remove(); };
+ [].forEach.call(ov.querySelectorAll('.lq-hi'),function(b){ b.onclick=function(){ var x=it[+b.dataset.k]; ov.remove(); try{ (new Function(x[4]))(); }catch(e){} }; }); };
+function misRender(){ try{ var r2=document.querySelector('#s-path .pt-row2'); if(r2)r2.style.display='none'; var old=document.getElementById('lqMis'); if(old)old.remove();
+ var row=document.querySelector('#s-path .hm-entries'); if(!row)return; row.classList.add('lq-row3');
+ if(storyDone()&&!mis().story)misDone('story');
+ var b=document.getElementById('lqHoy'); if(!b){ b=document.createElement('button'); b.id='lqHoy'; b.className='ar-entry pt-sq lq-hoy'; b.onclick=function(){ lqHoy(); }; row.insertBefore(b,row.firstChild); }
+ var it=hoyItems(), left=it.filter(function(x){ return !x[3]; }).length;
+ b.innerHTML='<em class="pt-ic">🎯</em><b>Misiones</b>'+(left?'<span class="lq-bd">'+left+'</span>':'<span class="lq-bd ok">✓</span>'); }catch(e){} }
 var _rp=window.renderPath; window.renderPath=function(){ var r=_rp.apply(this,arguments); misRender(); return r; };
 var _dd=window.dtxDone; if(_dd)window.dtxDone=function(){ var r=_dd.apply(this,arguments); try{ if(storyDone())misDone('story'); misRender(); }catch(e){} return r; };
 window.lqMis=function(k){ try{ misDone(k); misRender(); }catch(e){} };
@@ -252,6 +264,11 @@ var css='.lq-mis{margin:0 14px 10px;}.lq-mt{font-family:"EQ Baloo",sans-serif;fo
  +'.lq-card h2{margin:4px 0;color:#5B3FC4;font-size:23px;}.lq-card p{font-size:16px;color:#333;margin:6px 0;}.lq-card .lq-sub{color:#777;font-size:14px;}.lq-card .btn{display:block;width:100%;margin:8px 0 0;}'
  +'.lq-bars{display:flex;gap:6px;align-items:flex-end;height:120px;margin-top:6px;}.lq-bars>div{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;}'
  +'.lq-bars span{width:70%;display:flex;flex-direction:column;border-radius:6px 6px 0 0;overflow:hidden;min-height:2px;}.lq-bars i.s{background:#5FA88B;}.lq-bars i.p{background:#E8B04B;}.lq-bars em{font-style:normal;font-size:12px;font-weight:800;color:#666;}.lq-bars small{font-size:10px;color:#999;}'
++'#s-path.pt .hm-entries.lq-row3{gap:8px;margin:0 12px 8px;}#s-path.pt .lq-row3 .pt-sq{flex:1 1 0;min-width:0;margin:0;min-height:0;height:88px;padding:4px 4px 5px!important;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;font-size:16px;gap:0;position:relative;}'
+ +'#s-path.pt .lq-row3 .pt-ic{position:static;transform:none;width:50px;height:50px;font-size:38px;flex:none;}#s-path.pt .lq-row3 .pt-sq b{flex:none;font-size:16px;line-height:1;white-space:nowrap;}#s-path.pt .lq-row3 .pt-sq span{position:absolute;top:4px;right:6px;font-size:12px;padding:1px 6px;}'
+ +'#s-path.pt .lq-row3 .pt-sq b{white-space:normal;font-size:14.5px;line-height:1;min-height:2em;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;padding:0;margin:0;}#s-path.pt .lq-row3 #hArc span{right:auto;left:6px;background:rgba(255,255,255,.3);}'
+ +'#lqHoy{background:linear-gradient(180deg,#F2A65A,#E08A3C);color:#fff;}#s-path.pt .lq-row3 .lq-bd{background:#E5484D;color:#fff;border-radius:12px;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px!important;padding:0 5px!important;}#s-path.pt .lq-row3 .lq-bd.ok{background:#5CCB7E;}'
+ +'.lq-hi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:8px 0 0;padding:10px 12px;border-radius:18px;border:2px solid #E3DCFA;background:#F7F4FF;cursor:pointer;}.lq-hi b{font-size:30px;}.lq-hi span{flex:1;}.lq-hi strong{display:block;font-size:17px;color:#3D2A8C;}.lq-hi small{font-size:13px;color:#777;}.lq-hi em{font-style:normal;font-size:18px;color:#8C7BD6;}.lq-hi.ok{opacity:.6;}'
  +'.pa-tags span{cursor:default;}';
 var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 try{ seed(); }catch(e){} setTimeout(misRender,0);
