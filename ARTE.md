@@ -16,7 +16,7 @@ Concepto:
   conejita rosa, panda, búho, león, tortuga, nutria (y el dragoncito). Son los mismos en la portada, la Arena,
   las carreras y los juegos.
 - **Mascotas para cuidar** = bebés. Si una especie ya está en la Pandilla, el bebé tiene que verse como la versión
-  bebé de ese mismo personaje (mismos colores y marcas). Pingüino ✅ (v451), conejita ✅ (v452); faltan panda y búho.
+  bebé de ese mismo personaje (mismos colores y marcas). Pingüino ✅ (v451), conejita ✅ (v452), panda ✅ (v453); falta búho.
 - **Criaturas, jefes y legendarios** = los "otros habitantes" de los mundos (rivales). Mismo estilo, nunca personas.
 
 Historia en una línea: *"Zorrito y su pandilla recorren mundos mágicos aprendiendo inglés, y vos sos parte del equipo."* — ✅ aprobado por el dueño (9/12).
@@ -68,3 +68,4 @@ Método: pedir **hojas** de varios íconos en grilla (una sola imagen), cortarla
 - ✅ v450 (9/12): corrección de color (balance de blancos parcial + quitar velo/bruma + contraste) en 8 fondos con bruma dorada: adventure, desert, savanna, garden, toys, circus, pirate, library. Otoño queda cálido a propósito. Script: gray-world 30% + estirar niveles 60% + gamma 1.1.
 - ✅ v451 (9/12): pingüino mascota rehecho como bebé del pingüino de la Pandilla (azul, gorro de aviador con antiparras, bufanda celeste). 12 poses (3 etapas x idle/happy/closed/open), sin sombra, caras alineadas. Anclas de ropa (ACC_AN/ACC_ANH/ACC_DIM) medidas de nuevo. Siguen: conejita, panda, búho.
 - ✅ v452 (9/12): conejita mascota rehecha como bebé de la conejita de la Pandilla (blanca/crema, corona de flores rosas, bufanda verde, sin vestido). 12 poses + anclas de ropa nuevas.
+- ✅ v453 (9/12): panda mascota rehecho como bebé del panda de la Pandilla (bufanda verde con flor rosa, bambú, sin gorra). 12 poses + anclas nuevas.

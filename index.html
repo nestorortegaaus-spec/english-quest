@@ -2985,10 +2985,10 @@ var ACC_AN={fox_1:[.45,.12,.43,.69,.7],fox_2:[.40,.10,.35,.56,.55],fox_3:[.35,.0
  puppy_1:[.49,.09,.35,.63,.55],puppy_2:[.48,.06,.29,.50,.45],puppy_3:[.43,.06,.22,.41,.35],
  bunny_1:[.50,.30,.52,.73,.63],bunny_2:[.50,.27,.47,.69,.62],bunny_3:[.50,.22,.40,.59,.58],
  penguin_1:[.50,.08,.42,.64,.68],penguin_2:[.50,.07,.37,.58,.68],penguin_3:[.50,.06,.32,.51,.65],
- panda_1:[.50,.05,.37,.58,.7],panda_2:[.52,.04,.29,.48,.55],panda_3:[.50,.03,.21,.36,.45],
+ panda_1:[.47,.15,.35,.62,.6],panda_2:[.47,.15,.38,.57,.58],panda_3:[.46,.13,.35,.51,.56],
  unicorn_1:[.50,.15,.41,.62,.75],unicorn_2:[.60,.15,.34,.52,.5],unicorn_3:[.63,.12,.26,.46,.35],
  dragon_1:[.50,.12,.34,.52,.6],dragon_2:[.53,.08,.28,.42,.5],dragon_3:[.50,.09,.22,.34,.3]};
-var ACC_DIM={bunny_1:[360,508],bunny_2:[360,559],bunny_3:[360,617],dragon_1:[360,392],dragon_2:[360,386],dragon_3:[360,348],fox_1:[360,438],fox_2:[360,518],fox_3:[360,493],kitty_1:[360,443],kitty_2:[360,530],kitty_3:[360,519],panda_1:[360,402],panda_2:[360,439],panda_3:[360,424],penguin_1:[360,417],penguin_2:[360,450],penguin_3:[360,501],puppy_1:[360,415],puppy_2:[360,471],puppy_3:[360,522],unicorn_1:[360,477],unicorn_2:[360,462],unicorn_3:[360,500]};
+var ACC_DIM={bunny_1:[360,508],bunny_2:[360,559],bunny_3:[360,617],dragon_1:[360,392],dragon_2:[360,386],dragon_3:[360,348],fox_1:[360,438],fox_2:[360,518],fox_3:[360,493],kitty_1:[360,443],kitty_2:[360,530],kitty_3:[360,519],panda_1:[360,381],panda_2:[360,423],panda_3:[360,487],penguin_1:[360,417],penguin_2:[360,450],penguin_3:[360,501],puppy_1:[360,415],puppy_2:[360,471],puppy_3:[360,522],unicorn_1:[360,477],unicorn_2:[360,462],unicorn_3:[360,500]};
 var ACC_GEN=[.5,.14,.40,.66,.6];
 /* pose feliz (salta y la cabeza cambia de lugar): anclas propias medidas a mano */
 var ACC_ANH={fox_1:[.43,.13,.38,.63,.65],fox_2:[.42,.16,.37,.54,.55],fox_3:[.40,.13,.29,.44,.42],
@@ -2996,12 +2996,12 @@ var ACC_ANH={fox_1:[.43,.13,.38,.63,.65],fox_2:[.42,.16,.37,.54,.55],fox_3:[.40,
  puppy_1:[.49,.09,.24,.50,.55],puppy_2:[.44,.07,.18,.41,.45],puppy_3:[.45,.06,.13,.34,.38],
  bunny_1:[.48,.25,.47,.63,.62],bunny_2:[.49,.23,.43,.59,.6],bunny_3:[.49,.21,.39,.53,.56],
  penguin_1:[.49,.05,.34,.55,.66],penguin_2:[.48,.05,.29,.48,.66],penguin_3:[.49,.04,.26,.41,.63],
- panda_1:[.50,.07,.33,.57,.62],panda_2:[.54,.09,.29,.49,.55],panda_3:[.50,.04,.18,.35,.45],
+ panda_1:[.46,.13,.33,.55,.6],panda_2:[.46,.13,.36,.50,.58],panda_3:[.45,.11,.33,.44,.56],
  unicorn_1:[.51,.15,.34,.54,.72],unicorn_2:[.59,.15,.28,.46,.5],unicorn_3:[.61,.10,.18,.31,.3],
  dragon_1:[.50,.12,.26,.46,.55],dragon_2:[.53,.12,.23,.39,.45],dragon_3:[.50,.09,.19,.31,.28]};
 /* ojos cerrados (c) y boca abierta (o): cuánto se corre la cabeza, en % del alto (medido comparando las imágenes) */
 var ACC_PF={fox_1:{o:-1.4},fox_2:{c:-4.7,o:-1.2},fox_3:{o:2.1},kitty_1:{o:-1.4},kitty_2:{o:-2.3},puppy_1:{c:-5.8},puppy_2:{o:-5.4},
- panda_2:{o:-1.4},unicorn_1:{o:-3.1},unicorn_2:{o:-1.6},unicorn_3:{o:-6},dragon_1:{o:-1.5}};
+ unicorn_1:{o:-3.1},unicorn_2:{o:-1.6},unicorn_3:{o:-6},dragon_1:{o:-1.5}};
 function accAnchors(key,pose){ var an=ACC_AN[key]||ACC_GEN; if(pose==='happy'&&ACC_ANH[key]){an=ACC_ANH[key].slice();an[3]+=.05;return an;}
  var f=ACC_PF[key], d=f&&(pose==='closed'?f.c:pose==='open'?f.o:0); if(d){an=an.slice();for(var i=1;i<4;i++)an[i]+=d/100;} return an; }
 function accPos(slot,an,dx){ var x=an[0], hw=an[4], L=x*100+(dx||0)*hw*100, T, F;
@@ -3311,7 +3311,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='9/12 · v452';
+var APP_VER='9/12 · v453';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
