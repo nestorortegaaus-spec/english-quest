@@ -7,10 +7,11 @@
    PARA SUMAR CUENTOS: otro objeto en TALES con páginas {en, es, sc, next | ch:[[en,es,destino],…] | spell:[en,es] | end:'A'}.
    Fondos: img/story/<art>.webp (720×720); mientras no estén, se usa un fondo de mundo (sc.bg). */
 (function(){
+window.STORY_ART=window.STORY_ART||{}; ['tl_bed','tl_cross','tl_fly','tl_pond','tl_door','tl_in'].forEach(function(k){ STORY_ART[k]=1; });
 var TALES=[{id:'forest',t:'El misterio del bosque encantado',te:'The Enchanted Forest Mystery',ends:{A:'La fiesta de las estrellas',B:'Las luciérnagas amigas'},first:'start',
  pages:{
  start:{en:'One night, {A} finds an old paper under the bed. It is a map!',es:'Una noche, {A} encuentra un papel viejo debajo de la cama. ¡Es un mapa!',
-  sc:{art:'tl_bed',bg:'toys',night:1,c:[['fox',2,'open',36,94,42,0]],p:[['🗺️',70,62,10,'float']]},next:'map'},
+  sc:{art:'tl_bed',bg:'toys',night:1,c:[['fox',2,'open',36,94,42,0]],p:[['✨',72,58,7,'pop']]},next:'map'},
  map:{en:'The map shows a forest and a big red X. "A treasure!" says {B}. "Let\'s go!"',es:'El mapa muestra un bosque y una X roja grande. —¡Un tesoro! —dice {B}—. ¡Vamos!',
   sc:{art:'tl_bed',bg:'toys',night:1,c:[['fox',2,'idle',28,94,40,0],['kitty',2,'happy',70,94,40,1]],p:[['🗺️',50,30,10,'float'],['✨',62,22,7,'pop']]},next:'cross'},
  cross:{en:'In the forest, it is very dark. There are two paths. One path has blue lights. The other path has funny music.',es:'En el bosque está muy oscuro. Hay dos caminos. Uno tiene luces azules. El otro tiene una música divertida.',
@@ -19,23 +20,23 @@ var TALES=[{id:'forest',t:'El misterio del bosque encantado',te:'The Enchanted F
  fly:{en:'The blue lights are fireflies! "Hello, friends! Follow us!" they say. They fly to a giant tree.',es:'¡Las luces azules son luciérnagas! —¡Hola, amigos! ¡Síganos! —dicen. Vuelan hasta un árbol gigante.',
   sc:{art:'tl_fly',bg:'fairy',night:1,c:[['fox',2,'happy',32,94,38,0],['kitty',2,'happy',70,94,38,1]],p:[['✨',50,30,8,'pop']]},next:'door'},
  pond:{en:'The music comes from a frog with a tiny guitar. "Ribbit! I know the way!" He jumps and jumps to a giant tree.',es:'La música viene de una rana con una guitarra chiquita. —¡Croac! ¡Yo sé el camino! —Salta y salta hasta un árbol gigante.',
-  sc:{art:'tl_pond',bg:'nature',c:[['fox',2,'happy',26,94,36,0],['kitty',2,'open',72,94,36,1]],p:[['🎶',50,24,8,'float']]},next:'door'},
+  sc:{art:'tl_pond',bg:'nature',c:[['fox',2,'happy',44,95,34,0],['kitty',2,'open',76,95,34,1]],p:[]},next:'door'},
  door:{en:'The giant tree has a little door. On the door it says: "Say the magic words."',es:'El árbol gigante tiene una puertita. En la puerta dice: "Decí las palabras mágicas".',
-  sc:{art:'tl_door',bg:'spooky',c:[['fox',2,'open',28,94,38,0],['kitty',2,'idle',72,94,38,1]],p:[['❓',50,30,8,'pop']]},spell:['Open, please!','¡Abrite, por favor!'],next:'in1'},
+  sc:{art:'tl_door',bg:'spooky',c:[['fox',2,'open',28,94,38,0],['kitty',2,'idle',72,94,38,1]],p:[]},spell:['Open, please!','¡Abrite, por favor!'],next:'in1'},
  in1:{en:'The door opens! Inside, there is a little witch with a jar of stars. There is an owl with a hat, too. The owl is crying.',es:'¡La puerta se abre! Adentro hay una brujita con un frasco de estrellas. También hay un búho con sombrero. El búho está llorando.',
-  sc:{art:'tl_in',bg:'library',c:[['fox',2,'open',24,96,36,0],['kitty',2,'idle',76,96,36,1]],p:[['🌟',50,22,7,'pop']]},next:'in2'},
+  sc:{art:'tl_in',bg:'library',c:[['fox',2,'open',18,97,33,0],['kitty',2,'idle',44,97,32,1]],p:[['🌟',50,22,7,'pop']]},next:'in2'},
  in2:{en:'"Those are my stars!" says the owl. "Now the night sky is dark!"',es:'—¡Esas son mis estrellas! —dice el búho—. ¡Ahora el cielo de la noche está oscuro!',
-  sc:{art:'tl_in',bg:'library',c:[['fox',2,'idle',24,96,36,0],['kitty',2,'open',76,96,36,1]],p:[['💧',50,26,6,'pop']]},
+  sc:{art:'tl_in',bg:'library',c:[['fox',2,'idle',18,97,33,0],['kitty',2,'open',44,97,32,1]],p:[['💧',50,26,6,'pop']]},
   ch:[['Ask the witch: "Why?"','Preguntarle a la bruja: "¿Por qué?"','why'],['Grab the jar and run!','¡Agarrar el frasco y salir corriendo!','grab']]},
  grab:{en:'{A} grabs the jar, but… oops! It is very slippery. The stars fly everywhere! Everybody laughs, even the witch.',es:'{A} agarra el frasco, pero… ¡uy! Es muy resbaloso. ¡Las estrellas vuelan por todos lados! Todos se ríen, hasta la bruja.',
-  sc:{art:'tl_in',bg:'library',c:[['fox',2,'happy',30,96,38,0],['kitty',2,'happy',72,96,36,1]],p:[['⭐',20,20,7,'pop'],['🌟',50,14,8,'pop'],['⭐',80,24,7,'pop']]},next:'why'},
+  sc:{art:'tl_in',bg:'library',c:[['fox',2,'happy',18,97,33,0],['kitty',2,'happy',44,97,32,1]],p:[['⭐',20,20,7,'pop'],['🌟',50,14,8,'pop'],['⭐',80,24,7,'pop']]},next:'why'},
  why:{en:'"Achoo!" The witch has a cold. "My house is dark and cold," she says. "I only wanted a little light."',es:'—¡Achís! —La bruja está resfriada—. Mi casa es oscura y fría —dice—. Solo quería un poquito de luz.',
-  sc:{art:'tl_in',bg:'library',c:[['fox',2,'idle',24,96,36,0],['kitty',2,'idle',76,96,36,1]],p:[['💨',50,30,7,'pop']]},
+  sc:{art:'tl_in',bg:'library',c:[['fox',2,'idle',18,97,33,0],['kitty',2,'idle',44,97,32,1]],p:[['💨',50,30,7,'pop']]},
   ch:[['Share the stars','Compartir las estrellas','endA'],['Call the fireflies','Llamar a las luciérnagas','endB']]},
  endA:{en:'They give the witch one star, and the owl gets the rest. Now the witch\'s house has light! They have a party in the tree.',es:'Le dan una estrella a la bruja y el búho se queda con las demás. ¡Ahora la casa de la bruja tiene luz! Hacen una fiesta en el árbol.',
-  sc:{art:'tl_in',bg:'library',c:[['fox',2,'happy',26,96,38,0],['kitty',2,'happy',74,96,38,1]],p:[['🎉',18,18,8,'pop'],['🌟',50,16,8,'pop'],['🎉',82,18,8,'pop']]},end:'A',next:'sleep'},
+  sc:{art:'tl_in',bg:'library',c:[['fox',2,'happy',18,97,33,0],['kitty',2,'happy',44,97,32,1]],p:[['🎉',18,18,8,'pop'],['🌟',50,16,8,'pop'],['🎉',82,18,8,'pop']]},end:'A',next:'sleep'},
  endB:{en:'{B} calls the fireflies. They come to live with the witch. Her house is bright and warm! The owl puts the stars back in the sky.',es:'{B} llama a las luciérnagas. Vienen a vivir con la bruja. ¡Su casa queda luminosa y calentita! El búho vuelve a poner las estrellas en el cielo.',
-  sc:{art:'tl_in',bg:'library',c:[['fox',2,'happy',26,96,38,0],['kitty',2,'open',74,96,38,1]],p:[['✨',30,18,8,'pop'],['✨',70,22,8,'pop'],['⭐',50,12,7,'pop']]},end:'B',next:'sleep'},
+  sc:{art:'tl_in',bg:'library',c:[['fox',2,'happy',18,97,33,0],['kitty',2,'open',44,97,32,1]],p:[['✨',30,18,8,'pop'],['✨',70,22,8,'pop'],['⭐',50,12,7,'pop']]},end:'B',next:'sleep'},
  sleep:{en:'It is very late. {A} yawns. "What an adventure! Good night, {B}." {A} falls asleep with a smile.',es:'Es muy tarde. {A} bosteza. —¡Qué aventura! Buenas noches, {B}. —{A} se duerme con una sonrisa.',
   sc:{art:'tl_bed',bg:'toys',night:1,c:[['fox',2,'closed',34,94,40,0],['kitty',2,'closed',70,94,38,1]],p:[['💤',44,40,8,'float']]},last:1}
  },
@@ -68,7 +69,7 @@ function tip(w,ev){ var g=gloss(w), el=document.getElementById('tlTip'); try{ sa
 
 function render(){ var pg=T.t.pages[T.p], ov=document.getElementById('tlOv'); if(!ov)return; stopHL();
  window.ST={map:T.map}; /* storyScene pone SUS mascotas en los roles fox/kitty */
- var sc=JSON.parse(JSON.stringify(pg.sc)); if(!(window.STORY_ART&&STORY_ART[sc.art]))sc.night=sc.night||0;
+ var sc=JSON.parse(JSON.stringify(pg.sc)); if(window.STORY_ART&&STORY_ART[sc.art])sc.night=0; /* el fondo propio ya es de noche */
  var en=txt(pg.en,'en'), es=txt(pg.es,'es'), n=T.path.length;
  ov.innerHTML='<div class="hud"><button class="pill tl-x" id="tlX">✕</button><div class="pill tl-tt">📖 '+esc(T.t.t)+'</div><div class="grow"></div><div class="pill g">'+n+'</div></div>'
   +'<div class="story"><div class="scene" id="tlSc">'+storyScene(sc)+'</div>'
@@ -110,8 +111,8 @@ function petKey(id){ try{ var p=S.home.pets[id], stg=p&&p.stage>0?p.stage:2; ret
 function close(){ stopHL(); try{ micStop(); speechSynthesis.cancel(); }catch(e){} var o=document.getElementById('tlOv'); if(o)o.remove(); window.ST=null; T=null;
  try{ var on=document.querySelector('.screen.on'); if(on&&on.id==='s-home'&&window.renderHome)renderHome(); else if(on&&on.id==='s-path')renderPath(); }catch(e){} }
 
-window.taleOpen=function(i){ var t=TALES[i||0]; try{ sTap(); unlockSpeech(); }catch(e){}
- T={t:t,p:t.first,map:roles(),path:[t.first],hl:[]}; var ov=document.createElement('div'); ov.id='tlOv'; ov.className='tl'; document.body.appendChild(ov); render(); };
+window.taleOpen=function(i,pg){ var t=TALES[i||0]; pg=t.pages[pg]?pg:t.first; try{ sTap(); unlockSpeech(); }catch(e){}
+ T={t:t,p:pg,map:roles(),path:[pg],hl:[]}; var ov=document.createElement('div'); ov.id='tlOv'; ov.className='tl'; document.body.appendChild(ov); render(); };
 /* menú de cuentos: el de elegir + el cuento corto del día */
 window.taleMenu=function(){ try{ sTap(); }catch(e){} var s=st(), m=roles(), nm=nameOf(m.fox,'es'), ov=document.createElement('div'); ov.className='lq-ov';
  var dtx=window.dtxOpen&&!(S.dtx&&S.dtx.done&&S.dtx.d===td());

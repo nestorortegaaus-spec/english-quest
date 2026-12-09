@@ -131,7 +131,7 @@ le acepte la voz a la nena.
 - 📖 Elegí tu historia (tale.js, v466): cuentos para leerle a su mascota antes de dormir. Protagonistas = sus mascotas
   (la de aventura y otra suya, con sus apodos), 3 decisiones y 2 finales, frase mágica con el micrófono, karaoke, tocar = traducción.
   Al final la mascota se duerme (+25 Cariño, +20 Energía) y cuenta como misión 📖. Piloto: "El misterio del bosque encantado".
-  Se abre desde la misión 📖 y desde la Casa. Fondos pendientes: img/story/tl_bed, tl_cross, tl_fly, tl_pond, tl_door, tl_in (720×720).
+  Se abre desde la misión 📖 y desde la Casa. Fondos: img/story/tl_bed, tl_cross, tl_fly, tl_pond, tl_door, tl_in (720×720, v467).
 
 ## Backlog (ideas que quedaron para más adelante)
 - ✅ HECHO (27/11): tema propio por mundo. Mundos 1-4 (pradera, ciudad, naturaleza, aventura) y del 5 en adelante 12 temas
