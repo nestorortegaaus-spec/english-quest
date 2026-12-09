@@ -50,7 +50,8 @@ var ALB_HAS=('koala panda squirrel hedgehog raccoon beaver parrot flamingo peaco
  +'proud brave jealous embarrassed grateful nervous curious disappointed friendly lazy lonely grumpy hopeful relaxed cheerful sleepy stressed amazed furious delighted homesick relieved lucky thirsty '
  +'mix bake pour peel stir chop squeeze spread give share wait knock fold fix float melt grow shake spin bounce tiptoe nod hop twirl '
  +'cut boil fry close find lose win freeze shrug mop vacuum slice skip gallop waddle stomp roll score dribble dive pedal erase hatch bloom '
- +'soft heavy empty full dirty dry sharp round tiny huge deep dark shiny smooth rough fluffy crunchy juicy salty sour clean spicy broken sticky').split(' '); /* hojas 7, 8 y 9 (dueño 3/12) */
+ +'soft heavy empty full dirty dry sharp round tiny huge deep dark shiny smooth rough fluffy crunchy juicy salty sour clean spicy broken sticky '
+ +'apartment_building autumn_leaves ballet_shoes boarding_pass carpet cushion dishwasher drawer goblin handbag hanger high_heels hiking_boots kimono lab_coat laundry long_drum luggage safety_vest stethoscope treasure x_ray zombie').split(' '); /* hoja 10 (dueño 9/12) */ /* hojas 7, 8 y 9 (dueño 3/12) */
 var UI='img/alb/ui_';
 function slug(en){ return String(en).toLowerCase().replace(/[^a-z0-9]+/g,'_'); }
 function hasArt(w){ return ALB_HAS.indexOf(slug(w.en))>=0; }
