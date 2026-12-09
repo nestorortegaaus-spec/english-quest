@@ -119,6 +119,15 @@ le acepte la voz a la nena.
 - Modo baile
 - Cofres / recompensas
 - Instalable como app con logo, offline
+- 🧠 Aprender mejor (learn.js, v465, informe pedagógico del 9/12):
+  - Repaso espaciado real (S.srs): cada palabra vuelve a los 1, 3, 7, 21 y 60 días; si falla baja 2 cajas. Caja ≥3 = "firme".
+    Las que tocan hoy se mezclan en las lecciones (hasta 2) y se practican en la misión "🧠 Repaso".
+  - Más producción: "¿Cómo se dice?" pasó a "✍️ Escribila" (armar la palabra con letras); en frases, a "Armá la frase".
+    "Ya lo dije ✓" aparece recién después de intentar con el micrófono.
+  - Tope de 2 lecciones nuevas por día (S.newCap, panel de padres → Ajustes; 0 = sin tope).
+  - Misiones de hoy en el inicio: 🧠 Repaso · 📖 Cuento del día · 🗣️ Charla con la mascota (sobre las palabras nuevas de hoy).
+    💎15 cada una, las 3 = sobre de figuritas. S.mis / S.misLog.
+  - Panel de padres: tarjeta "🧠 Cómo aprende" (firmes, nuevas, flojas, minutos estudio vs juego desde S.tml, misiones de la semana).
 
 ## Backlog (ideas que quedaron para más adelante)
 - ✅ HECHO (27/11): tema propio por mundo. Mundos 1-4 (pradera, ciudad, naturaleza, aventura) y del 5 en adelante 12 temas
