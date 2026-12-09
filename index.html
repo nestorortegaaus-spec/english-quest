@@ -2189,7 +2189,7 @@ var WTHEMES=[
 /* ⚠️ REGLA DEL DUEÑO (8/12): los mundos NO repiten fondo, nombre ni decoración. Hay un escenario por cada mundo que tiene
    vocabulario nuevo (mundos 5-39). Si se agrega vocabulario (más mundos), agregar escenarios nuevos al FINAL de esta lista. */
 /* fondos de ChatGPT que ya están subidos (img/world_<id>.jpg) */
-var WIMG={meadow:1,city:1,nature:1,adventure:1,beach:1,snow:1,space:1,sea:1,jungle:1,candy:1,desert:1,dino:1,fairy:1,sky:1,music:.3,farm:1,spooky:1,stadium:1,airport:1,vet:1,fire:1,museum:1,robots:1,savanna:1,toys:1,rainbow:1,train:1,kingdom:1,volcano:1,library:1,garden:1,camp:1,crystal:1,fair:1,circus:1,pirate:1,xmas:1}; /* 1 = velo normal; un número menor a 1 = velo blanco más fuerte para fondos muy cargados */
+var WIMG={meadow:1,city:1,nature:1,adventure:1,beach:1,snow:1,space:1,sea:1,jungle:1,candy:1,desert:1,dino:1,fairy:1,sky:1,music:.3,farm:1,spooky:1,stadium:1,airport:1,vet:1,fire:1,museum:1,robots:1,savanna:1,toys:1,rainbow:1,train:1,kingdom:1,volcano:1,library:1,garden:1,camp:1,crystal:1,fair:1,circus:1,pirate:1,xmas:1,art:1}; /* 1 = velo normal; un número menor a 1 = velo blanco más fuerte para fondos muy cargados */
 function rng(seed){return function(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};}
 /* 🧊 GALAXIAS CONGELADAS: las galaxias que ya alcanzó guardan sus temas en S.gal (índices de UNITS), así las tandas nuevas de
    vocabulario nunca cambian lo que ya vio: lo nuevo se reparte solo desde la galaxia siguiente a la actual. */
@@ -3310,7 +3310,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='9/12 · v442';
+var APP_VER='9/12 · v443';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
