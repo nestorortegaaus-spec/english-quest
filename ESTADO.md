@@ -131,6 +131,10 @@ le acepte la voz a la nena.
 - 🌐 Landing de promoción (landing/index.html, 9/12): https://nestorortegaaus-spec.github.io/english-quest/landing/
   Botón "Descargar gratis" (instala la PWA: aviso nativo de Chrome o instrucciones Android/iPhone) y "Suscribirme" (por ahora "Muy pronto";
   la pasarela va a ser Ualá Bis). Capturas en landing/img/ con datos de ejemplo (nombre inventado "Sofi", nada de la nena real).
+- 🦊 v470 (9/12): la app pasa a llamarse **Yupiko** (manifest, título, portada, diplomas de cert.js, texto del reporte semanal).
+  Landing rediseñada estilo Duolingo: poco texto, hero grande, circuito Aprende → Gana gemas → Desbloquea, Sala de juegos con precios en 💎,
+  Arena Mágica con capturas de la batalla, precios (14 días gratis sin tarjeta y sin débito automático; USD 10 hasta 3 perfiles,
+  USD 12 hasta 5, USD 15 hasta 20). Pendiente antes de cobrar: perfiles múltiples, control de la prueba de 14 días y pago con Ualá Bis.
 - 📖 Elegí tu historia (tale.js, v466): cuentos para leerle a su mascota antes de dormir. Protagonistas = sus mascotas
   (la de aventura y otra suya, con sus apodos), 3 decisiones y 2 finales, frase mágica con el micrófono, karaoke, tocar = traducción.
   Al final la mascota se duerme (+25 Cariño, +20 Energía) y cuenta como misión 📖. Piloto: "El misterio del bosque encantado".

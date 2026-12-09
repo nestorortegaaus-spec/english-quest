@@ -50,20 +50,20 @@ function diploma(l){ var c=st(), nm=(S.name||'').trim()||'Exploradora', m=c[l.k+
   +'<div class="ce-rib">Certificate of English</div>'
   +'<div class="ce-body"><div class="ce-sub">Certificado de inglés</div><p>This certifies that · Se certifica que</p>'
   +'<div class="ce-name">'+nm.replace(/[<>&]/g,'')+'</div>'
-  +'<p>passed the <b>'+l.n+'</b> level of <b>English Quest</b></p><p class="ce-es">aprobó el nivel <b>'+l.n+'</b> de English Quest</p>'
+  +'<p>passed the <b>'+l.n+'</b> level of <b>Yupiko</b></p><p class="ce-es">aprobó el nivel <b>'+l.n+'</b> de Yupiko</p>'
   +'<div class="ce-data"><div><b>'+c[l.k]+'</b><small>Fecha · Date</small></div><div><b>'+m+'</b><small>palabras dominadas · words</small></div></div></div>'
   +'<img class="ce-med" src="img/cert/'+l.k+'.webp" alt=""><div class="ce-lv">'+l.n+'</div></div>'
   +'<div class="ce-btns"><button class="btn teal" id="ceWa">📲 Compartir por WhatsApp</button><button class="btn sun" id="cePr">🖨️ Imprimir</button><button class="btn teal" id="cePdf">📄 Guardar PDF</button><button class="btn ghost" id="ceX2">Cerrar</button></div>'
   +'<p class="ce-tip">Para el PDF: en la ventana que se abre elegí <b>"Guardar como PDF"</b> como impresora.</p>';
  document.body.appendChild(ov); ov.querySelector('#ceX2').onclick=function(){ ov.remove(); };
- function pr(){ var t=document.title; document.title='Certificado English Quest '+l.n; document.body.classList.add('ce-printing'); setTimeout(function(){ window.print(); setTimeout(function(){ document.body.classList.remove('ce-printing'); document.title=t; },600); },150); }
+ function pr(){ var t=document.title; document.title='Certificado Yupiko '+l.n; document.body.classList.add('ce-printing'); setTimeout(function(){ window.print(); setTimeout(function(){ document.body.classList.remove('ce-printing'); document.title=t; },600); },150); }
  ov.querySelector('#cePr').onclick=pr; ov.querySelector('#cePdf').onclick=pr;
  /* 📲 dueño 1/12: el diploma como IMAGEN (PNG grande, apaisado) para mandarlo por WhatsApp y abrirlo/imprimirlo en la PC.
     En el celular abre el menú de compartir (WhatsApp, mail…); si el navegador no puede, descarga la imagen. */
  ov.querySelector('#ceWa').onclick=function(){ var bt=this; bt.disabled=true; bt.textContent='⏳ Preparando…';
   dipPNG(l,nm,c[l.k],m,function(jp){ bt.disabled=false; bt.textContent='📲 Compartir por WhatsApp'; if(!jp){ toast('No se pudo armar el diploma'); return; }
    var blob=pdfFromJpeg(jp), fn='Diploma_English_Quest_'+l.n+'.pdf', file=null; try{ file=new File([blob],fn,{type:'application/pdf'}); }catch(e){}
-   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){ navigator.share({files:[file],title:'Diploma English Quest '+l.n,text:'🎓 ¡Diploma de inglés nivel '+l.n+'!'}).catch(function(){}); return; }
+   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){ navigator.share({files:[file],title:'Diploma Yupiko '+l.n,text:'🎓 ¡Diploma de inglés nivel '+l.n+'!'}).catch(function(){}); return; }
    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fn; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500); toast('📥 Diploma guardado en PDF'); },true); }; }
 function dipPNG(l,nm,date,m,cb,jpg){ var W=3508, H=2480, /* A4 apaisada a 300 dpi: ocupa toda la hoja */ q=W/100, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var g=cv.getContext('2d');
  function im(src){ return new Promise(function(res){ var i=new Image(); i.onload=function(){ res(i); }; i.onerror=function(){ res(null); }; i.src=src; }); }
@@ -73,7 +73,7 @@ function dipPNG(l,nm,date,m,cb,jpg){ var W=3508, H=2480, /* A4 apaisada a 300 dp
   tx('Certificate of English',9.3,3.3,'#7A4A00',800);
   tx('Certificado de inglés',31,3,'#8C7BB8',800); tx('This certifies that · Se certifica que',37.5,2.5,'#2E2A5A');
   var nw=tx(nm,48.5,7.8,'#FF4D8A',800); g.fillStyle='#9B6BE8'; g.fillRect(W/2-nw/2-3*q,54.5*H/100,nw+6*q,0.35*q);
-  tx('passed the '+l.n+' level of English Quest',61,2.5,'#2E2A5A'); tx('aprobó el nivel '+l.n+' de English Quest',66.5,2.5,'#7C6AA8');
+  tx('passed the '+l.n+' level of Yupiko',61,2.5,'#2E2A5A'); tx('aprobó el nivel '+l.n+' de Yupiko',66.5,2.5,'#7C6AA8');
   tx(String(date||''),74,2.6,'#2E2A5A',800,41); tx(String(m),74,2.6,'#2E2A5A',800,59);
   g.fillStyle='#CCC'; g.fillRect(33*W/100,77*H/100,16*W/100,0.2*q); g.fillRect(51*W/100,77*H/100,16*W/100,0.2*q);
   tx('Fecha · Date',79.5,1.7,'#8C7BB8',400,41); tx('palabras dominadas · words',79.5,1.7,'#8C7BB8',400,59);
