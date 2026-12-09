@@ -52,7 +52,8 @@ var ALB_HAS=('koala panda squirrel hedgehog raccoon beaver parrot flamingo peaco
  +'cut boil fry close find lose win freeze shrug mop vacuum slice skip gallop waddle stomp roll score dribble dive pedal erase hatch bloom '
  +'soft heavy empty full dirty dry sharp round tiny huge deep dark shiny smooth rough fluffy crunchy juicy salty sour clean spicy broken sticky '
  +'apartment_building autumn_leaves ballet_shoes boarding_pass carpet cushion dishwasher drawer goblin handbag hanger high_heels hiking_boots kimono lab_coat laundry long_drum luggage safety_vest stethoscope treasure x_ray zombie ogre '
- +'big_screen board_game candles chalk_drawing charcoal checkers collage compost dinosaur_bones dinosaur_skeleton dominoes experiment metal mummy_case painting party_hat present rugby sculpture seat_belt ticket_booth treehouse water_balloon window_seat').split(' '); /* hoja 11 (dueño 9/12) */ /* hoja 10 (dueño 9/12) */ /* hojas 7, 8 y 9 (dueño 3/12) */
+ +'big_screen board_game candles chalk_drawing charcoal checkers collage compost dinosaur_bones dinosaur_skeleton dominoes experiment metal mummy_case painting party_hat present rugby sculpture seat_belt ticket_booth treehouse water_balloon window_seat '
+ +'almond bagel_bread bath_bubbles bee_house cockroach engine frog_prince germs headlight hopscotch injection jigsaw lantern lunchbox mermaid_tail merry_go_round overalls parrot_chick passion_fruit penguin_chick picnic steering_wheel thread water_slide').split(' '); /* hojas 11 y 12 (dueño 9/12) */ /* hoja 10 (dueño 9/12) */ /* hojas 7, 8 y 9 (dueño 3/12) */
 var UI='img/alb/ui_';
 function slug(en){ return String(en).toLowerCase().replace(/[^a-z0-9]+/g,'_'); }
 function hasArt(w){ return ALB_HAS.indexOf(slug(w.en))>=0; }
