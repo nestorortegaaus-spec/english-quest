@@ -70,3 +70,4 @@ Método: pedir **hojas** de varios íconos en grilla (una sola imagen), cortarla
 - ✅ v452 (9/12): conejita mascota rehecha como bebé de la conejita de la Pandilla (blanca/crema, corona de flores rosas, bufanda verde, sin vestido). 12 poses + anclas de ropa nuevas.
 - ✅ v453 (9/12): panda mascota rehecho como bebé del panda de la Pandilla (bufanda verde con flor rosa, bambú, sin gorra). 12 poses + anclas nuevas.
 - ✅ v454 (9/12): búho mascota rehecho como bebé del búho de la Pandilla (azul con alas violetas, gorro de aviador con antiparras). 12 poses + anclas de ropa propias (antes usaba las genéricas). Con esto las 4 mascotas de la Pandilla quedan iguales a sus personajes.
+- ✅ v455 (9/12): íconos de mundo, hoja 1 (daisy, city, pine, castle, beach, snowflake, fish, monkey, lollipop, cactus, dino, wand, cloud, cow, xmastree, pirate, circus, ferris, camp, ladybug) para 🌼🏙🌲🏰🏖❄🐠🐒🍭🌵🦕🧚☁🐄🎄🏴‍☠️🎪🎡🏕🐞. Falta hoja 2: 📚🌋🚂🌈🧸🦒🤖🏛🚒🏥✈⚽👻🍂🌍🏁.
