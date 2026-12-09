@@ -128,6 +128,9 @@ le acepte la voz a la nena.
   - Misiones de hoy: botón 🎯 Misiones (misma fila que Mi Isla y la Sala, v468) que abre Desafío del día · 🧠 Repaso · 📖 Cuento · 🗣️ Charla.
     💎15 cada una, las 3 = sobre de figuritas. S.mis / S.misLog.
   - Panel de padres: tarjeta "🧠 Cómo aprende" (firmes, nuevas, flojas, minutos estudio vs juego desde S.tml, misiones de la semana).
+- 🌐 Landing de promoción (landing/index.html, 9/12): https://nestorortegaaus-spec.github.io/english-quest/landing/
+  Botón "Descargar gratis" (instala la PWA: aviso nativo de Chrome o instrucciones Android/iPhone) y "Suscribirme" (por ahora "Muy pronto";
+  la pasarela va a ser Ualá Bis). Capturas en landing/img/ con datos de ejemplo (nombre inventado "Sofi", nada de la nena real).
 - 📖 Elegí tu historia (tale.js, v466): cuentos para leerle a su mascota antes de dormir. Protagonistas = sus mascotas
   (la de aventura y otra suya, con sus apodos), 3 decisiones y 2 finales, frase mágica con el micrófono, karaoke, tocar = traducción.
   Al final la mascota se duerme (+25 Cariño, +20 Energía) y cuenta como misión 📖. Piloto: "El misterio del bosque encantado".
