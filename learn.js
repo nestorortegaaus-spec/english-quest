@@ -99,7 +99,7 @@ window.paSetNewCap=function(n){ S.newCap=n; sv(); try{ renderParents(); }catch(e
 
 /* ---------- misiones de hoy ---------- */
 function mis(){ var t=td(); if(!S.mis||S.mis.d!==t)S.mis={d:t}; return S.mis; }
-function storyDone(){ var x=S.dtx; return !!(x&&x.done&&x.d===td()); }
+function storyDone(){ var x=S.dtx; return !!(x&&x.done&&x.d===td())||!!(window.taleDone&&taleDone()); }
 function misLog(k){ if(!S.misLog)S.misLog={}; var t=td(), L2=S.misLog[t]||(S.misLog[t]={}); L2[k]=1; var ks=Object.keys(S.misLog).sort(); while(ks.length>40)delete S.misLog[ks.shift()]; }
 function misDone(k){ var m=mis(); if(m[k])return false; m[k]=1; misLog(k); S.gems=(S.gems||0)+MIS_G; var all=m.rev&&m.story&&m.chat;
  if(all&&!m.bonus){ m.bonus=1; try{ if(window.albGift)albGift('quiet'); }catch(e){} setTimeout(function(){ try{ toast('🎁 ¡Hiciste las 3 misiones! Sobre de figuritas de regalo'); burst(120); }catch(e){} },1800); }
@@ -110,14 +110,15 @@ function misHTML(){ var m=mis(), due=dueList().length, sd=storyDone()||m.story, 
  function chip(id,ic,t,sub,ok,fn){ return '<button class="lq-m'+(ok?' ok':'')+'" id="'+id+'" onclick="'+fn+'"><i>'+ic+'</i><b>'+t+'</b><small>'+(ok?'✅ ¡Hecho!':sub)+'</small></button>'; }
  return '<div class="lq-mt">🎯 Misiones de hoy <small>💎'+MIS_G+' cada una · las 3 = 🎁</small></div><div class="lq-mr">'
   +chip('lqMr','🧠','Repaso',due?due+' palabra'+(due>1?'s':''):'al día',revOk,'lqReview()')
-  +chip('lqMs','📖','Cuento','leelo hoy',sd,'lqStory()')
+  +chip('lqMs','📖','Cuento','para '+esc(petName()),sd,'lqStory()')
   +chip('lqMc','🗣️','Charla','con '+esc(petName()),!!m.chat,'lqChat()')+'</div>'; }
 function misRender(){ try{ var p=document.querySelector('#s-path .pt-row2'); if(!p)return; var el=document.getElementById('lqMis');
  if(!el){ el=document.createElement('div'); el.id='lqMis'; el.className='lq-mis'; p.parentNode.insertBefore(el,p.nextSibling); }
  if(storyDone()&&!mis().story)misDone('story'); el.innerHTML=misHTML(); }catch(e){} }
 var _rp=window.renderPath; window.renderPath=function(){ var r=_rp.apply(this,arguments); misRender(); return r; };
 var _dd=window.dtxDone; if(_dd)window.dtxDone=function(){ var r=_dd.apply(this,arguments); try{ if(storyDone())misDone('story'); misRender(); }catch(e){} return r; };
-window.lqStory=function(){ if(!window.dtxOpen){ toast('📖 El cuento no está disponible'); return; } if(storyDone()){ toast('📖 ¡Ya leíste el cuento de hoy! Mañana hay otro'); return; } dtxOpen(); };
+window.lqMis=function(k){ try{ misDone(k); misRender(); }catch(e){} };
+window.lqStory=function(){ if(window.taleMenu){ taleMenu(); return; } if(!window.dtxOpen){ toast('📖 El cuento no está disponible'); return; } if(storyDone()){ toast('📖 ¡Ya leíste el cuento de hoy! Mañana hay otro'); return; } dtxOpen(); };
 
 function capCard(){ try{ sTap(); }catch(e){} var m=mis(), nw=newWordsToday(), ov=document.createElement('div'); ov.className='lq-ov';
  var b=function(ok,ic,t,fn){ return ok?'':'<button class="btn teal" onclick="this.closest(\'.lq-ov\').remove();'+fn+'">'+ic+' '+t+'</button>'; };
@@ -204,7 +205,7 @@ window.lqChat=function(){ var ws=chatWords(), host=gSetup('🗣️ Charla con '+
 /* ---------- 4 · minutos de estudio y de juego (para el panel de padres) ---------- */
 setInterval(function(){ try{ if(document.visibilityState!=='visible'||!S.name)return; if(window.LAST_ACT&&Date.now()-LAST_ACT>90000)return;
  var on=document.querySelector('.screen.on'); if(!on)return; var k=0, id=on.id;
- if(document.querySelector('.isl-ov'))k=2; else if(document.querySelector('.dtx-ov'))k=1;
+ if(document.querySelector('.isl-ov'))k=2; else if(document.querySelector('.dtx-ov,#tlOv'))k=1;
  else if(id==='s-lesson'||id==='s-story'||id==='s-voice'||id==='s-dance')k=1; else if(id==='s-game')k=on.classList.contains('arc')?2:1;
  else if(id==='s-arcade'||id==='s-home'||id==='s-shop')k=2; if(!k)return;
  if(!S.tml)S.tml={}; var t=td(), x=S.tml[t]||(S.tml[t]=[0,0]); x[k-1]+=10; var ks=Object.keys(S.tml).sort(); while(ks.length>60)delete S.tml[ks.shift()]; }catch(e){} },10000);

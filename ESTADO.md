@@ -128,6 +128,10 @@ le acepte la voz a la nena.
   - Misiones de hoy en el inicio: 🧠 Repaso · 📖 Cuento del día · 🗣️ Charla con la mascota (sobre las palabras nuevas de hoy).
     💎15 cada una, las 3 = sobre de figuritas. S.mis / S.misLog.
   - Panel de padres: tarjeta "🧠 Cómo aprende" (firmes, nuevas, flojas, minutos estudio vs juego desde S.tml, misiones de la semana).
+- 📖 Elegí tu historia (tale.js, v466): cuentos para leerle a su mascota antes de dormir. Protagonistas = sus mascotas
+  (la de aventura y otra suya, con sus apodos), 3 decisiones y 2 finales, frase mágica con el micrófono, karaoke, tocar = traducción.
+  Al final la mascota se duerme (+25 Cariño, +20 Energía) y cuenta como misión 📖. Piloto: "El misterio del bosque encantado".
+  Se abre desde la misión 📖 y desde la Casa. Fondos pendientes: img/story/tl_bed, tl_cross, tl_fly, tl_pond, tl_door, tl_in (720×720).
 
 ## Backlog (ideas que quedaron para más adelante)
 - ✅ HECHO (27/11): tema propio por mundo. Mundos 1-4 (pradera, ciudad, naturaleza, aventura) y del 5 en adelante 12 temas
