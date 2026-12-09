@@ -32,7 +32,7 @@ body{background:linear-gradient(180deg,var(--sky),var(--meadow));color:var(--ink
 /* START */
 .start{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:24px;}
 .fox{width:120px;height:120px;}
-.cover{width:100%;max-width:340px;border-radius:22px;box-shadow:0 10px 26px rgba(120,140,170,.22);}
+.cover{width:100%;max-width:340px;border-radius:22px;box-shadow:0 10px 26px rgba(120,140,170,.22);}.cover-w{position:relative;width:100%;max-width:340px;margin:0 auto;}.cover-w .cover{display:block;}.cover-t{position:absolute;left:0;right:0;top:3.5%;text-align:center;pointer-events:none;font:900 44px/1 'EQ Baloo',sans-serif;color:#fff;letter-spacing:.5px;-webkit-text-stroke:7px #2C5BB0;paint-order:stroke fill;text-shadow:0 4px 0 #1E3F80,0 8px 14px rgba(20,40,90,.35);}.cover-t b{color:#FFB627;font-weight:900;}
 .bounce{animation:bounce 1.8s ease-in-out infinite;}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .title{font-size:34px;font-weight:900;color:#3f8f7d;}
@@ -1674,8 +1674,8 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
   <!-- START -->
   <section class="screen on" id="s-start">
     <div class="start">
-      <img class="cover bounce" id="coverImg" src="img/cover.jpg" alt="English Quest" draggable="false" style="-webkit-touch-callout:none;">
-      <div class="sub">¡Tu aventura para aprender inglés! 🌱</div>
+      <div class="cover-w bounce"><img class="cover" id="coverImg" src="img/cover_zorrito.jpg" alt="English Quest" draggable="false" style="-webkit-touch-callout:none;"><div class="cover-t">English <b>Quest</b></div></div>
+      <div class="sub">¡Viajá con Zorrito y su pandilla por mundos mágicos aprendiendo inglés!</div>
       <div class="card">
         <p style="font-weight:800;color:var(--muted);margin-bottom:10px;">¿Cómo te llamás?</p>
         <input class="name-in" id="nameIn" placeholder="Tu nombre" maxlength="12" autocomplete="off">
@@ -3310,7 +3310,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='9/12 · v444';
+var APP_VER='9/12 · v445';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}

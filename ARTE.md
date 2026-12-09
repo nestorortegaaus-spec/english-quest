@@ -60,4 +60,4 @@ Método: pedir **hojas** de varios íconos en grilla (una sola imagen), cortarla
 
 ## Registro de lo hecho
 
-- (vacío — se completa a medida que se rehace cada pieza)
+- ✅ v445 (9/12): portada nueva `img/cover_zorrito.jpg` (Zorrito al frente + pingüino, conejita, búho y panda con sus diseños de la Arena; sin texto). El título "English Quest" va en HTML (`.cover-t`, letra de la app con borde azul). Subtítulo: "¡Viajá con Zorrito y su pandilla por mundos mágicos aprendiendo inglés!". Se borró la portada vieja de los dos chicos (`img/cover.jpg`).
