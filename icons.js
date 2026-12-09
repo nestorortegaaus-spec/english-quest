@@ -5,8 +5,11 @@
    Para sumar un ícono: agregar la imagen a img/ic/ y una línea en IC. */
 (function(){
 var IC={'⭐':'star','💎':'gem','🔮':'crystal','🔥':'fire','🏆':'trophy','🎓':'cap','🎙':'mic','🌱':'sprout','🏝':'island',
- '🏪':'shop','📒':'album','🎁':'gift','🏅':'medal','🚀':'rocket','❤':'heart','🎮':'img/ui/ic_pad.webp','🏠':'img/ui/ic_house.webp','📅':'img/ui/ic_cal.webp'};
-var RX=/(⭐|💎|🔮|🔥|🏆|🎓|🎙|🌱|🏝|🏪|📒|🎁|🏅|🚀|❤|🎮|🏠|📅)️?/g, TEST=new RegExp(RX.source);
+ '🏪':'shop','📒':'album','🎁':'gift','🏅':'medal','🚀':'rocket','❤':'heart','🎮':'img/ui/ic_pad.webp','🏠':'img/ui/ic_house.webp','📅':'img/ui/ic_cal.webp',
+ '👂':'ear','🧩':'puzzle','💬':'bubble','👾':'monster','🕵':'magnifier','🎒':'backpack','🐾':'paw','🎈':'balloon','🎱':'bingo','🧱':'bricks',
+ '🗣':'chat','🔢':'abacus','✏':'pencil','✍':'notebook','🧠':'brain','🕐':'clock'};
+var KEYS=Object.keys(IC).sort(function(a,b){return b.length-a.length;});
+var RX=new RegExp('('+KEYS.join('|')+')\uFE0F?(?:\uD83C[\uDFFB-\uDFFF])?(?:\u200D[\u2640\u2642]\uFE0F?)?','g'), TEST=new RegExp(RX.source);
 var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,OPTION:1,SELECT:1,CANVAS:1,svg:1,SVG:1,TITLE:1,NOSCRIPT:1};
 function bad(el){ for(var n=el;n&&n.nodeType===1;n=n.parentNode){ if(SKIP[n.nodeName]||(n.classList&&n.classList.contains('no-ic'))||n.isContentEditable)return true; } return !el; }
 function fix(t){ var v=t.nodeValue; if(!v||!TEST.test(v))return; var p=t.parentNode; if(!p||bad(p))return;
