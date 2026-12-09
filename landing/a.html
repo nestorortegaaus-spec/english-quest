@@ -105,6 +105,12 @@ section{padding:84px 0;}
 .trial h3{margin:0 0 14px;font-size:clamp(32px,4.4vw,48px);font-weight:800;line-height:1;}
 .trial .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
 .trial .row span{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:9px 16px;font-weight:900;font-size:17px;}
+.allin{max-width:900px;margin:0 auto 44px;background:#fff;border:3px solid var(--grn);border-radius:30px;padding:26px 28px;text-align:center;box-shadow:0 12px 30px rgba(38,165,82,.15);}
+.allin-h{font-family:'YB';font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1;margin-bottom:10px;color:var(--grn2);}
+.allin p{margin:0 0 14px;font-size:19px;font-weight:700;color:var(--ink);}
+.allin .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px;}
+.allin .row span{background:#EAFBEF;color:#1C7A3D;border-radius:999px;padding:8px 14px;font-weight:900;font-size:16px;}
+.allin small{display:block;color:var(--ink2);font-weight:800;font-size:15px;}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:0 auto;}
 .plan{background:#fff;border:3px solid var(--line);border-radius:30px;padding:28px 24px;text-align:center;position:relative;display:flex;flex-direction:column;}
 .plan.hot{border-color:var(--lila);box-shadow:0 18px 40px rgba(108,75,232,.22);transform:translateY(-8px);}
@@ -244,10 +250,6 @@ footer{text-align:center;padding:26px 18px;color:var(--ink2);font-weight:700;fon
       <span class="tag">Sala de juegos</span>
       <h2>Juegos que se ganan. Y que también enseñan.</h2>
       <p>Cada juego se desbloquea con gemas. Mientras juegan, siguen escuchando y usando inglés.</p>
-      <div class="lock">
-        <div>🌀 Maze Quest <b>💎 200</b></div><div>🏎️ Kart Quest <b>💎 400</b></div>
-        <div>🧱 Brick Breaker <b>💎 3500</b></div><div>🔤 Letter Pop <b>💎 4000</b></div>
-      </div>
       <div class="note"><i>🎯</i><span>Metas grandes que se alcanzan de a poco: el mejor motivo para volver mañana.</span></div>
     </div>
   </div>
@@ -300,10 +302,16 @@ footer{text-align:center;padding:26px 18px;color:var(--ink2);font-weight:700;fon
       <h3>🎁 14 días gratis</h3>
       <div class="row"><span>💳 Sin tarjeta</span><span>🚫 Sin débito automático</span><span>✋ Pagás solo si querés seguir</span></div>
     </div>
+    <div class="allin">
+      <div class="allin-h">✅ Todo incluido</div>
+      <p>Con el pago mensual tienen <b>acceso ilimitado a todas las funciones</b>: juegos, mundos, mascotas, cuentos, la Arena y los diplomas.</p>
+      <div class="row"><span>🚫 Sin gastos sorpresa</span><span>🚫 Sin cobros extras</span><span>🚫 Nada para comprar adentro</span></div>
+      <small>Otras apps dicen que son gratis y después, mientras juegan, te quieren cobrar por todo. Yupiko no.</small>
+    </div>
     <div class="plans">
-      <div class="plan"><div class="ic">🏠</div><h3>Familia</h3><p class="who">Hasta 3 perfiles</p><div class="price"><sup>USD</sup>10<small>/mes</small></div><div class="after">después de los 14 días gratis</div><button class="btn b-ghost js-pay">Elegir</button></div>
-      <div class="plan hot"><span class="rib">Más elegido</span><div class="ic">🌟</div><h3>Familia grande</h3><p class="who">Hasta 5 perfiles</p><div class="price"><sup>USD</sup>12<small>/mes</small></div><div class="after">después de los 14 días gratis</div><button class="btn b-lila js-pay">Elegir</button></div>
-      <div class="plan"><div class="ic">🏫</div><h3>Escuelas y grupos</h3><p class="who">Hasta 20 perfiles</p><div class="price"><sup>USD</sup>15<small>/mes</small></div><div class="after">para docentes, institutos y talleres</div><button class="btn b-ghost js-pay">Elegir</button></div>
+      <div class="plan"><div class="ic">🏠</div><h3>Familia</h3><p class="who">Hasta 3 perfiles</p><div class="price"><sup>USD</sup>10<small>/mes</small></div><div class="after">✓ Todo incluido · después de los 14 días gratis</div><button class="btn b-ghost js-pay">Elegir</button></div>
+      <div class="plan hot"><span class="rib">Más elegido</span><div class="ic">🌟</div><h3>Familia grande</h3><p class="who">Hasta 5 perfiles</p><div class="price"><sup>USD</sup>12<small>/mes</small></div><div class="after">✓ Todo incluido · después de los 14 días gratis</div><button class="btn b-lila js-pay">Elegir</button></div>
+      <div class="plan"><div class="ic">🏫</div><h3>Escuelas y grupos</h3><p class="who">Hasta 20 perfiles</p><div class="price"><sup>USD</sup>15<small>/mes</small></div><div class="after">✓ Todo incluido · para docentes, institutos y talleres</div><button class="btn b-ghost js-pay">Elegir</button></div>
     </div>
     <div class="howpay">
       <div><i>🗓️</i>Pagás mes a mes, cuando vos decidís</div>
@@ -321,7 +329,7 @@ footer{text-align:center;padding:26px 18px;color:var(--ink2);font-weight:700;fon
       <details><summary>¿Tengo que poner la tarjeta para probar?</summary><p>No. Los 14 días son gratis y sin datos de pago. Si después quieren seguir, pagan el mes.</p></details>
       <details><summary>¿Se renueva sola la suscripción?</summary><p>No. No hay débito automático: cada mes deciden si pagan. Si no pagan, no se cobra nada.</p></details>
       <details><summary>¿En qué celulares funciona?</summary><p>Android (Chrome), iPhone y iPad (Safari). Se instala desde esta página, sin pasar por la tienda.</p></details>
-      <details><summary>¿Hay compras dentro del juego?</summary><p>No. Las gemas no se venden: se ganan estudiando. Tampoco hay publicidad.</p></details>
+      <details><summary>¿Hay compras dentro del juego?</summary><p>No. El pago mensual incluye todo, sin cobros extras. Las gemas no se venden: se ganan estudiando. Tampoco hay publicidad.</p></details>
     </div>
   </div>
 </section>
