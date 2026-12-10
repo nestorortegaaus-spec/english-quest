@@ -163,7 +163,12 @@ Quién hace cada paso: **dueño** (decisiones/trámites con su nombre) o **Claud
      - Despedir a la mascota es opcional: sin pase puede no despedirla y seguir jugando con ella.
      - Pesos: conversión a 1 USD = $1.616, actualizable cada 3 meses (el pase ya comprado no cambia). Pases de varios meses en un pago con descuento.
      - Cartel no agresivo para desbloquear los mundos nuevos con el pase.
-     - Pendiente de confirmar: frecuencia del cartel, cuentos/canciones, descuentos exactos y las dudas del paso 1.
+     - Confirmado 10/12: cartel UNA vez por día + candado en los mundos nuevos (nunca a quien tiene pase); cuentos y canciones de sus mundos libres; pases 3m −10%, 6m −20%, 12m −30%.
+     - Despedir sin pase: permitido con aviso "si la despedís, para adoptar otra vas a necesitar el Pase" (solo a quien no tiene pase).
+     - Sin pase: Mi Isla entra y decora con lo que tiene (no compra); ropa/accesorios usa lo que tiene (no compra); charla con la mascota libre; misiones, trofeos y racha siguen; álbum junta figuritas de sus mundos; diploma ganado en la prueba se puede imprimir, niveles nuevos con pase; panel de padres siempre libre.
+     - Prueba: hasta 3 perfiles; una prueba por familia sin controles extra; pase vencido = mismo estado que post-prueba, aviso 3 días antes, sin cobro automático.
+     - Gemas sin tope. Pesos redondeados: Familia $15.999, Familia grande $19.499, Escuelas $24.499 (y los pases largos con su descuento).
+     - En discusión: modelo de escuelas y grupos (punto 15) y qué distingue a las mascotas especiales (punto 18).
 1. **Definir el producto** (dueño + Claude): qué queda gratis después de los 14 días y qué destraba el pase; precios en USD y en pesos.
 2. **Legal e impositivo** (dueño): contador (monotributo, Factura E, separado de MOX) y registrar la marca **Yupiko en el INPI** (tarda meses: iniciarlo ya).
 3. **Cuentas propias de Yupiko** (dueño): email de Yupiko, dominio (ej. yupiko.app), verificación en dos pasos en Google, GitHub y Ualá.
