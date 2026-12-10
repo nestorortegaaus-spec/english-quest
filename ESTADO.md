@@ -158,6 +158,7 @@ le acepte la voz a la nena.
 - Región: zona horaria/idioma del navegador para elegir el precio + país al crear la cuenta + el pago lo confirma (Ualá Bis solo acepta medios argentinos). Link "¿Estás fuera de Argentina? Ver precio en USD" y al revés.
 - Firebase: el plan gratis aguanta ~500–1.000 chicos activos por día; con pago por uso, ~10.000 chicos/día ≈ USD 10–20/mes (poner tope de gasto).
 - **Falta construir la versión paga**: cuentas de padres (Firebase propio), progreso en la nube, varios perfiles, reloj de la prueba, versión gratis limitada, activación del pase y botones de pago. El perfil de la hija del dueño queda siempre con todo.
+- **Dos canales (pedido del dueño 10/12)**: la app actual (perfil de la hija) es el canal de PRUEBA; todo lo nuevo sale primero ahí. Cuando el dueño dice "publicalo", esa versión pasa al canal ESTABLE (la app paga de los clientes, otra dirección, idealmente dominio propio). Propuesta técnica: rama `estable` + GitHub Actions que publica `main` en la dirección de prueba y `estable` en la de clientes; publicar = llevar main a estable (y volver atrás si algo falla).
 - ✅ HECHO (27/11): tema propio por mundo. Mundos 1-4 (pradera, ciudad, naturaleza, aventura) y del 5 en adelante 12 temas
   que rotan (WTHEMES: playa, polo, espacio, bajo el mar, selva, golosinas, desierto, dinosaurios, hadas, nubes, música, granja; al
   terminar la vuelta se repiten con "II"). Cada uno con colores, camino, decoración y un efecto que flota (pétalos, nieve, burbujas,
