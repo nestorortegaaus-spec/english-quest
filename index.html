@@ -459,8 +459,8 @@ body.mic-on .screen.on{box-shadow:inset 0 0 0 7px #2FBF5B;transition:box-shadow 
 .isl-cu .isl-say{top:66px;}
 .cu-pan{width:100%;max-width:560px;background:#fffaf0;border-radius:22px 22px 0 0;padding:10px 8px 12px;box-sizing:border-box;box-shadow:0 -4px 12px rgba(0,0,0,.15);} .cu-pan .isl-tabs{margin:0 0 8px;flex-wrap:wrap;} .cu-pan .isl-tabs button{padding:3px 10px;font-size:13px;}
 .cu-grid{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;} .cu-it{flex:none;width:84px;background:#fff;border:2px solid #eee;border-radius:14px;padding:4px;text-align:center;font-family:'EQ Baloo',sans-serif;}
-.cu-it img,.cu-it .cu-ic{display:flex;align-items:center;justify-content:center;width:100%;height:62px;object-fit:contain;font-size:40px;} .cu-it .cu-ic img,.cu-it .cu-ic .acc-ico{max-height:58px;width:auto;height:58px;} .cu-it small{display:block;font-size:11px;font-weight:800;color:#6a5a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.cu-it b{display:block;background:#efe7fb;border-radius:10px;font-size:12px;color:#5a3a9a;} .cu-it.on{border-color:#5cc95a;background:#effbea;} .cu-it.on b{background:#d5f2cb;color:#178a3c;}
+.cu-it>img,.cu-it .cu-ic{display:flex;align-items:center;justify-content:center;width:100%;height:62px;object-fit:contain;font-size:40px;} .cu-it .cu-ic img,.cu-it .cu-ic .acc-ico{max-height:58px;width:auto;height:58px;} .cu-it small{display:block;font-size:11px;font-weight:800;color:#6a5a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cu-it b{display:flex;align-items:center;justify-content:center;gap:3px;background:#efe7fb;border-radius:10px;font-size:15px;line-height:1.5;color:#5a3a9a;} .cu-it b img,.cu-it b .eqi{width:16px!important;height:16px!important;display:inline-block;flex:none;} .cu-it.on{border-color:#5cc95a;background:#effbea;} .cu-it.on b{background:#d5f2cb;color:#178a3c;}
 .isl-ordb{position:absolute;left:50%;top:-42%;transform:translateX(-50%);font-style:normal;font-size:20px;background:#fff;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.25);animation:islBob .9s infinite;}
 .isl-ordl{margin-top:3px;background:#ffe9f3;border-radius:8px;padding:1px 4px;color:#c2476b;font-size:10.5px;}
 .cu-ord{display:flex;align-items:center;gap:8px;width:92%;max-width:480px;background:#fff;border:3px solid #ffd34d;border-radius:18px;padding:6px 10px;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,0,0,.12);}
@@ -499,6 +499,7 @@ body.mic-on .screen.on{box-shadow:inset 0 0 0 7px #2FBF5B;transition:box-shadow 
 .hm-it.drag{touch-action:pan-y;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;} .hm-it.lift{opacity:.35;transform:scale(.9);}
 .hm-ghost{position:fixed;z-index:9999;font-size:58px;line-height:1;pointer-events:none;transform:translate(-50%,-60%) scale(1.1);filter:drop-shadow(0 8px 8px rgba(0,0,0,.3));}
 .hm-ghost.hint{font-size:46px;}
+.hm-ghost img{height:1.1em!important;width:auto!important;max-width:none;display:block;vertical-align:0;}
 .hm-friend.drop{filter:drop-shadow(0 0 18px rgba(255,211,107,.95));}
 .hm-ph b{color:#E06E58;}
 .hm-pick{background:#fff;border-radius:18px;padding:12px;box-shadow:0 5px 0 rgba(120,140,170,.2);display:flex;flex-direction:column;gap:10px;}
@@ -3314,7 +3315,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='9/12 · v470';
+var APP_VER='10/12 · v471';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3920,7 +3921,7 @@ function petScene(k,it,done){
 /* arrastrar comida, esponja, juguete… hasta la mascota */
 (function(){ var D=null;
  function over(x,y){ var f=document.querySelector('.hm-friend'); if(!f)return false; var r=f.getBoundingClientRect(); return x>r.left-30&&x<r.right+30&&y>r.top-30&&y<r.bottom+30; }
- function hint(el){ var f=document.querySelector('.hm-friend'); if(!f)return; var a=el.getBoundingClientRect(), b=f.getBoundingClientRect(), g=document.createElement('div'); g.className='hm-ghost hint'; g.textContent=el.querySelector('b').textContent;
+ function hint(el){ var f=document.querySelector('.hm-friend'); if(!f)return; var a=el.getBoundingClientRect(), b=f.getBoundingClientRect(), g=document.createElement('div'); g.className='hm-ghost hint'; g.innerHTML=el.querySelector('b').innerHTML;
   g.style.left=(a.left+a.width/2)+'px'; g.style.top=(a.top+a.height/2)+'px'; document.body.appendChild(g);
   requestAnimationFrame(function(){ g.style.transition='left .9s ease-in-out, top .9s ease-in-out, opacity .3s .9s'; g.style.left=(b.left+b.width/2)+'px'; g.style.top=(b.top+b.height*.45)+'px'; g.style.opacity='0'; });
   setTimeout(function(){g.remove();},1400); toast('👆 Mantené apretado y arrastralo hasta tu amigo'); }
@@ -3934,7 +3935,7 @@ function petScene(k,it,done){
  document.addEventListener('pointermove',function(e){ if(!D||e.pointerId!==D.id)return;
   if(!D.armed){ if(Math.hypot(e.clientX-D.x,e.clientY-D.y)>10){ clearTimeout(D.tm); D=null; } return; } /* deslizó sin mantener: es scroll */
   if(!D.g){ if(Math.hypot(e.clientX-D.x,e.clientY-D.y)<8)return; if(D.el.classList.contains('poor')){D.el.classList.remove('lift');D=null;return;}
-   D.g=document.createElement('div'); D.g.className='hm-ghost'; D.g.textContent=D.el.querySelector('b').textContent; document.body.appendChild(D.g); D.el.classList.add('lift');
+   D.g=document.createElement('div'); D.g.className='hm-ghost'; D.g.innerHTML=D.el.querySelector('b').innerHTML; /* innerHTML: el emoji ya es un <img class=eqi> (icons.js); con textContent quedaba vacío e invisible (dueño 10/12) */ document.body.appendChild(D.g); D.el.classList.add('lift');
    try{ var it=actItems(HOME_SEL)[D.i]; if(it)say(it[1]); }catch(_){} }
   e.preventDefault(); D.g.style.left=e.clientX+'px'; D.g.style.top=e.clientY+'px';
   var f=document.querySelector('.hm-friend'); if(f)f.classList.toggle('drop',over(e.clientX,e.clientY)); },{passive:false});
@@ -5225,7 +5226,7 @@ if('serviceWorker' in navigator){
 <script src="prush.js?v=2"></script>
 <script src="chaos.js?v=10"></script>
 <script src="cards.js?v=79"></script>
-<script src="isla.js?v=25"></script>
+<script src="isla.js?v=26"></script>
 <script src="i18n.js?v=4"></script>
 <script src="lessonx.js?v=3"></script>
 <script src="habits.js?v=1"></script>

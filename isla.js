@@ -209,6 +209,8 @@ var CU_FOOD=[['f_cookie','cookie',3],['f_donut','donut',4],['f_cupcake','cupcake
 var CU_TOYS=[['⚽','ball',8],['🎈','balloon',6],['🧸','teddy bear',12],['🪀','yo-yo',8],['🪁','kite',10],['🎨','paint set',12]];
 var CU_POS={head:[50,11,46],eyes:[50,25,34],neck:[50,47,30],hand:[80,60,26],back:[50,45,62]};
 var CU_POSA={head:[52,12,44],eyes:[52,30,34],neck:[50,60,30],hand:[80,72,24],back:[50,52,60]};
+/* ajuste por accesorio (dueño 10/12: la medalla quedaba enorme y sobre el brazo): k = Lina/Dani (caminan de perfil, el pecho está a la derecha), a = mascotas */
+var CU_ADJ={medal:{k:[67,56,16],a:[50,64,22]},scarf:{k:[63,47,26]}};
 function cw(id){ var I=st(); I.cw=I.cw||{}; if(!I.cw[id])I.cw[id]={own:[],on:{},toys:[],hap:60,t:Date.now()}; return I.cw[id]; }
 function hap(c){ return Math.max(0,Math.min(100,Math.round(c.hap-(Date.now()-c.t)/(4*3600e3)*10))); }
 function setHap(c,v){ c.hap=Math.max(0,Math.min(100,v)); c.t=Date.now(); }
@@ -233,7 +235,7 @@ function closeUp(id){ var I=st(), C=cw(id), kid=id==='dani'||id==='lina', w=id==
  var NAME=kid?(id==='dani'?'Dani':'Lina'):PETS[pk][0], tab=kid?'wear':'acc';
  var CV=document.createElement('div'); CV.className='isl-cu'; document.body.appendChild(CV);
  function img(){ return A+(kid?(wearOf(w)||w+'0'):'a_'+pk)+'.webp'; }
- function accHTML(){ var P=kid?CU_POS:CU_POSA; return Object.keys(C.on).map(function(pos){ var a=window.ACC&&ACC.filter(function(x){ return x.id===C.on[pos]; })[0]; var q=P[pos]; if(!a||!q)return ''; return '<i class="cu-acc '+pos+'" data-w="'+q[2]+'" style="left:'+q[0]+'%;top:'+q[1]+'%;width:'+q[2]+'%">'+accIcon(a)+'</i>'; }).join(''); }
+ function accHTML(){ var P=kid?CU_POS:CU_POSA; return Object.keys(C.on).map(function(pos){ var a=window.ACC&&ACC.filter(function(x){ return x.id===C.on[pos]; })[0]; var q=P[pos], J=a&&CU_ADJ[a.id]; if(J&&(kid?J.k:J.a))q=kid?J.k:J.a; if(!a||!q)return ''; return '<i class="cu-acc '+pos+'" data-w="'+q[2]+'" style="left:'+q[0]+'%;top:'+q[1]+'%;width:'+q[2]+'%">'+accIcon(a)+'</i>'; }).join(''); }
  function draw2(){ var hp=hap(C), list='';
   if(tab==='wear')list=OUTF[w].map(function(o){ var own=(I.outf||[]).indexOf(o[0])>=0, on=wearOf(w)===o[0]; return '<button class="cu-it'+(on?' on':'')+'" data-k="w:'+o[0]+'"><img src="'+A+o[0]+'.webp" alt=""><small>'+o[1]+'</small><b>'+(on?'✔':own?'Poner':'💎 '+OUTP)+'</b></button>'; }).join('');
   if(tab==='acc')list=(window.ACC||[]).filter(function(a){ return CU_POS[a.pos]&&!a.st; }).map(function(a){ var own=C.own.indexOf(a.id)>=0, on=C.on[a.pos]===a.id; return '<button class="cu-it'+(on?' on':'')+'" data-k="a:'+a.id+'"><span class="cu-ic">'+accIcon(a)+'</span><small>'+a.en+'</small><b>'+(on?'✔':own?'Poner':'💎 '+cuPrice(a))+'</b></button>'; }).join('');

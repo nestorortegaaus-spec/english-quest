@@ -131,6 +131,9 @@ le acepte la voz a la nena.
 - 🌐 Landing de promoción (landing/index.html, 9/12): https://nestorortegaaus-spec.github.io/english-quest/landing/
   Botón "Descargar gratis" (instala la PWA: aviso nativo de Chrome o instrucciones Android/iPhone) y "Suscribirme" (por ahora "Muy pronto";
   la pasarela va a ser Ualá Bis). Capturas en landing/img/ con datos de ejemplo (nombre inventado "Sofi", nada de la nena real).
+- 🔧 v471 (10/12): isla, primer plano: la gema del precio ya no ocupa todo el botón (número más grande); medalla y bufanda ubicadas
+  en el pecho/cuello de Lina y Dani (caminan de perfil) y medalla más chica en las mascotas (CU_ADJ en isla.js).
+  Casa: al arrastrar comida o juguetes (p. ej. el osito) el objeto ahora se ve mientras se mueve (antes la copia quedaba vacía).
 - 🦊 v470 (9/12): la app pasa a llamarse **Yupiko** (manifest, título, portada, diplomas de cert.js, texto del reporte semanal).
   Landing rediseñada estilo Duolingo: poco texto, hero grande, circuito Aprende → Gana gemas → Desbloquea, Sala de juegos con precios en 💎,
   Arena Mágica con capturas de la batalla, precios (14 días gratis sin tarjeta y sin débito automático; USD 10 hasta 3 perfiles,
