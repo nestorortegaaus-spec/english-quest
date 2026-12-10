@@ -138,6 +138,12 @@ section{padding:84px 0;}
 .allin .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px;}
 .allin .row span{background:#EAFBEF;color:#1C7A3D;border-radius:999px;padding:8px 14px;font-weight:900;font-size:16px;}
 .allin small{display:block;color:var(--ink2);font-weight:800;font-size:15px;}
+.story-cr{background:linear-gradient(180deg,#FFF8EC,#FFEFD6);}
+.cr-card{max-width:900px;margin:0 auto;display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;background:#fff;border-radius:32px;padding:34px;box-shadow:0 16px 40px rgba(200,130,30,.15);}
+.cr-card img{width:100%;height:auto;}
+.cr-card p{margin:0 0 14px;font-size:18px;font-weight:700;color:var(--ink);line-height:1.55;}
+.cr-card .sig{font-family:'YB','YN',sans-serif;font-weight:800;font-size:22px;color:var(--lila2);margin:6px 0 0;}
+@media (max-width:700px){ .cr-card{grid-template-columns:1fr;padding:24px 20px;text-align:left;} .cr-card img{width:130px;margin:0 auto;} }
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:0 auto;}
 .plan{background:#fff;border:3px solid var(--line);border-radius:30px;padding:28px 24px;text-align:center;position:relative;display:flex;flex-direction:column;}
 .plan.hot{border-color:var(--lila);box-shadow:0 18px 40px rgba(108,75,232,.22);transform:translateY(-8px);}
@@ -357,6 +363,21 @@ footer{text-align:center;padding:26px 18px;color:var(--ink2);font-weight:700;fon
         <li>Repaso inteligente</li>
         <li>Sin publicidad ni chats</li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section class="story-cr" id="historia">
+  <div class="wrap">
+    <div class="cr-card">
+      <img src="img/fox_cheer.webp" width="300" height="366" alt="" loading="lazy">
+      <div>
+        <span class="tag">💛 Por qué existe Yupiko</span>
+        <p>Soy papá de una nena de 9 años. Quiero que aprenda inglés de verdad, no para aprobar una prueba: para que de grande le abra puertas en el trabajo, en los viajes y en la vida.</p>
+        <p>Probamos apps y cursos. Se aburría, o le querían cobrar a cada paso. Entonces armé Yupiko con ella: con las mascotas que cuida, los juegos que se gana y los cuentos que elige.</p>
+        <p>Ella es la primera en probar cada novedad. Por eso Yupiko mejora todas las semanas, con una sola meta: que aprender inglés sea parte de su día y no una obligación.</p>
+        <p class="sig">— Nestor, papá y creador de Yupiko 🇦🇷</p>
+      </div>
     </div>
   </div>
 </section>
