@@ -118,7 +118,9 @@ section{padding:84px 0;}
 .dev .tag{background:rgba(255,255,255,.12);color:#FFD66B;}
 .devs{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:30px;}
 .devs span{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:22px;padding:16px 22px;font-weight:900;font-size:18px;}
-.devs i{display:block;font-style:normal;font-size:40px;}
+.devs span{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;min-width:150px;}
+.devs img{height:96px;width:auto;filter:drop-shadow(0 8px 12px rgba(10,0,50,.35));}
+@media(max-width:600px){.devs{gap:10px;}.devs span{min-width:0;width:calc(50% - 5px);padding:14px 8px;font-size:16px;}.devs img{height:80px;}}
 /* parents */
 .parents{background:var(--soft);}
 .parents .phone{max-width:380px;margin:0 auto;}
@@ -340,7 +342,7 @@ footer{text-align:center;padding:26px 18px;color:var(--ink2);font-weight:700;fon
 <section class="dev" id="app">
   <div class="wrap">
     <div class="h2"><span class="tag">📱 App</span><h2>Se descarga como app</h2><p>En el celular y en la tablet. Se instala desde esta página, sin pasar por la tienda.</p></div>
-    <div class="devs"><span><i>📱</i>Celular</span><span><i>📲</i>Tablet</span><span><i>🤖</i>Android</span><span><i>🍏</i>iPhone y iPad</span></div>
+    <div class="devs"><span><img src="img/dv_phone.webp" alt="" loading="lazy">Celular</span><span><img src="img/dv_tablet.webp" alt="" loading="lazy">Tablet</span><span><img src="img/dv_android.webp" alt="" loading="lazy">Android</span><span><img src="img/dv_ios.webp" alt="" loading="lazy">iPhone y iPad</span></div>
     <button class="btn b-sun js-dl">Descargar gratis</button>
   </div>
 </section>
