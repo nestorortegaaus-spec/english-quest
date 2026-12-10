@@ -262,6 +262,9 @@ body{background:linear-gradient(180deg,var(--sky),var(--meadow));color:var(--ink
 .sf-photo b{font-size:28px;line-height:1.1;background:#DDF1FF;width:100%;text-align:center;border-radius:3px;} .sf-photo small{font-size:9px;font-weight:900;color:var(--ink);}
 /* MICRÓFONO SEMÁFORO */
 .mic-w{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;}
+.mic-row{position:relative;display:flex;justify-content:center;align-items:center;}
+.mic-hear{position:absolute;left:100%;margin-left:14px;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:#FFC93C;box-shadow:0 4px 0 #C99200;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
+.mic-hear:active{transform:translateY(-46%);box-shadow:0 2px 0 #C99200;}
 .mic-b{position:relative;width:110px;height:110px;border-radius:50%;border:6px solid #fff;cursor:pointer;font-size:46px;color:#fff;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s;}
 .mic-b:active{transform:scale(.95);}
 .mic-ring{position:absolute;inset:-6px;border-radius:50%;border:5px solid currentColor;opacity:0;pointer-events:none;}
@@ -1938,7 +1941,7 @@ var SAY_TOK=0;
    el parlante no hacía nada. Ahora habla EN EL MISMO TOQUE, guarda la frase para que el navegador no la descarte,
    y si en 0,8 s no empezó a sonar, reinicia el motor y lo intenta otra vez (la 2ª vez con la voz por defecto del teléfono). */
 var SAY_KEEP=[];
-function say(t,rate,after){if(muted)return;LAST_SAY=Date.now();try{var tok=++SAY_TOK;
+function say(t,rate,after){if(muted)return;LAST_SAY=Date.now();SAY_LAST_TXT=t;try{var tok=++SAY_TOK;
  function mk(useV){ var c=vChar(), u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=Math.min(2,(rate||0.85)*c.r); u.pitch=c.p; var v=useV?curVoice():null; if(v){try{u.voice=v;u.lang=v.lang;}catch(e){}} return u; }
  var started=false, u=mk(true); u.onstart=function(){ started=true; }; SAY_KEEP.push(u); if(SAY_KEEP.length>6)SAY_KEEP.shift();
  try{ speechSynthesis.cancel(); }catch(e){} try{ speechSynthesis.resume(); }catch(e){} try{ speechSynthesis.speak(u); }catch(e){}
@@ -2406,7 +2409,7 @@ function pick(b,right,label){ if(answered)return; if(right){good(L.qs[L.i].w,b);
 function micSt(t,col){var s=document.getElementById('micStatus');if(s){s.textContent=t;s.style.color=col||'var(--teal-d)';}}
 /* ===== MICRÓFONO CON SEMÁFORO DE COLORES ===== */
 var MIC_TXT={idle:'Tocá el micrófono 🎤',wait:'Preparando…',listen:'¡HABLÁ AHORA!',hear:'¡Te escucho! 👂',ok:'¡Muy bien! 🎉',retry:'Probá otra vez',off:'Micrófono apagado'};
-function micWidgetHTML(id){return '<div class="mic-w idle" id="'+id+'"><button class="mic-b" type="button"><span class="mic-ring"></span><span class="mic-ring r2"></span><span class="mic-ico">🎤</span></button><div class="mic-l"><b>'+MIC_TXT.idle+'</b><small></small></div></div>';}
+function micWidgetHTML(id){return '<div class="mic-w idle" id="'+id+'"><div class="mic-row"><button class="mic-b" type="button"><span class="mic-ring"></span><span class="mic-ring r2"></span><span class="mic-ico">🎤</span></button><button class="mic-hear" type="button" aria-label="Escuchar otra vez" onclick="micHear(this)">🔊</button></div><div class="mic-l"><b>'+MIC_TXT.idle+'</b><small></small></div></div>';}
 function micSet(id,state,small){var w=document.getElementById(id);if(!w)return;w.className='mic-w '+state;
  w.querySelector('b').textContent=MIC_TXT[state]; w.querySelector('small').textContent=small||'';
  w.querySelector('.mic-ico').textContent=state==='ok'?'✔':state==='off'?'🔇':'🎤';
@@ -2429,7 +2432,10 @@ function speechNorm(t){ t=String(t||'').toLowerCase().replace(/(\d)[.,](?=\d{3}\
  t=t.replace(/\d+/g,function(d){ return ' '+numWords(+d)+' '; });
  t=t.replace(/o'?\s?clock/g,'oclock').replace(/\ba (hundred|thousand|million)\b/g,'one $1').replace(/&/g,' and ').replace(/[-–]/g,' ').replace(/[?.!,'"¿¡:;]/g,'');
  t=t.replace(/\b(hundred) and\b/g,'$1'); return t.replace(/\s+/g,' ').trim(); }
-function micListen(id,target,onOk,onFail){
+/* 🔊 junto al micrófono: escuchar la palabra otra vez, las veces que quiera (dueño 10/12). Corta el micrófono primero: en Android no suena mientras escucha. */
+var SAY_LAST_TXT='';
+function micHear(b){ try{ var w=b.closest('.mic-w'), t=(w&&w.dataset.tg)||SAY_LAST_TXT; if(!t)return; try{ micStop(); }catch(e){} if(w&&/\b(wait|listen|hear)\b/.test(w.className))micSet(w.id,'idle','Tocá 🎤 cuando quieras decirlo'); setTimeout(function(){ say(t,0.75); },150); }catch(e){} }
+function micListen(id,target,onOk,onFail){ try{ var _mw=document.getElementById(id); if(_mw&&target)_mw.dataset.tg=target; }catch(e){}
  if(!SR){micSet(id,'off','Este teléfono no escucha la voz acá. Decilo igual y tocá "Ya lo dije ✓".');onFail&&onFail(null,'nosr');return;}
  micStop(); try{speechSynthesis.cancel();}catch(e){}
  var rec; try{rec=new SR();}catch(e){micSet(id,'off','No pude abrir el micrófono. Tocá de nuevo.');return;}
@@ -3315,7 +3321,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='10/12 · v473';
+var APP_VER='10/12 · v474';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4182,7 +4188,7 @@ function startSpeak(u,lv){
  var showEn=lv<3;
  host.innerHTML='<div class="sk-wrap"><div class="sk-sky" id="skSky"><div class="sk-moon">🌕</div><div class="sk-rocket" id="skRocket">🚀</div></div>'
   +'<div class="sk-panel"><div class="sk-emo" id="skEmo"></div><div class="sk-word" id="skWord"></div>'
-  +'<div class="sk-btns"><button class="ls-spk slow" id="skHear">🔊</button><button class="sk-skip" id="skSkip">Ya lo dije ✓</button></div>'
+  +'<div class="sk-btns"><button class="sk-skip" id="skSkip">Ya lo dije ✓</button></div>'
   +micWidgetHTML('skMicW')+'</div></div>';
  var sky=document.getElementById('skSky'), rocket=document.getElementById('skRocket');
  function st(t,c){}
@@ -4203,7 +4209,7 @@ function startSpeak(u,lv){
   tone(300,.25,'sawtooth',.06,0);tone(500,.25,'sawtooth',.06,.1); gScore(r+'/'+R); GAME.timer=setTimeout(round,1500); }
  function fail(heard){ tries++; if(tries>=2)document.getElementById('skSkip').style.visibility='visible';
   if(tries>=2)GAME.timer=setTimeout(function(){say(w.en,0.7);},400); }
- document.getElementById('skHear').onclick=function(){if(w)say(w.en);};
+
  document.getElementById('skSkip').onclick=function(){ if(!w)return; tries++; success(); };
  document.querySelector('#skMicW .mic-b').onclick=function(){
   if(!w||!GAME.on)return;
