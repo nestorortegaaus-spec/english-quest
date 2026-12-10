@@ -147,6 +147,40 @@ le acepte la voz a la nena.
   Al final la mascota se duerme (+25 Cariño, +20 Energía) y cuenta como misión 📖. Piloto: "El misterio del bosque encantado".
   Se abre desde la misión 📖 y desde la Casa. Fondos: img/story/tl_bed, tl_cross, tl_fly, tl_pond, tl_door, tl_in (720×720, v467).
 
+## 🗺️ Plan para la versión paga (acordado con el dueño el 10/12/2026 — seguir en este orden)
+
+Quién hace cada paso: **dueño** (decisiones/trámites con su nombre) o **Claude** (código). Las propuestas detalladas están en el backlog, sección "💰 Monetización y cobro".
+
+**Etapa 0 · Decisiones y trámites (antes de programar)**
+1. **Definir el producto** (dueño + Claude): qué queda gratis después de los 14 días y qué destraba el pase; precios en USD y en pesos.
+2. **Legal e impositivo** (dueño): contador (monotributo, Factura E, separado de MOX) y registrar la marca **Yupiko en el INPI** (tarda meses: iniciarlo ya).
+3. **Cuentas propias de Yupiko** (dueño): email de Yupiko, dominio (ej. yupiko.app), verificación en dos pasos en Google, GitHub y Ualá.
+
+**Etapa 1 · Base técnica**
+4. **Repo privado + dos canales** (Claude): la dirección actual = canal de PRUEBA (Valen); el dominio = canal ESTABLE (clientes). Nada nuevo llega a clientes sin pasar por Valen; "publicalo" = pasar prueba → estable.
+5. **Proyecto Firebase propio** (dueño lo crea con el email de Yupiko, plan gratis + tope de gasto; Claude lo configura). Nunca el de MOX.
+
+**Etapa 2 · Cuentas y perfiles**
+6. **Login de padres** (Claude): email o Google, "olvidé mi contraseña", sesión que queda iniciada.
+7. **Perfiles de chicos** (Claude): "¿Quién juega?" con la mascota; apodo, sin email/fotos/apellido; límite según el plan; panel de padres con PIN.
+8. **Progreso en la nube** (Claude): Firestore por perfil, funciona sin internet y sincroniza; **subir el progreso actual de Valen a su perfil**. Probar mucho con Valen.
+9. **Reglas de seguridad** (Claude): cada familia ve solo lo suyo; plan y pase solo los cambia la cuenta de administrador.
+
+**Etapa 3 · Lo que hace que se pague**
+10. **Prueba de 14 días + versión gratis limitada** (Claude): reloj desde la creación de la cuenta, avisos, informe al padre al terminar ("aprendió X palabras") y lo bloqueado del pase.
+11. **Panel de administrador** (Claude, solo para el dueño): familias, quién está en prueba / pagó, botón para activar el pase a mano.
+12. **Pagos** (dueño abre las cuentas, Claude conecta): Argentina con link de Ualá Bis + código de la familia y activación manual; exterior con Lemon Squeezy + Payoneer y clave de licencia; moneda según el país.
+
+**Etapa 4 · Antes de abrir al público**
+13. **Términos de uso y privacidad** (Claude redacta, dueño revisa), con cuidado especial por ser datos de chicos; email de soporte.
+14. **Contenido detrás del login** (Claude): lo pago se carga desde Firebase solo con pase activo (anti copia). Puede ir después del lanzamiento.
+15. **Prueba con 5 a 10 familias conocidas** (dueño invita): gratis a cambio de comentarios.
+16. **Lanzamiento**: la landing apunta al canal estable y los botones "Probar gratis" y "Suscribirme" pasan a funcionar.
+
+**Etapa 5 · Después**: panel para escuelas, "Regalá Yupiko", recomendados (1 mes gratis), pago automático con Ualá.
+
+Pasos 1–3 los hace el dueño en paralelo mientras Claude hace 4–9. Lo más lento es la marca en el INPI.
+
 ## Backlog (ideas que quedaron para más adelante)
 
 ### 💰 Monetización y cobro (propuestas del 10/12/2026, EN COLA: el dueño las va a decidir más adelante)
