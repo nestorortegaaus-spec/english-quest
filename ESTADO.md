@@ -154,6 +154,16 @@ le acepte la voz a la nena.
 Quién hace cada paso: **dueño** (decisiones/trámites con su nombre) o **Claude** (código). Las propuestas detalladas están en el backlog, sección "💰 Monetización y cobro".
 
 **Etapa 0 · Decisiones y trámites (antes de programar)**
+   - **Decisiones del dueño para el paso 1 (10/12, parciales):**
+     - Durante los 14 días: todo abierto, avanza todos los mundos que quiera.
+     - Después de la prueba sin pase: puede repetir los mundos que ya hizo (dan gemas); los mundos nuevos con candado y el progreso congelado (al pagar sigue donde estaba).
+     - Los juegos que compró con gemas en la prueba los sigue jugando; no puede comprar juegos nuevos.
+     - Cuida a sus mascotas; no puede comprar nuevas. Las gemas se siguen acumulando para cuando tenga el pase. Diplomas con pase.
+     - **Mascotas: no se regalan nunca más en la app paga** (sacar la sorpresa de la 1ª generación). Todas se compran con gemas; las exclusivas (ex:1) pasan a la tienda.
+     - Despedir a la mascota es opcional: sin pase puede no despedirla y seguir jugando con ella.
+     - Pesos: conversión a 1 USD = $1.616, actualizable cada 3 meses (el pase ya comprado no cambia). Pases de varios meses en un pago con descuento.
+     - Cartel no agresivo para desbloquear los mundos nuevos con el pase.
+     - Pendiente de confirmar: frecuencia del cartel, cuentos/canciones, descuentos exactos y las dudas del paso 1.
 1. **Definir el producto** (dueño + Claude): qué queda gratis después de los 14 días y qué destraba el pase; precios en USD y en pesos.
 2. **Legal e impositivo** (dueño): contador (monotributo, Factura E, separado de MOX) y registrar la marca **Yupiko en el INPI** (tarda meses: iniciarlo ya).
 3. **Cuentas propias de Yupiko** (dueño): email de Yupiko, dominio (ej. yupiko.app), verificación en dos pasos en Google, GitHub y Ualá.
