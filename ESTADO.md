@@ -131,6 +131,7 @@ le acepte la voz a la nena.
 - 🌐 Landing de promoción (landing/index.html, 9/12): https://nestorortegaaus-spec.github.io/english-quest/landing/
   Botón "Descargar gratis" (instala la PWA: aviso nativo de Chrome o instrucciones Android/iPhone) y "Suscribirme" (por ahora "Muy pronto";
   la pasarela va a ser Ualá Bis). Capturas en landing/img/ con datos de ejemplo (nombre inventado "Sofi", nada de la nena real).
+  10/12: el dueño eligió la versión B (capturas a todo el ancho + 6 diferenciales con íconos 3D + "Todo incluido" + historia del creador). Se borraron a.html, b.html y c.html.
 - 🔧 v471 (10/12): isla, primer plano: la gema del precio ya no ocupa todo el botón (número más grande); medalla y bufanda ubicadas
   en el pecho/cuello de Lina y Dani (caminan de perfil) y medalla más chica en las mascotas (CU_ADJ en isla.js).
   Casa: al arrastrar comida o juguetes (p. ej. el osito) el objeto ahora se ve mientras se mueve (antes la copia quedaba vacía).
