@@ -157,7 +157,7 @@ Quién hace cada paso: **dueño** (decisiones/trámites con su nombre) o **Claud
 3. **Cuentas propias de Yupiko** (dueño): email de Yupiko, dominio (ej. yupiko.app), verificación en dos pasos en Google, GitHub y Ualá.
 
 **Etapa 1 · Base técnica**
-4. **Repo privado + dos canales** (Claude): la dirección actual = canal de PRUEBA (Valen); el dominio = canal ESTABLE (clientes). Nada nuevo llega a clientes sin pasar por Valen; "publicalo" = pasar prueba → estable.
+4. **Repo privado + dos canales** (Claude): la dirección actual = canal de PRUEBA (Valen); el dominio = canal ESTABLE (clientes). Nada nuevo llega a clientes sin pasar por Valen; "publicalo" = pasar prueba → estable. Hacer privado el repo es gratis, pero GitHub Pages desde repo privado requiere GitHub Pro (~USD 4/mes). Recomendado: **Cloudflare Pages** (gratis, repo privado, dominio propio y una dirección por rama = los dos canales). Pasar el repo a privado RECIÉN cuando la publicación nueva ande: si no, el link actual se cae y Valen se queda sin app.
 5. **Proyecto Firebase propio** (dueño lo crea con el email de Yupiko, plan gratis + tope de gasto; Claude lo configura). Nunca el de MOX.
 
 **Etapa 2 · Cuentas y perfiles**
