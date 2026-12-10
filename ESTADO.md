@@ -147,6 +147,17 @@ le acepte la voz a la nena.
   Se abre desde la misión 📖 y desde la Casa. Fondos: img/story/tl_bed, tl_cross, tl_fly, tl_pond, tl_door, tl_in (720×720, v467).
 
 ## Backlog (ideas que quedaron para más adelante)
+
+### 💰 Monetización y cobro (propuestas del 10/12/2026, EN COLA: el dueño las va a decidir más adelante)
+- Modelo: 14 días gratis con todo + después **versión gratis limitada** (1 lección por día, primer mundo, la mascota no crece; sin Sala/Arena/diplomas) en vez de cerrar la app. El **pase** destraba todo (sigue siendo "todo incluido, nada para comprar adentro").
+- **Pases que se pagan una vez** (sin débito automático): 1 mes / 3 meses / 12 meses; el anual como opción principal (ej. USD 10/mes o USD 60/año). Argentina en pesos y más barato.
+- Al terminar la prueba: informe al padre ("aprendió 87 palabras, 9 días seguidos") y el diploma A1 bloqueado.
+- Escuelas: gratis en el aula, las familias pagan el pase para casa (modelo Epic!). "Regalá Yupiko" y recomendados (1 mes gratis).
+- No: publicidad, compras dentro del juego, débito escondido, presionar al chico.
+- Cobro afuera: **Lemon Squeezy** (o Paddle) como revendedor (maneja IVA de cada país, claves de licencia que la app valida sin servidor) → **Payoneer** → cuenta en USD en Argentina, Factura E como monotributista (consultar contador). Más adelante, si crece: LLC en EE.UU. + Stripe.
+- Región: zona horaria/idioma del navegador para elegir el precio + país al crear la cuenta + el pago lo confirma (Ualá Bis solo acepta medios argentinos). Link "¿Estás fuera de Argentina? Ver precio en USD" y al revés.
+- Firebase: el plan gratis aguanta ~500–1.000 chicos activos por día; con pago por uso, ~10.000 chicos/día ≈ USD 10–20/mes (poner tope de gasto).
+- **Falta construir la versión paga**: cuentas de padres (Firebase propio), progreso en la nube, varios perfiles, reloj de la prueba, versión gratis limitada, activación del pase y botones de pago. El perfil de la hija del dueño queda siempre con todo.
 - ✅ HECHO (27/11): tema propio por mundo. Mundos 1-4 (pradera, ciudad, naturaleza, aventura) y del 5 en adelante 12 temas
   que rotan (WTHEMES: playa, polo, espacio, bajo el mar, selva, golosinas, desierto, dinosaurios, hadas, nubes, música, granja; al
   terminar la vuelta se repiten con "II"). Cada uno con colores, camino, decoración y un efecto que flota (pétalos, nieve, burbujas,
