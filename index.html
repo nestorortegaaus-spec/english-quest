@@ -3315,7 +3315,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='10/12 · v471';
+var APP_VER='10/12 · v472';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -5232,7 +5232,7 @@ if('serviceWorker' in navigator){
 <script src="habits.js?v=1"></script>
 <script src="daily.js?v=1"></script>
 <script src="learn.js?v=4"></script>
-<script src="tale.js?v=2"></script>
+<script src="tale.js?v=3"></script><script src="canta.js?v=1"></script>
 <script src="cert.js?v=9"></script>
 <script src="bricks.js?v=25"></script>
 </body>

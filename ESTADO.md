@@ -134,6 +134,7 @@ le acepte la voz a la nena.
 - 🔧 v471 (10/12): isla, primer plano: la gema del precio ya no ocupa todo el botón (número más grande); medalla y bufanda ubicadas
   en el pecho/cuello de Lina y Dani (caminan de perfil) y medalla más chica en las mascotas (CU_ADJ en isla.js).
   Casa: al arrastrar comida o juguetes (p. ej. el osito) el objeto ahora se ve mientras se mueve (antes la copia quedaba vacía).
+- 🎵 v472 (10/12): 5 mejoras del informe de pedagogía (canta.js): 1) canciones con melodías conocidas de dominio público y letra propia (Animales, Colores, Comida, Números, Cuerpo, Saludos), 3 pasos Escuchá → Repetí → ¡Cantá! con karaoke, botón en la Casa; 2) errores sin castigo: no se pierden corazones, la pregunta errada vuelve al final; 3) cuento "La bolsa de sorpresas" armado con las palabras de la unidad, con 2 finales; 4) al terminar una parada: "¿Y ahora? Elegí vos" (cantar / cuento / seguir); 5) palabra nueva: primero reconocerla (escuchar/elegir) y recién al final decirla o escribirla. Estado en S.canta (S.song es del Karaoke).
 - 🦊 v470 (9/12): la app pasa a llamarse **Yupiko** (manifest, título, portada, diplomas de cert.js, texto del reporte semanal).
   Landing rediseñada estilo Duolingo: poco texto, hero grande, circuito Aprende → Gana gemas → Desbloquea, Sala de juegos con precios en 💎,
   Arena Mágica con capturas de la batalla, precios (14 días gratis sin tarjeta y sin débito automático; USD 10 hasta 3 perfiles,

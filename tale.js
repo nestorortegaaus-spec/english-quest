@@ -109,10 +109,13 @@ function finish(){ stopHL(); var s=st(), id=T.t.id, e=T.end||'A', ends=s.ends||(
  document.getElementById('tlOk').onclick=close; try{ sWin(); burst(160); say('Good night, '+nameOf(T.map.fox,'en')+'!',0.8); }catch(x){} }
 function petKey(id){ try{ var p=S.home.pets[id], stg=p&&p.stage>0?p.stage:2; return id+'_'+stg; }catch(e){ return id+'_2'; } }
 function close(){ stopHL(); try{ micStop(); speechSynthesis.cancel(); }catch(e){} var o=document.getElementById('tlOv'); if(o)o.remove(); window.ST=null; T=null;
+ var aft=window.TALE_AFTER; window.TALE_AFTER=null; if(aft){ try{ aft(); }catch(e){} return; }
  try{ var on=document.querySelector('.screen.on'); if(on&&on.id==='s-home'&&window.renderHome)renderHome(); else if(on&&on.id==='s-path')renderPath(); }catch(e){} }
 
-window.taleOpen=function(i,pg){ var t=TALES[i||0]; pg=t.pages[pg]?pg:t.first; try{ sTap(); unlockSpeech(); }catch(e){}
+window.taleOpen=function(i,pg,t0){ var t=t0||TALES[i||0]; pg=t.pages[pg]?pg:t.first; try{ sTap(); unlockSpeech(); }catch(e){}
  T={t:t,p:pg,map:roles(),path:[pg],hl:[]}; var ov=document.createElement('div'); ov.id='tlOv'; ov.className='tl'; document.body.appendChild(ov); render(); };
+/* cuento armado afuera (canta.js: cuentos con las palabras de cada mundo). after = qué hacer al cerrar */
+window.taleOpenObj=function(t,after){ window.TALE_AFTER=after||null; taleOpen(0,t.first,t); };
 /* menú de cuentos: el de elegir + el cuento corto del día */
 window.taleMenu=function(){ try{ sTap(); }catch(e){} var s=st(), m=roles(), nm=nameOf(m.fox,'es'), ov=document.createElement('div'); ov.className='lq-ov';
  var dtx=window.dtxOpen&&!(S.dtx&&S.dtx.done&&S.dtx.d===td());
@@ -122,7 +125,7 @@ window.taleMenu=function(){ try{ sTap(); }catch(e){} var s=st(), m=roles(), nm=n
   +'<button class="btn ghost" id="tlMx">Volver</button></div>';
  document.body.appendChild(ov); ov.querySelector('#tlMx').onclick=function(){ ov.remove(); };
  [].forEach.call(ov.querySelectorAll('.tl-it[data-i]'),function(b){ b.onclick=function(){ ov.remove(); taleOpen(+b.dataset.i); }; });
- var d=ov.querySelector('#tlDtx'); if(d)d.onclick=function(){ ov.remove(); dtxOpen(); }; };
+ var d=ov.querySelector('#tlDtx'); if(d)d.onclick=function(){ ov.remove(); dtxOpen(); }; try{ if(window.taleMenuHook)taleMenuHook(ov); }catch(e){} };
 window.taleDone=function(){ return !!(S.tale&&S.tale.d===td()); };
 
 /* botón en la Casa */
