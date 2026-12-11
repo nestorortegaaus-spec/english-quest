@@ -203,6 +203,13 @@ Quién hace cada paso: **dueño** (decisiones/trámites con su nombre) o **Claud
 
 Pasos 1–3 los hace el dueño en paralelo mientras Claude hace 4–9. Lo más lento es la marca en el INPI.
 
+## 🏷️ Nombre de la marca (investigación 11/12/2026, con Claude in Chrome — filtro previo, no dictamen legal)
+- **YUPIKO descartado**: YUPI concedida en 9/41/42 (apps) + IUPI (Editorial Estrada y otras) en 9/41; yupiko.com y @yupiko ocupados.
+- Tandas probadas: 30 nombres (ningún verde; Zumiko/Kiwalu amarillos pero difíciles de recordar), Zorry (Sorry! de Hasbro / Zorro), ZOKI (ROJO por DOKI de Discovery en 9/41/28).
+- **Candidato principal: ZOKIO** (AMARILLO): nada igual en el INPI; parecidos a mirar: TOKYO (9 y 41, marca débil por ser ciudad) y DOKI (menor que con Zoki). Libres: zokio.com.ar, zokio.app, zokioapp.com, @zokioapp en Instagram/TikTok/YouTube. zokio.com en venta (US$4.699, no hace falta). En Argentina suena "socio" → eslogan "tu socio para aprender inglés".
+- Pendiente (dueño): prueba de recuerdo con Valen, reservar dominios y @zokioapp, consulta con agente de PI (ZOKIO vs TOKYO en 9/41), búsqueda fonética INPI y presentar en 9, 41 y 42 (~$129.000). Informe de ZORU pendiente (riesgo Zoro de One Piece / Zorro).
+- Cuando el dueño confirme: renombrar Yupiko → Zokio en la app de Valen (título, portada, diplomas cert.js, manifest, reporte a padres) y después en la landing.
+
 ## 🔁 Plan de retención a largo plazo (acordado con el dueño el 11/12/2026)
 
 Idea central: **la app crece con el chico**. Riesgos detectados: 1) se acaba el contenido (39 mundos / B1 = 1.600 palabras; Valen llega al mundo 17 en ~3 semanas, un chico con pase sin límite puede terminar en 2–3 meses); 2) los juegos y personajes aburren; 3) a los 10–12 años lo "tierno" parece de bebé; 4) las gemas pierden fuerza con el tiempo (sobrejustificación: al año sostienen la competencia, lo propio y lo social — Deci & Ryan); 5) hoy no hay nada social; 6) paga el padre: tiene que VER que aprende.
