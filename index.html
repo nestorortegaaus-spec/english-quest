@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#DCEEFF">
-<title>Yupiko</title>
+<title>Zokio</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -1689,7 +1689,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
   <!-- START -->
   <section class="screen on" id="s-start">
     <div class="start">
-      <div class="cover-w bounce"><img class="cover" id="coverImg" src="img/cover_zorrito.jpg" alt="Yupiko" draggable="false" style="-webkit-touch-callout:none;"><div class="cover-t">Yupi<b>ko</b></div></div>
+      <div class="cover-w bounce"><img class="cover" id="coverImg" src="img/cover_zorrito.jpg" alt="Zokio" draggable="false" style="-webkit-touch-callout:none;"><div class="cover-t">Zo<b>kio</b></div></div>
       <div class="sub">¡Viajá con Zorrito y su pandilla por mundos mágicos aprendiendo inglés!</div>
       <div class="card">
         <p style="font-weight:800;color:var(--muted);margin-bottom:10px;">¿Cómo te llamás?</p>
@@ -3181,7 +3181,7 @@ function bioId(){ try{ return localStorage.getItem('eqBio'); }catch(e){ return n
 function bioOk(cb){ try{ if(!window.PublicKeyCredential||!PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)return cb(false); PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(cb,function(){cb(false);}); }catch(e){ cb(false); } }
 function bioSetup(){ bioOk(function(av){ if(!av){ alert('Este celular no tiene sensor de huella disponible para la app (o el navegador no lo permite).'); return; }
  var ch=crypto.getRandomValues(new Uint8Array(32)), uid=crypto.getRandomValues(new Uint8Array(16));
- navigator.credentials.create({publicKey:{challenge:ch,rp:{name:'Yupiko'},user:{id:uid,name:'padres',displayName:'Padres'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+ navigator.credentials.create({publicKey:{challenge:ch,rp:{name:'Zokio'},user:{id:uid,name:'padres',displayName:'Padres'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
   authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}})
  .then(function(cr){ try{ localStorage.setItem('eqBio',b64u(cr.rawId)); }catch(e){} toast('👆 ¡Listo! Ya podés entrar con la huella'); try{ renderParents(); }catch(e){} },function(){ toast('No se activó la huella'); }); }); }
 function bioOff(){ if(!confirm('¿Desactivar la huella en este celular? La clave sigue funcionando.'))return; try{ localStorage.removeItem('eqBio'); }catch(e){} renderParents(); toast('Huella desactivada'); }
@@ -3282,7 +3282,7 @@ function renderParents(){ setTimeout(paReport,0);
   +'<div class="pa-tots"><div><b>'+learnT+'</b><span>palabras aprendidas en total</span></div><div><b>'+phrT+'</b><span>frases aprendidas en total</span></div><div><b>'+phrArm+'</b><span>frases armadas en total</span></div><div><b>'+paHM(allSec)+'</b><span>de juego (últimos 60 días)</span></div></div>'
   +'<div class="pa-note" style="margin-top:8px">Las frases se cuentan desde el 29/11.</div>'
   +'<button class="pa-pin" style="margin-top:12px" onclick="shareWeek()">📤 Compartir resumen</button></div>';
- var A=R[0]; window.__weekTxt='📊 Yupiko – cómo viene '+nm+' (últimos 7 días):\n• Palabras aprendidas: '+A.learn+'\n• Palabras nuevas: '+A.newW+'\n• Frases armadas: '+A.phr+' ('+A.phrL+' aprendidas)\n• Tiempo de juego: '+paHM(A.sec)+' en '+A.days+' días\n'+(A.n?'• Respuestas bien: '+Math.round(A.ok/A.n*100)+'%\n':'')+'• Nivel: '+(ci.got?ci.got.n:'sin certificado aún')+' ('+ci.m+' palabras dominadas)';
+ var A=R[0]; window.__weekTxt='📊 Zokio – cómo viene '+nm+' (últimos 7 días):\n• Palabras aprendidas: '+A.learn+'\n• Palabras nuevas: '+A.newW+'\n• Frases armadas: '+A.phr+' ('+A.phrL+' aprendidas)\n• Tiempo de juego: '+paHM(A.sec)+' en '+A.days+' días\n'+(A.n?'• Respuestas bien: '+Math.round(A.ok/A.n*100)+'%\n':'')+'• Nivel: '+(ci.got?ci.got.n:'sin certificado aún')+' ('+ci.m+' palabras dominadas)';
  // Hoy
  var lim=L>0?L+(pd.extra||0):0;
  out+='<div class="pa-card"><div class="pa-h">Hoy</div><div class="pa-today">'
@@ -3330,7 +3330,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='11/12 · v481';
+var APP_VER='11/12 · v482';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -5258,7 +5258,7 @@ if('serviceWorker' in navigator){
 <script src="daily.js?v=1"></script>
 <script src="learn.js?v=4"></script>
 <script src="tale.js?v=3"></script><script src="canta.js?v=1"></script>
-<script src="cert.js?v=9"></script>
+<script src="cert.js?v=10"></script>
 <script src="bricks.js?v=25"></script>
 </body>
 </html>
