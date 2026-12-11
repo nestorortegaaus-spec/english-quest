@@ -202,6 +202,24 @@ Quién hace cada paso: **dueño** (decisiones/trámites con su nombre) o **Claud
 
 Pasos 1–3 los hace el dueño en paralelo mientras Claude hace 4–9. Lo más lento es la marca en el INPI.
 
+## 🔁 Plan de retención a largo plazo (acordado con el dueño el 11/12/2026)
+
+Idea central: **la app crece con el chico**. Riesgos detectados: 1) se acaba el contenido (39 mundos / B1 = 1.600 palabras; Valen llega al mundo 17 en ~3 semanas, un chico con pase sin límite puede terminar en 2–3 meses); 2) los juegos y personajes aburren; 3) a los 10–12 años lo "tierno" parece de bebé; 4) las gemas pierden fuerza con el tiempo (sobrejustificación: al año sostienen la competencia, lo propio y lo social — Deci & Ryan); 5) hoy no hay nada social; 6) paga el padre: tiene que VER que aprende.
+
+1. **Temporadas de 3 meses** (coinciden con el pase de 3 meses): cada una trae una cadena de ~6 mundos nuevos con historia, mascota de temporada, un juego nuevo de la Sala y su evento (Navidad, Día del Niño, vacaciones). Calendario fijo planificado con anticipación. **La primera temporada lista para el lanzamiento.** Vigilar la "pista" de contenido: si a un chico que juega mucho le quedan <2 meses, la temporada siguiente es lo urgente.
+2. **Rotar juegos, no acumularlos**: los juegos de la Sala "se van de vacaciones" y vuelven con algo nuevo (pista, poder, modo).
+3. **El zorro crece con el chico**: zorrito (Starter) → explorador (A1) → aventurero (A2) → capitán (B1). Al llegar a A2, **"modo grande"** opcional (lo elige el chico): colores más sobrios, menos dibujito, otro tono en los textos.
+4. **El inglés sube de categoría**: historias por capítulos (uno por semana), diario en inglés, misiones de la vida real ("decile 3 palabras a tu familia"), charla libre con la mascota con IA (cuenta propia de Yupiko, nunca la de MOX). **Alinear niveles con Cambridge Young Learners (Starters / Movers / Flyers)**: motivo fuerte para que el padre renueve.
+5. **Social seguro (nunca chat libre)**: ligas semanales con código de curso o de familia (se conecta con el plan docente), intercambio de figuritas con código, eventos de comunidad ("entre todos alimentamos al planeta de Nebulyx"), mensajes armados en inglés ("Great job!").
+6. **Lo que crea es suyo** (efecto IKEA): la Isla crece a pueblo, visitar la Isla de un amigo, galería de historietas.
+7. **El padre ve el progreso**: informe mensual "en lo que va del año" (palabras, nivel, comparación con el mes anterior) + diploma impreso.
+
+Orden: temporadas → paso del plan de la versión paga (1ª temporada al lanzar); zorro que crece + modo grande → cerca de tener clientes; ligas y eventos de comunidad → después del lanzamiento, cuando haya chicos suficientes.
+
+### 📊 Medir y escuchar (pedido del dueño 11/12/2026)
+- **Métricas de uso anónimas** (Etapa 2–3, con el Firebase propio de Yupiko; nunca el de MOX): eventos por perfil SIN datos personales (id al azar, edad aproximada, país): sesiones y días por semana, paradas y juegos usados, dónde abandonan (en qué pantalla/parada se cierra la app), errores por palabra/juego, uso de mascotas/Isla/Sala/Arena, retención día 1 / 7 / 30, renovación de pases. Tablero solo para el dueño en el panel de administrador (paso 11). Preferible guardar eventos propios en Firestore (resumidos por día) antes que SDKs de publicidad/analytics de terceros (políticas de Google Play para apps infantiles). Avisarlo en la política de privacidad (paso 13).
+- **Buzón "Escribinos" en el panel de padres** (detrás del PIN, nunca accesible para el chico): tipos "Se trabó algo" / "Sugerencia" / "Otro", texto libre y captura opcional; se adjunta solo info técnica (versión, dispositivo, pantalla, perfil) para reproducir el problema. Se guarda en Firestore y le llega aviso al email de Yupiko; el dueño responde desde el panel de administrador y la respuesta aparece en el panel de padres. Botón opcional de WhatsApp con un número de Yupiko (NO el personal ni el de MOX). Más adelante: encuesta cortita a los 14 días y al renovar ("¿qué es lo que más le gusta?").
+
 ## Backlog (ideas que quedaron para más adelante)
 
 ### 💰 Monetización y cobro (propuestas del 10/12/2026, EN COLA: el dueño las va a decidir más adelante)
