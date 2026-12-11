@@ -1071,7 +1071,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 @keyframes apPulse{50%{opacity:.6;transform:translate(-50%,-50%) scale(1.06);}}
 #s-home .hm-friend.apg:not(.m-sick) img{filter:drop-shadow(0 0 8px rgba(255,214,90,.95)) drop-shadow(0 0 20px rgba(255,190,60,.6))!important;}
 .ap-egg{width:100%;height:100%;object-fit:contain;display:block;} .hm-friend.egg .ap-egg{width:150px;height:auto;margin:auto;filter:drop-shadow(0 0 14px rgba(255,214,90,.9));}
-.hm-fr.ap{box-shadow:0 0 0 3px #FFC83D,0 0 12px rgba(255,190,60,.8)!important;} .hm-fr{position:relative;} .hm-apb{position:absolute;top:-6px;left:-6px;font-style:normal;font-size:18px;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));}
+#s-home .hm-fr.lock.ap .hm-mini{filter:none;opacity:1;} .hm-fr.lock.ap span{color:#9A6A12;} .hm-fr.ap{box-shadow:0 0 0 3px #FFC83D,0 0 12px rgba(255,190,60,.8)!important;} .hm-fr{position:relative;} .hm-apb{position:absolute;top:-6px;left:-6px;font-style:normal;font-size:18px;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));}
 .hm-apt{display:block;font-style:normal;font-size:13px;font-weight:900;color:#B7791F;background:linear-gradient(90deg,#FFF3C4,#FFE08A);border-radius:10px;padding:1px 8px;margin:3px auto 0;width:max-content;}
 
 /* ===================== 🏠 MENÚ DEL INICIO (referencia: design/ref_rediseno_inicio.webp) ===================== */
@@ -3330,7 +3330,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='11/12 · v476';
+var APP_VER='11/12 · v477';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3663,10 +3663,13 @@ var NEW_FRIENDS=[
  {id:'redpanda',n:'Panda Rojo',en:'red panda',e:'🐼',p:3000},{id:'otter',n:'Nutria',en:'otter',e:'🦦',p:3000},
  /* 🪐 DE OTRO PLANETA (v476, prueba con Valen): bebés de los 4 legendarios de la Arena. Huevo de cristal (img/pet/<id>_0.webp), 3 etapas,
     brillo y marco dorado, sello 🪐. Una sola pose por etapa (las 4 poses son la misma imagen). */
- {id:'magmi',n:'Magmi',en:'Magmaraptor',e:'🔥',p:5000,egg:1,ap:1},{id:'glaci',n:'Glaci',en:'Glacior',e:'❄️',p:5000,egg:1,ap:1},
- {id:'flori',n:'Flori',en:'Floralux',e:'🌸',p:5000,egg:1,ap:1},{id:'nebu',n:'Nebu',en:'Nebulyx',e:'🌌',p:5000,egg:1,ap:1}
+ {id:'magmi',wn:5,n:'Magmi',en:'Magmaraptor',e:'🔥',p:5000,egg:1,ap:1},{id:'glaci',wn:10,n:'Glaci',en:'Glacior',e:'❄️',p:5000,egg:1,ap:1},
+ {id:'flori',wn:15,n:'Flori',en:'Floralux',e:'🌸',p:5000,egg:1,ap:1},{id:'nebu',wn:20,n:'Nebu',en:'Nebulyx',e:'🌌',p:5000,egg:1,ap:1}
 ];
 ['magmi','glaci','flori','nebu'].forEach(function(i){ POSE_SETS[i]={1:1,2:1,3:1}; });
+/* 🪐 logro + gemas (dueño 11/12): hay que conquistar wn mundos (5/10/15/20) y además pagar las gemas */
+function apDone(){ return Math.max(0,(S.world||1)-1); }
+function apLocked(x){ return !!(x&&x.ap&&x.wn&&apDone()<x.wn); }
 function eggHTML(id){ var f=friendById(id); return f&&f.ap?'<img class="ap-egg" src="img/pet/'+id+'_0.webp" alt="">':'<b class="fe">🥚</b>'; }
 NEW_FRIENDS.forEach(function(f){ var P=POSE_SETS[f.id]; if(P&&P[1]&&P[2]&&P[3])FRIENDS.push(f); });
 var POSE_SC={1:[.74,.86],2:[.84,.95],3:[.95,1.02]};
@@ -3731,7 +3734,7 @@ function renderHome(){
 }
 function homeRowHTML(h){ var html='';
 html+='<div class="hm-h2"><b>👥 Mis amigos <small>('+h.own.length+'/'+MAX_PETS+')</small></b><button onclick="sTap();var r=document.querySelector(\'.hm-row\');r.classList.toggle(\'all\');this.textContent=r.classList.contains(\'all\')?\'Ver menos ←\':\'Ver todos →\'">Ver todos →</button></div><div class="hm-row">'+FRIENDS.slice().sort(function(a,b){ function rk(x){ return x.id===h.cur?0:h.own.indexOf(x.id)>=0?1:2; } return rk(a)-rk(b)||FRIENDS.indexOf(a)-FRIENDS.indexOf(b); }).map(function(x){var own=h.own.indexOf(x.id)>=0, pp=own?h.pets[x.id]:null, alert=own&&(pp.stage===0||petMood(pp)!=='happy');
-   return '<button class="hm-fr'+(x.id===h.cur?' on':'')+(own?'':' lock')+(x.ap?' ap':'')+'" onclick="homePick(\''+x.id+'\')">'+(alert?'<em>!</em>':'')+(x.ap?'<i class="hm-apb">🪐</i>':'')+(own&&x.id===buddyId()?'<i class="hm-bag">🎒</i>':'')+(own&&pp.stage===0?'<div class="hm-mini">'+eggHTML(x.id)+'</div>':own&&petArt(x.id,pp.stage)?'<div class="hm-mini"><img src="'+petArt(x.id,pp.stage)+'_idle.webp" alt=""></div>':own?friendHTML(x,'hm-mini'):'<div class="hm-mini"><img src="'+(NEW_FRIENDS.indexOf(x)>=0?'img/pet/'+x.id+'_1_idle.webp':'img/friend_'+x.id+'.png')+'" alt=""></div>')+'<span>'+(own?x.n:x.ex?(gradHas(x.id)?'🎓 '+x.n:exShop()?friendPrice(x)+' 💎':'🎓 ???'):x.p?x.p+' 💎':'Gratis')+'</span></button>';}).join('')+'</div>';
+   return '<button class="hm-fr'+(x.id===h.cur?' on':'')+(own?'':' lock')+(x.ap?' ap':'')+'" onclick="homePick(\''+x.id+'\')">'+(alert?'<em>!</em>':'')+(x.ap?'<i class="hm-apb">🪐</i>':'')+(own&&x.id===buddyId()?'<i class="hm-bag">🎒</i>':'')+(own&&pp.stage===0?'<div class="hm-mini">'+eggHTML(x.id)+'</div>':own&&petArt(x.id,pp.stage)?'<div class="hm-mini"><img src="'+petArt(x.id,pp.stage)+'_idle.webp" alt=""></div>':own?friendHTML(x,'hm-mini'):(x.ap?'<div class="hm-mini">'+eggHTML(x.id)+'</div>':'<div class="hm-mini"><img src="'+(NEW_FRIENDS.indexOf(x)>=0?'img/pet/'+x.id+'_1_idle.webp':'img/friend_'+x.id+'.png')+'" alt=""></div>'))+'<span>'+(own?x.n:apLocked(x)?'🔒 '+x.wn+' 🌍':x.ex?(gradHas(x.id)?'🎓 '+x.n:exShop()?friendPrice(x)+' 💎':'🎓 ???'):x.p?x.p+' 💎':'Gratis')+'</span></button>';}).join('')+'</div>';
   if(h.grads&&h.grads.length)html+='<div class="hm-h">🎓 Amigos que crecieron <small style="font-weight:700;opacity:.7">· tocá uno para leer sus postales</small></div><div class="gr-wall">'+h.grads.map(function(g,gi){return '<button class="gr-ph" onclick="gradMail('+gi+')">'+(g.un?'<em class="gr-un">💌 '+g.un+'</em>':'')+'<img src="'+gradImg(g.id)+'" alt=""><b>'+g.n+'</b><small>'+g.days+' días cuidado'+'</small><i class="gr-pcn">💌 '+(g.pc||0)+' postal'+((g.pc||0)===1?'':'es')+'</i></button>';}).join('')+'</div>'; 
  return html; }
 /* cuando ya se despidió toda la 1ª generación, se acabaron las sorpresas: los amigos sorpresa que no le tocaron pasan a la tienda */
@@ -3988,6 +3991,7 @@ function homePick(id){ if(HOME_BUSY)return; var h=hData(), x=friendById(id);
  if(h.own.indexOf(id)>=0){ h.cur=id; HOME_SEL=null; petTick(h.pets[id]); save(); sTap(); renderHome(); var p=h.pets[id]; homeSay(p.stage===0?'Tap the egg!':'Hi! I am '+x.en+'!'); return; }
  if(x.ex&&gradHas(x.id)){ sTap(); toast('🎓 '+x.n+' ya se graduó y te manda postales 💌'); return; }
  if(x.ex&&!exShop()){ sTap(); toast('🎓 ¡Amigo sorpresa! Llega como bebé cuando un amigo grande se gradúa'); return; /* sin nombre: es sorpresa */ }
+ if(apLocked(x)){ sBad(); toast('🪐 '+x.n+' viene de otro planeta: conquistá '+x.wn+' mundos para poder traerlo (te '+(x.wn-apDone()===1?'falta 1':'faltan '+(x.wn-apDone()))+') 🌍'); say(x.en); return; }
  if(h.own.length>=MAX_PETS){ sBad(); toast('🏡 Ya tenés '+MAX_PETS+' amigos en la Casa. Para adoptar otro, despedí a uno grande 🎓 y se libera un lugar'); return; }
  var xp=friendPrice(x); if(S.gems<xp){ sBad(); toast('Te faltan '+(xp-S.gems)+' 💎 para '+x.n); say(x.en); return; }
  if(!confirm('¿Adoptar a '+x.n+' por '+xp+' 💎? '+(x.ap?'🪐 Viene de otro planeta en un huevo de cristal 💎':x.egg?'Llega como un huevito 🥚':'Llega como un bebé chiquito 🍼')))return;
