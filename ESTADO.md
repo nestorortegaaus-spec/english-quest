@@ -232,6 +232,40 @@ Orden: temporadas → paso del plan de la versión paga (1ª temporada al lanzar
 
 ## Backlog (ideas que quedaron para más adelante)
 
+### 📒 Kit impreso "Zokio Nivel 1" para vender en Mercado Libre (EN COLA, dueño 11/12/2026: "lo dejamos para más adelante")
+- **Idea:** un kit físico que funcione como canal para conseguir clientes de la app. Incluye:
+  - un cuadernillo A4 de 32 páginas abrochado al medio, interior a color en papel de 90 a 120 g y tapa de 250 a 300 g plastificada;
+  - 24 flashcards rectangulares, cortadas con guillotina para no pagar troquel;
+  - una plancha de stickers;
+  - una tarjeta con QR y código para un mes gratis de la app.
+- **Índice:**
+  - p1: bienvenida y pandilla.
+  - p2: "This is me!".
+  - p3 a p26: 8 unidades de 3 páginas cada una (vocabulario con pronunciación a la argentina, actividades e historieta), con los mismos temas que la app.
+  - p27 y p28: juego tipo oca.
+  - p29: repaso.
+  - p30: tabla de logros con stickers.
+  - p31: diploma.
+  - p32: respuestas para los padres.
+- **Bosquejo hecho (11/12):** tapa y páginas 1 a 5 (Unit 1 Animals). Se armó en HTML con las imágenes de la app y se exportó a PDF A4 con Playwright, que es la forma de generar el PDF para la imprenta (con 3 mm de sangrado y 300 dpi). El bosquejo no quedó en el repo: se rehace igual.
+- **Pendiente para la versión final:**
+  - versiones para colorear con línea limpia, pedidas a ChatGPT en planchas;
+  - ilustración de tapa en alta resolución;
+  - agrandar con IA las ilustraciones chicas;
+  - llenar el espacio libre de las páginas.
+- **App:** agregar códigos canjeables ("canjear código → 1 mes gratis") y una página de canje. El QR del kit tiene que llevar a esa página y no a la landing de venta.
+- **Mercado Libre:**
+  - en la publicación no van QR, links ni la web. Se puede poner "incluye acceso a la app Zokio por 1 mes";
+  - en el paquete, el QR va solo para activar lo comprado, sin precios ni frases tipo "comprá en la web";
+  - consultar por escrito con la ayuda para vendedores antes de imprimir y guardar la respuesta.
+- **Orden:**
+  1. Valen prueba el bosquejo impreso.
+  2. Se arman las 8 unidades.
+  3. Se piden presupuestos a imprentas para 50 y para 500 unidades.
+  4. Se calcula el margen con la calculadora de Mercado Libre (comisión, cuotas y envío gratis si supera el monto mínimo).
+  5. Se hace una primera tirada digital de 50 kits.
+- **Marca e impuestos:** sumar las clases 16 (impresos) y 28 (juegos) al registro de ZOKIO. Consultar con el contador cómo afecta al monotributo vender un producto físico.
+
 ### 💰 Monetización y cobro (propuestas del 10/12/2026, EN COLA: el dueño las va a decidir más adelante)
 - Modelo: 14 días gratis con todo + después **versión gratis limitada** (1 lección por día, primer mundo, la mascota no crece; sin Sala/Arena/diplomas) en vez de cerrar la app. El **pase** destraba todo (sigue siendo "todo incluido, nada para comprar adentro").
 - **Pases que se pagan una vez** (sin débito automático): 1 mes / 3 meses / 12 meses; el anual como opción principal (ej. USD 10/mes o USD 60/año). Argentina en pesos y más barato.
