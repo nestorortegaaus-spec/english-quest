@@ -3006,7 +3006,7 @@ var ACC_AN={fox_1:[.45,.12,.43,.69,.7],fox_2:[.40,.10,.35,.56,.55],fox_3:[.35,.0
  panda_1:[.47,.15,.35,.62,.6],panda_2:[.47,.15,.38,.57,.58],panda_3:[.46,.13,.35,.51,.56],
  unicorn_1:[.50,.15,.41,.62,.75],unicorn_2:[.60,.15,.34,.52,.5],unicorn_3:[.63,.12,.26,.46,.35],
  dragon_1:[.50,.12,.34,.52,.6],dragon_2:[.53,.08,.28,.42,.5],dragon_3:[.50,.09,.22,.34,.3]};
-var ACC_DIM={magmi_1:[360,424],magmi_2:[360,357],magmi_3:[360,354],glaci_1:[360,411],glaci_2:[360,357],glaci_3:[360,345],flori_1:[354,432],flori_2:[360,353],flori_3:[360,346],nebu_1:[360,426],nebu_2:[360,347],nebu_3:[360,317],bunny_1:[360,508],bunny_2:[360,559],bunny_3:[360,617],dragon_1:[360,392],dragon_2:[360,386],dragon_3:[360,348],fox_1:[360,438],fox_2:[360,518],fox_3:[360,493],kitty_1:[360,443],kitty_2:[360,530],kitty_3:[360,519],panda_1:[360,381],panda_2:[360,423],panda_3:[360,487],owl_1:[360,399],owl_2:[360,429],owl_3:[360,477],penguin_1:[360,417],penguin_2:[360,450],penguin_3:[360,501],puppy_1:[360,415],puppy_2:[360,471],puppy_3:[360,522],unicorn_1:[360,477],unicorn_2:[360,462],unicorn_3:[360,500]};
+var ACC_DIM={magmi_1:[360,338],magmi_2:[360,286],magmi_3:[360,335],glaci_1:[360,411],glaci_2:[360,357],glaci_3:[360,345],flori_1:[354,432],flori_2:[360,353],flori_3:[360,346],nebu_1:[360,426],nebu_2:[360,347],nebu_3:[360,317],bunny_1:[360,508],bunny_2:[360,559],bunny_3:[360,617],dragon_1:[360,392],dragon_2:[360,386],dragon_3:[360,348],fox_1:[360,438],fox_2:[360,518],fox_3:[360,493],kitty_1:[360,443],kitty_2:[360,530],kitty_3:[360,519],panda_1:[360,381],panda_2:[360,423],panda_3:[360,487],owl_1:[360,399],owl_2:[360,429],owl_3:[360,477],penguin_1:[360,417],penguin_2:[360,450],penguin_3:[360,501],puppy_1:[360,415],puppy_2:[360,471],puppy_3:[360,522],unicorn_1:[360,477],unicorn_2:[360,462],unicorn_3:[360,500]};
 var ACC_GEN=[.5,.14,.40,.66,.6];
 /* pose feliz (salta y la cabeza cambia de lugar): anclas propias medidas a mano */
 var ACC_ANH={fox_1:[.43,.13,.38,.63,.65],fox_2:[.42,.16,.37,.54,.55],fox_3:[.40,.13,.29,.44,.42],
@@ -3330,7 +3330,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='11/12 · v477';
+var APP_VER='11/12 · v478';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
