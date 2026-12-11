@@ -1066,6 +1066,14 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 .fb-e{font-size:34px;} .fb-spk{border:none;background:#fff;border-radius:50%;width:38px;height:38px;font-size:18px;box-shadow:0 2px 6px rgba(0,0,0,.15);cursor:pointer;}
 
 
+/* 🪐 mascotas de otro planeta (v476) */
+#s-home .hm-friend.apg{isolation:isolate;} #s-home .hm-friend.apg::before{content:'';position:absolute;left:50%;top:52%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,232,130,.85) 0%,rgba(255,214,90,.45) 40%,rgba(255,200,80,0) 68%);z-index:-1;pointer-events:none;animation:apPulse 2.6s ease-in-out infinite;}
+@keyframes apPulse{50%{opacity:.6;transform:translate(-50%,-50%) scale(1.06);}}
+#s-home .hm-friend.apg:not(.m-sick) img{filter:drop-shadow(0 0 8px rgba(255,214,90,.95)) drop-shadow(0 0 20px rgba(255,190,60,.6))!important;}
+.ap-egg{width:100%;height:100%;object-fit:contain;display:block;} .hm-friend.egg .ap-egg{width:150px;height:auto;margin:auto;filter:drop-shadow(0 0 14px rgba(255,214,90,.9));}
+.hm-fr.ap{box-shadow:0 0 0 3px #FFC83D,0 0 12px rgba(255,190,60,.8)!important;} .hm-fr{position:relative;} .hm-apb{position:absolute;top:-6px;left:-6px;font-style:normal;font-size:18px;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));}
+.hm-apt{display:block;font-style:normal;font-size:13px;font-weight:900;color:#B7791F;background:linear-gradient(90deg,#FFF3C4,#FFE08A);border-radius:10px;padding:1px 8px;margin:3px auto 0;width:max-content;}
+
 /* ===================== 🏠 MENÚ DEL INICIO (referencia: design/ref_rediseno_inicio.webp) ===================== */
 #s-path.pt{font-family:'EQ Nunito','Nunito',system-ui,sans-serif;}
 #s-path.pt .hud{padding:10px 10px 4px 10px;gap:5px;} #s-path.pt .hud .grow{display:none;} #s-path.pt .hud>.pill{flex:1 1 auto;justify-content:center;}
@@ -2998,7 +3006,7 @@ var ACC_AN={fox_1:[.45,.12,.43,.69,.7],fox_2:[.40,.10,.35,.56,.55],fox_3:[.35,.0
  panda_1:[.47,.15,.35,.62,.6],panda_2:[.47,.15,.38,.57,.58],panda_3:[.46,.13,.35,.51,.56],
  unicorn_1:[.50,.15,.41,.62,.75],unicorn_2:[.60,.15,.34,.52,.5],unicorn_3:[.63,.12,.26,.46,.35],
  dragon_1:[.50,.12,.34,.52,.6],dragon_2:[.53,.08,.28,.42,.5],dragon_3:[.50,.09,.22,.34,.3]};
-var ACC_DIM={bunny_1:[360,508],bunny_2:[360,559],bunny_3:[360,617],dragon_1:[360,392],dragon_2:[360,386],dragon_3:[360,348],fox_1:[360,438],fox_2:[360,518],fox_3:[360,493],kitty_1:[360,443],kitty_2:[360,530],kitty_3:[360,519],panda_1:[360,381],panda_2:[360,423],panda_3:[360,487],owl_1:[360,399],owl_2:[360,429],owl_3:[360,477],penguin_1:[360,417],penguin_2:[360,450],penguin_3:[360,501],puppy_1:[360,415],puppy_2:[360,471],puppy_3:[360,522],unicorn_1:[360,477],unicorn_2:[360,462],unicorn_3:[360,500]};
+var ACC_DIM={magmi_1:[360,424],magmi_2:[360,357],magmi_3:[360,354],glaci_1:[360,411],glaci_2:[360,357],glaci_3:[360,345],flori_1:[354,432],flori_2:[360,353],flori_3:[360,346],nebu_1:[360,426],nebu_2:[360,347],nebu_3:[360,317],bunny_1:[360,508],bunny_2:[360,559],bunny_3:[360,617],dragon_1:[360,392],dragon_2:[360,386],dragon_3:[360,348],fox_1:[360,438],fox_2:[360,518],fox_3:[360,493],kitty_1:[360,443],kitty_2:[360,530],kitty_3:[360,519],panda_1:[360,381],panda_2:[360,423],panda_3:[360,487],owl_1:[360,399],owl_2:[360,429],owl_3:[360,477],penguin_1:[360,417],penguin_2:[360,450],penguin_3:[360,501],puppy_1:[360,415],puppy_2:[360,471],puppy_3:[360,522],unicorn_1:[360,477],unicorn_2:[360,462],unicorn_3:[360,500]};
 var ACC_GEN=[.5,.14,.40,.66,.6];
 /* pose feliz (salta y la cabeza cambia de lugar): anclas propias medidas a mano */
 var ACC_ANH={fox_1:[.43,.13,.38,.63,.65],fox_2:[.42,.16,.37,.54,.55],fox_3:[.40,.13,.29,.44,.42],
@@ -3322,7 +3330,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='10/12 · v475';
+var APP_VER='11/12 · v476';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3652,8 +3660,14 @@ var NEW_FRIENDS=[
  {id:'bear',n:'Osito',en:'bear cub',e:'🐻',p:0,ex:1},{id:'alpaca',n:'Alpaca',en:'alpaca',e:'🦙',p:0,ex:1},{id:'squirrel',n:'Ardillita',en:'squirrel',e:'🐿️',p:0,ex:1},
  {id:'hippo',n:'Hipopótamo',en:'hippo',e:'🦛',p:0,ex:1},{id:'deer',n:'Cervatillo',en:'fawn',e:'🦌',p:0,ex:1},
  {id:'raccoon',n:'Mapachito',en:'raccoon',e:'🦝',p:2500},{id:'sloth',n:'Perezoso',en:'sloth',e:'🦥',p:2500},{id:'hedgehog',n:'Erizo',en:'hedgehog',e:'🦔',p:2000},
- {id:'redpanda',n:'Panda Rojo',en:'red panda',e:'🐼',p:3000},{id:'otter',n:'Nutria',en:'otter',e:'🦦',p:3000}
+ {id:'redpanda',n:'Panda Rojo',en:'red panda',e:'🐼',p:3000},{id:'otter',n:'Nutria',en:'otter',e:'🦦',p:3000},
+ /* 🪐 DE OTRO PLANETA (v476, prueba con Valen): bebés de los 4 legendarios de la Arena. Huevo de cristal (img/pet/<id>_0.webp), 3 etapas,
+    brillo y marco dorado, sello 🪐. Una sola pose por etapa (las 4 poses son la misma imagen). */
+ {id:'magmi',n:'Magmi',en:'Magmaraptor',e:'🔥',p:5000,egg:1,ap:1},{id:'glaci',n:'Glaci',en:'Glacior',e:'❄️',p:5000,egg:1,ap:1},
+ {id:'flori',n:'Flori',en:'Floralux',e:'🌸',p:5000,egg:1,ap:1},{id:'nebu',n:'Nebu',en:'Nebulyx',e:'🌌',p:5000,egg:1,ap:1}
 ];
+['magmi','glaci','flori','nebu'].forEach(function(i){ POSE_SETS[i]={1:1,2:1,3:1}; });
+function eggHTML(id){ var f=friendById(id); return f&&f.ap?'<img class="ap-egg" src="img/pet/'+id+'_0.webp" alt="">':'<b class="fe">🥚</b>'; }
 NEW_FRIENDS.forEach(function(f){ var P=POSE_SETS[f.id]; if(P&&P[1]&&P[2]&&P[3])FRIENDS.push(f); });
 var POSE_SC={1:[.74,.86],2:[.84,.95],3:[.95,1.02]};
 function petArt(id,st){ return POSE_SETS[id]&&POSE_SETS[id][st]?'img/pet/'+id+'_'+st:null; }
@@ -3691,13 +3705,13 @@ function renderHome(){
  var face={happy:'😊',food:'😋',fun:'🥱',clean:'😖',energy:'😪',love:'🥺',poop:'😣',egg:'🥚',sick:'🤒'}[mood];
  var html='<div class="hm-room'+(HOME_SEL==='sleep-on'?' dark':'')+'"><div class="hm-bub" id="hmBub"></div>'
   +'<div class="hm-mood">'+face+'</div>'
-  +(p.sick&&p.stage>0?'<span class="hm-therm">🌡️</span>':'')+(p.stage===0?'<div class="hm-friend egg" onclick="petHatch()"><b class="fe">🥚</b></div>'
-   :(petArt(f.id,p.stage)?'<div class="hm-friend art m-'+mood+'" style="--sc:'+petScale2(f.id,p)+'" onclick="petPet()">'+dressWrap(f.id+'_'+p.stage,'<img data-art="'+petArt(f.id,p.stage)+'" src="'+petArt(f.id,p.stage)+'_idle.webp" alt="">',wearOf(f.id))+'</div>'
+  +(p.sick&&p.stage>0?'<span class="hm-therm">🌡️</span>':'')+(p.stage===0?'<div class="hm-friend egg'+(f.ap?' apg':'')+'" onclick="petHatch()">'+eggHTML(f.id)+'</div>'
+   :(petArt(f.id,p.stage)?'<div class="hm-friend art'+(f.ap?' apg':'')+' m-'+mood+'" style="--sc:'+petScale2(f.id,p)+'" onclick="petPet()">'+dressWrap(f.id+'_'+p.stage,'<img data-art="'+petArt(f.id,p.stage)+'" src="'+petArt(f.id,p.stage)+'_idle.webp" alt="">',wearOf(f.id))+'</div>'
    :'<div class="hm-friend m-'+mood+'" style="--sc:'+petScale(p)+'" onclick="petPet()">'+friendHTML(f,'hm-in').replace(/^<div class="hm-in">|<\/div>$/g,'')+(p.stage===1?'<span class="hm-baby">🍼</span>':'')+'</div>'))
   +'<div class="hm-poops">'+Array.apply(null,Array(p.poop||0)).map(function(_,i){return '<button class="hm-poop" onclick="petClean('+i+')">💩</button>';}).join('')+'</div>'
   +'<div class="hm-rug"></div>'
   +(p.stage>0?'<div class="hm-love" title="Cariño">❤️<span><i style="width:'+p.nd.love+'%"></i></span></div><button class="hm-dressb" onclick="homeDress()" aria-label="Vestir">👒</button>':'')
-  +'<div class="hm-name" onclick="petRename(\''+f.id+'\')">'+f.n+' <i class="hb-pen">✏️</i> <small>('+f.en+') · '+STAGES[p.stage].n+'</small></div>'
+  +'<div class="hm-name" onclick="petRename(\''+f.id+'\')">'+f.n+' <i class="hb-pen">✏️</i> <small>('+f.en+') · '+STAGES[p.stage].n+'</small>'+(f.ap?'<em class="hm-apt">🪐 De otro planeta</em>':'')+'</div>'
   +'</div>'
   +(p.stage>0&&p.stage<3?'<div class="hm-grow"><span>🌱 Crece en '+growLeft(p)+' · ¡cuidala todos los días!</span><b><i style="width:'+Math.min(100,Math.round((petAge(p)-GROW_AT[p.stage])/(GROW_AT[p.stage+1]-GROW_AT[p.stage])*100))+'%"></i></b></div>':p.stage===3?'<div class="hm-grow"><span>⭐ ¡Ya es grande! Seguí cuidándola ❤️</span></div>':'');
  if(HOME_SEL==='eat'&&window.eatPickHTML){ html+=eatPickHTML(f);
@@ -3717,7 +3731,7 @@ function renderHome(){
 }
 function homeRowHTML(h){ var html='';
 html+='<div class="hm-h2"><b>👥 Mis amigos <small>('+h.own.length+'/'+MAX_PETS+')</small></b><button onclick="sTap();var r=document.querySelector(\'.hm-row\');r.classList.toggle(\'all\');this.textContent=r.classList.contains(\'all\')?\'Ver menos ←\':\'Ver todos →\'">Ver todos →</button></div><div class="hm-row">'+FRIENDS.slice().sort(function(a,b){ function rk(x){ return x.id===h.cur?0:h.own.indexOf(x.id)>=0?1:2; } return rk(a)-rk(b)||FRIENDS.indexOf(a)-FRIENDS.indexOf(b); }).map(function(x){var own=h.own.indexOf(x.id)>=0, pp=own?h.pets[x.id]:null, alert=own&&(pp.stage===0||petMood(pp)!=='happy');
-   return '<button class="hm-fr'+(x.id===h.cur?' on':'')+(own?'':' lock')+'" onclick="homePick(\''+x.id+'\')">'+(alert?'<em>!</em>':'')+(own&&x.id===buddyId()?'<i class="hm-bag">🎒</i>':'')+(own&&pp.stage===0?'<div class="hm-mini"><b class="fe">🥚</b></div>':own&&petArt(x.id,pp.stage)?'<div class="hm-mini"><img src="'+petArt(x.id,pp.stage)+'_idle.webp" alt=""></div>':own?friendHTML(x,'hm-mini'):'<div class="hm-mini"><img src="'+(NEW_FRIENDS.indexOf(x)>=0?'img/pet/'+x.id+'_1_idle.webp':'img/friend_'+x.id+'.png')+'" alt=""></div>')+'<span>'+(own?x.n:x.ex?(gradHas(x.id)?'🎓 '+x.n:exShop()?friendPrice(x)+' 💎':'🎓 ???'):x.p?x.p+' 💎':'Gratis')+'</span></button>';}).join('')+'</div>';
+   return '<button class="hm-fr'+(x.id===h.cur?' on':'')+(own?'':' lock')+(x.ap?' ap':'')+'" onclick="homePick(\''+x.id+'\')">'+(alert?'<em>!</em>':'')+(x.ap?'<i class="hm-apb">🪐</i>':'')+(own&&x.id===buddyId()?'<i class="hm-bag">🎒</i>':'')+(own&&pp.stage===0?'<div class="hm-mini">'+eggHTML(x.id)+'</div>':own&&petArt(x.id,pp.stage)?'<div class="hm-mini"><img src="'+petArt(x.id,pp.stage)+'_idle.webp" alt=""></div>':own?friendHTML(x,'hm-mini'):'<div class="hm-mini"><img src="'+(NEW_FRIENDS.indexOf(x)>=0?'img/pet/'+x.id+'_1_idle.webp':'img/friend_'+x.id+'.png')+'" alt=""></div>')+'<span>'+(own?x.n:x.ex?(gradHas(x.id)?'🎓 '+x.n:exShop()?friendPrice(x)+' 💎':'🎓 ???'):x.p?x.p+' 💎':'Gratis')+'</span></button>';}).join('')+'</div>';
   if(h.grads&&h.grads.length)html+='<div class="hm-h">🎓 Amigos que crecieron <small style="font-weight:700;opacity:.7">· tocá uno para leer sus postales</small></div><div class="gr-wall">'+h.grads.map(function(g,gi){return '<button class="gr-ph" onclick="gradMail('+gi+')">'+(g.un?'<em class="gr-un">💌 '+g.un+'</em>':'')+'<img src="'+gradImg(g.id)+'" alt=""><b>'+g.n+'</b><small>'+g.days+' días cuidado'+'</small><i class="gr-pcn">💌 '+(g.pc||0)+' postal'+((g.pc||0)===1?'':'es')+'</i></button>';}).join('')+'</div>'; 
  return html; }
 /* cuando ya se despidió toda la 1ª generación, se acabaron las sorpresas: los amigos sorpresa que no le tocaron pasan a la tienda */
@@ -3976,7 +3990,7 @@ function homePick(id){ if(HOME_BUSY)return; var h=hData(), x=friendById(id);
  if(x.ex&&!exShop()){ sTap(); toast('🎓 ¡Amigo sorpresa! Llega como bebé cuando un amigo grande se gradúa'); return; /* sin nombre: es sorpresa */ }
  if(h.own.length>=MAX_PETS){ sBad(); toast('🏡 Ya tenés '+MAX_PETS+' amigos en la Casa. Para adoptar otro, despedí a uno grande 🎓 y se libera un lugar'); return; }
  var xp=friendPrice(x); if(S.gems<xp){ sBad(); toast('Te faltan '+(xp-S.gems)+' 💎 para '+x.n); say(x.en); return; }
- if(!confirm('¿Adoptar a '+x.n+' por '+xp+' 💎? '+(x.egg?'Llega como un huevito 🥚':'Llega como un bebé chiquito 🍼')))return;
+ if(!confirm('¿Adoptar a '+x.n+' por '+xp+' 💎? '+(x.ap?'🪐 Viene de otro planeta en un huevo de cristal 💎':x.egg?'Llega como un huevito 🥚':'Llega como un bebé chiquito 🍼')))return;
  S.gems-=xp; h.own.push(id); h.pets[id]={stage:x.egg?0:1,care:0,nd:{food:60,fun:60,clean:80,energy:80,love:60},t:Date.now(),born:Date.now(),poop:0}; h.cur=id; save(); sWin(); burst(160); renderHome(); if(x.egg)homeSay('Tap the egg!'); else {petAnim('a-hatch',1500); homeSay('Hello! I am a baby '+x.en+'!');} }
 var DRESS_SLOT='head';
 function homeDress(){ var h=hData(), f=friendById(h.cur), own=(S.owned||[]), w=wearOf(f.id), p=h.pets[f.id];
