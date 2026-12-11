@@ -104,7 +104,7 @@ function misLog(k){ if(!S.misLog)S.misLog={}; var t=td(), L2=S.misLog[t]||(S.mis
 function misDone(k){ var m=mis(); if(m[k])return false; m[k]=1; misLog(k); S.gems=(S.gems||0)+MIS_G; var all=m.rev&&m.story&&m.chat;
  if(all&&!m.bonus){ m.bonus=1; try{ if(window.albGift)albGift('quiet'); }catch(e){} setTimeout(function(){ try{ toast('🎁 ¡Hiciste las 3 misiones! Sobre de figuritas de regalo'); burst(120); }catch(e){} },1800); }
  sv(); try{ toast('✅ ¡Misión cumplida! +'+MIS_G+' 💎'); }catch(e){} return true; }
-function petName(){ try{ return (friendById(buddyId())||{n:'Zorrito'}).n; }catch(e){ return 'Zorrito'; } }
+function petName(){ try{ return (friendById(buddyId())||{n:'Zokio'}).n; }catch(e){ return 'Zokio'; } }
 function petImg(p){ try{ return buddyImg(p||'happy'); }catch(e){ return 'img/friend_fox.png'; } }
 /* dueño 9/12: la pantalla del camino quedaba chica → el Desafío y las 3 misiones van adentro de un solo botón "🎯 Misiones",
    en la misma fila que Mi Isla y la Sala (más bajita). */

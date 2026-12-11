@@ -15,7 +15,7 @@
 (function(){
 function today(){ return dkey(); }
 function ago(n){ var d=new Date(); d.setDate(d.getDate()-n); return dkey(d); }
-function bud(){ var id=buddyId(), f=friendById(id)||{n:'Zorrito',en:'fox'}; return {id:id,n:f.n,img:buddyImg('happy'),wave:guideImg('wave')}; }
+function bud(){ var id=buddyId(), f=friendById(id)||{n:'Zokio',en:'fox'}; return {id:id,n:f.n,img:buddyImg('happy'),wave:guideImg('wave')}; }
 function learnedN(){ return Object.keys(S.learnD||{}).length; }
 function dayAcc(k){ var l=(S.dlog||{})[k]; return l&&l.n>=5?Math.round(l.ok/l.n*100):null; }
 function gift(n){ var got=0; for(var i=0;i<n;i++){ try{ got+=window.albGift&&albGift('quiet')?1:0; }catch(e){} } return got; }

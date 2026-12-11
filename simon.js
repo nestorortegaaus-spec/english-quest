@@ -18,7 +18,7 @@ function petBox(id){ var key=petKey(id);
  var img=key?'<img id="smImg" src="'+buddyImg('idle')+'" alt="">':'<img id="smImg" src="'+(id==='fox'?IMG.fox:'img/friend_'+id+'.png')+'" alt="">';
  return dressWrap(key||'gen',img,wearOf(id)); }
 window.startSimon=function(u,lv){
- lv=lv||1; var id=buddyId(), f=friendById(id)||{n:'Zorrito'}, host=gSetup('🙋 Simón dice · Nivel '+lv); GAME.quiet=true;
+ lv=lv||1; var id=buddyId(), f=friendById(id)||{n:'Zokio'}, host=gSetup('🙋 Simón dice · Nivel '+lv); GAME.quiet=true;
  var R=Math.min(10,6+lv), r=0, pts=0, ok1=0, NC=lv<2?4:6, flapT=0, es=lv<3, tricks=lv>=2, dbl=lv>=4, hideTxt=lv>=4;
  var cur=null, need=[], got=0, simon=true, done=false, wrong=0, lastTrick=false;
  host.innerHTML='<div class="g2 ch sm"><div class="ch-top"><div class="ch-pet" id="smPet">'+petBox(id)+'</div><div class="ch-bub sm-bub" id="smBub"></div></div>'

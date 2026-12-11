@@ -153,7 +153,7 @@ window.chatMic=function(wid,opts,onPick,onFree){ var frame=frameOf(opts);
   micSet(wid,'retry',heard?'Escuché "'+heard+'". Decí una frase completa en inglés'+(frame.length>=2?' (empezá con "'+opts[0][0].split(' ').slice(0,frame.length).join(' ')+'…")':'')+' y tocá 🎤':'No te escuché. Tocá 🎤 y hablá fuerte'); }); };
 window.CHATQ=CHATQ; window.chatLog=chatLog;
 window.startChat=function(u,lv){
- lv=lv||1; var id=buddyId(), f=friendById(id)||{n:'Zorrito'}, host=gSetup('🗣️ Charla con '+f.n+' · Nivel '+lv); GAME.quiet=true;
+ lv=lv||1; var id=buddyId(), f=friendById(id)||{n:'Zokio'}, host=gSetup('🗣️ Charla con '+f.n+' · Nivel '+lv); GAME.quiet=true;
  var pool=CHATQ.filter(function(q){return q[2]<=Math.min(3,lv);}); if(S.chatI==null)S.chatI=0;
  /* 🔁 MAZO: rota TODAS las preguntas de su nivel sin repetir hasta agotarlas (S.chatDeck guarda las que faltan) */
  var R=Math.min(6,pool.length), list=[], dk=S.chatDeck||[], ok=function(t){ return pool.some(function(q){return q[0]===t;}); };

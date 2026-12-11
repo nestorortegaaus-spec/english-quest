@@ -10,8 +10,8 @@ var D={
  'Mi álbum':'My album','Para padres':'For parents','Ropa':'Clothes','Estrellas':'Stars','Disfraces':'Costumes','Cabeza':'Head','Cara':'Face','Cuello':'Neck',
  'En la mano':'In the hand','Espalda':'Back','Mis amigos':'My friends','Ver todos →':'See all →','Ver todos':'See all','Puesto ✓':'Wearing ✓','Usar':'Use','Ponerse':'Put on',
  '¡Comprar!':'Buy!','Comprar':'Buy','Próximamente':'Coming soon','Nivel':'Level','Volver':'Back','Salir':'Exit','Continuar':'Continue','CONTINUAR ▶':'CONTINUE ▶',
- '¡Empezar la aventura! 🚀':'Start the adventure! 🚀','¡Aprendé inglés jugando!':'Learn English by playing!','Cambiá el look de Zorrito.':'Change your pet\'s look.',
- '¡Combiná y coleccioná accesorios!':'Mix and collect accessories!','Charlar en inglés con Zorrito':'Chat in English with your pet','Llegá a este tema':'Reach this topic',
+ '¡Empezar la aventura! 🚀':'Start the adventure! 🚀','¡Aprendé inglés jugando!':'Learn English by playing!','Cambiá el look de Zokio.':'Change your pet\'s look.',
+ '¡Combiná y coleccioná accesorios!':'Mix and collect accessories!','Charlar en inglés con Zokio':'Chat in English with your pet','Llegá a este tema':'Reach this topic',
  '¡Pronto llegan figuritas nuevas!':'New stickers coming soon!','Pegar todas':'Stick them all','Mi equipo':'My team','Nido':'Nest','PELEAR':'FIGHT','Terminar turno ⏭':'End turn ⏭','Terminar turno':'End turn',
  'Ronda':'Round','Mi Isla':'My Island','¡Tu aventura para aprender inglés!':'Your adventure to learn English!','¿Cómo te llamás?':'What is your name?','¡Empezar la aventura!':'Start the adventure!','Mis figuritas':'My stickers','Cada partida usa 1':'Each game uses 1','Te faltan':'You need','te faltan':'you need','Mapa':'Map','Repetir':'Repeat','Reintentar':'Try again','Cerrar':'Close','Listo':'Done','Abrir':'Open','Abrir sobre':'Open pack','Sobres':'Packs',
  /* disfraces */

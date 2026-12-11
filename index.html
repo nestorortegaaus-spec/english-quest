@@ -1690,7 +1690,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
   <section class="screen on" id="s-start">
     <div class="start">
       <div class="cover-w bounce"><img class="cover" id="coverImg" src="img/cover_zorrito.jpg" alt="Zokio" draggable="false" style="-webkit-touch-callout:none;"><div class="cover-t">Zo<b>kio</b></div></div>
-      <div class="sub">¡Viajá con Zorrito y su pandilla por mundos mágicos aprendiendo inglés!</div>
+      <div class="sub">¡Viajá con Zokio y su pandilla por mundos mágicos aprendiendo inglés!</div>
       <div class="card">
         <p style="font-weight:800;color:var(--muted);margin-bottom:10px;">¿Cómo te llamás?</p>
         <input class="name-in" id="nameIn" placeholder="Tu nombre" maxlength="12" autocomplete="off">
@@ -1813,8 +1813,8 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 <script src="picfix.js?v=2"></script>
 <script src="run.js?v=40" defer></script>
 <script src="buggy.js?v=24" defer></script>
-<script src="chat.js?v=11"></script>
-<script src="simon.js?v=2"></script>
+<script src="chat.js?v=12"></script>
+<script src="simon.js?v=3"></script>
 <script src="review.js?v=14"></script>
 <script src="ach.js?v=9"></script>
 <script src="games2.js?v=3"></script>
@@ -1922,7 +1922,7 @@ var VCHARS=[
  {id:'owl',e:'🦉',n:'Búho',d:'sabio',p:0.68,r:0.76,hi:"Hello. I am Owl. Listen carefully."},
  {id:'elephant',e:'🐘',n:'Elefante',d:'grandote',p:0.55,r:0.8,hi:"Hello! I am Elephant. I never forget a word!"},
  {id:'turtle',e:'🐢',n:'Tortuga',d:'lentita',p:0.88,r:0.68,hi:"Hi. I am Turtle. Slow and steady!"},
- {id:'fox',e:'🦊',n:'Zorrito',d:'rápido',p:1.05,r:1.1,hi:"Hi! I am Fox. Follow me, quick quick!"},
+ {id:'fox',e:'🦊',n:'Zokio',d:'rápido',p:1.05,r:1.1,hi:"Hi! I am Zokio. Follow me, quick quick!"},
  {id:'puppy',e:'🐶',n:'Perrito',d:'juguetón',p:1.15,r:1.05,hi:"Woof! I am Puppy. Let's play with English!"},
  {id:'dolphin',e:'🐬',n:'Delfín',d:'feliz',p:1.2,r:0.95,hi:"Hello! I am Dolphin. Let's swim into English!"},
  {id:'kitty',e:'🐱',n:'Gatita',d:'suave',p:1.25,r:0.9,hi:"Hi! I am Kitty. You are so smart!"},
@@ -2033,11 +2033,11 @@ var STORIES=[
    {emo:'👋🌙',en:'Bye, Earth! Hello, Moon!',es:'¡Chau, Tierra! ¡Hola, Luna!'}
  ]},
  {t:'La Fiesta en la Playa',gl:{go:'van',to:'a',beach:'playa',sun:'sol',hot:'caliente',they:'ellos',swim:'nadan',in:'en',sea:'mar',finds:'encuentra',big:'grande',shell:'caracol',oh:'oh',no:'no',takes:'agarra',says:'dice',please:'por favor',mr:'señor',crab:'cangrejo',gives:'da',back:'de vuelta',thank:'gracias',you:'vos',make:'hacen',sandcastle:'castillo de arena',together:'juntos',fox:'zorrito',kitty:'gatita'},pages:[
-   {emo:'🦊🐱🏖️',en:'Fox and Kitty go to the beach.',es:'Zorrito y Gatita van a la playa.',sc:{bg:'beach',c:[['fox',2,'happy',28,92,46],['kitty',2,'idle',70,92,46,1]],p:[['☀️',82,12,14,'spin']]}},
+   {emo:'🦊🐱🏖️',en:'Fox and Kitty go to the beach.',es:'Zokio y Gatita van a la playa.',sc:{bg:'beach',c:[['fox',2,'happy',28,92,46],['kitty',2,'idle',70,92,46,1]],p:[['☀️',82,12,14,'spin']]}},
    {emo:'☀️🌊',en:'The sun is hot. They swim in the sea.',es:'El sol está caliente. Nadan en el mar.',sc:{bg:'beach',y:20,c:[['fox',2,'happy',32,70,40],['kitty',2,'happy',64,72,40,1]],p:[['🌊',20,78,16,'wave'],['🌊',50,80,16,'wave'],['🌊',80,78,16,'wave'],['☀️',85,10,13,'spin']]}},
    {emo:'🐱🐚',en:'Kitty finds a big shell.',es:'Gatita encuentra un caracol grande.',sc:{bg:'beach',c:[['kitty',2,'open',45,92,52]],p:[['🐚',70,84,14,'bounce'],['✨',76,70,9,'twinkle']]}},
    {emo:'🦀🐚😮',en:'Oh no! A crab takes the shell!',es:'¡Oh no! ¡Un cangrejo se lleva el caracol!',sc:{bg:'beach',c:[['kitty',2,'open',28,92,48]],p:[['🦀',72,88,16,'walk'],['🐚',72,76,10,'walk']]}},
-   {emo:'🦊🙏🦀',en:'Fox says: Please, Mr. Crab!',es:'Zorrito dice: ¡Por favor, señor Cangrejo!',sc:{bg:'beach',c:[['fox',2,'open',32,92,50]],p:[['🦀',74,88,16,'bounce'],['🙏',48,52,10,'pop']]}},
+   {emo:'🦊🙏🦀',en:'Fox says: Please, Mr. Crab!',es:'Zokio dice: ¡Por favor, señor Cangrejo!',sc:{bg:'beach',c:[['fox',2,'open',32,92,50]],p:[['🦀',74,88,16,'bounce'],['🙏',48,52,10,'pop']]}},
    {emo:'🦀🐚❤️',en:'The crab gives the shell back. Thank you!',es:'El cangrejo devuelve el caracol. ¡Gracias!',sc:{bg:'beach',c:[['kitty',2,'happy',30,92,46],['fox',2,'happy',58,92,40]],p:[['🦀',82,88,14,'bounce'],['🐚',30,60,11,'float'],['❤️',45,30,10,'float']]}},
    {emo:'🏰🦊🐱',en:'They make a sandcastle together.',es:'Hacen un castillo de arena juntos.',sc:{bg:'beach',c:[['fox',2,'happy',22,92,42],['kitty',2,'happy',78,92,42,1]],p:[['🏰',50,90,24,'pop'],['🚩',53,52,8,'wave']]}}
  ]},
@@ -2090,8 +2090,8 @@ var STORIES=[
    {emo:'💃🎉',en:'Everybody dances. What a fun party!',es:'Todos bailan. ¡Qué fiesta divertida!',sc:{bg:'candy',c:[['panda',2,'happy',20,94,38,0,'fly'],['unicorn',2,'happy',50,94,42,0,'fly'],['bunny',2,'happy',80,94,38,1,'fly']],p:[['🎉',30,24,11,'twinkle'],['🎊',70,22,11,'twinkle']]}}
  ]},
  {t:'El Gran Concierto',gl:{fox:'zorrito',wants:'quiere',to:'a',play:'tocar',music:'música',plays:'toca',the:'la/el',guitar:'guitarra',bunny:'conejita',drum:'tambor',boom:'bum',dragon:'dragoncito',sings:'canta',very:'muy',loud:'fuerte',oh:'oh',no:'no',too:'demasiado',quietly:'despacito',now:'ahora',sounds:'suena',beautiful:'hermoso',all:'todos',clap:'aplauden',bravo:'bravo'},pages:[
-   {emo:'🦊🎵',en:'Fox wants to play music.',es:'Zorrito quiere tocar música.',sc:{bg:'music',c:[['fox',2,'open',50,94,52]],p:[['🎵',76,30,11,'float']]}},
-   {emo:'🦊🎸',en:'Fox plays the guitar.',es:'Zorrito toca la guitarra.',sc:{bg:'music',c:[['fox',2,'happy',44,94,50,0,'',{hand:'guitar'}]],p:[['🎶',74,34,10,'float']]}},
+   {emo:'🦊🎵',en:'Fox wants to play music.',es:'Zokio quiere tocar música.',sc:{bg:'music',c:[['fox',2,'open',50,94,52]],p:[['🎵',76,30,11,'float']]}},
+   {emo:'🦊🎸',en:'Fox plays the guitar.',es:'Zokio toca la guitarra.',sc:{bg:'music',c:[['fox',2,'happy',44,94,50,0,'',{hand:'guitar'}]],p:[['🎶',74,34,10,'float']]}},
    {emo:'🐰🥁',en:'Bunny plays the drum. Boom, boom!',es:'Conejita toca el tambor. ¡Bum, bum!',sc:{bg:'music',c:[['bunny',2,'happy',44,94,50]],p:[['🥁',70,80,16,'bounce'],['💥',72,56,9,'pop']]}},
    {emo:'🐲🎤😵',en:'Dragon sings very loud. Oh no! Too loud!',es:'Dragoncito canta muy fuerte. ¡Oh no! ¡Demasiado fuerte!',sc:{bg:'music',c:[['dragon',2,'open',50,94,50,0,'shiver']],p:[['🎤',26,62,10,'pop'],['🙉',80,40,11,'pop']]}},
    {emo:'🐲🎶😊',en:'Now Dragon sings quietly. It sounds beautiful!',es:'Ahora Dragoncito canta despacito. ¡Suena hermoso!',sc:{bg:'music',c:[['dragon',2,'happy',50,94,50]],p:[['🎶',26,40,9,'float'],['✨',76,30,8,'twinkle']]}},
@@ -2794,7 +2794,7 @@ var BR_FACTS=[['Elephants cannot jump!','¡Los elefantes no pueden saltar!','�
 var BR_TOK=0;
 function brWords(){ var out=[], seen={}; UNITS.forEach(function(U){ if(U.isP)return; U.w.forEach(function(w){ if(!w.e||!w.en||w.en.split(' ').length>2||seen[w.en])return; seen[w.en]=1; if(S.hist&&S.hist[w.en])out.push(w); }); });
  if(out.length<4)UNITS.slice(0,6).forEach(function(U){U.w.forEach(function(w){if(w.e&&!seen[w.en+'#']){seen[w.en+'#']=1;out.push(w);}});}); return shuffle(out); }
-function openBreak(){ var p=playD(); show('s-break'); var host=document.getElementById('brBody'), tok=++BR_TOK, id=buddyId(), f=friendById(id)||{n:'Zorrito',en:'fox'};
+function openBreak(){ var p=playD(); show('s-break'); var host=document.getElementById('brBody'), tok=++BR_TOK, id=buddyId(), f=friendById(id)||{n:'Zokio',en:'fox'};
  var nm=(S.name||'').split(' ')[0]||'friend', key=petKey(id)||'gen', words=brWords(), wi=0, sim=shuffle(SIMON), si=0, facts=window.BRL?BRL.facts:shuffle(BR_FACTS), fi=0, flapT=0, blinkT=0, talking=false;
  host.innerHTML='<div class="br-top"><span>☕ Descanso con '+f.n+'</span><b id="brTime"></b></div>'
   +'<div class="br-say" id="brSay"></div><div class="br-pet" id="brPet">'+dressWrap(key,'<img id="brImg" src="'+buddyImg('idle')+'" alt="">',wearOf(id))+'</div>'
@@ -3330,7 +3330,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='11/12 · v482';
+var APP_VER='11/12 · v483';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3386,11 +3386,11 @@ function playCart(id){ if(id!=='cb'&&(S.crys||0)<1){sBad();toast('Necesitás �
 
 /* ===== 🏎️ KART QUEST (pseudo-3D) ===== */
 var KCHARS=[
- {id:'fox',n:'Zorrito',e:'🦊',c:'#E8642B'},{id:'panda',n:'Panda',e:'🐼',c:'#2FA866'},{id:'koala',n:'Koala',e:'🐨',c:'#3F96DE'},
+ {id:'fox',n:'Zokio',e:'🦊',c:'#E8642B'},{id:'panda',n:'Panda',e:'🐼',c:'#2FA866'},{id:'koala',n:'Koala',e:'🐨',c:'#3F96DE'},
  {id:'lion',n:'León',e:'🦁',c:'#E5A800'},{id:'bunny',n:'Coneja',e:'🐰',c:'#EE5FA6'},{id:'robot',n:'Robot',e:'🤖',c:'#5866C4'},
  {id:'cat',n:'Gatita',e:'🐱',c:'#E8358F'},{id:'penguin',n:'Pingüino',e:'🐧',c:'#2E9BE0'},{id:'unicorn',n:'Unicornio',e:'🦄',c:'#8E3FD8'},{id:'dino',n:'Dino',e:'🦖',c:'#6BBF2A'}
 ];
-/* 🏁 garaje: autos más rápidos (ChatGPT, img/kcar_<id>.png), los maneja el Zorrito. sp = velocidad extra */
+/* 🏁 garaje: autos más rápidos (ChatGPT, img/kcar_<id>.png), los maneja el Zokio. sp = velocidad extra */
 var KCARS=[{id:'rayo',n:'Rayo',sp:1.06,ac:1.1,st:80,g:300,c:'#E84A4A'},{id:'tornado',n:'Tornado',sp:1.12,ac:1.18,st:200,g:700,c:'#3FA9F5'},
  {id:'galaxia',n:'Galaxia',sp:1.18,ac:1.26,st:400,g:1300,c:'#9B6BE8'},{id:'dorado',n:'Dorado',sp:1.25,ac:1.35,st:700,g:2200,c:'#E0A82E'}];
 KCARS.forEach(function(k){ KCHARS.push({id:'car_'+k.id,n:k.n,e:'🏎️',c:k.c,img:'img/kcar_'+k.id+'.png',car:k}); });
@@ -3605,7 +3605,7 @@ function startKart(){
 
 /* ===== 🏡 CASA DE AMIGOS — mascota virtual (necesidades, crecimiento, animaciones) ===== */
 var FRIENDS=[
- {id:'fox',n:'Zorrito',en:'fox',e:'🦊',p:0},{id:'kitty',n:'Gatita',en:'kitty',e:'🐱',p:2000},{id:'puppy',n:'Perrito',en:'puppy',e:'🐶',p:2000},
+ {id:'fox',n:'Zokio',en:'fox',e:'🦊',p:0},{id:'kitty',n:'Gatita',en:'kitty',e:'🐱',p:2000},{id:'puppy',n:'Perrito',en:'puppy',e:'🐶',p:2000},
  {id:'bunny',n:'Conejita',en:'bunny',e:'🐰',p:2500},{id:'penguin',n:'Pingüino',en:'penguin',e:'🐧',p:2500,egg:1},{id:'panda',n:'Panda',en:'panda',e:'🐼',p:2500},
  {id:'unicorn',n:'Unicornio',en:'unicorn',e:'🦄',p:3000},{id:'dragon',n:'Dragoncito',en:'dragon',e:'🐲',p:3000,egg:1}
 ];
@@ -4817,7 +4817,7 @@ var SONGS=[
  {t:'Happy Birthday',es:'Feliz cumpleaños',e:'🎂',bpm:100,L:[
   ['Hap-py birth-day to you,','Feliz cumpleaños a vos,','🎂','G4:.75 G4:.25 A4 G4 C5 B4:2'],
   ['Hap-py birth-day to you,','Feliz cumpleaños a vos,','🎈','G4:.75 G4:.25 A4 G4 D5 C5:2'],
-  ['Hap-py birth-day, dear Fox-y,','Feliz cumpleaños, querido Zorrito,','🦊','G4:.75 G4:.25 G5 E5 C5 B4 A4:2'],
+  ['Hap-py birth-day, dear Fox-y,','Feliz cumpleaños, querido Zokio,','🦊','G4:.75 G4:.25 G5 E5 C5 B4 A4:2'],
   ['Hap-py birth-day to you!','¡feliz cumpleaños a vos!','🎉','F5:.75 F5:.25 E5 C5 D5 C5:2']]}
 ,
  {t:'Baa, Baa, Black Sheep',es:'Bee, bee, ovejita negra',e:'🐑',bpm:100,L:[
@@ -5071,7 +5071,7 @@ function startIsland(unitIdx,lv){
  var foxX=Math.round(W*0.22), foxW=58, foxH=60;
  /* corre el amigo que la acompaña (sus poses de la Casa de Amigos, con su ropa) */
  if(S.islScn==null)S.islScn=0; var SC=ISL_SCN[S.islScn%ISL_SCN.length]; S.islScn++; save(); var SBG=null; if(!SC.classic){ kartBg(SC.bg||SC.id); }
- var bId=buddyId(), bKey=petKey(bId), bF=friendById(bId)||{n:'Zorrito'}, BP={};
+ var bId=buddyId(), bKey=petKey(bId), bF=friendById(bId)||{n:'Zokio'}, BP={};
  if(bKey){ ['idle','open','happy'].forEach(function(ps){ var im=new Image(); im.src=buddyImg(ps); BP[ps]=im; }); }
  var bWear=wearOf(bId), squash=[]; if(!SC.classic)document.getElementById('gTitle').textContent='🏝️ '+SC.n+' · Nivel '+lv+(CH?' · 🎯':''); Object.keys(bWear).forEach(function(k){ var a=accById(bWear[k]); if(a&&a.svg)accImg(a); });
  var N=Math.min(130,78+10*(lv-1)), solid=[]; for(var i=0;i<N;i++) solid[i]=true;
@@ -5245,18 +5245,18 @@ if('serviceWorker' in navigator){
 <script src="album.js?v=57"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=5"></script>
-<script src="weekly.js?v=7"></script>
+<script src="weekly.js?v=8"></script>
 <script src="maze.js?v=15"></script>
 <script src="lp.js?v=71"></script>
 <script src="prush.js?v=2"></script>
 <script src="chaos.js?v=10"></script>
 <script src="cards.js?v=80"></script>
 <script src="isla.js?v=26"></script>
-<script src="i18n.js?v=4"></script>
+<script src="i18n.js?v=5"></script>
 <script src="lessonx.js?v=3"></script>
-<script src="habits.js?v=1"></script>
+<script src="habits.js?v=2"></script>
 <script src="daily.js?v=1"></script>
-<script src="learn.js?v=4"></script>
+<script src="learn.js?v=5"></script>
 <script src="tale.js?v=3"></script><script src="canta.js?v=1"></script>
 <script src="cert.js?v=10"></script>
 <script src="bricks.js?v=25"></script>
