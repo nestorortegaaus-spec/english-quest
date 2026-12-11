@@ -208,6 +208,7 @@ Pasos 1–3 los hace el dueño en paralelo mientras Claude hace 4–9. Lo más l
 - Tandas probadas: 30 nombres (ningún verde; Zumiko/Kiwalu amarillos pero difíciles de recordar), Zorry (Sorry! de Hasbro / Zorro), ZOKI (ROJO por DOKI de Discovery en 9/41/28).
 - **Candidato principal: ZOKIO** (AMARILLO): nada igual en el INPI; parecidos a mirar: TOKYO (9 y 41, marca débil por ser ciudad) y DOKI (menor que con Zoki). Libres: zokio.com.ar, zokio.app, zokioapp.com, @zokioapp en Instagram/TikTok/YouTube. zokio.com en venta (US$4.699, no hace falta). En Argentina suena "socio" → eslogan "tu socio para aprender inglés".
 - Pendiente (dueño): prueba de recuerdo con Valen, reservar dominios y @zokioapp, consulta con agente de PI (ZOKIO vs TOKYO en 9/41), búsqueda fonética INPI y presentar en 9, 41 y 42 (~$129.000). Informe de ZORU pendiente (riesgo Zoro de One Piece / Zorro).
+- 🛡️ Dominios (11/12): existen revendedores de dominios ("domaineros"; ej. zokio.com en venta a US$4.699). Registrar YA zokio.com.ar + zokio.app (+ variantes baratas: zoquio.com.ar, sokio.com.ar, zokioapp.com) con renovación automática y 2FA; buscar dominios solo en nic.ar o registradores grandes. Con la marca registrada en el INPI se puede reclamar un dominio tomado de mala fe (UDRP para .com/.app, procedimiento de NIC Argentina para .com.ar).
 - Cuando el dueño confirme: renombrar Yupiko → Zokio en la app de Valen (título, portada, diplomas cert.js, manifest, reporte a padres) y después en la landing.
 
 ## 🔁 Plan de retención a largo plazo (acordado con el dueño el 11/12/2026)
