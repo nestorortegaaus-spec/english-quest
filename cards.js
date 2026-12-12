@@ -27,7 +27,7 @@ var CDT_EN={fireball:'Strong fire hit',claw:'Scratch and cover up',lava:'Hits al
  tsunami:'Giant wave: hits all 💤',bloom:'Heals all and gives a shield 🌸',firedash:'Fast: costs no energy',flameguard:'Covers up with fire',breath:'Breath: hits all',
  scales:'Hard scales: big shield',roar:'Roar: the enemy loses the round 💤',pounce:'Jumps on the one in the back',snowball:'Snowball: costs no energy',icewall:'Ice wall: shield',
  shellbash:'Shell hit and cover up',rain:'Rain that heals everyone',splash:'Splash: costs no energy',bubbles:'Bubble beam at the weakest',feathers:'Feather storm on everyone',
- wise:'Look: puts the back one to sleep 💤',hop:'Little hop: costs no energy',carrot:'Heals the most hurt 🥕',bamboo:'Bamboo hit and cover up',snack:'Eats bamboo: heals the most hurt 🎋'};
+ wise:'Look: puts the back one to sleep 💤',hop:'Little hop: costs no energy',carrot:'Heals the most hurt 🥕',bamboo:'Bamboo hit and cover up',snack:'Eats bamboo: heals the most hurt 🎋',howl:'Ice howl: hits all and covers up',frostfang:'Frost bite on the weakest: freezes it 💤'};
 function cdt(k){ var C=CD[k]; return EN()&&CDT_EN[k]?CDT_EN[k]:C.t; }
 function cdtx(k){ var C=CD[k]; return EN()&&CDT_EN[k]?TX(C.t,CDT_EN[k]):C.t; }
 var BOSS_EN={chaosking:'Chaos King',portalwizard:'Portal Wizard',shadowcat:'Shadow Cat',icedragon:'Ice Dragon',crab:'Coral Crab King',snail:'Rainbow Snail',golem:'Moss Golem',cloud:'Naughty Cloud',witch:'Moss Witch',octo:'Coral Octopus King',dragon:'Ice Dragon',cat:'Shadow Cat',wizard:'Portal Wizard',king:'Chaos King'};
@@ -41,7 +41,8 @@ var SP={fox:{n:'Fox',es:'Zorro',el:'fire',hp:300,c:['claw','fireball','shield','
  lion:{n:'Lion',es:'León',el:'fire',hp:380,c:['claw','punch','star','shield']},penguin:{n:'Penguin',es:'Pingüino',el:'water',hp:340,c:['wave','ice','bubble','moon']},
  turtle:{n:'Turtle',es:'Tortuga',el:'water',hp:460,c:['bubble','shield','wave','leaf']},otter:{n:'Otter',es:'Nutria',el:'water',hp:320,c:['whirl','ice','punch','bubble']},
  owl:{n:'Owl',es:'Búho',el:'nature',hp:260,c:['tornado','vine','moon','poison']},bunny:{n:'Bunny',es:'Conejita',el:'nature',hp:290,c:['leaf','sun','vine','tornado']},
- panda:{n:'Panda',es:'Panda',el:'nature',hp:420,c:['vine','leaf','shield','punch']}}; /* 🐼 dueño 8/12: 3er peleador de Naturaleza, duro y curandero */
+ panda:{n:'Panda',es:'Panda',el:'nature',hp:420,c:['vine','leaf','shield','punch']},
+ wolf:{n:'Ice Wolf',es:'Lobo de Hielo',el:'water',hp:330,c:['ice','wave','punch','shield']}}; /* 🐼 dueño 8/12: 3er peleador de Naturaleza, duro y curandero */
 var CD={fireball:{n:'Fire Ball',el:'fire',c:1,a:65,d:0,t:'Golpe de fuego fuerte'},claw:{n:'Flame Claw',el:'fire',c:1,a:40,d:25,t:'Arañazo y se cubre'},
  lava:{n:'Lava Blast',el:'fire',c:2,k:'all',a:40,d:0,t:'Pega a todos los rivales'},star:{n:'Burning Star',el:'fire',c:1,k:'weak',a:40,d:10,burn:2,t:'Quema 2 rondas 🔥'},
  wave:{n:'Big Wave',el:'water',c:1,a:60,d:20,t:'Ola que golpea'},bubble:{n:'Bubble Shield',el:'water',c:1,a:0,d:85,t:'Burbuja: gran escudo'},
@@ -51,10 +52,10 @@ var CD={fireball:{n:'Fire Ball',el:'fire',c:1,a:65,d:0,t:'Golpe de fuego fuerte'
  shield:{n:'Big Shield',el:'neutral',c:1,a:0,d:100,t:'Escudo enorme'},punch:{n:'Double Punch',el:'neutral',c:1,a:28,hits:2,d:10,t:'Pega 2 veces'},
  moon:{n:'Sleepy Moon',el:'neutral',c:1,a:20,d:20,stun:1,t:'Hace dormir: pierde la ronda 💤'},poison:{n:'Poison Drop',el:'neutral',c:1,k:'weak',a:20,d:20,poison:3,t:'Veneno 3 rondas ☠️'}};
 /* ⚔️ poder de ataque por especie (multiplica el daño): los de atrás pegan más, la tortuga menos */
-var ATK={fox:1.15,dragon:1.3,lion:1.05,penguin:1,turtle:0.8,otter:1.05,owl:1.3,bunny:0.95,panda:0.95};
+var ATK={fox:1.15,dragon:1.3,lion:1.05,penguin:1,turtle:0.8,otter:1.05,owl:1.3,bunny:0.95,panda:0.95,wolf:1.1};
 /* daño real que hace una carta (misma cuenta que hurt(): ×1.8, ×poder del peleador, +10% si la carta es de su elemento); sin contar ventaja de elemento ni combo */
 function realDmg(C,mul,el){ return Math.round(C.a*1.8*mul*(C.el===el?1.1:1)); }
-var SPD={fox:7,dragon:5,lion:6,penguin:6,turtle:3,otter:7,owl:8,bunny:6,panda:4};
+var SPD={fox:7,dragon:5,lion:6,penguin:6,turtle:3,otter:7,owl:8,bunny:6,panda:4,wolf:7};
 var ELI={fire:'🔥',water:'💧',nature:'🌿',neutral:'✨'}, BEAT={fire:'nature',nature:'water',water:'fire'};
 /* 👹 jefes rediseñados (dueño 8/12: la nube y la bruja "parecen sticker"): arte nuevo en img/cb/boss/<id>0-3.webp (NBOSS) */
 var NBOSS={snail:1,golem:1,crab:1,icedragon:1,shadowcat:1,portalwizard:1,chaosking:1};
@@ -66,8 +67,8 @@ var NAMES=['Sparky','Bubbles','Coco','Lulu','Pip','Mimi','Nugget','Biscuit','Sun
 /* 🌟 EVOLUCIÓN (dueño 5/12, reemplaza a las crías): el mismo peleador cambia y se hace más fuerte.
    ⭐ Bebé (nv 1-3) · ⭐⭐ Guerrero (nv 4-7, +30% vida, carta nueva) · ⭐⭐⭐ Maestro (nv 8+, +60% vida, carta especial).
    Arte por etapa: img/cb/f/<especie>_e<etapa><pose>.webp (si todavía no está, se usa el dibujo base con tamaño y aura). */
-var EVO={fox:['lava','phoenix'],dragon:['claw','phoenix'],lion:['fireball','phoenix'],penguin:['whirl','tsunami'],turtle:['ice','tsunami'],otter:['wave','tsunami'],owl:['leaf','bloom'],bunny:['poison','bloom'],panda:['sun','bloom']};
-var EVOART={fox2:1,fox3:1,dragon2:1,dragon3:1,lion2:1,lion3:1,penguin2:1,penguin3:1,turtle2:1,turtle3:1,otter2:1,otter3:1,owl2:1,owl3:1,bunny2:1,bunny3:1,panda2:1,panda3:1};
+var EVO={fox:['lava','phoenix'],dragon:['claw','phoenix'],lion:['fireball','phoenix'],penguin:['whirl','tsunami'],turtle:['ice','tsunami'],otter:['wave','tsunami'],owl:['leaf','bloom'],bunny:['poison','bloom'],panda:['sun','bloom'],wolf:['whirl','tsunami']};
+var EVOART={fox2:1,fox3:1,dragon2:1,dragon3:1,lion2:1,lion3:1,penguin2:1,penguin3:1,turtle2:1,turtle3:1,otter2:1,otter3:1,owl2:1,owl3:1,bunny2:1,bunny3:1,panda2:1,panda3:1,wolf2:1,wolf3:1};
 CD.phoenix={n:'Phoenix Fire',el:'fire',c:2,k:'all',a:70,d:0,burn:1,t:'Fénix: pega a todos y quema 🔥',art:'star'};
 CD.tsunami={n:'Tsunami',el:'water',c:2,k:'all',a:60,d:20,stun:1,t:'Ola gigante: pega a todos 💤',art:'whirl'};
 CD.bloom={n:'Magic Bloom',el:'nature',c:2,k:'healall',a:0,d:30,h:65,t:'Cura a todos y da escudo 🌸',art:'sun'};
@@ -114,13 +115,16 @@ CD.hop={n:'Bunny Hop',el:'nature',c:0,a:30,d:0,t:'Saltito: no gasta energía',ar
 CD.carrot={n:'Carrot Snack',el:'nature',c:1,a:0,d:15,h:55,t:'Cura al más herido 🥕',art:'leaf'};
 CD.bamboo={n:'Bamboo Smash',el:'nature',c:1,a:55,d:15,t:'Golpe de bambú y se cubre',art:'vine'};
 CD.snack={n:'Bamboo Snack',el:'nature',c:1,a:0,d:25,h:50,t:'Come bambú: cura al más herido 🎋',art:'leaf'};
-var XTRA={fox:['firedash','flameguard'],dragon:['breath','scales'],lion:['roar','pounce'],penguin:['snowball','icewall'],turtle:['shellbash','rain'],otter:['splash','bubbles'],owl:['feathers','wise'],bunny:['hop','carrot'],panda:['bamboo','snack']};
+/* 🐺 LOBO DE HIELO (dueño 12/12): guerrero nuevo de agua, rápido, con 2 cartas propias */
+CD.howl={n:'Ice Howl',el:'water',c:2,k:'all',a:32,d:25,t:'Aullido helado: pega a todos y se cubre',art:'whirl'};
+CD.frostfang={n:'Frost Fang',el:'water',c:1,k:'weak',a:42,d:0,stun:1,t:'Mordisco helado al más débil: lo congela 💤',art:'ice'};
+var XTRA={fox:['firedash','flameguard'],dragon:['breath','scales'],lion:['roar','pounce'],penguin:['snowball','icewall'],turtle:['shellbash','rain'],otter:['splash','bubbles'],owl:['feathers','wise'],bunny:['hop','carrot'],panda:['bamboo','snack'],wolf:['howl','frostfang']};
 function baseCards(sp,c){ var b=(c||SP[sp].c).slice(); (XTRA[sp]||[]).forEach(function(k){ if(b.indexOf(k)<0)b.push(k); }); return b; }
 function cardsOf(m){ var c=baseCards(m.sp,m.c), e=EVO[m.sp]||[], s=stg(m); if(s>=2&&e[0])c.push(e[0]); if(s>=3&&e[1])c.push(e[1]); return c; }
 /* 🎨 arte de carta con el protagonista haciendo el poder: img/cb/c/p/<especie>_<carta>.webp (se lista en PART cuando la imagen existe) */
 var PART={"panda_vine":1,"panda_leaf":1,"panda_shield":1,"panda_punch":1,"panda_bamboo":1,"panda_snack":1,"panda_sun":1,"panda_bloom":1,"bunny_bloom":1,"bunny_carrot":1,"bunny_hop":1,"bunny_leaf":1,"bunny_poison":1,"bunny_sun":1,"bunny_tornado":1,"bunny_vine":1,"dragon_breath":1,"dragon_claw":1,"dragon_fireball":1,"dragon_lava":1,"dragon_phoenix":1,"dragon_scales":1,"dragon_star":1,"fox_claw":1,"fox_fireball":1,"fox_firedash":1,"fox_flameguard":1,"fox_lava":1,"fox_phoenix":1,"fox_punch":1,"fox_shield":1,"lion_claw":1,"lion_fireball":1,"lion_phoenix":1,"lion_pounce":1,"lion_punch":1,"lion_roar":1,"lion_shield":1,"lion_star":1,"otter_bubble":1,"otter_bubbles":1,"otter_ice":1,"otter_punch":1,"otter_splash":1,"otter_tsunami":1,"otter_wave":1,"otter_whirl":1,"owl_bloom":1,"owl_feathers":1,"owl_leaf":1,"owl_moon":1,"owl_poison":1,"owl_tornado":1,"owl_vine":1,"owl_wise":1,"penguin_bubble":1,"penguin_ice":1,"penguin_icewall":1,"penguin_moon":1,"penguin_snowball":1,"penguin_tsunami":1,"penguin_wave":1,"penguin_whirl":1,"turtle_bubble":1,"turtle_ice":1,"turtle_leaf":1,"turtle_rain":1,"turtle_shellbash":1,"turtle_shield":1,"turtle_tsunami":1,"turtle_wave":1};
 function cart(k,sp){ if(CD[k]&&CD[k].own)sp=CD[k].own; if(sp&&PART[sp+'_'+k])return I+'c/p/'+sp+'_'+k+'.webp'; return I+'c/'+((CD[k]&&CD[k].art)||k)+'.webp'; }
-var PRICE={fox:2000,bunny:2000,penguin:2000,turtle:2000,lion:2000,otter:2000,owl:2000,dragon:2000,panda:2000}; /* dueño 12/12: estaban baratos (180–250); ahora 2000 💎 cada uno */
+var PRICE={fox:2000,bunny:2000,penguin:2000,turtle:2000,lion:2000,otter:2000,owl:2000,dragon:2000,panda:2000,wolf:2000}; /* dueño 12/12: estaban baratos (180–250); ahora 2000 💎 cada uno */
 var UNLOCK={}; /* sin regalos: los personajes nuevos solo se compran con gemas (pedido del dueño) */
 /* 🌌 LEGENDARIOS (dueño 8/12): 4 animales de otros planetas, ~30% más fuertes, sin evolución, con 4 cartas propias.
    Se llega por el PORTAL ESTELAR (ganar el nivel 40 del mapa + tener al menos 1 ⭐⭐⭐ Maestro). Cada planeta tiene 5 paradas y en la última
@@ -153,7 +157,7 @@ var LCFX={meteor:'phoenix',lavashield:'fire',magmabite:'claw',crystalburst:'fire
 ATK.magma=1.3; ATK.glacior=1.15; ATK.floralux=1.2; ATK.nebulyx=1.3; SPD.magma=7; SPD.glacior=5; SPD.floralux=6; SPD.nebulyx=8;
 PRICE.magma=PRICE.glacior=PRICE.floralux=PRICE.nebulyx=3000; ELI.star='⭐';
 function beats(a,b){ if(a==='star')return b!=='neutral'; return BEAT[a]===b; }
-var PL=[{sp:'magma',m:'p_volcano',n:'Planeta Volcán',e:'Volcano Planet',pool:['fox','dragon','lion']},{sp:'glacior',m:'p_ice',n:'Planeta de Hielo',e:'Ice Planet',pool:['penguin','turtle','otter']},
+var PL=[{sp:'magma',m:'p_volcano',n:'Planeta Volcán',e:'Volcano Planet',pool:['fox','dragon','lion']},{sp:'glacior',m:'p_ice',n:'Planeta de Hielo',e:'Ice Planet',pool:['penguin','turtle','otter','wolf']},
  {sp:'floralux',m:'p_jungle',n:'Planeta Jungla',e:'Jungle Planet',pool:['owl','bunny','panda']},{sp:'nebulyx',m:'p_nebula',n:'Nebulosa Estelar',e:'Star Nebula',pool:NORM}];
 function pln(i){ return EN()?PL[i].e:PL[i].n; }
 function portalOK(G){ return G.lv>40&&G.mons.some(function(m){ return stg(m)===3; }); }
@@ -545,7 +549,7 @@ function battle(L,P){ var G=st(); css();
  function anim(f,n,sc,ms,fr,dy){ sfx(n); var c=center(f), b=f.el2.querySelector('.cbR-body'), w=b.offsetWidth*(sc||1.5), e=document.createElement('img'), F=fr||[0,1,2,3], k=0, st=(ms||520)/F.length;
   e.className='x-anim'+(n==='shield'?' sh':''); e.src=I+'fx/'+n+F[0]+'.webp'; e.style.left=c[0]+'px'; e.style.top=(c[1]+(dy||0)*b.offsetHeight)+'px'; e.style.width=w+'px'; ar.appendChild(e);
   var t=setInterval(function(){ k++; if(k>=F.length){ clearInterval(t); e.remove(); return; } e.src=I+'fx/'+n+F[k]+'.webp'; },st); }
- var HITFX={fire:'fire',water:'water',nature:'nature',neutral:'star'}, CARDFX={firedash:'claw',flameguard:'fire',breath:'fire',roar:'star',pounce:'punch',snowball:'water',shellbash:'punch',splash:'wave',bubbles:'water',feathers:'nature',wise:'sleep',hop:'vine',claw:'claw',punch:'punch',vine:'vine',wave:'wave',phoenix:'phoenix',tsunami:'tsunami',lava:'fire',whirl:'tsunami',fireball:'fire',ice:'water',tornado:'nature',moon:'star',poison:'poison',star:'fire'};
+ var HITFX={fire:'fire',water:'water',nature:'nature',neutral:'star'}, CARDFX={howl:'tsunami',frostfang:'claw',firedash:'claw',flameguard:'fire',breath:'fire',roar:'star',pounce:'punch',snowball:'water',shellbash:'punch',splash:'wave',bubbles:'water',feathers:'nature',wise:'sleep',hop:'vine',claw:'claw',punch:'punch',vine:'vine',wave:'wave',phoenix:'phoenix',tsunami:'tsunami',lava:'fire',whirl:'tsunami',fireball:'fire',ice:'water',tornado:'nature',moon:'star',poison:'poison',star:'fire'};
  function slash(f,el,k){ anim(f,CARDFX[k]||LCFX[k]||HITFX[el]||'star',1.6,480); return; var c=center(f), u=U(), col=(FXC[el]||FXC.neutral)[1], n=k==='punch'?1:3;
   for(var i=0;i<n;i++)fxAdd('x-sl',c[0]+(i-1)*u*3,c[1]+(i-1)*u*2,'','width:'+(u*22)+'px;height:'+(u*2.2)+'px;background:linear-gradient(90deg,transparent,#fff 40%,'+col+' 60%,transparent);box-shadow:0 0 12px '+col+';--r:'+(-35+i*8)+'deg;animation-delay:'+(i*0.05)+'s');
   if(k==='punch')fxAdd('x-pow',c[0],c[1],'💥','font-size:'+(u*14)+'px'); }
