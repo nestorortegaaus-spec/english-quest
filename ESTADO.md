@@ -258,6 +258,7 @@ Orden: temporadas → paso del plan de la versión paga (1ª temporada al lanzar
 - **Buzón "Escribinos" en el panel de padres** (detrás del PIN, nunca accesible para el chico): tipos "Se trabó algo" / "Sugerencia" / "Otro", texto libre y captura opcional; se adjunta solo info técnica (versión, dispositivo, pantalla, perfil) para reproducir el problema. Se guarda en Firestore y le llega aviso al email de Zokio; el dueño responde desde el panel de administrador y la respuesta aparece en el panel de padres. Botón opcional de WhatsApp con un número de Zokio (NO el personal ni el de MOX). Más adelante: encuesta cortita a los 14 días y al renovar ("¿qué es lo que más le gusta?").
 
 ## Backlog (ideas que quedaron para más adelante)
+- 🔎 **EN COLA (12/12, dueño): "dice SURPRISE y aparece un ENCHUFE"**. Revisado: img/alb/plug.webp es un enchufe (correcto) y "surprise" no tiene figurita (usa 😲). Prueba automática con los 27 juegos de palabras sobre la unidad "Mi Cumpleaños": el enchufe nunca apareció con "surprise". Falta saber en qué juego/pantalla pasó (sospecha: voz atrasada de la pregunta anterior en celular lento, o el "¿Te acordás?" que mezcla palabras de otras unidades). Sumar a la auditoría de 48 h un control de voz vs. dibujo en pantalla (enganchar say() y comparar con la figurita visible) para todos los juegos.
 
 ### 📒 Kit impreso "Zokio Nivel 1" para vender en Mercado Libre (EN COLA, dueño 11/12/2026: "lo dejamos para más adelante")
 - **Idea:** un kit físico que funcione como canal para conseguir clientes de la app. Incluye:
