@@ -105,6 +105,7 @@ le acepte la voz a la nena.
   Se leen en las Galaxias (mundo 5+). Para sumar más: agregar cuentos con sc a STORIES.
 
 ## Estado de features (funcionando)
+- **v491 (12/12)** Maze Quest: personajes caminando +30% más rápido (zorrito 1.6→2.1, nubes 1.1→1.43 base; las nubes siguen más lentas que el zorrito).
 - Camino con niveles, estrellas, vidas (corazones)
 - Lecciones con voz + micrófono
 - Cuentos ilustrados (5 escenas) con narración y traducción ES

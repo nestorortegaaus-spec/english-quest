@@ -69,7 +69,7 @@ function play(level,head){
  var P={x:start.x,y:start.y,dir:'',want:'',sp:4.2};
  var SH=[{k:'sh_grumpy',ai:'chase'},{k:'sh_sneaky',ai:'ahead'},{k:'sh_sleepy',ai:'wander'}].slice(0,level<2?2:3);
  var corners=[[1,1],[C-2,1],[C-2,R-2],[1,R-2]];
- function resetPos(){ P.x=start.x; P.y=start.y; P.dir=''; P.want=''; SH.forEach(function(s,i){ var cc=corners[(i+1)%4], f=nearestOpen(cc[0],cc[1]); s.x=f[0]; s.y=f[1]; s.dir=''; s.home=f; s.sp=1.1+Math.min(0.4,level*0.06); /* nubes más lentas que el personaje (dueño 1/12) */ s.wait=1.2+i*1.2; }); }
+ function resetPos(){ P.x=start.x; P.y=start.y; P.dir=''; P.want=''; SH.forEach(function(s,i){ var cc=corners[(i+1)%4], f=nearestOpen(cc[0],cc[1]); s.x=f[0]; s.y=f[1]; s.dir=''; s.home=f; s.sp=1.43+Math.min(0.52,level*0.08); /* +30% dueño 12/12 */ /* nubes más lentas que el personaje (dueño 1/12) */ s.wait=1.2+i*1.2; }); }
  function nearestOpen(x,y){ for(var r2=0;r2<6;r2++)for(var yy=y-r2;yy<=y+r2;yy++)for(var xx=x-r2;xx<=x+r2;xx++)if(open(xx,yy))return [xx,yy]; return [1,1]; }
  function atCenter(e){ return Math.abs(e.x-Math.round(e.x))<0.001&&Math.abs(e.y-Math.round(e.y))<0.001; }
  function step(e,dt,choose){ var left=e.sp*dt;
@@ -185,7 +185,7 @@ function play(level,head){
    c.save(); c.translate(ax,ay); c.rotate(ang); c.beginPath(); c.moveTo(pz,0); c.lineTo(-pz*0.7,-pz*0.85); c.lineTo(-pz*0.7,pz*0.85); c.closePath(); c.fillStyle='#FFE45C'; c.strokeStyle='#7A3E00'; c.lineWidth=2.5; c.shadowColor='rgba(255,220,80,.9)'; c.shadowBlur=8; c.fill(); c.stroke(); c.restore(); }
   if(msgT>0){ c.save(); c.font='900 '+Math.round(cell*0.9)+'px "EQ Baloo",sans-serif'; c.textAlign='center'; c.lineWidth=5; c.strokeStyle='#4A1E72'; c.fillStyle='#FFE08A'; c.globalAlpha=Math.min(1,msgT); c.strokeText(msg,C*cell/2,R*cell*0.45); c.fillText(msg,C*cell/2,R*cell*0.45); c.restore(); } }
  function loop(t){ if(!GAME.on)return; var dt=Math.min(0.05,(t-last)/1000); last=t;
-  if(!over&&!paused){ corner(); if(P.dir){ LASTD.d=P.dir; LASTD.t=performance.now(); } if(frzT>0)frzT-=dt; if(BOOM){ BOOM.t-=dt; if(BOOM.t<=0)BOOM=null; } ZAP=ZAP.filter(function(z){ z.t-=dt; return z.t>0; }); P.sp=1.6; /* dueño 1/12: más lento todavía (3.7 → 2.8 → 2.3 → 1.9 → 1.6) */ step(P,dt,choosePlayer);
+  if(!over&&!paused){ corner(); if(P.dir){ LASTD.d=P.dir; LASTD.t=performance.now(); } if(frzT>0)frzT-=dt; if(BOOM){ BOOM.t-=dt; if(BOOM.t<=0)BOOM=null; } ZAP=ZAP.filter(function(z){ z.t-=dt; return z.t>0; }); P.sp=2.1; /* dueño 12/12: +30% (era 1.6) · antes 1/12: más lento todavía (3.7 → 2.8 → 2.3 → 1.9 → 1.6) */ step(P,dt,choosePlayer);
    SH.forEach(function(s){ if(s.wait>0){ s.wait-=dt; return; } var sp=s.sp; if(power>0&&!s.dead)s.sp=sp*0.6; if(s.dead)s.sp=sp*1.8; step(s,dt,chooseShadow); s.sp=sp; });
    eat(); hit(); if(power>0)power=Math.max(0,power-dt); if(flash>0)flash=Math.max(0,flash-dt); if(msgT>0)msgT-=dt;
    fruitT+=dt; if(!fruit&&fruitT>14){ fruitT=0; var p=free(); fruit={x:p[0],y:p[1],f:FRUIT[(Math.random()*FRUIT.length)|0],life:9}; } if(fruit){ fruit.life-=dt; if(fruit.life<=0)fruit=null; } }
