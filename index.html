@@ -1772,6 +1772,8 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
       <div class="vc-h">¿Quién te habla?</div>
       <div class="vc-grid" id="vcChars"></div>
       <button class="btn teal" onclick="closeVoice()" style="margin-top:14px">¡Listo! ✓</button>
+      <button class="btn ghost" onclick="voiceFix()" style="margin-top:10px">🔧 No se escucha la voz</button>
+      <div id="vcDiag" style="margin-top:10px;font-size:13px;font-weight:700;color:#5A6488;text-align:left;white-space:pre-line"></div>
     </div>
   </section>
 
@@ -1952,11 +1954,26 @@ var SAY_TOK=0;
 var SAY_KEEP=[];
 function say(t,rate,after){if(muted)return;LAST_SAY=Date.now();SAY_LAST_TXT=t;try{var tok=++SAY_TOK;
  function mk(useV){ var c=vChar(), u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=Math.min(2,(rate||0.85)*c.r); u.pitch=c.p; var v=useV?curVoice():null; if(v){try{u.voice=v;u.lang=v.lang;}catch(e){}} return u; }
- var started=false, u=mk(true); u.onstart=function(){ started=true; }; SAY_KEEP.push(u); if(SAY_KEEP.length>6)SAY_KEEP.shift();
+ var started=false, u=mk(true); u.onstart=function(){ started=true; }; u.onerror=function(e){ try{ if(e&&e.error&&e.error!=='interrupted'&&e.error!=='canceled')window.SAY_ERR=e.error+' ('+new Date().toLocaleTimeString()+')'; }catch(_){} }; SAY_KEEP.push(u); if(SAY_KEEP.length>6)SAY_KEEP.shift();
  try{ speechSynthesis.cancel(); }catch(e){} try{ speechSynthesis.resume(); }catch(e){} try{ speechSynthesis.speak(u); }catch(e){}
  if(after)after();
  setTimeout(function(){ if(started||tok!==SAY_TOK)return; try{ speechSynthesis.cancel(); speechSynthesis.resume(); }catch(e){} var u2=mk(false); u2.onstart=function(){ started=true; }; SAY_KEEP.push(u2); try{ speechSynthesis.speak(u2); }catch(e){} },800);
 }catch(e){}}
+/* 🔧 dueño 12/12 ("se quedó sin voz"): destraba la voz del teléfono, vuelve a la voz Original y muestra qué pasa */
+function voiceFix(){ var d=document.getElementById('vcDiag'); if(!d)return; var L=[];
+ try{ if(!window.speechSynthesis){ d.textContent='❌ Este navegador no tiene voz. Abrí la app con Google Chrome.'; return; }
+  speechSynthesis.cancel(); speechSynthesis.resume(); VOICE.ch='orig'; saveVoice(); try{ renderVoice(); }catch(e){}
+  var vs=speechSynthesis.getVoices(), en=vs.filter(function(v){ return /^en/i.test(v.lang); });
+  L.push('Voces del teléfono: '+vs.length+' (en inglés: '+en.length+')');
+  if(window.SAY_ERR)L.push('Último error de voz: '+SAY_ERR);
+  d.textContent=L.join('\n')+'\nProbando…';
+  var ok=false, u=new SpeechSynthesisUtterance('Hello! Can you hear me?'); u.lang='en-US'; u.rate=0.9;
+  u.onstart=function(){ ok=true; }; u.onerror=function(e){ L.push('Error: '+(e.error||'desconocido')); };
+  SAY_KEEP.push(u); speechSynthesis.speak(u);
+  setTimeout(function(){ L.push(ok?'✅ La app mandó a hablar a la voz. Si no escuchaste nada: subí el volumen MULTIMEDIA (no el del timbre) y sacá el modo silencio.'
+   :'❌ La voz del teléfono no arranca. Probá: 1) cerrá la app del todo y abrila de nuevo; 2) Ajustes del teléfono → buscá "Texto a voz" → motor de Google → instalá los datos de voz Inglés (Estados Unidos) y tocá "Escuchar un ejemplo"; 3) actualizá "Servicios de voz de Google" en Play Store.');
+   d.textContent=L.join('\n'); },2500);
+ }catch(e){ d.textContent='Error: '+e.message; } }
 var VPREV='screen';
 function openVoice(){sTap();unlockSpeech();var on=document.querySelector('.screen.on');VPREV=on?on.id:'s-path';renderVoice();show('s-voice');}
 function closeVoice(){sTap();renderPath();show(VPREV==='s-voice'?'s-path':VPREV);}
@@ -3332,7 +3349,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v486';
+var APP_VER='12/12 · v487';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
