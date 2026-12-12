@@ -384,6 +384,11 @@ body.mic-on .screen.on{box-shadow:inset 0 0 0 7px #2FBF5B;transition:box-shadow 
 /* CASA DE AMIGOS */
 .isl-ov{position:fixed;inset:0;z-index:70;background:#5ec8ea;display:flex;justify-content:center;align-items:center;overflow:hidden;font-family:'EQ Baloo',sans-serif;}
 .isl-w{position:relative;background:url(img/isla/bg.jpg) center/cover;flex:none;overflow:hidden;}
+/* ⚡ dueño 12/12 (la isla iba lenta): los personajes que caminan cambian de dibujo varias veces por segundo; con la sombra "drop-shadow" el teléfono
+   tenía que recalcularla en cada cuadro. Ahora van sin esa sombra (los que no se mueven la conservan) y la isla calcula sus cambios en su propia capa. */
+.isl-w{contain:layout paint;}
+.isl-np img,.isl-fox img,.isl-an img,.isl-wk img{filter:none!important;}
+.isl-np,.isl-fox,.isl-an,.isl-wk{will-change:left,top;}
 .isl-gr{position:absolute;left:0;right:0;top:34%;bottom:14%;}
 .isl-o{position:absolute;transform:translate(-50%,-78%);cursor:pointer;} .isl-o img{width:100%;display:block;filter:drop-shadow(0 4px 4px rgba(40,60,40,.25));}
 .isl-o.bld:active img,.isl-o.plot:active img{transform:scale(.95);} .isl-o.ripe img{animation:islBob 1.4s ease-in-out infinite;} .isl-o.plot.glow img{filter:drop-shadow(0 0 10px #7cff6a) drop-shadow(0 0 4px #fff);animation:islBob 1s infinite;}
@@ -2173,7 +2178,7 @@ function byLv(a){return a.slice().sort(function(x,y){return (UNITS[x].lv-UNITS[y
 /* palabras con dos significados: la figurita es de uno solo (orange=color, wave=ola, saw=serrucho); con el emoji del otro significado se usa el emoji */
 var ART_ALT={orange:'🍊',wave:'👋',saw:'👀'};
 function wArt(w){ try{ if(!w||!w.en||typeof albArt!=='function')return ''; var k=String(w.en).toLowerCase(); if(ART_ALT[k]&&w.e===ART_ALT[k])return ''; return albArt(w.en); }catch(e){ return ''; } }
-function wPic(w){ var s=wArt(w); return s?'<img class="wpic" src="'+s+'" alt="" draggable="false">':((w&&w.e)||''); }
+function wPic(w){ var s=wArt(w); return s?'<img class="wpic" decoding="async" src="'+s+'" alt="" draggable="false">':((w&&w.e)||''); }
 function picW(ws,min){ var f=ws.filter(function(w){return !w.np||wArt(w);}); return f.length>=(min||4)?f:ws; } /* para juegos de solo dibujo; si quedan muy pocas, usa todas */
 /* palabras nuevas o difíciles primero (para rotar) */
 function prioW(ws){ var h=(S&&S.hist)||{}; return shuffle(ws).map(function(w,i){var x=h[w.en],k=!x?0:(x[1]>=x[0]?1:2);return {w:w,k:k,i:i};}).sort(function(a,b){return a.k-b.k||a.i-b.i;}).map(function(o){return o.w;}); }
@@ -3377,7 +3382,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v496';
+var APP_VER='12/12 · v497';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3732,7 +3737,7 @@ function blinkLoop(){ clearTimeout(window._blinkT); window._blinkT=setTimeout(fu
 function friendHTML(f,cls){ var h=hData(), w=wearOf(f.id);
  return '<div class="'+cls+'">'+dressWrap('gen','<img src="img/friend_'+f.id+'.png" alt="" onerror="this.outerHTML=\'<b class=fe>'+f.e+'</b>\'">',w)+'</div>'; }
 function homeNeedsAttention(){ try{var h=hData(); return h.own.some(function(id){var p=h.pets[id];petTick(p);return p.stage===0||petMood(p)!=='happy'||petReady(p);});}catch(e){return false;} }
-function openHome(){ sTap(); unlockSpeech(); HOME_SEL=null; blinkLoop(); Object.keys(POSE_SETS).forEach(function(id){Object.keys(POSE_SETS[id]).forEach(function(st){preloadPoses('img/pet/'+id+'_'+st);});}); var h=hData(); h.own.forEach(function(id){petTick(h.pets[id]);}); save(); renderHome(); show('s-home');
+function openHome(){ sTap(); unlockSpeech(); HOME_SEL=null; blinkLoop(); var h=hData(); /* dueño 12/12 (app lenta): antes precargaba ~300 dibujos de TODAS las mascotas (12 MB) cada vez que entraba a la Casa; ahora solo las suyas */ h.own.forEach(function(id){ if(POSE_SETS[id])Object.keys(POSE_SETS[id]).forEach(function(st){preloadPoses('img/pet/'+id+'_'+st);}); }); h.own.forEach(function(id){petTick(h.pets[id]);}); save(); renderHome(); show('s-home');
  var f=friendById(h.cur), p=pet(), m=p?petMood(p):''; if(p)setTimeout(function(){ if(petReady(p)&&m==='happy')homeSay('I am big now! I want to play with other friends!','¡Ya soy grande! ¡Quiero ir a jugar con otros amigos!'); else petTalk('need',m); },350); setTimeout(maybePostcard,2500);
  if(window.petProactiveReset)petProactiveReset(7000); clearInterval(window._petIv); window._petIv=setInterval(function(){ if(!document.getElementById('s-home').classList.contains('on')){clearInterval(window._petIv);return;} petIdle(); },2600); }
 function homeSay(t,es){ if(window.petProactiveReset)petProactiveReset(12000); mouthFlap(Math.min(8,2+Math.round(String(t).length/5))); var b=document.getElementById('hmBub'); if(b){b.innerHTML='';b.appendChild(document.createTextNode(t));if(es){var sm=document.createElement('small');sm.textContent=es;b.appendChild(sm);}b.classList.remove('on');void b.offsetWidth;b.classList.add('on');} say(t); }
@@ -3779,7 +3784,7 @@ function renderHome(){
 }
 function homeRowHTML(h){ var html='';
 html+='<div class="hm-h2"><b>👥 Mis amigos <small>('+h.own.length+'/'+MAX_PETS+')</small></b><button onclick="sTap();var r=document.querySelector(\'.hm-row\');r.classList.toggle(\'all\');this.textContent=r.classList.contains(\'all\')?\'Ver menos ←\':\'Ver todos →\'">Ver todos →</button></div><div class="hm-row">'+FRIENDS.slice().sort(function(a,b){ function rk(x){ return x.id===h.cur?0:h.own.indexOf(x.id)>=0?1:2; } return rk(a)-rk(b)||FRIENDS.indexOf(a)-FRIENDS.indexOf(b); }).map(function(x){var own=h.own.indexOf(x.id)>=0, pp=own?h.pets[x.id]:null, alert=own&&(pp.stage===0||petMood(pp)!=='happy');
-   return '<button class="hm-fr'+(x.id===h.cur?' on':'')+(own?'':' lock')+(x.ap?' ap':'')+'" onclick="homePick(\''+x.id+'\')">'+(alert?'<em>!</em>':'')+(x.ap?'<i class="hm-apb">🪐</i>':'')+(own&&x.id===buddyId()?'<i class="hm-bag">🎒</i>':'')+(own&&pp.stage===0?'<div class="hm-mini">'+eggHTML(x.id)+'</div>':own&&petArt(x.id,pp.stage)?'<div class="hm-mini"><img src="'+petArt(x.id,pp.stage)+'_idle.webp" alt=""></div>':own?friendHTML(x,'hm-mini'):(x.ap?'<div class="hm-mini">'+eggHTML(x.id)+'</div>':'<div class="hm-mini"><img src="'+(NEW_FRIENDS.indexOf(x)>=0?'img/pet/'+x.id+'_1_idle.webp':'img/friend_'+x.id+'.png')+'" alt=""></div>'))+'<span>'+(own?x.n:apLocked(x)?'🔒 '+x.wn+' 🌍':x.ex?(gradHas(x.id)?'🎓 '+x.n:exShop()?friendPrice(x)+' 💎':'🎓 ???'):x.p?x.p+' 💎':'Gratis')+'</span></button>';}).join('')+'</div>';
+   return '<button class="hm-fr'+(x.id===h.cur?' on':'')+(own?'':' lock')+(x.ap?' ap':'')+'" onclick="homePick(\''+x.id+'\')">'+(alert?'<em>!</em>':'')+(x.ap?'<i class="hm-apb">🪐</i>':'')+(own&&x.id===buddyId()?'<i class="hm-bag">🎒</i>':'')+(own&&pp.stage===0?'<div class="hm-mini">'+eggHTML(x.id)+'</div>':own&&petArt(x.id,pp.stage)?'<div class="hm-mini"><img src="'+petArt(x.id,pp.stage)+'_idle.webp" alt=""></div>':own?friendHTML(x,'hm-mini'):(x.ap?'<div class="hm-mini">'+eggHTML(x.id)+'</div>':'<div class="hm-mini"><img src="'+(NEW_FRIENDS.indexOf(x)>=0?'img/pet/'+x.id+'_1_idle.webp':'img/friend_'+x.id+'_s.webp')+'" alt=""></div>'))+'<span>'+(own?x.n:apLocked(x)?'🔒 '+x.wn+' 🌍':x.ex?(gradHas(x.id)?'🎓 '+x.n:exShop()?friendPrice(x)+' 💎':'🎓 ???'):x.p?x.p+' 💎':'Gratis')+'</span></button>';}).join('')+'</div>';
   if(h.grads&&h.grads.length)html+='<div class="hm-h">🎓 Amigos que crecieron <small style="font-weight:700;opacity:.7">· tocá uno para leer sus postales</small></div><div class="gr-wall">'+h.grads.map(function(g,gi){return '<button class="gr-ph" onclick="gradMail('+gi+')">'+(g.un?'<em class="gr-un">💌 '+g.un+'</em>':'')+'<img src="'+gradImg(g.id)+'" alt=""><b>'+g.n+'</b><small>'+g.days+' días cuidado'+'</small><i class="gr-pcn">💌 '+(g.pc||0)+' postal'+((g.pc||0)===1?'':'es')+'</i></button>';}).join('')+'</div>'; 
  return html; }
 /* cuando ya se despidió toda la 1ª generación, se acabaron las sorpresas: los amigos sorpresa que no le tocaron pasan a la tienda */
@@ -5294,7 +5299,7 @@ if('serviceWorker' in navigator){
 <script src="food.js?v=16"></script>
 <script src="toys.js?v=2"></script>
 <script src="petfx.js?v=1"></script>
-<script src="album.js?v=57"></script>
+<script src="album.js?v=58"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=5"></script>
 <script src="weekly.js?v=8"></script>

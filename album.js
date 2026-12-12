@@ -115,7 +115,7 @@ function practiced(w){ return !!(S.hist&&S.hist[w.en]); }
 function pageOpen(P){ var a=S.alb||{own:{}}; return P.w.some(function(w){ return practiced(w)||a.own[w.en]||inTray(w.en); }); } /* si tiene una figurita para pegar ahí, la página se abre */
 function repTotal(){ var r=A().rep; return Object.keys(r).reduce(function(s,k){return s+r[k];},0); }
 function q(t){ return String(t).replace(/'/g,''); }
-function sticker(w,shiny){ return '<div class="ab-st'+(shiny?' shiny':'')+'"><img class="ab-fr" src="'+UI+(shiny?'gold':'frame')+'.webp" alt=""><img class="ab-art" src="'+artSrc(w)+'" alt=""><span class="ab-w">'+w.en+'</span>'+(shiny?'<i class="ab-glint"></i>':'')+'</div>'; }
+function sticker(w,shiny){ return '<div class="ab-st'+(shiny?' shiny':'')+'"><img class="ab-fr" src="'+UI+(shiny?'gold':'frame')+'.webp" alt=""><img loading="lazy" decoding="async" class="ab-art" src="'+artSrc(w)+'" alt=""><span class="ab-w">'+w.en+'</span>'+(shiny?'<i class="ab-glint"></i>':'')+'</div>'; }
 
 /* ⭐ entrega de una figurita. Devuelve 'new' | 'rep' */
 /* las figuritas nuevas NO se pegan solas: van a la BANDEJA (a.tray) y la nena las pega arrastrándolas a su lugar */
@@ -184,7 +184,7 @@ function goTray(en){ var a=A(); if(!a.tray.length){ VIEW='index'; draw(); setTim
 function draw(){ if(!OV)return; var a=A(), P=pages(), h='';
  if(VIEW==='index'){ var n=count(), T=allW().length;
   h+=head('Mi álbum');
-  if(a.tray.length)h+='<button class="ab-paste-bn" id="abGoTray"><span class="ab-pb-st">'+a.tray.slice(0,3).map(function(t){ return '<img src="'+artSrc({en:t.en})+'" alt="">'; }).join('')+'</span><b>¡Tenés '+a.tray.length+' figurita'+(a.tray.length>1?'s':'')+' para pegar!</b><small>Tocá acá 👆</small></button>';
+  if(a.tray.length)h+='<button class="ab-paste-bn" id="abGoTray"><span class="ab-pb-st">'+a.tray.slice(0,3).map(function(t){ return '<img loading="lazy" decoding="async" src="'+artSrc({en:t.en})+'" alt="">'; }).join('')+'</span><b>¡Tenés '+a.tray.length+' figurita'+(a.tray.length>1?'s':'')+' para pegar!</b><small>Tocá acá 👆</small></button>';
   h+='<div class="ab-cover"><img src="'+UI+'cover.webp" alt=""><div class="ab-cv-t"><b>'+n+'</b><span>de '+T+' figuritas</span><div class="ab-bar"><i style="width:'+Math.round(n/Math.max(1,T)*100)+'%"></i></div><small>¡Pronto llegan figuritas nuevas!</small></div></div>';
   var pend=function(Pg){ return a.tray.filter(function(t){ return Pg.w.some(function(w){ return w.en===t.en; }); }).length; }, ord=P.map(function(_,i){ return i; }).sort(function(x,y){ return (pend(P[y])>0)-(pend(P[x])>0)||x-y; });
   h+='<div class="ab-pages">'+ord.map(function(i){ var Pg=P[i], c=pageCount(Pg), open=pageOpen(Pg), done=a.done[Pg.u], pn=pend(Pg);
@@ -194,12 +194,12 @@ function draw(){ if(!OV)return; var a=A(), P=pages(), h='';
   /* opción B: el lugar vacío muestra la PALABRA en inglés (en el mundo 1 también la silueta suave); tras 2 errores, la silueta y titila */
   var w1=(S.world||1)<=1;
   h+='<div class="ab-paper'+(a.done[Pg.u]?' done':'')+'">'+(a.done[Pg.u]?'<img class="ab-done" src="'+UI+'badge.webp" alt="">':'')+'<div class="ab-grid">'+Pg.w.map(function(w,k){ var o=a.own[w.en], hint=(a.miss[w.en]||0)>=2;
-   return o?'<button class="ab-slot got" data-k="'+k+'">'+sticker(w,o===2)+'</button>':'<button class="ab-slot word'+(hint?' hint':'')+'" data-k="'+k+'" data-en="'+q(w.en)+'">'+((w1||hint)?'<img class="ab-sil" src="'+artSrc(w)+'" alt="">':'')+'<b class="ab-sw">'+w.en+'</b><span class="ab-num">'+(k+1)+'</span></button>'; }).join('')+'</div>'
+   return o?'<button class="ab-slot got" data-k="'+k+'">'+sticker(w,o===2)+'</button>':'<button class="ab-slot word'+(hint?' hint':'')+'" data-k="'+k+'" data-en="'+q(w.en)+'">'+((w1||hint)?'<img loading="lazy" decoding="async" class="ab-sil" src="'+artSrc(w)+'" alt="">':'')+'<b class="ab-sw">'+w.en+'</b><span class="ab-num">'+(k+1)+'</span></button>'; }).join('')+'</div>'
    +'<div class="ab-nav"><button class="btn ghost" id="abPrev">← Anterior</button><button class="btn ghost" id="abNext">Siguiente →</button></div></div>';
   if(a.tray.length){ var here=a.tray.filter(function(t){ return Pg.w.some(function(w){return w.en===t.en;}); }), other=a.tray.filter(function(t){ return here.indexOf(t)<0; });
    h+='<div class="ab-tray"><div class="ab-tray-h">🃏 Para pegar: <b>arrastrá</b> cada figurita a su palabra</div><div class="ab-tray-row">'
-    +here.map(function(t){ return '<div class="ab-ti" data-en="'+q(t.en)+'"><div class="ab-st'+(t.sh?' shiny':'')+'"><img class="ab-fr" src="'+UI+(t.sh?'gold':'frame')+'.webp" alt=""><img class="ab-art" src="'+artSrc({en:t.en})+'" alt=""></div></div>'; }).join('')
-    +other.map(function(t){ var pi=pageIdx(t.en); return '<button class="ab-ti other" data-go="'+pi+'"><img src="'+artSrc({en:t.en})+'" alt=""><small>👉 '+(P[pi]?P[pi].n:'')+'</small></button>'; }).join('')
+    +here.map(function(t){ return '<div class="ab-ti" data-en="'+q(t.en)+'"><div class="ab-st'+(t.sh?' shiny':'')+'"><img class="ab-fr" src="'+UI+(t.sh?'gold':'frame')+'.webp" alt=""><img loading="lazy" decoding="async" class="ab-art" src="'+artSrc({en:t.en})+'" alt=""></div></div>'; }).join('')
+    +other.map(function(t){ var pi=pageIdx(t.en); return '<button class="ab-ti other" data-go="'+pi+'"><img loading="lazy" decoding="async" src="'+artSrc({en:t.en})+'" alt=""><small>👉 '+(P[pi]?P[pi].n:'')+'</small></button>'; }).join('')
     +'</div><button class="ab-all" id="abAll">Pegar todas</button></div>'; }
  }
  OV.innerHTML='<div class="ab-box'+(VIEW==='page'&&a.tray.length?' wtray':'')+'">'+h+'</div>';
@@ -237,7 +237,7 @@ function openTrade(){ var a=A(), rt=repTotal();
  var miss=allW().filter(function(w){ return !a.own[w.en]&&!inTray(w.en)&&learned(w); });
  var reps=[]; Object.keys(a.rep).forEach(function(k){ for(var i=0;i<a.rep[k];i++)reps.push(k); });
  function wOf(en){ return allW().find(function(x){return x.en===en;}); }
- var slots=''; for(var i=0;i<5;i++){ var w=reps[i]&&wOf(reps[i]); slots+='<div class="ab-ts'+(w?' on':'')+'">'+(w?'<img src="'+artSrc(w)+'" alt="">':'<b>?</b>')+'</div>'; }
+ var slots=''; for(var i=0;i<5;i++){ var w=reps[i]&&wOf(reps[i]); slots+='<div class="ab-ts'+(w?' on':'')+'">'+(w?'<img loading="lazy" decoding="async" src="'+artSrc(w)+'" alt="">':'<b>?</b>')+'</div>'; }
  var ready=rt>=5&&miss.length;
  var box=document.createElement('div'); box.className='ab-pack';
  box.innerHTML='<div class="ab-pack-in tr"><h2>🔁 Cambiá tus repetidas</h2>'
@@ -245,7 +245,7 @@ function openTrade(){ var a=A(), rt=repTotal();
   +'<p class="ab-trtxt"><b>5 repetidas</b> = <b>1 figurita nueva</b> que vos elegís</p>'
   +(ready?'<button class="btn sun ab-go" id="abTrGo">🎁 ¡Elegir mi figurita!</button>'
    :'<div class="ab-tr-no">'+(rt<5?'Tenés <b>'+rt+'</b> de 5. Te faltan <b>'+(5-rt)+'</b> 🙂<br><small>Las repetidas salen de los sobres 🎁</small>':'¡Ya tenés todas las figuritas de los temas que practicaste! 🎉')+'</div>')
-  +(reps.length?'<div class="ab-myrep"><small>Tus repetidas</small><div>'+Object.keys(a.rep).map(function(k){ var w=wOf(k); return w?'<span><img src="'+artSrc(w)+'" alt=""><i>×'+a.rep[k]+'</i></span>':''; }).join('')+'</div></div>':'')
+  +(reps.length?'<div class="ab-myrep"><small>Tus repetidas</small><div>'+Object.keys(a.rep).map(function(k){ var w=wOf(k); return w?'<span><img loading="lazy" decoding="async" src="'+artSrc(w)+'" alt=""><i>×'+a.rep[k]+'</i></span>':''; }).join('')+'</div></div>':'')
   +'<button class="btn ghost" id="abTrX">Cerrar</button></div>';
  OV.appendChild(box); box.querySelector('#abTrX').onclick=function(){ box.remove(); };
  var go=box.querySelector('#abTrGo'); if(go)go.onclick=function(){ try{sTap();}catch(e){}
@@ -254,8 +254,8 @@ function openTrade(){ var a=A(), rt=repTotal();
   box.querySelector('.ab-pack-in').innerHTML='<h2>🎁 ¿Cuál querés?</h2><p class="ab-trtxt">Las que brillan son las que <b>te faltan</b>. Tocá una 👇</p><div class="ab-tr-list">'
    +secs.map(function(P){ var nm=P.w.filter(function(w){return miss.indexOf(w)>=0;}).length;
     return '<div class="ab-tr-sec"><div class="ab-tr-h">📖 '+P.n+' <small>te falta'+(nm>1?'n ':' ')+nm+'</small></div><div class="ab-tr-row">'+P.w.map(function(w){ var i=miss.indexOf(w);
-     if(i<0)return '<div class="ab-tr-own"><img src="'+artSrc(w)+'" alt=""><i>✓</i></div>';
-     return '<button class="ab-tr" data-i="'+i+'"><img class="ab-sil2" src="'+artSrc(w)+'" alt=""><span class="ab-tr-w">'+w.en+'</span><em>¡Te falta!</em></button>'; }).join('')+'</div></div>'; }).join('')
+     if(i<0)return '<div class="ab-tr-own"><img loading="lazy" decoding="async" src="'+artSrc(w)+'" alt=""><i>✓</i></div>';
+     return '<button class="ab-tr" data-i="'+i+'"><img loading="lazy" decoding="async" class="ab-sil2" src="'+artSrc(w)+'" alt=""><span class="ab-tr-w">'+w.en+'</span><em>¡Te falta!</em></button>'; }).join('')+'</div></div>'; }).join('')
    +'</div><button class="btn ghost" id="abTrX2">Volver</button>';
   box.querySelector('#abTrX2').onclick=function(){ box.remove(); openTrade(); };
   box.querySelectorAll('.ab-tr').forEach(function(b){ b.onclick=function(){ var w=miss[+b.dataset.i]; var need=5;
