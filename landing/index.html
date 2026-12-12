@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zokio · Inglés para chicos que se gana jugando</title>
+<title>Zokio · Tu socio para aprender inglés</title>
 <meta name="description" content="Zokio: los chicos aprenden inglés, ganan gemas y desbloquean juegos, cuidan mascotas que crecen, recorren mundos temáticos y reciben diplomas. 14 días gratis, sin tarjeta y sin débito automático.">
 <meta property="og:title" content="Zokio · Inglés que se gana jugando">
 <meta property="og:description" content="Aprenden inglés, ganan gemas y desbloquean juegos. 14 días gratis, sin tarjeta.">
-<meta property="og:image" content="img/hero.webp">
+<meta property="og:image" content="img/og_hero.webp">
 <meta name="theme-color" content="#5B3FD1">
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" href="../icon-192.png">
@@ -35,17 +35,20 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .logo img{width:40px;height:40px;border-radius:12px;}
 nav .btn{font-size:15px;padding:10px 16px;border-radius:14px;}
 /* hero */
-.hero{background:radial-gradient(1200px 600px at 75% 30%,#7E5CF5 0%,#5B3FD1 45%,#3A1F9E 100%);color:#fff;position:relative;overflow:hidden;}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding-top:56px;padding-bottom:80px;}
-.hero h1{font-size:clamp(44px,6.6vw,78px);line-height:.98;margin:0 0 16px;font-weight:800;letter-spacing:-1px;}
-.hero h1 em{font-style:normal;color:var(--sun);}
-.hero p.lead{font-size:clamp(19px,2.2vw,24px);margin:0 0 26px;opacity:.95;font-weight:700;}
-.ctas{display:flex;gap:14px;flex-wrap:wrap;}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
-.badges span{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);padding:7px 13px;border-radius:999px;font-weight:900;font-size:15px;}
-.hero-art{position:relative;}
-.hero-art .pic img{display:block;width:100%;height:auto;aspect-ratio:1/1;}
-.hero-art .pic{border-radius:40px;overflow:hidden;box-shadow:0 30px 60px rgba(20,5,70,.45);transform:rotate(2deg);border:6px solid rgba(255,255,255,.9);}
+.hero{background:linear-gradient(180deg,#2E86EE 0%,#3F9CF7 220px,#46A4FB 100%);color:#fff;position:relative;overflow:hidden;text-align:center;}
+.hero .top{position:relative;z-index:2;padding:26px 18px 0;}
+.hero .zk{font-family:'YB';font-weight:800;font-size:clamp(78px,13vw,132px);line-height:1;margin:0;letter-spacing:4px;color:var(--sun);-webkit-text-stroke:clamp(6px,1vw,9px) #5B2BB5;paint-order:stroke fill;text-shadow:0 7px 0 #3A1A86,0 14px 22px rgba(20,10,60,.35);}
+.hero .zk span{color:#FF7A1A;}
+.hero .hz-tag{font-family:'YB';font-weight:800;font-size:clamp(25px,4vw,38px);line-height:1.1;margin:8px 0 0;text-shadow:0 3px 0 #2A5FB8,0 4px 12px rgba(0,0,40,.35);}
+.hero .hz-sub{font-weight:700;font-size:clamp(15.5px,2.2vw,20px);line-height:1.3;margin:6px auto 0;max-width:560px;color:#EAF4FF;text-wrap:balance;text-shadow:0 2px 6px rgba(0,30,90,.45);}
+.hero .go{margin-top:16px;font-size:clamp(22px,3.4vw,28px);padding:14px 40px 12px;border-radius:40px;border:4px solid #fff;text-transform:none;background:linear-gradient(180deg,#FFE45C,#FFB020);color:#4A2C00;box-shadow:0 6px 0 #C7780A,0 12px 20px rgba(0,0,50,.3);}
+.hero-art{position:relative;max-width:620px;margin:-18px auto 0;container-type:inline-size;}
+.hero-art img{display:block;width:100%;height:auto;aspect-ratio:1/1;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%);}
+@media (min-width:640px){.hero-art img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 16%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect;}}
+.hero-art .bub{position:absolute;left:44%;top:22.5%;background:#fff;border:4px solid #3A1A86;border-radius:30px;padding:1.4cqw 2.8cqw 1.1cqw;font-family:'YB';font-weight:800;font-size:4.2cqw;line-height:1;color:#3A1A86;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,40,.25);}
+.hero-art .bub:before,.hero-art .bub:after{content:'';position:absolute;width:0;height:0;border-style:solid;}
+.hero-art .bub:before{left:6.4cqw;bottom:-4.2cqw;border-width:4.2cqw 0 0 3cqw;border-color:#3A1A86 transparent transparent transparent;}
+.hero-art .bub:after{left:6.9cqw;bottom:-2.9cqw;border-width:3cqw 0 0 2.1cqw;border-color:#fff transparent transparent transparent;}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .spark{position:absolute;font-size:28px;opacity:.75;animation:tw 4s ease-in-out infinite;pointer-events:none;}
 @keyframes tw{0%,100%{transform:scale(.7) rotate(0);opacity:.35}50%{transform:scale(1.15) rotate(20deg);opacity:.9}}
@@ -186,9 +189,7 @@ footer{text-align:center;padding:26px 18px;color:var(--ink2);font-weight:700;fon
 .pane ol{padding-left:20px;margin:6px 0 18px;font-weight:700;} .pane li{margin-bottom:6px;}
 .md .btn{width:100%;}
 @media (max-width:900px){
-  .hero .wrap{grid-template-columns:1fr;padding-top:34px;padding-bottom:70px;text-align:center;}
   .ctas,.badges{justify-content:center;}
-  .hero-art{max-width:340px;margin:0 auto;}
   section{padding:60px 0;}
   .h2{margin-bottom:28px;}
   .difs{grid-template-columns:1fr 1fr;gap:12px;}
@@ -216,7 +217,6 @@ footer{text-align:center;padding:26px 18px;color:var(--ink2);font-weight:700;fon
   .science{flex-direction:column;text-align:center;}
 }
 @media (max-width:420px){
-  .hero .ctas .btn{width:100%;}
   .mq div{font-size:18px;}
 }
 .swp{display:none;font-size:15px!important;margin-top:8px!important;}
@@ -232,20 +232,15 @@ footer{text-align:center;padding:26px 18px;color:var(--ink2);font-weight:700;fon
 </nav>
 
 <header class="hero">
-  <span class="spark" style="top:12%;left:4%">✨</span><span class="spark" style="top:70%;left:46%;animation-delay:-1.5s">💎</span><span class="spark" style="top:8%;left:52%;animation-delay:-2.6s">⭐</span>
-  <div class="wrap">
-    <div>
-      <h1>Inglés que se <em>gana</em> jugando.</h1>
-      <p class="lead">Aprenden palabras, ganan gemas 💎 y desbloquean juegos, mascotas, mundos y diplomas.</p>
-      <div class="ctas">
-        <button class="btn b-sun js-dl">Empezar gratis</button>
-        <a class="btn b-ghost" href="#precios">Ver precios</a>
-      </div>
-      <div class="badges"><span>✓ 14 días gratis</span><span>✓ Sin tarjeta</span><span>✓ Sin débito automático</span><span>✓ Sin publicidad</span></div>
-    </div>
-    <div class="hero-art">
-      <div class="pic"><img src="img/hero.webp" width="720" height="720" alt="Zokio, el zorrito, saludando junto a sus amigos animales"></div>
-    </div>
+  <div class="top">
+    <h1 class="zk">ZOK<span>I</span>O</h1>
+    <p class="hz-tag">Tu socio para aprender inglés</p>
+    <p class="hz-sub">Lecciones, cuentos y juegos para chicos de 6 a 12 años</p>
+    <button class="btn go js-dl">Probá gratis</button>
+  </div>
+  <div class="hero-art">
+    <img src="img/hero.webp" width="720" height="720" alt="Zokio, el zorrito, saludando junto a sus amigos animales">
+    <div class="bub" aria-hidden="true">¡Hola, socio!</div>
   </div>
   <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 70 480 0 720 26 C 960 52 1200 6 1440 30 L1440 60 L0 60 Z" fill="#22134F"/></svg>
 </header>
