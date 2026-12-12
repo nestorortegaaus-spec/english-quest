@@ -19,7 +19,7 @@ window.startListenCount=function(u,lv){
  var pool=shuffle(OBJ.map(function(o){ return {en:o[0],es:o[1],e:o[2],pl:o[3],pes:o[4]}; }));
  var maxN=lv<=1?3:lv===2?4:5, R=Math.min(8,5+lv), r=0, first=0, NO=lv>=3?4:3;
  function card(w,n){ return {w:w,n:n,txt:(n===1?'one '+w.en:NUM[n]+' '+w.pl),es:(n===1?'un/una '+w.es:NUMES[n]+' '+w.pes)}; }
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){ finishGameNode('👂 ¡Qué buena oreja!','Elegiste bien '+R+' veces ('+first+' a la primera) 🎧'); return; }
   var w=pool[r%pool.length], n=1+((Math.random()*maxN)|0), ok=card(w,n), opts=[ok], tries=0, guard=0;
   while(opts.length<NO&&guard++<40){ var c=Math.random()<0.6?card(w,1+((Math.random()*maxN)|0)):card(pickR(pool),n); if(!opts.some(function(o){return o.w===c.w&&o.n===c.n;}))opts.push(c); }
@@ -54,7 +54,7 @@ window.GRP=GRP;
 window.startOddOne=function(u,lv){
  lv=lv||1; var host=gSetup('🕵️ El intruso · Nivel '+lv);
  var R=Math.min(8,5+lv), r=0, first=0, order=shuffle(GRP.slice());
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){ finishGameNode('🕵️ ¡Sos una detective!','Encontraste '+R+' intrusos ('+first+' a la primera) 🔍'); return; }
   var g=order[r%order.length], other=pickR(GRP.filter(function(x){return x!==g;})), three=shuffle(g[2].slice()).slice(0,3), odd=pickR(other[2]), opts=shuffle(three.concat([odd])), tries=0;
   host.innerHTML='<div class="g2 oo"><div class="g2-sub">🕵️ ¿Cuál <b>no va</b> con los demás? · Which one is different?</div>'

@@ -154,7 +154,7 @@ window.lqReview=function(){ seed(); var list=dueList().slice(0,10);
   host.innerHTML='<div class="dc-done"><div class="dc-big">🧠</div><h2>¡Repaso de hoy listo!</h2><p>Te acordaste de <b>'+okN+' de '+list.length+'</b> palabras.</p>'
    +'<p>Palabras firmes (que ya no se te olvidan): <b>'+firmN()+'</b> 💪</p><div class="dc-ws rv-ws">'+list.map(function(en){ var f=info(en); return '<button onclick="say(\''+q1(en)+'\')"><b>'+(f.isP?'💬':PIC(f.w))+'</b><span>'+esc(en)+'</span><small>'+(miss[en]?'🔁 vuelve mañana':'✅ ¡bien!')+'</small></button>'; }).join('')+'</div>'
    +(first?'<div class="rewpill rv-prize">✅ ¡Misión cumplida! <b>💎 '+MIS_G+'</b></div>':'')+'<button class="btn teal" onclick="exitGame()">¡Genial! →</button></div>'; }
- function next(){ if(!GAME.on)return; try{ speechSynthesis.cancel(); }catch(e){} /* dueño 12/12: que la voz de la palabra anterior no suene sobre el dibujo nuevo */ if(qi>=Q.length)return fin(); var q=Q[qi], f=q.f, w=f.w, done=false; gScore(Math.min(qi+1,total)+'/'+total);
+ function next(){ if(!GAME.on)return; sayCut(); /* dueño 12/12: que la voz de la palabra anterior no suene sobre el dibujo nuevo */ if(qi>=Q.length)return fin(); var q=Q[qi], f=q.f, w=f.w, done=false; gScore(Math.min(qi+1,total)+'/'+total);
   function res(ok){ if(done)return; done=true; if(!miss[w.en]&&!q.again)markWord(w,ok); if(ok){ if(!miss[w.en])okN++; burst(12); } else { miss[w.en]=1; if(!q.again){ Q.push({f:f,t:q.t==='spell'?'toEn':q.t==='listen'?'toEn':'listen',again:1}); total++; } }
    var fb=document.getElementById('lqF'); if(fb)fb.innerHTML=(ok?'✅ ':'💡 ')+'<b>'+esc(w.en)+'</b> = '+esc(w.es); try{ say(w.en); }catch(e){} qi++; GAME.timer=setTimeout(next,ok?2100:2800); }
   var head='', body='<div class="lq-rb" id="lqB"></div>';

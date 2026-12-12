@@ -32,7 +32,7 @@ window.startBuildMonster=function(u,lv){
   var lo=k==='legs'?2:k==='arms'?2:k==='horns'?0:1, hi=k==='legs'?6:k==='arms'?4:k==='horns'?3:5, out=[];
   for(var n=lo;n<=hi;n+=(k==='arms'?2:1))out.push(n); out=shuffle(out.filter(function(n){return n!==m[k];})).slice(0,lv>=3?3:2).concat([m[k]]);
   return out.sort(function(a,b){return a-b;}).map(function(n){return {v:n,h:'<b>'+n+'</b><span>'+NUM[n]+'</span>'};}); }
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){ finishGameNode('👾 ¡Qué monstruos geniales!','Armaste '+R+' monstruos siguiendo '+total+' instrucciones ('+first+' a la primera) 🎨'); return; }
   var P=plan(), cur={body:'green',nose:'pink',eyes:0,legs:0,horns:0,arms:0,mouth:'happy'}, si=0; cur.body='grey';
   function step(){ if(!GAME.on)return;
@@ -87,7 +87,7 @@ window.startQA=function(u,lv){
  lv=lv||1; var host=gSetup('💬 Preguntas · Nivel '+lv);
  var nm=(S.name||'').trim()||'Sol', L=Math.min(5,lv), pool=shuffle(QA.filter(function(q){return q[0]<=L&&q[0]>=L-1;})); if(pool.length<5)pool=shuffle(QA.filter(function(q){return q[0]<=L;}));
  var R=Math.min(pool.length,5+Math.min(lv,3)), r=0, first=0;
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){ finishGameNode('💬 ¡Qué buena charla!','Respondiste '+R+' preguntas ('+first+' a la primera) 🗣️'); return; }
   var q=pool[r], ans=q[3].replace('{n}',nm), opts=shuffle([ans].concat(shuffle(q.slice(5)).slice(0,lv>=3?3:2))), tries=0;
   host.innerHTML='<div class="g2 qa"><div class="g2-sub">💬 Elegí la mejor respuesta</div>'

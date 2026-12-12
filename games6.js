@@ -26,7 +26,7 @@ window.startAnimalQ=function(u,lv){
  lv=lv||1; var host=gSetup('🐾 ¿De quién es? · Nivel '+lv);
  var L=Math.min(5,lv), pool=shuffle(ANQ.filter(function(q){return q[5]<=L&&q[5]>=L-1;})); if(pool.length<5)pool=shuffle(ANQ.filter(function(q){return q[5]<=L;}));
  var R=Math.min(pool.length,5+Math.min(lv,3)), r=0, first=0, NO=lv>=3?4:3;
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){ finishGameNode('🐾 ¡Sabés un montón de animales!','Acertaste '+R+' preguntas ('+first+' a la primera) 🦁'); return; }
   var q=pool[r], opts=[q[2]], tries=0; var av=AVOID[q[0]]||''; shuffle(ALLAN).forEach(function(e){ if(opts.length<NO&&opts.indexOf(e)<0&&av.indexOf(e)<0)opts.push(e); }); opts=shuffle(opts);
   host.innerHTML='<div class="g2 aq"><div class="g2-sub">🐾 Escuchá y tocá el animal</div>'
@@ -50,7 +50,7 @@ window.startBackpack=function(u,lv){
  var N=Math.min(5,1+lv), SHOW=Math.min(12,N+4+lv), R=Math.min(6,3+Math.ceil(lv/2)), r=0, first=0;
  function esList(a){ var w=a.map(function(x){ return x[1]; }); return w.length===1?w[0]:w.slice(0,-1).join(', ')+' y '+w[w.length-1]; }
  function listTxt(a){ var w=a.map(function(x){return (/^[aeiou]/.test(x[0])?'an ':/s$/.test(x[0])&&x[0]!=='glasses'?'':x[0]==='glasses'?'':'a ')+x[0];}); return w.length===1?w[0]:w.slice(0,-1).join(', ')+' and '+w[w.length-1]; }
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){ finishGameNode('🎒 ¡Mochila lista!','Preparaste '+R+' mochilas ('+first+' perfectas) 🎉'); return; }
   var opts=shuffle(BAG.slice()).slice(0,SHOW), want=shuffle(opts.slice()).slice(0,N), picked=[], errs=0, sent='I need '+listTxt(want)+'.';
   host.innerHTML='<div class="g2 bp"><div class="g2-sub">🎒 Escuchá qué hay que llevar y tocá esas cosas</div>'

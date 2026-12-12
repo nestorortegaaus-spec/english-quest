@@ -36,7 +36,7 @@ window.openReview=function(u,node){
   host.querySelectorAll('.rv-ws button').forEach(function(b){ b.onclick=function(){ var w=list[+b.dataset.i]; say(w.en); b.classList.add('heard'); }; });
   document.getElementById('rvGo').onclick=function(){ sTap(); next(); };
   sayBoth('Let\'s practice!','¡Vamos a repasar!'); }
- function next(){ if(!GAME.on)return; if(qi>=Q.length)return finish(); var q=Q[qi], w=q.w, opts=shuffle([w].concat(pool(w))), done=false, tries=0;
+ function next(){ if(!GAME.on)return; sayCut(); if(qi>=Q.length)return finish(); var q=Q[qi], w=q.w, opts=shuffle([w].concat(pool(w))), done=false, tries=0;
   gScore((Math.min(qi+1,total))+'/'+total);
   var ask='', grid='', txt=false;
   if(q.t==='listen'){ ask='<div class="dc-step">👂 Escuchá y tocá el dibujo</div><button class="ls-spk" id="rvS">🔊</button>'; }

@@ -7,7 +7,7 @@ window.startDictation=function(u,lv){
  if(pool.length<4)pool=shuffle(singleWords([0,1,2]).filter(function(w){return w.en.length<=maxL&&w.en.length>=3;}));
  var R=Math.min(pool.length,5+Math.min(lv,3)), r=0, first=0;
  var ROWS=['qwertyuiop','asdfghjkl','zxcvbnm'];
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){ finishGameNode('✍️ ¡Qué buena oreja!','Escribiste '+R+' palabras ('+first+' sin errores) 👂'); return; }
   var w=pool[r], word=w.en.toLowerCase(), pos=0, errs=0;
   host.innerHTML='<div class="g2 dt"><div class="g2-sub">👂 Escuchá y escribí la palabra en inglés</div>'
@@ -37,7 +37,7 @@ var OPP=[['big','grande','🐘','small','chico','🐭'],['hot','caliente','🔥'
 window.startOpposites=function(u,lv){
  lv=lv||1; var host=gSetup('↔️ Opuestos · Nivel '+lv);
  var lvMax=lv<=1?10:lv===2?16:lv===3?22:OPP.length, pool=shuffle(OPP.slice(0,lvMax)), R=Math.min(8,5+lv), r=0, first=0, NO=lv>=3?4:3;
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){ finishGameNode('↔️ ¡Sabés los opuestos!','Encontraste '+R+' contrarios ('+first+' a la primera) 🔄'); return; }
   var pr=pool[r%pool.length], flip=Math.random()<0.5, a=flip?[pr[3],pr[4],pr[5]]:[pr[0],pr[1],pr[2]], b=flip?[pr[0],pr[1],pr[2]]:[pr[3],pr[4],pr[5]], tries=0;
   var others=shuffle(OPP.filter(function(x){return x!==pr;})).slice(0,NO-1).map(function(x){return Math.random()<.5?[x[0],x[1],x[2]]:[x[3],x[4],x[5]];});

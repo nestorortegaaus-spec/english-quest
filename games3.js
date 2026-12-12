@@ -10,7 +10,7 @@ window.startMissing=function(u,lv){
  var pool=prioW(singleWords(u).filter(function(w){return /^[a-z]+$/i.test(w.en)&&w.en.length>=3&&w.en.length<=maxL&&w.e&&!w.np;}));
  if(pool.length<4)pool=shuffle(singleWords([0,1,2]).filter(function(w){return /^[a-z]+$/i.test(w.en)&&w.en.length>=3&&w.en.length<=maxL&&w.e;}));
  var R=Math.min(pool.length,5+Math.min(lv,3)), r=0, first=0;
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){ finishGameNode('🔡 ¡Ojo de detective!','Completaste '+R+' palabras ('+first+' a la primera) 🔍'); return; }
   var w=pool[r], word=w.en.toLowerCase(), idx=[], tries=0;
   var cand=word.split('').map(function(_,i){return i;}); if(word.length>3)cand=cand.filter(function(i){return i>0;}); /* la primera letra ayuda a leerla */
@@ -66,7 +66,7 @@ window.RHY=RHY;
 window.startRhymes=function(u,lv){
  lv=lv||1; var host=gSetup('🎵 Rimas · Nivel '+lv);
  var R=Math.min(8,5+lv), r=0, first=0, NO=lv>=3?4:3, groups=shuffle(RHY.slice());
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){ finishGameNode('🎵 ¡Sos una poeta!','Encontraste '+R+' rimas ('+first+' a la primera) 🎶'); return; }
   var g=groups[r%groups.length], two=shuffle(g.slice()).slice(0,2), a=two[0], b=two[1], tries=0;
   var others=shuffle(RHY.filter(function(x){return x!==g;})).slice(0,NO-1).map(function(x){return x[(Math.random()*x.length)|0];});
@@ -105,7 +105,7 @@ window.startSequence=function(u,lv){
  lv=lv||1; var host=gSetup('🕐 En orden · Nivel '+lv);
  var pool=shuffle(SEQ.filter(function(q){return q.lv<=Math.min(5,lv)&&q.lv>=Math.min(5,lv)-2;})); if(pool.length<3)pool=shuffle(SEQ.slice());
  var R=Math.min(pool.length,lv>=3?5:4), r=0, first=0;
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){ finishGameNode('🕐 ¡Todo en orden!','Ordenaste '+R+' historias ('+first+' sin errores) 📋'); return; }
   var q=pool[r], steps=q.s.slice(0,lv<=1?3:4), order=shuffle(steps.map(function(_,i){return i;})), pos=0, errs=0;
   if(order.every(function(x,i){return x===i;}))order.reverse();

@@ -34,7 +34,7 @@ window.startSimon=function(u,lv){
  function showLine(full){ bub((hideTxt&&!full?'<b class="sm-ear">👂 Escuchá bien…</b>':'<b>'+(simon?'<span class="sm-says">Simon says:</span> ':'')+cap(need.map(function(c){return c[0];}).join(' and '))+'!</b>')
    +(es&&(!hideTxt||full)?'<small>'+lineEs()+'</small>':'')+'<em class="sm-rep" id="smRep">🔊</em>');
   var rp=document.getElementById('smRep'); if(rp)rp.onclick=function(e){ e.stopPropagation(); speak(); }; }
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){ bub('<b>Great job! You are a Simon Says star!</b>'+(es?'<small>¡Muy bien! ¡Sos una estrella de Simón dice!</small>':'')); happy(); sayBoth('Great job!','¡Muy bien!');
    GAME.timer=setTimeout(function(){ finishGameNode('🙋 ¡Qué buena oreja!','Seguiste '+R+' órdenes en inglés · '+ok1+' a la primera 👂'); },2600); return; }
   done=false; wrong=0; got=0;

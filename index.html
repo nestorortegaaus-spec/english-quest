@@ -1811,19 +1811,19 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
   <div class="wtip" id="wtip"></div>
 </div>
 
-<script src="vocab.js?v=12"></script>
+<script src="vocab.js?v=13"></script>
 <script src="picfix.js?v=2"></script>
 <script src="run.js?v=40" defer></script>
 <script src="buggy.js?v=24" defer></script>
 <script src="chat.js?v=12"></script>
-<script src="simon.js?v=3"></script>
-<script src="review.js?v=14"></script>
+<script src="simon.js?v=4"></script>
+<script src="review.js?v=15"></script>
 <script src="ach.js?v=9"></script>
-<script src="games2.js?v=3"></script>
-<script src="games3.js?v=4"></script>
-<script src="games4.js?v=6"></script>
-<script src="games5.js?v=4"></script>
-<script src="games6.js?v=4"></script>
+<script src="games2.js?v=4"></script>
+<script src="games3.js?v=5"></script>
+<script src="games4.js?v=7"></script>
+<script src="games5.js?v=5"></script>
+<script src="games6.js?v=5"></script>
 <script src="pets.js?v=15"></script>
 <script src="balance.js?v=3"></script>
 <script src="brk.js?v=4"></script>
@@ -1963,6 +1963,9 @@ function say(t,rate,after){if(muted)return;LAST_SAY=Date.now();SAY_LAST_TXT=t;tr
  setTimeout(function(){ if(tok!==SAY_TOK&&!started)return; if(started){ SAY_FAIL=0; return; } if(!speechReady||document.visibilityState!=='visible')return; SAY_FAIL++; /* primero intenta arreglarse sola: limpia la cola y vuelve a la voz Original del teléfono */ if(SAY_FAIL===2){ vhReset(); if(VOICE.ch!=='orig'){ VOICE.ch='orig'; saveVoice(); } } if(SAY_FAIL>=3)voiceHelp(); },3500);
 }catch(e){}}
 var SAY_FAIL=0, VH_SHOWN=false;
+/* 🔇 dueño 12/12 ("aparece melena y dice hello"): al pasar a la pregunta siguiente se corta la voz de la anterior.
+   En teléfonos lentos la voz arranca tarde y la palabra vieja sonaba sobre el dibujo nuevo. Solo corta si lo último se dijo hace más de 0,6 s. */
+function sayCut(){ try{ if(Date.now()-(LAST_SAY||0)<600)return; SAY_TOK++; speechSynthesis.cancel(); }catch(e){} }
 /* 🛡️ dueño 12/12 "que no vuelva a pasar": la voz de Chrome en Android se suele trabar cuando la app pasa a segundo plano
    mientras habla (llamada, cambiar de app, apagar la pantalla). Al irse se corta la voz y al volver se limpia la cola. */
 function vhReset(){ try{ speechSynthesis.cancel(); speechSynthesis.resume(); speechSynthesis.getVoices(); }catch(e){} }
@@ -2522,7 +2525,7 @@ function sim(said,tgt){ var tw=tgt.split(' '),sw=said.split(/\s+/),hit=0;
 function good(w,b){ if(answered)return; answered=true; markWord(w,true); if(b)b.classList.add('ok'); L.ok++; sGood(); say(w.en); setFox('foxStart','happy'); burst(14); fb(true,w); }
 function wrong(w,fromMic){ if(answered)return; answered=true; markWord(w,false); sBad(); L.hearts--; document.getElementById('lhp').textContent=L.hearts; setFox('foxStart','sad'); fb(false,w); if(L.hearts<=0)document.getElementById('fbbtn').textContent='↻ Reintentar'; }
 function fb(ok,w){ var el=document.getElementById('fb');el.className='fb on '+(ok?'ok':'no'); var pr=['¡Excelente!','¡Muy bien!','¡Genial!','¡Crack!','¡Perfecto!']; document.getElementById('fbmsg').textContent = ok?pr[Math.floor(Math.random()*pr.length)]:'¡Casi!'; document.getElementById('fbsub').innerHTML=(w.e?'<span class="fb-e">'+wPic(w)+'</span>':'')+'<b>'+w.en+'</b> = '+w.es+' <button class="fb-spk" onclick="say(\''+String(w.en).replace(/'/g,'')+'\',0.8)">🔊</button>'; var fx=document.getElementById('fbFox'); if(fx)fx.src=guideImg(ok?'cheer':'sad'); var gi=document.getElementById('lsGi'); if(gi)gi.src=guideImg(ok?'cheer':'sad'); }
-function nextQ(){ micStop(); var el=document.getElementById('fb');el.classList.remove('on'); if(L.hearts<=0){ startLesson(L.ui); return; } L.i++; if(L.i>=L.qs.length){ finishLesson(); return; } setTimeout(renderQ,160); }
+function nextQ(){ micStop(); sayCut(); var el=document.getElementById('fb');el.classList.remove('on'); if(L.hearts<=0){ startLesson(L.ui); return; } L.i++; if(L.i>=L.qs.length){ finishLesson(); return; } setTimeout(renderQ,160); }
 function quitLesson(){ if(confirm('¿Salir? Perdés el avance de esta parada.')){ sTap();renderPath();show('s-path'); } }
 /* 💎 gemas por actividad con rendimiento decreciente (dueño 30/11): las primeras 30 actividades del día dan gemas completas;
    después, la mitad. Premia volver cada día más que las maratones. Los premios especiales (álbum, trofeos, desafío, certificados) no cambian. */
@@ -2739,7 +2742,7 @@ function startListen(us,lv){
  var host=document.getElementById('gameHost');
  GAME.on=true;
  function score(){document.getElementById('gScore').textContent=okCount+'/'+ROUNDS;}
- function round(){
+ function round(){ sayCut();
    if(!GAME.on)return;
    if(r>=ROUNDS){ finishGameNode('👂 ¡Qué buen oído!','Acertaste '+okCount+' de '+ROUNDS+' a la primera 🎉'); return; }
    var w=order[r], firstTry=true, solved=false, errs=0;
@@ -3372,7 +3375,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v493';
+var APP_VER='12/12 · v494';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -4103,7 +4106,7 @@ function startSpell(u,lv){
  var maxL=lv<=1?5:lv===2?6:9, pool=prioW(singleWords(u).filter(function(w){return w.en.length<=maxL;}));
  if(pool.length<4)pool=shuffle(singleWords(u));
  var R=Math.min(pool.length,5+lv), r=0, first=0;
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){finishGameNode('🔤 ¡Sabés deletrear!','Armaste '+R+' palabras ('+first+' sin errores) ✍️');return;}
   var w=pool[r], word=w.en.toLowerCase(), pos=0, errs=0;
   var extra=Math.min(1+lv,6), letters=word.split('');
@@ -4168,7 +4171,7 @@ function startMonster(u,lv){
  if((Array.isArray(u)?u:[u]).every(function(i){return UNITS[i]&&UNITS[i].isP;}))u=2; /* frases: "I want a Thank you" no tiene sentido → comida */
 var pool=uniqEmo(wordsOf(u)), R=Math.min(12,7+lv), r=0, NOPT=lv>=2?6:4, two=lv>=3;
  var MONS=['👾','🐲','🦖','🐙','🦕'], mon=MONS[(lv-1)%MONS.length];
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){finishGameNode('👾 ¡Monstruo feliz!','Le diste de comer '+R+' veces 😋');return;}
   var opts=shuffle(pool).slice(0,NOPT), want=two?opts.slice(0,2):[opts[0]], got=[];
   opts=shuffle(opts);
@@ -4225,7 +4228,7 @@ function startTF(u,lv){
  host.innerHTML='<div class="g2"><div class="tf-streak" id="tfS"></div><div class="tf-card" id="tfC"><div class="tf-emo" id="tfE"></div><div class="tf-word" id="tfW"></div></div>'
   +'<div class="mo-time"><i id="tfT"></i></div><div class="tf-btns"><button class="tf-b no" id="tfN">✖</button><button class="tf-b si" id="tfY">✔</button></div></div>';
  var cur=null,t0=0;
- function next(){ if(!GAME.on)return; if(r>=R){finishGameNode('✅ ¡Rapidísima!','Acertaste '+ok+' de '+R+' · mejor racha 🔥'+best);return;}
+ function next(){ if(!GAME.on)return; sayCut(); if(r>=R){finishGameNode('✅ ¡Rapidísima!','Acertaste '+ok+' de '+R+' · mejor racha 🔥'+best);return;}
   var a=pickR(pool), match=Math.random()<0.5, b=match?a:pickR(pool.filter(function(x){return x!==a;}));
   cur={a:a,b:b,match:match}; t0=Date.now();
   document.getElementById('tfE').innerHTML=wPic(a);
@@ -4263,7 +4266,7 @@ function startSpeak(u,lv){
  function place(){var h=sky.clientHeight-70;rocket.style.bottom=(8+(r/R)*h)+'px';}
  function stopRec(){micStop();}
  var w=null, tries=0;
- function round(){ if(!GAME.on)return; place();
+ function round(){ if(!GAME.on)return; sayCut(); place();
   if(r>=R){stopRec();rocket.classList.add('land');sWin();GAME.timer=setTimeout(function(){finishGameNode('🚀 ¡Llegaste a la Luna!','Dijiste '+R+' palabras en inglés ('+firstOk+' a la primera) 🗣️');},900);return;}
   w=pool[r]; tries=0;
   document.getElementById('skEmo').innerHTML=wPic(w);
@@ -4351,7 +4354,7 @@ function startPaint(u,lv){
   b.onclick=function(){sel=c;Array.prototype.forEach.call(pal.children,function(x){x.classList.remove('on');});b.classList.add('on');tone(600,.05,'sine',.12,0);if(!hideTxt)say(c.en);};
   pal.appendChild(b);});
  function phrase(){return 'Color the '+target.en+' '+tcol.en;}
- function next(){ if(!GAME.on)return;
+ function next(){ if(!GAME.on)return; sayCut();
   var left=objs.filter(function(o){return !o.done;});
   if(!left.length){finishGameNode('🎨 ¡Qué lindo dibujo!','Pintaste '+R+' cosas en inglés ('+firstOk+' a la primera) 🖌️');return;}
   target=pickR(left); var cm=(S.pnt&&S.pnt.c)||{}; tcol=shuffle(cols).sort(function(a,b){return (cm[a.en]||0)-(cm[b.en]||0);})[Math.random()<0.6?0:((Math.random()*cols.length)|0)]; miss=false;
@@ -4718,7 +4721,7 @@ function startPhrase(u,lv){
  function sent(it){var x=T.en.replace('{}',it[0]);return T.two?x.replace('{}',it[3]):x;}
  function clean(w){return w.replace(/[.,?!]/g,'');}
  function head(it,txt){return '<div class="ph-pic">'+it[2]+'</div><div class="ph-step">'+txt+'</div>';}
- function next(){ if(!GAME.on)return;
+ function next(){ if(!GAME.on)return; sayCut();
   if(r>=R){finishGameNode('🧩 ¡Armaste frases!','Hiciste '+R+' pasos ('+first+' sin errores). ¡Ya sabés decir "'+T.en.replace('{}','…').replace(/\.$/,'')+'"! 🗣️');return;}
   var st=STEPS[r], it=items[r%items.length], others=items.filter(function(x){return x!==it;}), err=false;
   gScore((r+1)+'/'+R);
@@ -4957,7 +4960,7 @@ function startStore(u,lv){
  function petTalk(on){ var im=document.querySelector('#stC img'); if(!im)return; clearInterval(window._stT); if(!on){im.src='img/pet/'+cur+'_2_idle.webp';return;} var o=0; window._stT=setInterval(function(){ if(!GAME.on){clearInterval(window._stT);return;} o^=1; im.src='img/pet/'+cur+'_2_'+(o?'open':'idle')+'.webp'; },160); setTimeout(function(){petTalk(false);},1800); }
  function speak(en,es){ var b=document.getElementById('stB'); b.innerHTML='<b>'+en+'</b>'+(lv<2&&es?'<small>'+es+'</small>':''); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); petTalk(true); if(es&&lv<2)sayBoth(en,es); else say(en,0.85); }
  function art(w){ return /^[aeiou]/i.test(w)?'an':'a'; }
- function round(){ if(!GAME.on)return;
+ function round(){ if(!GAME.on)return; sayCut();
   if(r>=R){ finishGameNode('🏪 ¡Qué buena vendedora!','Atendiste a '+R+' clientes y ganaste '+coins+' 🪙 ('+firstOk+' a la primera)'); return; }
   cur=pets[(Math.random()*pets.length)|0]; tries=0; got=0;
   shelf=shuffle(pool).slice(0,NS); want=pickR(shelf); n=qty&&!noPl[want.en]?1+((Math.random()*3)|0):1;
@@ -5040,7 +5043,7 @@ var RIDDLES=[
 function startRiddle(u,lv){
  lv=lv||1; var host=gSetup('❓ Adivinanzas · Nivel '+lv);
  var R=Math.min(8,5+lv), list=shuffle(RIDDLES).slice(0,R), r=0, pts=0, NOPT=lv>=3?6:4, showNames=lv<2;
- function round(){ if(!GAME.on)return; if(r>=R){finishGameNode('❓ ¡Qué detective!','Adivinaste '+R+' adivinanzas · '+pts+' puntos 🕵️');return;}
+ function round(){ if(!GAME.on)return; sayCut(); if(r>=R){finishGameNode('❓ ¡Qué detective!','Adivinaste '+R+' adivinanzas · '+pts+' puntos 🕵️');return;}
   var q=list[r], shown=1, done=false, opts=shuffle([q].concat(shuffle(RIDDLES.filter(function(x){return x!==q;})).slice(0,NOPT-1)));
   host.innerHTML='<div class="g2 rd"><div class="g2-sub">What is it? · ¿Qué es?</div><div class="rd-clues" id="rdC"></div><button class="btn ghost" id="rdMore">💡 Otra pista</button><div class="ls-grid'+(NOPT>4?' six':'')+'" id="rdO"></div></div>';
   function clues(){ document.getElementById('rdC').innerHTML=q[3].slice(0,shown).map(function(c,i){return '<div class="rd-c"><span>'+(i+1)+'</span>'+c+'</div>';}).join(''); document.getElementById('rdMore').style.visibility=shown<3?'visible':'hidden'; say(q[3][shown-1]); }
@@ -5058,7 +5061,7 @@ function startCount(u,lv){
  var NOCOUNT, maxN=Math.min(20,4+lv*4), R=Math.min(10,6+lv), r=0, ok=0, NOCOUNT=/^(bread|milk|water|cheese|rice|juice|honey|butter|salt|soup|meat|corn|cereal|tea|money|snow|rain|wind|hair|music|fire|ice|art|math|science|history|geography|homework|space|chocolate|popcorn|pasta|spaghetti|salad|fruit|food)$/; pool=uniqEmo(wordsOf(u)).filter(function(w){return w.en.split(' ').length===1&&!/s$/.test(w.en)&&!NOCOUNT.test(w.en)&&w.e.length<=4&&!/^[0-9]/.test(w.e);});
  if(pool.length<3)pool=uniqEmo(wordsOf([0,7,20])).filter(function(w){return w.en.split(' ').length===1&&!NOCOUNT.test(w.en);});
  function plural(w){return /(sh|ch|x|s)$/.test(w)?w+'es':/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':/^(sheep|fish|deer)$/.test(w)?w:w==='mouse'?'mice':w==='tooth'?'teeth':w==='foot'?'feet':w+'s';}
- function round(){ if(!GAME.on)return; if(r>=R){finishGameNode('🔢 ¡Sabés contar en inglés!','Acertaste '+ok+' de '+R+' 🧮');return;}
+ function round(){ if(!GAME.on)return; sayCut(); if(r>=R){finishGameNode('🔢 ¡Sabés contar en inglés!','Acertaste '+ok+' de '+R+' 🧮');return;}
   var w=pickR(pool), n=1+((Math.random()*maxN)|0), first=true, done=false, pw=n===1?w.en:plural(w.en);
   var nums=[n]; while(nums.length<4){var x=Math.max(1,Math.min(maxN,n+((Math.random()*7)|0)-3));if(nums.indexOf(x)<0)nums.push(x);} nums=shuffle(nums);
   var items=''; for(var i=0;i<n;i++)items+='<span style="transform:rotate('+((Math.random()*30-15)|0)+'deg)">'+wPic(w)+'</span>';
@@ -5305,7 +5308,7 @@ if('serviceWorker' in navigator){
 <script src="lessonx.js?v=3"></script>
 <script src="habits.js?v=2"></script>
 <script src="daily.js?v=1"></script>
-<script src="learn.js?v=6"></script>
+<script src="learn.js?v=7"></script>
 <script src="tale.js?v=3"></script><script src="canta.js?v=1"></script>
 <script src="cert.js?v=10"></script>
 <script src="bricks.js?v=25"></script>
