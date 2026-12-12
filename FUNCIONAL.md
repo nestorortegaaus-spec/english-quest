@@ -144,7 +144,7 @@ Entra → ve su mascota y el camino → hace 1 parada (2-4 min) → gana 💎 �
 - **Enfermedad:** aparece sobre todo si se la descuida. Se ve pálida, dice "I feel sick" y no juega. Se cura con jarabe, pastilla o veterinario. **Nunca se muere.**
 - **Habla en inglés:** cada tanto dice frases en inglés con traducción, según lo que necesita ("I am hungry!") o según su personalidad.
 - **Accesorios:** uno por lugar (cabeza, cara, cuello, mano), comprados en la tienda. Se ven en la Casa y en el camino.
-- **Graduación:** 7 días después de ser Grande puede "despedirse" si el chico quiere; es opcional. Queda en el muro "Amigos que crecieron" y manda postales en inglés.
+- **Graduación:** 7 días después de ser Grande puede "despedirse" si el chico quiere; es opcional. Queda en el muro "Amigos que crecieron" y manda postales en inglés. **Una mascota que ya se graduó no se puede volver a comprar ni criar** (aparece en la fila de amigos con 🎓 y sin precio), para que las gemas se gasten en mascotas nuevas.
 - **Conexión con las lecciones:**
   - Las gemas para cuidarla y vestirla salen de estudiar.
   - Se puede elegir como "compañera de aventura": reemplaza a Zokio en el camino y festeja los premios.

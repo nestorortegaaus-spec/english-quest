@@ -1316,7 +1316,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 #s-home .hm-row.all{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;}
 #s-home .hm-fr{flex:0 0 72px;border-radius:16px;box-shadow:0 3px 8px rgba(40,90,150,.14);padding:5px 2px 4px;}
 #s-home .hm-fr span{font-size:13px;} #s-home .hm-fr.on{border-color:#FFB21A;background:#FFF7E2;}
-#s-home .hm-fr.lock .hm-mini{filter:brightness(0);opacity:.18;} #s-home .hm-fr.lock span{color:#2E8FE6;}
+#s-home .hm-fr.lock .hm-mini{filter:brightness(0);opacity:.18;} #s-home .hm-fr.lock span{color:#2E8FE6;} #s-home .hm-fr.lock.grad .hm-mini{filter:grayscale(.6);opacity:.55;} #s-home .hm-fr.lock.grad span{color:#8A7FB0;}
 .hm-bag{position:absolute;top:-7px;left:-5px;z-index:3;font-style:normal;font-size:15px;background:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.15);}
 /* ---- Tienda ---- */
 .sh-ttl{padding-top:11px;margin-top:6px;font-size:27px;} .sh-awn{position:absolute;top:-8px;left:6px;right:6px;height:15px;border-radius:7px 7px 0 0;background:repeating-linear-gradient(90deg,#F2464E 0 16px,#fff 16px 30px);}
@@ -3384,7 +3384,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v501';
+var APP_VER='12/12 · v502';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3785,8 +3785,8 @@ function renderHome(){
  document.getElementById('hmBody').innerHTML=html;
 }
 function homeRowHTML(h){ var html='';
-html+='<div class="hm-h2"><b>👥 Mis amigos <small>('+h.own.length+'/'+MAX_PETS+')</small></b><button onclick="sTap();var r=document.querySelector(\'.hm-row\');r.classList.toggle(\'all\');this.textContent=r.classList.contains(\'all\')?\'Ver menos ←\':\'Ver todos →\'">Ver todos →</button></div><div class="hm-row">'+FRIENDS.slice().sort(function(a,b){ function rk(x){ return x.id===h.cur?0:h.own.indexOf(x.id)>=0?1:2; } return rk(a)-rk(b)||FRIENDS.indexOf(a)-FRIENDS.indexOf(b); }).map(function(x){var own=h.own.indexOf(x.id)>=0, pp=own?h.pets[x.id]:null, alert=own&&(pp.stage===0||petMood(pp)!=='happy');
-   return '<button class="hm-fr'+(x.id===h.cur?' on':'')+(own?'':' lock')+(x.ap?' ap':'')+'" onclick="homePick(\''+x.id+'\')">'+(alert?'<em>!</em>':'')+(x.ap?'<i class="hm-apb">🪐</i>':'')+(own&&x.id===buddyId()?'<i class="hm-bag">🎒</i>':'')+(own&&pp.stage===0?'<div class="hm-mini">'+eggHTML(x.id)+'</div>':own&&petArt(x.id,pp.stage)?'<div class="hm-mini"><img src="'+petArt(x.id,pp.stage)+'_idle.webp" alt=""></div>':own?friendHTML(x,'hm-mini'):(x.ap?'<div class="hm-mini">'+eggHTML(x.id)+'</div>':'<div class="hm-mini"><img src="'+(NEW_FRIENDS.indexOf(x)>=0?'img/pet/'+x.id+'_1_idle.webp':'img/friend_'+x.id+'_s.webp')+'" alt=""></div>'))+'<span>'+(own?x.n:apLocked(x)?'🔒 '+x.wn+' 🌍':x.ex?(gradHas(x.id)?'🎓 '+x.n:exShop()?friendPrice(x)+' 💎':'🎓 ???'):x.p?x.p+' 💎':'Gratis')+'</span></button>';}).join('')+'</div>';
+html+='<div class="hm-h2"><b>👥 Mis amigos <small>('+h.own.length+'/'+MAX_PETS+')</small></b><button onclick="sTap();var r=document.querySelector(\'.hm-row\');r.classList.toggle(\'all\');this.textContent=r.classList.contains(\'all\')?\'Ver menos ←\':\'Ver todos →\'">Ver todos →</button></div><div class="hm-row">'+FRIENDS.slice().sort(function(a,b){ function rk(x){ return x.id===h.cur?0:h.own.indexOf(x.id)>=0?1:gradHas(x.id)?3:2; } return rk(a)-rk(b)||FRIENDS.indexOf(a)-FRIENDS.indexOf(b); }).map(function(x){var own=h.own.indexOf(x.id)>=0, pp=own?h.pets[x.id]:null, alert=own&&(pp.stage===0||petMood(pp)!=='happy');
+   var gd=!own&&gradHas(x.id); return '<button class="hm-fr'+(x.id===h.cur?' on':'')+(own?'':gd?' lock grad':' lock')+(x.ap?' ap':'')+'" onclick="homePick(\''+x.id+'\')">'+(alert?'<em>!</em>':'')+(x.ap?'<i class="hm-apb">🪐</i>':'')+(own&&x.id===buddyId()?'<i class="hm-bag">🎒</i>':'')+(own&&pp.stage===0?'<div class="hm-mini">'+eggHTML(x.id)+'</div>':own&&petArt(x.id,pp.stage)?'<div class="hm-mini"><img src="'+petArt(x.id,pp.stage)+'_idle.webp" alt=""></div>':own?friendHTML(x,'hm-mini'):(x.ap?'<div class="hm-mini">'+eggHTML(x.id)+'</div>':'<div class="hm-mini"><img src="'+(NEW_FRIENDS.indexOf(x)>=0?'img/pet/'+x.id+'_1_idle.webp':'img/friend_'+x.id+'_s.webp')+'" alt=""></div>'))+'<span>'+(own?x.n:gd?'🎓 '+x.n:apLocked(x)?'🔒 '+x.wn+' 🌍':x.ex?(gradHas(x.id)?'🎓 '+x.n:exShop()?friendPrice(x)+' 💎':'🎓 ???'):x.p?x.p+' 💎':'Gratis')+'</span></button>';}).join('')+'</div>';
   if(h.grads&&h.grads.length)html+='<div class="hm-h">🎓 Amigos que crecieron <small style="font-weight:700;opacity:.7">· tocá uno para leer sus postales</small></div><div class="gr-wall">'+h.grads.map(function(g,gi){return '<button class="gr-ph" onclick="gradMail('+gi+')">'+(g.un?'<em class="gr-un">💌 '+g.un+'</em>':'')+'<img src="'+gradImg(g.id)+'" alt=""><b>'+g.n+'</b><small>'+g.days+' días cuidado'+'</small><i class="gr-pcn">💌 '+(g.pc||0)+' postal'+((g.pc||0)===1?'':'es')+'</i></button>';}).join('')+'</div>'; 
  return html; }
 /* cuando ya se despidió toda la 1ª generación, se acabaron las sorpresas: los amigos sorpresa que no le tocaron pasan a la tienda */
@@ -4048,7 +4048,7 @@ function petHatch(){ var p=pet(); if(!p||p.stage!==0)return; p.taps=(p.taps||0)+
  else homeSay(['Crack!','Crack, crack!','Almost!'][p.taps-1]); }
 function homePick(id){ if(HOME_BUSY)return; var h=hData(), x=friendById(id);
  if(h.own.indexOf(id)>=0){ h.cur=id; HOME_SEL=null; petTick(h.pets[id]); save(); sTap(); renderHome(); var p=h.pets[id]; homeSay(p.stage===0?'Tap the egg!':'Hi! I am '+x.en+'!'); return; }
- if(x.ex&&gradHas(x.id)){ sTap(); toast('🎓 '+x.n+' ya se graduó y te manda postales 💌'); return; }
+ if(gradHas(x.id)){ sTap(); toast('🎓 '+x.n+' ya creció y se fue a jugar con otros amigos: te manda postales 💌. ¡Elegí un amigo nuevo para criar!'); return; } /* dueño 12/12: no se puede volver a comprar ni criar una mascota que ya tuvo */
  if(x.ex&&!exShop()){ sTap(); toast('🎓 ¡Amigo sorpresa! Llega como bebé cuando un amigo grande se gradúa'); return; /* sin nombre: es sorpresa */ }
  if(apLocked(x)){ sBad(); toast('🪐 '+x.n+' viene de otro planeta: conquistá '+x.wn+' mundos para poder traerlo (te '+(x.wn-apDone()===1?'falta 1':'faltan '+(x.wn-apDone()))+') 🌍'); say(x.en); return; }
  if(h.own.length>=MAX_PETS){ sBad(); toast('🏡 Ya tenés '+MAX_PETS+' amigos en la Casa. Para adoptar otro, despedí a uno grande 🎓 y se libera un lugar'); return; }
