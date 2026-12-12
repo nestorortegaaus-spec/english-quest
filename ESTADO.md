@@ -105,6 +105,7 @@ le acepte la voz a la nena.
   Se leen en las Galaxias (mundo 5+). Para sumar más: agregar cuentos con sc a STORIES.
 
 ## Estado de features (funcionando)
+- 📍 v493 (12/12, dueño): Isla del Mar (isla.js): cuando la misión pide entrar a un edificio (acuario, heladería, faro azul, cofre), arriba de ese edificio aparece un cartel amarillo con su nombre en castellano y una flecha 👇 que salta. La ayuda de la misión muestra el dibujo del edificio y dice "Es este edificio: Acuario".
 - 🧠 v492 (12/12, dueño): "Repaso de hoy" (learn.js): en "✍️ Escribila en inglés" ahora hay 🔊 para escuchar la palabra. Al pasar a la pregunta siguiente se corta la voz de la anterior y se espera un poco más (2,1 s / 2,8 s); antes, con un teléfono lento, aparecía la pluma mientras la voz todavía decía "sofa".
 - **v491 (12/12)** Maze Quest: personajes caminando +30% más rápido (zorrito 1.6→2.1, nubes 1.1→1.43 base; las nubes siguen más lentas que el zorrito).
 - Camino con niveles, estrellas, vidas (corazones)
