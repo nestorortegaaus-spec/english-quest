@@ -105,6 +105,7 @@ le acepte la voz a la nena.
   Se leen en las Galaxias (mundo 5+). Para sumar más: agregar cuentos con sc a STORIES.
 
 ## Estado de features (funcionando)
+- 👧🧒 v506 (12/12, dueño): los vecinos de la isla y del cuento "La Pelota Roja" ya no se llaman Lina y Dani: ahora son **Lola** (nena) y **Tobi** (nene). Imágenes renombradas (img/lola.png, img/tobi.png) y lo guardado (ropa, accesorios, pedidos) se pasa solo a los nombres nuevos.
 - 🐺 v505 (12/12, dueño "nuevos guerreros normales"): **Lobo de Hielo** (agua 💧, vida 330, rápido) en la 🏰 Casa de Guerreros por 2000 💎, con sus 3 etapas (bebé, guerrero con armadura, maestro con corona y capa) y 4 poses cada una (img/cb/f/wolf*.webp, recortados de la hoja de ChatGPT). 2 cartas propias: **Ice Howl** (pega a todos y se cubre) y **Frost Fang** (mordisco al más débil que lo congela 💤). También aparece como rival en el Planeta de Hielo. Pendiente de arte: retrato VS, poses de piña/golpe, arte de sus cartas y efecto de hielo propio.
 - 🌌 v504 (12/12, dueño): los 4 legendarios de la Arena cuestan **3000 💎** (los guerreros comunes siguen en 2000 💎).
 - ⚔️ v503 (12/12, dueño "los guerreros están baratos"): en la Arena Mágica, la 🏰 Casa de Guerreros cobra **2000 💎 cada guerrero** (antes 180–250) y también cada legendario (antes 800). Textos que decían 800 💎 actualizados.
@@ -150,7 +151,7 @@ le acepte la voz a la nena.
   10/12: el dueño eligió la versión B (capturas a todo el ancho + 6 diferenciales con íconos 3D + "Todo incluido" + historia del creador). Se borraron a.html, b.html y c.html.
   10/12: por pedido explícito del dueño, el diploma de ejemplo de la landing dice "Valen" (excepción autorizada por él a la regla de no usar el nombre de la nena).
 - 🔧 v471 (10/12): isla, primer plano: la gema del precio ya no ocupa todo el botón (número más grande); medalla y bufanda ubicadas
-  en el pecho/cuello de Lina y Dani (caminan de perfil) y medalla más chica en las mascotas (CU_ADJ en isla.js).
+  en el pecho/cuello de Lola y Tobi (caminan de perfil) y medalla más chica en las mascotas (CU_ADJ en isla.js).
   Casa: al arrastrar comida o juguetes (p. ej. el osito) el objeto ahora se ve mientras se mueve (antes la copia quedaba vacía).
 - 🎒 v490 (12/12, dueño): juego "La mochila" (games6.js): abajo ahora va SIEMPRE la frase en inglés que dice la voz ("I need a pencil and a book."), en todos los niveles; antes mostraba la lista en castellano y solo en los niveles 1-2. El castellano queda escondido detrás de "👀 Ver en castellano".
 - 🔇 v489 (12/12, dueño: "que la app detecte el problema y que no vuelva a pasar"; en la tablet/celular de la nena la voz se arregló con Ajustes → Aplicaciones → Chrome → Forzar detención):
@@ -774,7 +775,7 @@ Orden: temporadas → paso del plan de la versión paga (1ª temporada al lanzar
 
 ### Mi Isla (isla.js)
 - Isla con edificios que se construyen con gemas (obras de 1 a 3 días, cada lección adelanta 2 h), interiores con actividades,
-  decoraciones, mascotas adoptadas, Lina y Dani con ropa y pedidos diarios en inglés, nivel de la isla con XP (needXP = 50+30*(nivel-1)).
+  decoraciones, mascotas adoptadas, Lola y Tobi con ropa y pedidos diarios en inglés, nivel de la isla con XP (needXP = 50+30*(nivel-1)).
 - La Casa de Amigos se entra desde la isla (la casita).
 - Isla del Mar (puente en nivel 4): misiones MIS2 reordenadas para no trabarse; BLV con niveles de desbloqueo más bajos;
   interiores nuevos con actividades: castillo de arena, vóley, muelle, pesca y casa de playa (v376).
