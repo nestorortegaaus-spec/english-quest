@@ -2180,7 +2180,7 @@ function byLv(a){return a.slice().sort(function(x,y){return (UNITS[x].lv-UNITS[y
 /* palabras con dos significados: la figurita es de uno solo (orange=color, wave=ola, saw=serrucho); con el emoji del otro significado se usa el emoji */
 var ART_ALT={orange:'🍊',wave:'👋',saw:'👀'};
 /* 🧼 dueño 12/12: dibujos que no se entienden (el plato de "clean" parecía un pizarrón) → en los juegos se usa el emoji hasta rehacerlos */
-var ART_OFF={clean:1};
+var ART_OFF={};
 function wArt(w){ try{ if(!w||!w.en||typeof albArt!=='function')return ''; var k=String(w.en).toLowerCase(); if(ART_ALT[k]&&w.e===ART_ALT[k])return ''; if(ART_OFF[k])return ''; return albArt(w.en); }catch(e){ return ''; } }
 function wPic(w){ var s=wArt(w); return s?'<img class="wpic" decoding="async" src="'+s+'" alt="" draggable="false">':((w&&w.e)||''); }
 function picW(ws,min){ var f=ws.filter(function(w){return !w.np||wArt(w);}); return f.length>=(min||4)?f:ws; } /* para juegos de solo dibujo; si quedan muy pocas, usa todas */
@@ -3386,7 +3386,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v509';
+var APP_VER='12/12 · v510';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}

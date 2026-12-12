@@ -104,6 +104,8 @@ le acepte la voz a la nena.
   escenas ARMADAS por código (sc en cada página: fondo img/world_<id>.jpg + amigos con poses/ropa + objetos animados; storyScene()), sin ChatGPT.
   Se leen en las Galaxias (mundo 5+). Para sumar más: agregar cuentos con sc a STORIES.
 
+- ✅ 12/12: el dueño creó el **Gmail de Zokio** (dirección guardada fuera del repo). Faltan: verificación en 2 pasos, cuenta de Cloudflare y proyecto Firebase "zokio" (Spark) con ese mail.
+- 🧼 v510 (12/12): dibujos nuevos de **clean** (nena mostrando las manos limpias con jabón y burbujas) y **empty** (vaso vacío con el nene sorprendido), mismo nombre de archivo en img/alb/ (CACHE subido). "clean" vuelve a mostrar dibujo en los juegos (ART_OFF vacío).
 - 🧼 v509 (12/12): **"clean" mostraba un plato brillante que se veía como un pizarrón** (juego Hablá, avisó el dueño). La imagen era la correcta (img/alb/clean.webp), pero el dibujo no se entendía. Arreglo: lista `ART_OFF` en index.html → en los juegos "clean" usa el emoji 🧼 hasta rehacer el dibujo (prompt pasado al dueño; al recibirlo, guardar con nombre nuevo y sacarlo de ART_OFF). Lección: la auditoría verifica "archivo = palabra", no "el dibujo se entiende". EN COLA: revisión a ojo de todas las figuritas de palabras abstractas (adjetivos, verbos, emociones) en hojas de contacto y rehacer las ambiguas (candidata: "empty" = nene tomando de un vaso).
 ## Estado de features (funcionando)
 - 🐺 v508 (12/12): piezas animadas del Lobo de Hielo (img/cb/r/wolf_full|body|head|tail.webp + RIG en cards.js, encajadas automáticamente contra el dibujo entero): en la pelea respira, mueve la cabeza y menea la cola como los demás. Lobo completo.
