@@ -233,6 +233,40 @@ Quién hace cada paso: **dueño** (decisiones/trámites con su nombre) o **Claud
 
 Pasos 1–3 los hace el dueño en paralelo mientras Claude hace 4–9. Lo más lento es la marca en el INPI.
 
+## 🏗️ Arquitectura y límites (acordado con el dueño el 12/12/2026 — la app está SIEMPRE en desarrollo)
+
+**Esquema:** Cloudflare Pages = código de la app (2 canales: prueba/Valen y estable/clientes) · Cloudflare R2 = imágenes y sonidos · Firebase Auth = cuentas de padres · Firestore = perfiles, progreso, pases, pagos, métricas. El celular guarda solo una COPIA para jugar sin internet; el progreso de verdad vive en la nube y se ve desde cualquier dispositivo (dueño: "el progreso no puede quedar en la memoria del celular").
+
+**Límites medidos (12/12):**
+| Qué | Hoy | Límite | Qué hacemos |
+|---|---|---|---|
+| Chicos jugando a la vez | — | sin límite práctico (la app corre en el celular) | nada |
+| Instalaciones nuevas por mes | — | GitHub Pages ~100 GB/mes ≈ 30.000; Cloudflare: ilimitado | pasar a Cloudflare (Etapa 1) |
+| Peso del repo (historial) | 124 MB (GitHub) | recomendado < 1 GB; crece ~7 MB/día por las imágenes | **imágenes fuera del repo, en R2** (ver abajo) |
+| Archivos publicados | 3.731 | 20.000 por publicación (Cloudflare Pages) | deja de importar con R2 |
+| Descarga al abrir la app | 3,1 MB | tope propio 3,5 MB (auditoría) | todo lo nuevo se carga al entrar a esa parte |
+| Progreso en el celular (localStorage) | sin medir | ~5 MB por sitio | copia local en IndexedDB + la nube como fuente (Etapa 2); medirlo en la auditoría |
+| Documento de progreso en Firestore | hoy TODO S en 1 documento (cloudsync.js) | 1 MB por documento | dividir en partes: palabras, álbum, mascotas, isla, arena, economía |
+| Escrituras Firestore | ~25 por chico por día | Spark (gratis): 20.000/día ≈ 800 chicos activos | pasar a Blaze (pago por uso) con tope de gasto |
+| index.html | 5.300 líneas / 760 KB | sin tope duro (riesgo: lentitud y errores cruzados) | seguir sacando partes a archivos que se cargan al usarlos |
+
+**Decisión: imágenes fuera del repo (Etapa 1, junto con el repo privado):** el código queda en GitHub con historial completo (crece pocos MB por año); dibujos, fondos y sonidos van a **Cloudflare R2** (10 GB gratis, tráfico de bajada siempre gratis, después ~USD 0,015/GB/mes; puede pedir tarjeta para activarlo). Al rehacer un dibujo se sube con nombre nuevo, la app usa el nuevo y el viejo se borra (o se guarda solo la versión anterior). Orden: subir imágenes a R2 → la app las pide de R2 → probar con Valen → repo nuevo sin imágenes (el actual queda como respaldo). Para el dueño no cambia nada: sigue mandando imágenes por el chat.
+
+**Otras cosas de arquitectura a tener en cuenta (12/12):**
+1. **Mismo perfil en dos dispositivos a la vez:** reglas para unir el progreso (sumar lo ganado, quedarse con el nivel más alto, gemas con historial de movimientos) en vez de "el último que guarda pisa al otro".
+2. **Versión de los datos:** cada progreso guarda su versión y la app sabe migrar los viejos (como se hizo con Lina/Dani → Lola/Tobi). Un celular con la app vieja en caché no debe romper datos nuevos.
+3. **Lo que vale plata se decide en el servidor:** el pase, su vencimiento y los pagos los escribe solo el administrador o una función del servidor (Cloud Functions, plan Blaze), nunca la app del chico. Más App Check contra scripts.
+4. **Respaldos:** exportación automática diaria de Firestore y copia de R2; probar una restauración antes de lanzar.
+5. **Control de gastos:** presupuesto con alertas en Firebase y Cloudflare; topes por usuario en lo que cueste por uso.
+6. **IA (charla con la mascota, si se suma):** es lo único que cuesta por cada uso. Siempre a través de un servidor propio con la clave (nunca en la app), con tope de mensajes por chico y por día; cuenta propia de Zokio, nunca la de MOX.
+7. **Errores de los clientes:** registro propio de errores (resumido, sin datos personales) para enterarse antes que las familias; la auditoría de 48 h corre antes de cada "publicalo" al canal estable.
+8. **Privacidad de chicos:** mínimos datos (apodo, sin email ni fotos del chico), borrar la cuenta y todo su progreso a pedido, ley argentina 25.326 y COPPA si hay familias de EE. UU.
+9. **Voz:** hoy depende de la voz de cada dispositivo (distinta en cada celular); a futuro, audios grabados en R2 para las palabras (ya en la cola).
+10. **Tiendas de apps (si se publica en Google Play):** políticas para apps de chicos (programa Familias): nada de SDKs de publicidad ni analítica de terceros.
+11. **No quedar atado:** poder exportar todos los datos de Firestore y las imágenes de R2 a otro proveedor si algún día conviene.
+
+**Costo al crecer (pagar para subir límites, estimado 12/12):** por chico activo por mes ≈ Firestore USD 0,002–0,005 + imágenes USD 0 (R2 sin costo de tráfico) + Cloud Functions casi 0 = **menos de 1 centavo de dólar** contra un pase de USD 10. Ejemplo: 10.000 chicos pagando ≈ USD 20–50/mes de infraestructura. Lo que sí pesa: comisión de cobro (Ualá Bis / Lemon Squeezy) y, si se suma, la IA. Conclusión: con usuarios pagando, pagar para subir límites no es problema; lo importante es tener tope de gasto y alertas para que no haya sorpresas.
+
 ## 🏷️ Nombre de la marca (investigación 11/12/2026, con Claude in Chrome — filtro previo, no dictamen legal)
 - **YUPIKO descartado**: YUPI concedida en 9/41/42 (apps) + IUPI (Editorial Estrada y otras) en 9/41; yupiko.com y @yupiko ocupados.
 - Tandas probadas: 30 nombres (ningún verde; Zumiko/Kiwalu amarillos pero difíciles de recordar), Zorry (Sorry! de Hasbro / Zorro), ZOKI (ROJO por DOKI de Discovery en 9/41/28).
