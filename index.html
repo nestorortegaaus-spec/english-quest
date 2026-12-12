@@ -647,7 +647,7 @@ body.mic-on .screen.on{box-shadow:inset 0 0 0 7px #2FBF5B;transition:box-shadow 
 .gr-ph:nth-child(even){transform:rotate(2deg);} .gr-ph img{width:100%;height:80px;object-fit:contain;background:#EAF5FF;border-radius:8px;} .gr-ph b{font-size:12px;} .gr-ph small{font-size:10px;font-weight:800;color:var(--muted);}
 .gr-img{width:150px;height:170px;object-fit:contain;margin:0 auto;display:block;}
 .pk-box.pc{background:#FFFBF0;border:3px dashed #E0A82E;position:relative;} .pc-stamp{position:absolute;top:10px;right:12px;font-size:34px;transform:rotate(12deg);}
-.pc-en{font-size:20px;font-weight:900;color:var(--ink);} .pc-es{font-size:14px;font-weight:800;color:var(--muted);}
+.pc-en{font-size:20px;font-weight:900;color:var(--ink);} .pc-es{font-size:14px;font-weight:800;color:var(--muted);} .pc-tr{border:0;background:none;color:#B07A10;font:800 14px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:2px;} .pc-tr[hidden],.pc-es[hidden]{display:none;}
 /* DESCANSO */
 .br-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;background:linear-gradient(180deg,#E6F7FF,#F3FFF0);}
 .br-body.sleep{background:linear-gradient(180deg,#2B2F6B,#5A4F9B);color:#fff;} .br-body.sleep .br-sub,.br-body.sleep .br-note{color:#DCD9FF;}
@@ -1822,7 +1822,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 <script src="games4.js?v=6"></script>
 <script src="games5.js?v=4"></script>
 <script src="games6.js?v=3"></script>
-<script src="pets.js?v=14"></script>
+<script src="pets.js?v=15"></script>
 <script src="balance.js?v=3"></script>
 <script src="brk.js?v=4"></script>
 <script>
@@ -3332,7 +3332,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v484';
+var APP_VER='12/12 · v485';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3822,13 +3822,20 @@ function pcText(g,i){ var L=pcLife(g), P=L.P, J=L.J, H=L.H, F=L.F, D=L.D, K=(S.n
   ['Now I can '+H[0]+' very well. Can you '+H[0]+' too?','Ahora sé '+H[2]+' muy bien. ¿Vos también sabés?',H[3]]];
  if(i<C.length)return C[i];
  var k=(i-C.length+((pcLife(g).J[0].length)%POSTCARDS.length))%POSTCARDS.length; return POSTCARDS[k]; }
-function pcShow(g,i,onClose){ var c=pcText(g,i), ov=document.createElement('div'); ov.className='pk-ov';
- ov.innerHTML='<div class="pk-box pc"><div class="pc-stamp">'+c[2]+'</div><h2>💌 Postal de '+g.n+' <small class="pc-no">#'+(i+1)+'</small></h2>'+pcScene(g,i)+'<div class="pc-en">'+c[0]+'</div><div class="pc-es">'+c[1]+'</div><div style="display:flex;gap:8px;justify-content:center"><button class="btn ghost" id="pcHear">🔊 Escuchar</button><button class="btn teal" id="pcOk">¡Qué lindo!</button></div></div>';
+/* 💌 dueño 12/12: la postal se muestra recién cuando cargaron el fondo y el personaje (antes aparecían de a poco),
+   y el castellano queda escondido: primero lo lee en inglés; el botón para verlo aparece a los 10 s o después de escucharla. */
+function pcPreload(urls,cb){ var n=urls.length, done=false; function fin(){ if(done)return; done=true; cb(); } if(!n){ fin(); return; }
+ urls.forEach(function(u){ var im=new Image(); im.onload=im.onerror=function(){ if(--n<=0)fin(); }; im.src=u; }); setTimeout(fin,2500); }
+function pcShow(g,i,onClose){ var urls=[gradImg(g.id)], bg=pcImg(g,i); if(bg)urls.push(bg); pcPreload(urls,function(){ pcShow2(g,i,onClose); }); }
+function pcShow2(g,i,onClose){ var c=pcText(g,i), ov=document.createElement('div'); ov.className='pk-ov';
+ ov.innerHTML='<div class="pk-box pc"><div class="pc-stamp">'+c[2]+'</div><h2>💌 Postal de '+g.n+' <small class="pc-no">#'+(i+1)+'</small></h2>'+pcScene(g,i)+'<div class="pc-en">'+c[0]+'</div><div class="pc-es" id="pcEs" hidden>'+c[1]+'</div><button class="pc-tr" id="pcTr" hidden>🤔 ¿No entendiste? Ver en castellano</button><div style="display:flex;gap:8px;justify-content:center"><button class="btn ghost" id="pcHear">🔊 Escuchar</button><button class="btn teal" id="pcOk">¡Qué lindo!</button></div></div>';
  document.body.appendChild(ov); setTimeout(function(){ say(c[0]); },400);
- document.getElementById('pcHear').onclick=function(){ say(c[0],0.75); }; document.getElementById('pcOk').onclick=function(){ ov.remove(); sTap(); if(onClose)onClose(); }; }
+ var tr=document.getElementById('pcTr'), trT=setTimeout(function(){ tr.hidden=false; },10000);
+ tr.onclick=function(){ clearTimeout(trT); tr.remove(); document.getElementById('pcEs').hidden=false; sTap(); };
+ document.getElementById('pcHear').onclick=function(){ say(c[0],0.75); setTimeout(function(){ if(tr.parentNode)tr.hidden=false; },2500); }; document.getElementById('pcOk').onclick=function(){ ov.remove(); sTap(); if(onClose)onClose(); }; }
 function gradMail(gi){ var h=hData(), g=h.grads[gi]; if(!g)return; var n=g.pc||0, un=g.un||0; g.un=0; save();
  var ov=document.createElement('div'); ov.className='pk-ov';
- var list=''; for(var i=n-1;i>=0;i--){ var c=pcText(g,i); var im=pcImg(g,i); list+='<button class="pcl-it'+(i>=n-un?' nw':'')+'" data-i="'+i+'">'+(im?pcScene(g,i,'mini'):'<i>'+c[2]+'</i>')+'<span><b>'+c[0]+'</b><small>'+c[1]+'</small></span>'+(i>=n-un?'<em>NUEVA</em>':'')+'</button>'; }
+ var list=''; for(var i=n-1;i>=0;i--){ var c=pcText(g,i); var im=pcImg(g,i); list+='<button class="pcl-it'+(i>=n-un?' nw':'')+'" data-i="'+i+'">'+(im?pcScene(g,i,'mini'):'<i>'+c[2]+'</i>')+'<span><b>'+c[0]+'</b></span>'+(i>=n-un?'<em>NUEVA</em>':'')+'</button>'; }
  ov.innerHTML='<div class="pk-box pcl"><h2>💌 Postales de '+g.n+'</h2><img class="gr-img sm" src="'+gradImg(g.id)+'" alt=""><p class="pcl-sub">'+(n?'Te mandó '+n+' postal'+(n===1?'':'es')+' contando su vida nueva':'Todavía no llegó ninguna postal. ¡Pronto te va a escribir!')+'</p><div class="pcl-list">'+list+'</div><button class="btn teal" id="pclOk">Cerrar</button></div>';
  document.body.appendChild(ov); sTap();
  [].forEach.call(ov.querySelectorAll('.pcl-it'),function(b){ b.onclick=function(){ var i=+b.dataset.i, c=pcText(g,i); b.classList.remove('nw'); var e=b.querySelector('em'); if(e)e.remove(); say(c[0],0.85); }; });

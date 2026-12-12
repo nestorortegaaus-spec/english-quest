@@ -127,6 +127,22 @@ var N2={
 };
 Object.keys(N).forEach(function(k){ PET_CHAT[k]=(PET_CHAT[k]||[]).concat(N[k]); PET_CHAT2[k]=(PET_CHAT2[k]||[]).concat(N2[k]||[]); });
 })();
+/* 🪐 dueño 12/12: los 4 amigos de otro planeta no tenían frases propias y casi no hablaban */
+(function(){
+var N={
+ magmi:[['Hi! I am Magmi! I come from a planet of fire!','¡Hola! ¡Soy Magmi! ¡Vengo de un planeta de fuego!'],['My tail is warm. Touch it!','Mi cola está calentita. ¡Tocala!'],['I love the color red!','¡Me encanta el color rojo!'],['On my planet there are volcanoes!','¡En mi planeta hay volcanes!'],['Can you roar with me? Roar!','¿Rugís conmigo? ¡Grrr!'],['I am small, but I am very brave!','Soy chiquito, ¡pero soy muy valiente!']],
+ glaci:[['Hi! I am Glaci! I come from a planet of ice!','¡Hola! ¡Soy Glaci! ¡Vengo de un planeta de hielo!'],['Brrr! I love the cold!','¡Brrr! ¡Me encanta el frío!'],['Do you like snow?','¿Te gusta la nieve?'],['On my planet everything is blue and white.','En mi planeta todo es azul y blanco.'],['I can make snowflakes!','¡Puedo hacer copos de nieve!'],['Let\'s eat ice cream!','¡Comamos helado!']],
+ flori:[['Hi! I am Flori! I come from a planet of flowers!','¡Hola! ¡Soy Flori! ¡Vengo de un planeta de flores!'],['Smell my flowers! Mmm!','¡Olé mis flores! ¡Mmm!'],['I love the sun and the rain.','Me encantan el sol y la lluvia.'],['What is your favorite flower?','¿Cuál es tu flor favorita?'],['On my planet the trees can sing!','¡En mi planeta los árboles cantan!'],['Pink, yellow, green… I love colors!','Rosa, amarillo, verde… ¡me encantan los colores!']],
+ nebu:[['Hi! I am Nebu! I come from the stars!','¡Hola! ¡Soy Nebu! ¡Vengo de las estrellas!'],['Look! My body has little stars!','¡Mirá! ¡Mi cuerpo tiene estrellitas!'],['Do you want to fly to the moon with me?','¿Querés volar a la luna conmigo?'],['At night I shine in the dark.','De noche brillo en la oscuridad.'],['How many stars can you count?','¿Cuántas estrellas podés contar?'],['Space is big and very quiet.','El espacio es grande y muy silencioso.']]
+};
+var N2={
+ magmi:[['When I grow up, I want to be a big and strong dragon.','Cuando sea grande, quiero ser un dragón grande y fuerte.']],
+ glaci:[['When I am happy, it starts to snow around me.','Cuando estoy feliz, empieza a nevar a mi alrededor.']],
+ flori:[['Every time you learn a new word, a new flower grows.','Cada vez que aprendés una palabra nueva, crece una flor nueva.']],
+ nebu:[['I traveled very far to meet you. I am happy I am here!','Viajé muy lejos para conocerte. ¡Estoy feliz de estar acá!']]
+};
+Object.keys(N).forEach(function(k){ PET_CHAT[k]=(PET_CHAT[k]||[]).concat(N[k]); PET_CHAT2[k]=(PET_CHAT2[k]||[]).concat(N2[k]||[]); });
+})();
 /* ➕ TANDA 4 de frases (28/11) */
 (function(){ function add(arr,more){ if(arr)more.forEach(function(x){arr.push(x);}); }
  var G=[['Did you drink water today?','¿Tomaste agua hoy?'],['Let\'s say a word in English together!','¡Digamos una palabra en inglés juntos!'],['I like spending time with you!','¡Me gusta pasar tiempo con vos!'],['You are the best friend ever!','¡Sos la mejor amiga del mundo!'],['What is your favorite game?','¿Cuál es tu juego favorito?'],['Let\'s count the stars tonight!','¡Contemos las estrellas esta noche!'],['I learned a new word: butterfly!','¡Aprendí una palabra nueva: butterfly!'],['High five!','¡Chocá los cinco!']];
@@ -192,7 +208,7 @@ function chatAgo(){ var c=S.chatSt; if(!c||!c.n)return 1e12; var t=c.lastT||(c.l
 window.petProactive=function(){ try{ addLines(); if(window.morePetLines)morePetLines();
  if(HOME_BUSY||HOME_SEL)return; var scr=document.getElementById('s-home'); if(!scr||!scr.classList.contains('on'))return;
  if(document.querySelector('.pk-ov'))return; var now=Date.now(); if(now<NEXT)return;
- try{ if(speechSynthesis.speaking)return; }catch(e){}
+ try{ if(speechSynthesis.speaking){ /* 12/12: en algunos Android queda 'hablando' para siempre y la mascota no volvía a hablar */ if(now-(window.LAST_SAY||0)<12000)return; speechSynthesis.cancel(); } }catch(e){}
  var h=hData(), p=pet(), id=h.cur; if(!p||p.stage===0||p.sick)return;
  if(p.poop){ petTalk('need','poop'); NEXT=now+14000+Math.random()*5000; return; }
  var low=NEEDS.filter(function(n){return p.nd[n.k]<35&&PET_LINES['nd_'+n.k];}).sort(function(a,b){return p.nd[a.k]-p.nd[b.k];});
