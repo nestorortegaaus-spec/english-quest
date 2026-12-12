@@ -1186,7 +1186,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 
 /* 🐾 ¿De quién es? · 🎒 Prepará la mochila */
 .bp-top{display:flex;align-items:center;gap:16px;} .bp-bag{position:relative;width:74px;height:74px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;box-shadow:0 5px 12px rgba(40,90,150,.18);} .bp-bag i{position:absolute;bottom:-8px;right:-8px;background:#3CC47C;color:#fff;font-style:normal;font-weight:900;font-size:13px;border-radius:999px;padding:2px 8px;border:2px solid #fff;} .bp-bag.pop{animation:lspop .35s;}
-.bp-hint{background:rgba(255,255,255,.92);border-radius:14px;padding:5px 12px;font-weight:900;font-size:14px;color:#5A6A8A;text-align:center;}
+.bp-hint{background:rgba(255,255,255,.92);border-radius:14px;padding:5px 12px;font-weight:900;font-size:14px;color:#5A6A8A;text-align:center;} .bp-sent{display:flex;flex-direction:column;align-items:center;gap:3px;} .bp-sent b{font-size:18px;color:#24345C;} .bp-sent small{font-size:13px;font-weight:800;color:#7A86A8;}
 .bp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;} .bp-o{aspect-ratio:1!important;flex-direction:column;gap:0;padding:4px;} .bp-o b{font-size:36px;line-height:1.1;} .bp-o small{font-size:11px;font-weight:900;color:#5A6A8A;} .bp-o.ok{opacity:.55;}
 /* 👂 Escuchá y elegí · 🕵️ El intruso */
 .lc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;} .lc-opts>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 5px);} .lc-o{aspect-ratio:auto!important;min-height:92px;flex-wrap:wrap;align-content:center;justify-content:center;gap:0 2px;padding:8px;} .lc-o b{font-size:34px;line-height:1.15;}
@@ -1823,7 +1823,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 <script src="games3.js?v=4"></script>
 <script src="games4.js?v=6"></script>
 <script src="games5.js?v=4"></script>
-<script src="games6.js?v=3"></script>
+<script src="games6.js?v=4"></script>
 <script src="pets.js?v=15"></script>
 <script src="balance.js?v=3"></script>
 <script src="brk.js?v=4"></script>
@@ -3372,7 +3372,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v489';
+var APP_VER='12/12 · v490';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}

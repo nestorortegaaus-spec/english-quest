@@ -48,16 +48,19 @@ var BAG=[['pencil','lápiz','✏️'],['book','libro','📖'],['apple','manzana'
 window.startBackpack=function(u,lv){
  lv=lv||1; var host=gSetup('🎒 La mochila · Nivel '+lv);
  var N=Math.min(5,1+lv), SHOW=Math.min(12,N+4+lv), R=Math.min(6,3+Math.ceil(lv/2)), r=0, first=0;
+ function esList(a){ var w=a.map(function(x){ return x[1]; }); return w.length===1?w[0]:w.slice(0,-1).join(', ')+' y '+w[w.length-1]; }
  function listTxt(a){ var w=a.map(function(x){return (/^[aeiou]/.test(x[0])?'an ':/s$/.test(x[0])&&x[0]!=='glasses'?'':x[0]==='glasses'?'':'a ')+x[0];}); return w.length===1?w[0]:w.slice(0,-1).join(', ')+' and '+w[w.length-1]; }
  function round(){ if(!GAME.on)return;
   if(r>=R){ finishGameNode('🎒 ¡Mochila lista!','Preparaste '+R+' mochilas ('+first+' perfectas) 🎉'); return; }
   var opts=shuffle(BAG.slice()).slice(0,SHOW), want=shuffle(opts.slice()).slice(0,N), picked=[], errs=0, sent='I need '+listTxt(want)+'.';
   host.innerHTML='<div class="g2 bp"><div class="g2-sub">🎒 Escuchá qué hay que llevar y tocá esas cosas</div>'
    +'<div class="bp-top"><button class="ls-spk" id="bpSay">🔊</button><div class="bp-bag" id="bpBag"><span>🎒</span><i id="bpN">0/'+N+'</i></div></div>'
-   +(lv<3?'<div class="bp-hint">'+want.map(function(x){return x[1];}).join(' · ')+'</div>':'')
+   /* dueño 12/12: abajo va SIEMPRE en inglés lo mismo que dice la voz; el castellano queda escondido detrás de un botón */
+   +'<div class="bp-hint bp-sent"><b>'+sent+'</b><small id="bpEs" style="display:none">Necesito: '+esList(want)+'.</small><button class="qa-tr" id="bpTr">👀 Ver en castellano</button></div>'
    +'<div class="bp-grid">'+opts.map(function(x,i){ return '<button class="ls-card bp-o" data-i="'+i+'"><b>'+x[2]+'</b>'+(lv<2?'<small>'+x[0]+'</small>':'')+'</button>'; }).join('')+'</div>'
    +'<button class="btn teal" id="bpGo" disabled>¡Listo! ✓</button><div class="rv-fb" id="bpF"></div></div>';
   document.getElementById('bpSay').onclick=function(){ say(sent,0.75); }; GAME.timer=setTimeout(function(){ say(sent,0.8); },350);
+  var bpTr=document.getElementById('bpTr'); bpTr.onclick=function(){ sTap(); document.getElementById('bpEs').style.display='block'; bpTr.remove(); };
   var go=document.getElementById('bpGo');
   host.querySelectorAll('.bp-o').forEach(function(b){ b.onclick=function(){ if(!GAME.on||b.disabled)return; var x=opts[+b.dataset.i];
    if(want.indexOf(x)>=0){ b.disabled=true; b.classList.add('ok'); picked.push(x); say(x[0]); try{tone(600+picked.length*60,.08,'triangle',.15,0);}catch(_){} document.getElementById('bpN').textContent=picked.length+'/'+N; var bg=document.getElementById('bpBag'); bg.classList.remove('pop'); void bg.offsetWidth; bg.classList.add('pop'); if(picked.length>=N)go.disabled=false; }
