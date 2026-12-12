@@ -2321,8 +2321,8 @@ S.mig1=1;
 /* 🫧 Bubble Lab y 🛡️ Magic Guardians se sacaron (dueño 1/12): si los había comprado, se le devuelven las gemas una sola vez */
 if(S.carts&&S.carts.indexOf('lab')>=0){ S.carts=S.carts.filter(function(x){return x!=='lab';}); S.gems=(S.gems||0)+1500; }
 if(S.carts&&S.carts.indexOf('guard')>=0){ S.carts=S.carts.filter(function(x){return x!=='guard';}); S.gems=(S.gems||0)+1000; }
-/* 🎁 dueño 12/12: Maze Quest, Cristales del Caos y Portal Rush desbloqueados gratis para probarlos (decide si quedan o se sacan) */
-if(!S.carts)S.carts=[]; ['maze','cc','pr'].forEach(function(id){ if(S.carts.indexOf(id)<0)S.carts.push(id); });
+/* 🎁 dueño 12/12: Maze Quest desbloqueado gratis para probarlo */
+if(!S.carts)S.carts=[]; ['maze'].forEach(function(id){ if(S.carts.indexOf(id)<0)S.carts.push(id); }); S.carts=S.carts.filter(function(id){ return id!=='pr'&&id!=='cc'; }); /* dueño 12/12: Portal Rush y Cristales del Caos eliminados de la app */
 if(S.prog>=NODES.length){S.world++;S.prog=0;NODES=buildWorld(S.world);save();}
 var NEW_WORLD=false;
 
@@ -3375,7 +3375,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v494';
+var APP_VER='12/12 · v495';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3392,9 +3392,7 @@ var CARTS=[
  {id:'bricks',n:'Brick Breaker',e:'🧱',p:3500,d:'Rompé los ladrillos con la pelota y aprendé las palabras que esconden'},
  {id:'maze',n:'Maze Quest',e:'🦊',p:200,d:'Comé las gemas, juntá las letras de la palabra y escapá de las nubecitas'},
  {id:'lp',n:'Letter Pop',e:'✨',p:4000,d:'Combiná piezas mágicas y armá palabras en inglés con sus letras'},
- {id:'cc',n:'Cristales del Caos',e:'💎',p:200,d:'Puzles mágicos: gravedad dinámica, portales conectados y ¡CAOS TOTAL!'},
  {id:'cb',n:'Arena Mágica',e:'🃏',p:5000,d:'Peleas por turnos con cartas: armá tu equipo de 3, jugá cartas de poder y criá nuevos peleadores'},
- {id:'pr',n:'Portal Rush',e:'🌀',p:200,d:'Volá por el cielo mágico y pasá por los portales con las letras de la palabra'},
 ];
 /* ✅ APROBACIÓN DE JUEGOS (dueño 1/12): los juegos nuevos no aparecen en la Sala hasta que el padre los aprueba
    desde el panel ("Juegos de la Sala" → Publicar). Se guarda en S.gamesOk (también viaja en la copia de la nube). */
@@ -3406,7 +3404,7 @@ function crysMax(){return S.crysMax||5;}
 function addCrys(n){var before=S.crys||0;S.crys=Math.min(crysMax(),before+n);CRYS_GAINED+=S.crys-before;}
 function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.classList.add('out');},1800);setTimeout(function(){t.remove();},2300);}
 function openArcade(){ sTap(); if(TEST_SNAP){ show('s-parents'); return; } if(todayCount()<2){ toast('🧠 Primero aprendé un poquito: completá '+(2-todayCount())+' parada'+(2-todayCount()>1?'s':'')+' del camino hoy y se abre la Sala'); return; } if(S.arcadeOff){alert('La Sala de Juegos está apagada desde el panel para padres.');return;} renderArcade(); show('s-arcade'); }
-var CART_ART={cb:{img:'cover_cb',c:'linear-gradient(160deg,#FF8A3D,#6B2FD8)'},cc:{emo:'💎',c:'linear-gradient(160deg,#C46BFF,#4A2AB8)'},pr:{emo:'🌀',c:'linear-gradient(160deg,#B884FF,#4A2AB8)'},kart:{img:'cover_kart',c:'linear-gradient(160deg,#FF6FB0,#9B5CF0)'},buggy:{img:'cover_buggy',c:'linear-gradient(160deg,#54C6FF,#2E86E8)'},run:{img:'cover_run',c:'linear-gradient(160deg,#B884FF,#7D52E6)'},dino:{img:'cover_dino',c:'linear-gradient(160deg,#5FE08A,#22B35E)'},bricks:{img:'cover_bricks_v2',c:'linear-gradient(160deg,#5B6CFF,#2A2A86)'},maze:{img:'cover_maze',c:'linear-gradient(160deg,#FF4FAE,#26D3D3)'},lp:{img:'cover_lp',c:'linear-gradient(160deg,#3B5BD9,#7D3FD0)'},guard:{img:'cover_guard',c:'linear-gradient(160deg,#9B5CF0,#3B2A8A)'},
+var CART_ART={cb:{img:'cover_cb',c:'linear-gradient(160deg,#FF8A3D,#6B2FD8)'},kart:{img:'cover_kart',c:'linear-gradient(160deg,#FF6FB0,#9B5CF0)'},buggy:{img:'cover_buggy',c:'linear-gradient(160deg,#54C6FF,#2E86E8)'},run:{img:'cover_run',c:'linear-gradient(160deg,#B884FF,#7D52E6)'},dino:{img:'cover_dino',c:'linear-gradient(160deg,#5FE08A,#22B35E)'},bricks:{img:'cover_bricks_v2',c:'linear-gradient(160deg,#5B6CFF,#2A2A86)'},maze:{img:'cover_maze',c:'linear-gradient(160deg,#FF4FAE,#26D3D3)'},lp:{img:'cover_lp',c:'linear-gradient(160deg,#3B5BD9,#7D3FD0)'},guard:{img:'cover_guard',c:'linear-gradient(160deg,#9B5CF0,#3B2A8A)'},
  snow:{bg:'kart_bg_snow.jpg',t:'rgba(80,150,230,.55)'},space:{bg:'kart_bg_space.jpg',t:'rgba(150,90,200,.55)'}};
 function renderArcade(){
  if(!S.carts)S.carts=[];
@@ -3426,7 +3424,7 @@ function renderArcade(){
 function buyCart(id){var c=CARTS.find(function(x){return x.id===id;}); if(!c)return; if(S.gems<c.p){ sBad(); toast('🔒 Te faltan '+(c.p-S.gems)+' 💎 para '+c.n+'. ¡Jugá y estudiá para juntar más!'); return; }
  if(!confirm('¿Comprar '+c.n+' por '+c.p+' 💎?'))return; S.gems-=c.p; S.carts.push(id); if(!S.crys)addCrys(2); save(); sWin(); burst(160); renderArcade(); toast('¡'+c.n+' es tuyo! 🎉'); }
 var ARCADE_RET=false;
-function playCart(id){ if(id!=='cb'&&(S.crys||0)<1){sBad();toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!');return;} ARCADE_RET=true; if(id==='kart')startKart(); else if(id==='run'&&window.startRun)startRun(); else if(id==='buggy'&&window.startBuggy)startBuggy(); else if(id==='bricks')startBricksArcade(); else if(id==='maze'&&window.startMaze)startMaze(); else if(id==='lp'&&window.startLP)startLP(); else if(id==='pr'&&window.startPR)startPR(); else if(id==='cc'&&window.startCC)startCC(); else if(id==='cb'&&window.startCB)startCB(); }
+function playCart(id){ if(id!=='cb'&&(S.crys||0)<1){sBad();toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!');return;} ARCADE_RET=true; if(id==='kart')startKart(); else if(id==='run'&&window.startRun)startRun(); else if(id==='buggy'&&window.startBuggy)startBuggy(); else if(id==='bricks')startBricksArcade(); else if(id==='maze'&&window.startMaze)startMaze(); else if(id==='lp'&&window.startLP)startLP(); else if(id==='cb'&&window.startCB)startCB(); }
 /* 🧱 LADRILLOS MÁGICOS: ahora es un juego propio en bricks.js (startBricksArcade) */
 
 /* ===== 🏎️ KART QUEST (pseudo-3D) ===== */
@@ -5300,8 +5298,6 @@ if('serviceWorker' in navigator){
 <script src="weekly.js?v=8"></script>
 <script src="maze.js?v=16"></script>
 <script src="lp.js?v=72"></script>
-<script src="prush.js?v=2"></script>
-<script src="chaos.js?v=10"></script>
 <script src="cards.js?v=80"></script>
 <script src="isla.js?v=27"></script>
 <script src="i18n.js?v=5"></script>

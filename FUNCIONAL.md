@@ -18,7 +18,6 @@ El brief del producto y la app que existe hoy no coinciden en todo. Estos puntos
 | Validación | Solo por opciones | Opciones, armar palabras con letras **y micrófono** (reconocimiento de voz del dispositivo) | El micrófono es opcional (siempre está el botón "Prefiero elegir"). Decidir si se saca para cumplir "sin IA". El reconocimiento de voz del navegador puede procesar el audio fuera del equipo. |
 | Perfiles por edad (7-8, 9-10, 11) | Sí | No existen: hay un solo camino que se va desbloqueando por mundos | Definir qué cambia por edad: punto de partida del camino, velocidad, tipos de actividad, textos. |
 | Precio | USD 10/mes hasta 3 perfiles + USD 2/mes por perfil extra | El plan anotado era USD 10 hasta 3, USD 12 hasta 5 y USD 15 hasta 20, con 14 días de prueba | Confirmar el modelo nuevo y reemplazar el anterior en la landing y en `ESTADO.md`. |
-| Cristales del Caos | Da recompensas | **No da gemas**: da estrellas, monedas propias del juego y avance de niveles. Se juega gastando 🔮 | Regla actual: "los juegos de premio no dan gemas; las gemas se ganan estudiando". Confirmar que se mantiene. |
 | Sin cajas sorpresa | Sí | Existen **sobres de figuritas** con contenido al azar (3 figuritas de palabras ya practicadas), comprables con gemas | No hay dinero real en juego, porque las gemas no se compran. Igual es una mecánica de azar: decidir si los sobres pasan a tener contenido fijo o a ser elegibles. |
 | Sin chat | Sí | "Charla con Zokio": conversación **guionada** con la mascota (preguntas fijas y respuestas para elegir o decir) | No es chat entre personas ni texto libre. Se puede mantener; conviene llamarla "conversación guiada". |
 | Informe semanal en el panel | — | La app de prueba muestra un informe interno para el dueño ("mejoras que subí", "te propongo") | En la versión paga esa tarjeta no se muestra a los padres: es solo para el dueño. |
@@ -71,7 +70,7 @@ Entra → ve su mascota y el camino → hace 1 parada (2-4 min) → gana 💎 �
 | **Misiones de hoy** | Desafío del día (3 palabras nuevas), Repaso, Cuento, Charla con la mascota. |
 | **Casa de Amigos** | La mascota: alimentar, jugar, bañar, remedio, dormir, mimos. Tienda de mascotas y acompañante de aventura. |
 | **Tienda** | Ropa y accesorios para la mascota; sobres de figuritas. |
-| **Sala de juegos** | Juegos de premio comprados con gemas y jugados con cristales (entre ellos, Cristales del Caos). |
+| **Sala de juegos** | Juegos de premio comprados con gemas y jugados con cristales. |
 | **Panel para padres** | Protegido. Progreso, tiempo, palabras y ajustes (ver punto 9). |
 
 ---
@@ -155,29 +154,9 @@ Entra → ve su mascota y el camino → hace 1 parada (2-4 min) → gana 💎 �
 
 ---
 
-## 7. Puzle "Cristales del Caos"
+## 7. (Eliminado) Cristales del Caos
 
-Juego de premio de la Sala de juegos. Se compra una vez con gemas y cada 🔮 alcanza para 3 partidas.
-
-- **Tablero:** 8×8 cristales de 5 colores (red, blue, green, yellow, purple).
-- **Intercambio táctil:** se desliza el dedo para cambiar 2 cristales vecinos. Solo vale si se forman 3 o más iguales en línea; si no, vuelven a su lugar.
-- **Combinaciones:**
-  - 3 en línea: se rompen.
-  - 4 en línea: cristal de **línea** (rompe su fila o su columna).
-  - Forma de L o de T: **bomba** 3×3.
-  - 5 en línea: **prisma** (rompe todo un color).
-  - Dos especiales combinados entre sí: efecto mayor.
-- **Mecánicas propias:**
-  - **Gravedad dinámica:** 4 botones cambian hacia dónde caen los cristales.
-  - **Portales conectados:** lo que entra por uno sale por su pareja.
-  - **Medidor de Caos:** se carga jugando y dispara una secuencia especial.
-- **Obstáculos con resistencia:** hielo, caja mágica, cadenas y roca. Se van viendo dañados.
-- **Objetivos por nivel:** juntar X cristales de un color, llevar algo al portal, destruir obstáculos, crear especiales, cargar el caos o vencer al guardián.
-- **Inglés:** cada objetivo se dice y se muestra en inglés, con colores y números (por ejemplo: juntar doce cristales azules).
-- **Poderes:** rayo (una fila o columna), bomba 3×3, arcoíris (un color) y doble estrella (fila y columna). Se toca el poder y después el cristal.
-- **Niveles:** 7 mundos de 10 niveles; el nivel 10 de cada mundo es el **guardián**.
-- **Recompensas:** 1 a 3 estrellas por nivel, monedas **propias del juego** (no son gemas de la app), récord y avance al nivel siguiente.
-- **Sin jugadas posibles:** el tablero se mezcla solo.
+El puzle "Cristales del Caos" y el juego "Portal Rush" se sacaron de la app el 12/12 por decisión del dueño.
 
 ---
 
@@ -259,7 +238,7 @@ Juego de premio de la Sala de juegos. Se compra una vez con gemas y cada 🔮 al
     │         │                                      │
     │         ├──► [Casa: cuidar / vestir mascota] ──┤
     │         ├──► [Tienda: ropa · mascotas] ────────┤
-    │         └──► [Sala: Cristales del Caos (🔮)] ──┤
+    │         └──► [Sala de juegos (🔮)] ────────────┤
     │                                                │
     └──► [Misiones: repaso · cuento · charla] ───────┘
     │
