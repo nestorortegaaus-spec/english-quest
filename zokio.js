@@ -16,6 +16,9 @@ var AUTH=EMU?EMU.auth+'/identitytoolkit.googleapis.com/v1/':'https://identitytoo
 var TOK=EMU?EMU.auth+'/securetoken.googleapis.com/v1/token':'https://securetoken.googleapis.com/v1/token';
 var FS=(EMU?EMU.fs:'https://firestore.googleapis.com')+'/v1/projects/'+CFG.projectId+'/databases/(default)/documents';
 var DOCN='projects/'+CFG.projectId+'/databases/(default)/documents';
+/* 🔑 Entrar con Google (Google Identity Services, sin SDK): el botón de Google devuelve un "id_token" y Firebase lo canjea por la sesión
+   (accounts:signInWithIdp). GCID = "ID de cliente web" del proveedor Google en Firebase (público, no es secreto). Vacío = botón oculto. */
+var GCID=window.ZK_GCID||'693496394789-8ev1ipp1hu20mf4gh1l3r9ec1inh45es.apps.googleusercontent.com';
 var KEY='zkAcct', PREV='zkPrev', CHUNK=250000, EVERY=3*60000, busy=false, kidsCache=null, msg='';
 
 function st(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
@@ -36,7 +39,17 @@ function token(){ var c=st(); if(!c.rt)return Promise.reject(new Error('NO_SESSI
 function signUp(email,pass){ return req('POST',AUTH+'accounts:signUp?key='+CFG.apiKey,{email:email,password:pass,returnSecureToken:true}).then(function(j){ return setSess(j,email); }); }
 function signIn(email,pass){ return req('POST',AUTH+'accounts:signInWithPassword?key='+CFG.apiKey,{email:email,password:pass,returnSecureToken:true}).then(function(j){ return setSess(j,email); }); }
 function resetPass(email){ return req('POST',AUTH+'accounts:sendOobCode?key='+CFG.apiKey,{requestType:'PASSWORD_RESET',email:email}); }
-function signOut(){ put({}); kidsCache=null; }
+function gIdp(cred){ return req('POST',AUTH+'accounts:signInWithIdp?key='+CFG.apiKey,{postBody:'id_token='+encodeURIComponent(cred)+'&providerId=google.com',requestUri:location.origin+location.pathname,returnSecureToken:true,returnIdpCredential:true})
+ .then(function(j){ if(j.needConfirmation||!j.idToken)throw new Error('NEED_CONFIRMATION'); return setSess(j,j.email||''); }); }
+var gsiP=null;
+function gsi(){ if(window.google&&window.google.accounts&&window.google.accounts.id)return Promise.resolve(); if(gsiP)return gsiP;
+ gsiP=new Promise(function(ok,ko){ var sc=document.createElement('script'); sc.src='https://accounts.google.com/gsi/client'; sc.async=true; sc.onload=ok; sc.onerror=function(){ gsiP=null; ko(new Error('Failed to fetch')); }; document.head.appendChild(sc); }); return gsiP; }
+function gButton(){ var box=document.getElementById('zkG'); if(!box||!GCID)return;
+ gsi().then(function(){ var b2=document.getElementById('zkG'); if(!b2)return;
+  window.google.accounts.id.initialize({client_id:GCID,callback:function(r){ busyUI('Entrando con Google…'); gIdp(r.credential).then(function(){ kidsCache=null; say('✅ Entraste con Google.'); }).catch(function(e){ say(nice(e)); }); },ux_mode:'popup',auto_select:false,cancel_on_tap_outside:true,itp_support:true});
+  b2.innerHTML=''; window.google.accounts.id.renderButton(b2,{theme:'outline',size:'large',shape:'pill',text:'continue_with',locale:'es-419',width:Math.min(320,b2.clientWidth||300)}); })
+ .catch(function(){ var b3=document.getElementById('zkG'); if(b3)b3.innerHTML='<div class="pa-note">No se pudo cargar el botón de Google (¿sin internet?). Podés entrar con email.</div>'; }); }
+function signOut(){ try{ if(window.google&&window.google.accounts&&window.google.accounts.id)window.google.accounts.id.disableAutoSelect(); }catch(e){}  put({}); kidsCache=null; }
 
 /* ---------- Firestore (REST) ---------- */
 function val(v){ if(!v)return null; if('stringValue' in v)return v.stringValue; if('integerValue' in v)return +v.integerValue; if('timestampValue' in v)return v.timestampValue; if('booleanValue' in v)return v.booleanValue; return null; }
@@ -94,16 +107,17 @@ function say(m){ msg=m; render(); }
 function nice(e){ var c=String((e&&(e.code||e.message))||e);
  var M={EMAIL_EXISTS:'Ese email ya tiene cuenta: tocá "Entrar".',EMAIL_NOT_FOUND:'No hay cuenta con ese email.',INVALID_PASSWORD:'Contraseña incorrecta.',INVALID_LOGIN_CREDENTIALS:'Email o contraseña incorrectos.',
   INVALID_EMAIL:'El email no es válido.',MISSING_PASSWORD:'Falta la contraseña.',TOO_MANY_ATTEMPTS_TRY_LATER:'Demasiados intentos. Probá en unos minutos.',USER_DISABLED:'Esta cuenta está desactivada.',
-  NO_SESSION:'Tenés que entrar de nuevo con tu email.',PERMISSION_DENIED:'La nube todavía no tiene permisos (reglas de seguridad sin cargar).',TOO_BIG:'El progreso es demasiado grande para guardarlo.','Failed to fetch':'Sin internet. Probá de nuevo.'};
+  NO_SESSION:'Tenés que entrar de nuevo con tu email.',NEED_CONFIRMATION:'Ese email ya tiene cuenta con contraseña: entrá con email y contraseña.',INVALID_IDP_RESPONSE:'Google no confirmó la cuenta. Probá de nuevo.',OPERATION_NOT_ALLOWED:'El ingreso con Google todavía no está activado.',PERMISSION_DENIED:'La nube todavía no tiene permisos (reglas de seguridad sin cargar).',TOO_BIG:'El progreso es demasiado grande para guardarlo.','Failed to fetch':'Sin internet. Probá de nuevo.'};
  if(/WEAK_PASSWORD/.test(c))return 'La contraseña tiene que tener al menos 6 caracteres.'; if(/permission/i.test(c))return M.PERMISSION_DENIED; return M[c]||('No se pudo ('+c+').'); }
 function render(){ var el=document.getElementById('zkCard'); if(!el)return; var c=st(), h='<div class="pa-h">☁️ Cuenta de la familia<small>El progreso queda guardado en la nube y se puede seguir en cualquier dispositivo.</small></div>';
  if(msg)h+='<div class="zk-msg">'+esc(msg)+'</div>';
  if(!c.rt){
+  if(GCID)h+='<div id="zkG" class="zk-g"></div><div class="zk-or">o con email y contraseña</div>';
   h+='<input class="zk-in" id="zkEm" type="email" autocomplete="username" placeholder="Email de mamá o papá" value="'+esc(c.email||'')+'">'
    +'<input class="zk-in" id="zkPw" type="password" autocomplete="current-password" placeholder="Contraseña (mínimo 6)">'
    +'<div class="zk-row"><button class="pa-pin" onclick="zkDo(\'in\')">Entrar</button><button class="pa-pin" onclick="zkDo(\'up\')">Crear cuenta</button></div>'
    +'<button class="pa-link" onclick="zkDo(\'reset\')">Me olvidé la contraseña</button>';
-  el.innerHTML=h; return; }
+  el.innerHTML=h; if(GCID)gButton(); return; }
  h+='<div class="pa-note" style="margin:0 0 8px">Cuenta: <b>'+esc(c.email||'')+'</b></div>';
  var ks=kidsCache;
  if(!ks){ h+='<div class="pa-note">Cargando perfiles…</div>'; el.innerHTML=h; listKids().then(render).catch(function(e){ kidsCache=[]; msg=nice(e); render(); }); return; }
@@ -145,7 +159,7 @@ window.zkDo=function(a,arg){ try{ if(window.sTap)sTap(); }catch(e){} var c=st();
 window.zkRender=render;
 window.zkUnlinkKid=function(){ var c=st(); delete c.kid; delete c.kidN; delete c.h; delete c.u; put(c); };
 window.zkInfo=function(){ var c=st(); return {email:c.email||'',kid:c.kid||'',kidN:c.kidN||'',ok:c.ok||0,fail:c.fail||''}; };
-window.zkApi={pull:pull,getKid:getKid,signUp:signUp,signIn:signIn,listKids:listKids,upload:upload,download:download,sync:sync,checkNewer:checkNewer,delKid:delKid,delAccount:delAccount,hash:hash};
+window.zkApi={google:gIdp,pull:pull,getKid:getKid,signUp:signUp,signIn:signIn,listKids:listKids,upload:upload,download:download,sync:sync,checkNewer:checkNewer,delKid:delKid,delAccount:delAccount,hash:hash};
 
 /* aviso después de cargar un progreso de la nube */
 try{ var note=localStorage.getItem('zkNote'); if(note){ localStorage.removeItem('zkNote'); setTimeout(function(){ if(window.toast)toast(note); },1200); } }catch(e){}

@@ -209,6 +209,7 @@ body{background:linear-gradient(180deg,var(--sky),var(--meadow));color:var(--ink
 .pa-danger{background:#FCF7F5;} .pa-reset{border:2px solid #E9C3BB;background:#fff;color:#C0604F;border-radius:14px;padding:12px 16px;font-size:16px;font-weight:900;font-family:inherit;cursor:pointer;width:100%;}
 .zk-in{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:12px;border:2px solid #E1E8E5;border-radius:14px;font:inherit;font-size:16px;}
 .zk-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px;} .zk-row .pa-pin{flex:1;}
+.zk-g{min-height:44px;display:flex;justify-content:center;margin:2px 0 10px;} .zk-or{text-align:center;font-size:13px;font-weight:800;color:#9AA6B2;margin:0 0 8px;}
 .zk-msg{background:#FFF7E0;border-radius:12px;padding:9px 11px;margin:0 0 10px;font-weight:800;font-size:14px;color:#6B5A2A;}
 .zk-kid{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px;border-radius:14px;background:#F4F8F6;margin-bottom:6px;} .zk-kid.on{background:#E3F6EC;} .zk-kid span{display:flex;flex-direction:column;} .zk-kid small{font-size:12px;color:#7A8794;font-weight:700;} .zk-kid .pa-pin{width:auto;flex:none;}
 .pa-link{border:none;background:none;color:#a9b4c2;font-weight:800;font-size:12px;text-decoration:underline;cursor:pointer;font-family:inherit;}
@@ -3391,7 +3392,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v511';
+var APP_VER='12/12 · v512';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -5310,7 +5311,7 @@ if('serviceWorker' in navigator){
 <script src="album.js?v=59"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=5"></script>
-<script src="zokio.js?v=1"></script>
+<script src="zokio.js?v=2"></script>
 <script src="weekly.js?v=8"></script>
 <script src="maze.js?v=17"></script>
 <script src="lp.js?v=73"></script>
