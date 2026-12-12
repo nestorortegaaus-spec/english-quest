@@ -119,13 +119,13 @@ function lpBoard(lv){ var G=st();
   +'</div>';
  play(lv); }
 
-function CARDM_PRE(lv){ return lv%3===0; }
+function CARDM_PRE(lv){ return false; } /* dueño 12/12: no gustaron las tarjetas con dibujo (cada 3 niveles): todos los niveles con las piezas normales */
 function play(level){
  var wrap=document.getElementById('lpW'), stage=document.getElementById('lpStage'), cv=document.getElementById('lpCv'), c=cv.getContext('2d');
  /* pantalla completa (dueño 30/11): el lienzo ocupa todo el celular; el tablero lo más grande posible debajo de la palabra */
  var gh=document.getElementById('gameHost'), W=Math.min(window.innerWidth,(gh&&gh.clientWidth)||window.innerWidth), H=Math.min(window.innerHeight,(gh&&gh.clientHeight)||window.innerHeight), hudB=CARDM_PRE(level)?70:52; /* dueño 1/12: sin el rectángulo de letras de arriba → tablero más grande */
  var DPR=Math.min(2,window.devicePixelRatio||1); cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; stage.style.width=W+'px'; stage.style.height=H+'px'; c.setTransform(DPR,0,0,DPR,0,0);
- var CARDM=level%3===0; /* 🃏 cada 3 niveles: pantalla 9×9 cuadrada con tarjetas que caen al portal (dueño 30/11) */
+ var CARDM=CARDM_PRE(level); /* 🃏 (apagado 12/12, ver CARDM_PRE)  cada 3 niveles: pantalla 9×9 cuadrada con tarjetas que caen al portal (dueño 30/11) */
  N=CARDM?9:8; /* dueño 2/12: nunca menos de 8×8 */ /* piezas 30% más grandes (dueño 30/11) */ var CW=CARDM?Math.min((W-14)/9,(H-hudB-150)/9):Math.min((W-20)/8,(H-hudB-150)/8,92), CH=CW, R=CARDM?9:Math.max(8,Math.min(10,Math.floor((H-hudB-150)/CH))), BX=(W-CW*N)/2, BY=CARDM?hudB+24:hudB+10+((H-hudB-140)-CH*R)/2;
  var BGN=worldOf(level)>1?'bg/w'+worldOf(level)+(level%2?'a':'b'):BGS[(level-1)%BGS.length]; im(BGN); /* escenario de fondo a pantalla completa, uno distinto por nivel */
  var WL=words(level), wi=0, word=null, li=0, done=[], NEEDC=0, need=CARDM?Math.min(7,3+Math.floor((worldOf(level)>1?3+((level-1)%10):level)/5)):Math.min(5,3+Math.floor(level/8)), moves=CARDM?10+need*6:20+need*5, pts=0, over=false, busy=false, ham=2, mix=2, hamOn=false; NEEDC=need;
