@@ -1,4 +1,4 @@
-const CACHE = 'eq-v510';
+const CACHE = 'eq-v511';
 const CORE = ['./', './index.html', './manifest.json', './icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -10,6 +10,8 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // ☁️ datos de la nube (Firebase/Firestore, cuentas) y cualquier otro sitio: nunca se guardan en caché (solo los archivos de la app y las fuentes)
+  if (url.origin !== self.location.origin && !/^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) return;
   const isDoc = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.json');
   if (isDoc) {
     e.respondWith(

@@ -207,6 +207,10 @@ body{background:linear-gradient(180deg,var(--sky),var(--meadow));color:var(--ink
 .pa-seg{display:flex;flex-wrap:wrap;background:#F0F4F2;border-radius:14px;padding:4px;gap:4px;} .pa-seg button{flex:1 0 17%;border:none;background:none;border-radius:11px;padding:11px 4px;font-size:15px;font-weight:900;color:#66737F;font-family:inherit;cursor:pointer;}
 .pa-seg button.on{background:#fff;color:#3F7F67;box-shadow:0 2px 6px rgba(60,90,80,.15);}
 .pa-danger{background:#FCF7F5;} .pa-reset{border:2px solid #E9C3BB;background:#fff;color:#C0604F;border-radius:14px;padding:12px 16px;font-size:16px;font-weight:900;font-family:inherit;cursor:pointer;width:100%;}
+.zk-in{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:12px;border:2px solid #E1E8E5;border-radius:14px;font:inherit;font-size:16px;}
+.zk-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px;} .zk-row .pa-pin{flex:1;}
+.zk-msg{background:#FFF7E0;border-radius:12px;padding:9px 11px;margin:0 0 10px;font-weight:800;font-size:14px;color:#6B5A2A;}
+.zk-kid{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px;border-radius:14px;background:#F4F8F6;margin-bottom:6px;} .zk-kid.on{background:#E3F6EC;} .zk-kid span{display:flex;flex-direction:column;} .zk-kid small{font-size:12px;color:#7A8794;font-weight:700;} .zk-kid .pa-pin{width:auto;flex:none;}
 .pa-link{border:none;background:none;color:#a9b4c2;font-weight:800;font-size:12px;text-decoration:underline;cursor:pointer;font-family:inherit;}
 .pa-body{flex:1;overflow-y:auto;padding:4px 14px 30px;width:100%;max-width:520px;margin:0 auto;}
 .pa-cards{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px;}
@@ -3381,12 +3385,13 @@ function renderParents(){ setTimeout(paReport,0);
   +(NEED_OK.length?'<div class="pa-h" style="font-size:15px;margin-top:14px">Juegos nuevos: aprobación</div><div class="pa-note" style="margin:0 0 8px">No aparecen en la Sala de Juegos hasta que los publiques. Probalos arriba primero.</div>':'')
   +NEED_OK.map(function(id){ var c=CARTS.find(function(x){return x.id===id;}); if(!c)return ''; var okk=(S.gamesOk||[]).indexOf(id)>=0; return '<div class="pa-apr"><span>'+c.e+' '+c.n+'<small>'+(okk?'✅ Publicado':'🔒 Oculto')+'</small></span><button class="pa-pin" onclick="toggleGameOk(\''+id+'\')">'+(okk?'Ocultar':'Publicar')+'</button></div>'; }).join('')
   +'<div class="pa-h" style="font-size:15px;margin-top:14px">Álbum de figuritas</div><button class="pa-pin" onclick="albumDemo()">🎁 Abrir un sobre de prueba</button><button class="pa-pin" style="margin-top:8px" onclick="albGift()">💝 Regalarle un sobre (de verdad)</button></div>';
- out+='<div class="pa-card pa-danger"><div class="pa-h">Avance guardado</div><div class="pa-note" style="margin:0 0 10px">Todo se guarda solo en este teléfono.</div><button class="pa-reset" onclick="if(confirm(\'¿Empezar de cero? Se borra todo el avance.\')){try{localStorage.removeItem(\'englishQuest\');}catch(e){}location.reload();}">Empezar de cero</button></div>';
+ out+='<div class="pa-card" id="zkCard"></div>'; setTimeout(function(){ if(window.zkRender)zkRender(); },0);
+ out+='<div class="pa-card pa-danger"><div class="pa-h">Avance guardado</div><div class="pa-note" style="margin:0 0 10px">Se guarda en este dispositivo y, si hay un perfil de la familia, también en la nube.</div><button class="pa-reset" onclick="if(confirm(\'¿Empezar de cero? Se borra todo el avance de este dispositivo.\')){try{if(window.zkUnlinkKid)zkUnlinkKid();localStorage.removeItem(\'englishQuest\');}catch(e){}location.reload();}">Empezar de cero</button></div>';
  out+='<div class="pa-card"><div class="pa-h">Versión de la app</div><div class="pa-note" style="margin:0 0 10px">Tenés la versión <b>'+APP_VER+'</b>. Si no ves los últimos cambios, tocá el botón: baja la versión nueva (no borra el avance).</div><button class="pa-pin" onclick="forceUpdate()">🔄 Buscar actualización</button></div>';
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v510';
+var APP_VER='12/12 · v511';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -5305,6 +5310,7 @@ if('serviceWorker' in navigator){
 <script src="album.js?v=59"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=5"></script>
+<script src="zokio.js?v=1"></script>
 <script src="weekly.js?v=8"></script>
 <script src="maze.js?v=17"></script>
 <script src="lp.js?v=73"></script>
