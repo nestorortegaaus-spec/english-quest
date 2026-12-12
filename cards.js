@@ -124,7 +124,7 @@ var PRICE={fox:2000,bunny:2000,penguin:2000,turtle:2000,lion:2000,otter:2000,owl
 var UNLOCK={}; /* sin regalos: los personajes nuevos solo se compran con gemas (pedido del dueño) */
 /* 🌌 LEGENDARIOS (dueño 8/12): 4 animales de otros planetas, ~30% más fuertes, sin evolución, con 4 cartas propias.
    Se llega por el PORTAL ESTELAR (ganar el nivel 40 del mapa + tener al menos 1 ⭐⭐⭐ Maestro). Cada planeta tiene 5 paradas y en la última
-   espera su legendario como jefe. Al vencerlo aparece en la Casa y se adopta por 2000 💎. Los planetas se abren en orden.
+   espera su legendario como jefe. Al vencerlo aparece en la Casa y se adopta por 3000 💎. Los planetas se abren en orden.
    ⭐ Estelar (Nebulyx): le gana a todos los elementos y solo pierde con otro Estelar. */
 var LEG={magma:1,glacior:1,floralux:1,nebulyx:1};
 SP.magma={n:'Magmaraptor',es:'Magmaraptor',el:'fire',hp:470,c:['meteor','lavashield','magmabite','crystalburst']};
@@ -151,7 +151,7 @@ LC('stardust','nebulyx',{n:'Star Dust',el:'star',c:1,k:'weak',a:45,d:10,stun:1,t
 LC('cometclaw','nebulyx',{n:'Comet Claw',el:'star',c:1,a:42,hits:2,d:0,t:'Garra de cometa: pega 2 veces'},'Comet claw: hits 2 times');
 var LCFX={meteor:'phoenix',lavashield:'fire',magmabite:'claw',crystalburst:'fire',cometwave:'tsunami',icespikes:'water',vinewhip:'vine',butterflystorm:'nature',blackhole:'star',stardust:'sleep',cometclaw:'claw'};
 ATK.magma=1.3; ATK.glacior=1.15; ATK.floralux=1.2; ATK.nebulyx=1.3; SPD.magma=7; SPD.glacior=5; SPD.floralux=6; SPD.nebulyx=8;
-PRICE.magma=PRICE.glacior=PRICE.floralux=PRICE.nebulyx=2000; ELI.star='⭐';
+PRICE.magma=PRICE.glacior=PRICE.floralux=PRICE.nebulyx=3000; ELI.star='⭐';
 function beats(a,b){ if(a==='star')return b!=='neutral'; return BEAT[a]===b; }
 var PL=[{sp:'magma',m:'p_volcano',n:'Planeta Volcán',e:'Volcano Planet',pool:['fox','dragon','lion']},{sp:'glacior',m:'p_ice',n:'Planeta de Hielo',e:'Ice Planet',pool:['penguin','turtle','otter']},
  {sp:'floralux',m:'p_jungle',n:'Planeta Jungla',e:'Jungle Planet',pool:['owl','bunny','panda']},{sp:'nebulyx',m:'p_nebula',n:'Nebulosa Estelar',e:'Star Nebula',pool:NORM}];
@@ -367,7 +367,7 @@ function hatch(){ var G=st(), a=mon(G.egg.a), b=mon(G.egg.b); G.egg=null; var sp
 
 /* ---------------- 🌌 PORTAL ESTELAR y planetas ---------------- */
 function legHTML(G){ var on=portalOK(G), W=G.legW||{};
- return '<div class="cb-h lgh">'+TX('🌌 Legendarios','🌌 Legendaries')+'</div><div class="cb-info">'+(on?T('Vencé a cada legendario en su planeta del 🌌 Portal Estelar y después adoptalo acá por 2000 💎.','Beat each legendary on its planet in the 🌌 Star Portal, then adopt it here for 2000 💎.'):T('🔒 Llegan por el 🌌 Portal Estelar: ganá el nivel 40 del mapa y tené al menos 1 ⭐⭐⭐ Maestro.','🔒 They come through the 🌌 Star Portal: win map level 40 and have at least 1 ⭐⭐⭐ Master.'))+'</div><div class="cb-grid cb-lg">'
+ return '<div class="cb-h lgh">'+TX('🌌 Legendarios','🌌 Legendaries')+'</div><div class="cb-info">'+(on?T('Vencé a cada legendario en su planeta del 🌌 Portal Estelar y después adoptalo acá por 3000 💎.','Beat each legendary on its planet in the 🌌 Star Portal, then adopt it here for 3000 💎.'):T('🔒 Llegan por el 🌌 Portal Estelar: ganá el nivel 40 del mapa y tené al menos 1 ⭐⭐⭐ Maestro.','🔒 They come through the 🌌 Star Portal: win map level 40 and have at least 1 ⭐⭐⭐ Master.'))+'</div><div class="cb-grid cb-lg">'
   +PL.map(function(p,i){ var sp=p.sp, won=W[sp], has=G.mons.some(function(m){ return m.sp===sp; });
    return '<div class="cb-tile lg el-'+SP[sp].el+(won?'':' sil')+'" data-sp="'+sp+'" data-i="'+i+'"><i class="cb-stars">🌌 '+T('Legendario','Legendary')+'</i><img src="'+fimg(sp)+'" alt=""><b>'+(won?SP[sp].n+' '+ELI[SP[sp].el]:'???')+'</b><small>'+(won?'❤️'+SP[sp].hp:T('🔒 Vive en: ','🔒 Lives in: ')+pln(i))+'</small>'
     +(has?'<small class="cb-gift">'+T('✅ ¡Ya es tuyo!','✅ It is yours!')+'</small>':won?'<button class="cb-buy cb-lbuy" data-sp="'+sp+'">💎 '+PRICE[sp]+'</button>':'')+'</div>'; }).join('')+'</div>'; }
@@ -677,7 +677,7 @@ function koFx(f){ leave(f); var b=f.el2.querySelector('.cbR-body'); b.animate([{
   if(unl&&!G.mons.some(function(m){ return m.sp===unl&&!m.gen; })){ G.mons.push(mk(unl,++G.uid)); txt+='<div class="cb-new"><img src="'+fimg(unl)+'" alt=""><b>'+T('🎁 ¡Regalo: ','🎁 Gift: ')+SP[unl].n+'!</b><small>'+(EN()?'':SP[unl].es+' ')+ELI[SP[unl].el]+T(' · ya podés ponerlo en tu equipo',' · you can put it on your team now')+'</small></div>'; }
   else if(unl&&!(G.gifted||{})[L]){ if(!G.gifted)G.gifted={}; G.gifted[L]=1; G.coins+=100; txt+='<div class="cb-new"><img src="'+fimg(unl)+'" alt=""><b>'+T('🎁 Ya tenías ','🎁 You already had ')+SP[unl].n+'</b><small>'+T('Te damos ','Here are ')+CO+T(' +100 monedas de regalo',' +100 gift coins')+'</small></div>'; }
   txt=XR.html+txt;
-  if(P&&bossLv){ var lsp=PL[P.pl].sp; if(!G.legW)G.legW={}; if(!G.legW[lsp]){ G.legW[lsp]=1; txt='<div class="cb-new"><img src="'+fimg(lsp)+'" alt=""><b>🌌 '+T('¡Venciste a ','You beat ')+SP[lsp].n+'!</b><small>'+T('Ya podés adoptarlo en la 🏰 Casa de Guerreros por 2000 💎','Now you can adopt it in the 🏰 Warrior House for 2000 💎')+(P.pl<3?T(' · ¡Se abrió un planeta nuevo en el Portal!',' · A new planet opened in the Portal!'):'')+'</small></div>'+txt; } }
+  if(P&&bossLv){ var lsp=PL[P.pl].sp; if(!G.legW)G.legW={}; if(!G.legW[lsp]){ G.legW[lsp]=1; txt='<div class="cb-new"><img src="'+fimg(lsp)+'" alt=""><b>🌌 '+T('¡Venciste a ','You beat ')+SP[lsp].n+'!</b><small>'+T('Ya podés adoptarlo en la 🏰 Casa de Guerreros por 3000 💎','Now you can adopt it in the 🏰 Warrior House for 3000 💎')+(P.pl<3?T(' · ¡Se abrió un planeta nuevo en el Portal!',' · A new planet opened in the Portal!'):'')+'</small></div>'+txt; } }
   if(!P&&L===40&&!pOK){ txt+='<div class="cb-new"><b>🌌 '+T('¡Se abrió el Portal Estelar!','The Star Portal opened!')+'</b><small>'+(portalOK(G)?T('Ahí viven 4 animales legendarios de otros planetas. Entrá desde el inicio de la Arena.','4 legendary animals from other planets live there. Go in from the Arena home.'):T('Para entrar necesitás 1 ⭐⭐⭐ Maestro (nivel 8 + 💗100).','To go in you need 1 ⭐⭐⭐ Master (level 8 + 💗100).'))+'</small></div>'; }
   var hk=null; if(G.egg)hk=hatch(); save();
   var el=document.createElement('div'); el.className='no-tr cb-ov'; el.innerHTML='<div class="cb-win"><img class="cb-trophy" src="'+I+'ui/trophy.webp" alt=""><b>'+T('¡GANASTE!','YOU WIN!')+'</b><div class="cb-info">'+CO+' +'+coins+T(' monedas ',' coins ')+'</div>'+txt

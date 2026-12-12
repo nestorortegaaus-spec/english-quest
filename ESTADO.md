@@ -105,6 +105,7 @@ le acepte la voz a la nena.
   Se leen en las Galaxias (mundo 5+). Para sumar más: agregar cuentos con sc a STORIES.
 
 ## Estado de features (funcionando)
+- 🌌 v504 (12/12, dueño): los 4 legendarios de la Arena cuestan **3000 💎** (los guerreros comunes siguen en 2000 💎).
 - ⚔️ v503 (12/12, dueño "los guerreros están baratos"): en la Arena Mágica, la 🏰 Casa de Guerreros cobra **2000 💎 cada guerrero** (antes 180–250) y también cada legendario (antes 800). Textos que decían 800 💎 actualizados.
 - 🎓 v502 (12/12, dueño "no puede comprar una mascota que ya tuvo"): en la Casa, las mascotas que ya se graduaron ya no se venden ni se pueden volver a criar: en la fila de amigos aparecen con 🎓 y su nombre (sin precio), al final, y al tocarlas avisa que ya creció y te manda postales. Los amigos sorpresa ya excluían a los graduados.
 - **12/12 · Landing: portada nueva** — arriba "ZOKIO", "Tu socio para aprender inglés", "Lecciones, cuentos y juegos para chicos de 6 a 12 años" y botón "Probá gratis"; debajo el zorro con sus amigos y un globo "¡Hola, socio!" (texto real, no dentro de la imagen). Imagen para compartir en redes: `landing/img/og_hero.webp`.
