@@ -105,6 +105,7 @@ le acepte la voz a la nena.
   Se leen en las Galaxias (mundo 5+). Para sumar más: agregar cuentos con sc a STORIES.
 
 ## Estado de features (funcionando)
+- 🎁 v496 (12/12, dueño): regalo único de 3 🔮 (S.gift1212crys) porque los gastó probando juegos; aparece el aviso "🎁 ¡Regalo! Te damos 3 🔮".
 - 🗑️ v495 (12/12, dueño): se eliminaron de la app Portal Rush y Cristales del Caos: salen de la Sala de juegos, se borraron prush.js y chaos.js, y se sacan de los juegos comprados (S.carts) de quien los tenía. Las imágenes img/prush/ quedan porque Letter Pop las usa. FUNCIONAL.md actualizado.
 - 🔊 v494 (12/12, dueño "aparece melena y dice hello"): al pasar a la pregunta siguiente se corta la voz de la anterior (sayCut() en index.html, llamado al empezar cada ronda de 24 juegos + lecciones). En teléfonos lentos la palabra vieja sonaba sobre el dibujo nuevo. Revisión completa de los 1.431 dibujos del álbum contra su palabra: ninguno muestra otra cosa. Se limpiaron kangaroo y vaccine (tenían un pedazo de otro dibujo) y se corrigieron 5 traducciones para que coincidan con el dibujo (uniforme, gruñón, carpintera, abogado, aburrido). EN COLA (arte): rehacer jaguar (igual al leopardo), dune (no parece médano) y pebble (parece piedra grande).
 - 📍 v493 (12/12, dueño): Isla del Mar (isla.js): cuando la misión pide entrar a un edificio (acuario, heladería, faro azul, cofre), arriba de ese edificio aparece un cartel amarillo con su nombre en castellano y una flecha 👇 que salta. La ayuda de la misión muestra el dibujo del edificio y dice "Es este edificio: Acuario".

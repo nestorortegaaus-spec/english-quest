@@ -2321,6 +2321,8 @@ S.mig1=1;
 /* 🫧 Bubble Lab y 🛡️ Magic Guardians se sacaron (dueño 1/12): si los había comprado, se le devuelven las gemas una sola vez */
 if(S.carts&&S.carts.indexOf('lab')>=0){ S.carts=S.carts.filter(function(x){return x!=='lab';}); S.gems=(S.gems||0)+1500; }
 if(S.carts&&S.carts.indexOf('guard')>=0){ S.carts=S.carts.filter(function(x){return x!=='guard';}); S.gems=(S.gems||0)+1000; }
+/* 🎁 dueño 12/12: regalo de 3 🔮 (los gastó probando juegos). Una sola vez. */
+if(!S.gift1212crys){ S.gift1212crys=1; S.crys=(S.crys||0)+3; setTimeout(function(){ try{ toast('🎁 ¡Regalo! Te damos 3 🔮 para jugar en la Sala'); }catch(e){} },2500); }
 /* 🎁 dueño 12/12: Maze Quest desbloqueado gratis para probarlo */
 if(!S.carts)S.carts=[]; ['maze'].forEach(function(id){ if(S.carts.indexOf(id)<0)S.carts.push(id); }); S.carts=S.carts.filter(function(id){ return id!=='pr'&&id!=='cc'; }); /* dueño 12/12: Portal Rush y Cristales del Caos eliminados de la app */
 if(S.prog>=NODES.length){S.world++;S.prog=0;NODES=buildWorld(S.world);save();}
@@ -3375,7 +3377,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v495';
+var APP_VER='12/12 · v496';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
