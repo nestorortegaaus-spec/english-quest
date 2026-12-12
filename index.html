@@ -1818,7 +1818,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 
 <script src="vocab.js?v=13"></script>
 <script src="picfix.js?v=2"></script>
-<script src="run.js?v=40" defer></script>
+<script src="run.js?v=41" defer></script>
 <script src="buggy.js?v=24" defer></script>
 <script src="chat.js?v=12"></script>
 <script src="simon.js?v=4"></script>
@@ -3382,7 +3382,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v497';
+var APP_VER='12/12 · v499';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -3410,7 +3410,7 @@ var CRYS_GAINED=0;
 function crysMax(){return S.crysMax||5;}
 function addCrys(n){var before=S.crys||0;S.crys=Math.min(crysMax(),before+n);CRYS_GAINED+=S.crys-before;}
 function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.classList.add('out');},1800);setTimeout(function(){t.remove();},2300);}
-function openArcade(){ sTap(); if(TEST_SNAP){ show('s-parents'); return; } if(todayCount()<2){ toast('🧠 Primero aprendé un poquito: completá '+(2-todayCount())+' parada'+(2-todayCount()>1?'s':'')+' del camino hoy y se abre la Sala'); return; } if(S.arcadeOff){alert('La Sala de Juegos está apagada desde el panel para padres.');return;} renderArcade(); show('s-arcade'); }
+function openArcade(){ sTap(); setTimeout(function(){ try{ if(window.lpPreload)lpPreload(); if(window.mzPreload)mzPreload(); }catch(e){} },400); if(TEST_SNAP){ show('s-parents'); return; } if(todayCount()<2){ toast('🧠 Primero aprendé un poquito: completá '+(2-todayCount())+' parada'+(2-todayCount()>1?'s':'')+' del camino hoy y se abre la Sala'); return; } if(S.arcadeOff){alert('La Sala de Juegos está apagada desde el panel para padres.');return;} renderArcade(); show('s-arcade'); }
 var CART_ART={cb:{img:'cover_cb',c:'linear-gradient(160deg,#FF8A3D,#6B2FD8)'},kart:{img:'cover_kart',c:'linear-gradient(160deg,#FF6FB0,#9B5CF0)'},buggy:{img:'cover_buggy',c:'linear-gradient(160deg,#54C6FF,#2E86E8)'},run:{img:'cover_run',c:'linear-gradient(160deg,#B884FF,#7D52E6)'},dino:{img:'cover_dino',c:'linear-gradient(160deg,#5FE08A,#22B35E)'},bricks:{img:'cover_bricks_v2',c:'linear-gradient(160deg,#5B6CFF,#2A2A86)'},maze:{img:'cover_maze',c:'linear-gradient(160deg,#FF4FAE,#26D3D3)'},lp:{img:'cover_lp',c:'linear-gradient(160deg,#3B5BD9,#7D3FD0)'},guard:{img:'cover_guard',c:'linear-gradient(160deg,#9B5CF0,#3B2A8A)'},
  snow:{bg:'kart_bg_snow.jpg',t:'rgba(80,150,230,.55)'},space:{bg:'kart_bg_space.jpg',t:'rgba(150,90,200,.55)'}};
 function renderArcade(){
@@ -3443,7 +3443,7 @@ var KCHARS=[
 /* 🏁 garaje: autos más rápidos (ChatGPT, img/kcar_<id>.png), los maneja el Zokio. sp = velocidad extra */
 var KCARS=[{id:'rayo',n:'Rayo',sp:1.06,ac:1.1,st:80,g:300,c:'#E84A4A'},{id:'tornado',n:'Tornado',sp:1.12,ac:1.18,st:200,g:700,c:'#3FA9F5'},
  {id:'galaxia',n:'Galaxia',sp:1.18,ac:1.26,st:400,g:1300,c:'#9B6BE8'},{id:'dorado',n:'Dorado',sp:1.25,ac:1.35,st:700,g:2200,c:'#E0A82E'}];
-KCARS.forEach(function(k){ KCHARS.push({id:'car_'+k.id,n:k.n,e:'🏎️',c:k.c,img:'img/kcar_'+k.id+'.png',car:k}); });
+KCARS.forEach(function(k){ KCHARS.push({id:'car_'+k.id,n:k.n,e:'🏎️',c:k.c,img:'img/kcar_'+k.id+'.webp',car:k}); });
 /* pilotos que también son amigos de la Casa: solo aparecen (para elegir o como rivales) si ya los desbloqueó */
 var KFRIEND={bunny:'bunny',panda:'panda',cat:'kitty',penguin:'penguin',unicorn:'unicorn'};
 function kOk(c){ return !KFRIEND[c.id]||ownedFriends().indexOf(KFRIEND[c.id])>=0; }
@@ -3468,28 +3468,28 @@ var KTRACKS=[
 ];
 var KART_IMG={}, KART_BG=null, KART_BGS={};
 function kartBg(id){ if(KART_BGS[id]!==undefined)return; KART_BGS[id]=null; var im=new Image(); im.onload=function(){KART_BGS[id]=im;}; im.src='img/kart_bg_'+id+'.jpg'; }
-function kartImgs(){ KTRACKS.forEach(function(t){kartBg(t.id);}); KCHARS.forEach(function(c){ if(KART_IMG[c.id])return; var im=new Image(); im.onload=function(){KART_IMG[c.id]=im;}; im.src=c.img||'img/kart_'+c.id+'.png'; }); }
+function kartImgs(){ /* ⚡ dueño 12/12: ya no carga los 14 fondos (2,7 MB); solo el de la pista elegida */ KCHARS.forEach(function(c){ if(KART_IMG[c.id])return; var im=new Image(); im.onload=function(){KART_IMG[c.id]=im;}; im.src=c.img||'img/kart_'+c.id+'.webp'; }); }
 function startKart(){
  var host=gSetup('🏎️ Kart Quest'); kartImgs(); if(!S.kart)S.kart={unl:1,cup:{}}; KTRACKS.forEach(function(t,i){ var c=S.kart.cup&&S.kart.cup[t.id]; if(c===1&&S.kart.unl<i+2&&i+1<KTRACKS.length)S.kart.unl=i+2; /* solo el 1° destraba la siguiente */ }); gScore('🔮'+(S.crys||0));
  var sel={c:S.kart.ch||'fox',t:0}; if(!kOk({id:sel.c}))sel.c='fox'; musicStart(); if(sel.c.indexOf('car_')===0&&(S.kart.cars||[]).indexOf(sel.c.slice(4))<0)sel.c='fox';
  if(!S.kart.cars)S.kart.cars=[];
  function pickChar(){ var pil=KCHARS.filter(function(c){return !c.car&&kOk(c);});
-  host.innerHTML='<div class="kq-sel"><div class="gs-cover" style="background-image:url(img/ui/cover_kart.webp)"><h2>Kart Quest</h2></div><h2 class="kq-sub">Elegí tu piloto</h2><div class="kq-grid">'+pil.map(function(c){return '<button class="kq-ch'+(sel.c===c.id?' on':'')+'" data-id="'+c.id+'" style="--c:'+c.c+'"><img src="img/kart_'+c.id+'.png" alt="" onerror="this.outerHTML=\'<b>'+c.e+'</b>\'"><span>'+c.n+'</span></button>';}).join('')+'</div>'+garageHTML()+'<button class="btn teal" id="kqNext">Elegir pista →</button></div>';
+  host.innerHTML='<div class="kq-sel"><div class="gs-cover" style="background-image:url(img/ui/cover_kart.webp)"><h2>Kart Quest</h2></div><h2 class="kq-sub">Elegí tu piloto</h2><div class="kq-grid">'+pil.map(function(c){return '<button class="kq-ch'+(sel.c===c.id?' on':'')+'" data-id="'+c.id+'" style="--c:'+c.c+'"><img src="img/kart_'+c.id+'.webp" alt="" onerror="this.outerHTML=\'<b>'+c.e+'</b>\'"><span>'+c.n+'</span></button>';}).join('')+'</div>'+garageHTML()+'<button class="btn teal" id="kqNext">Elegir pista →</button></div>';
   host.querySelectorAll('.kq-ch').forEach(function(b){b.onclick=function(){sel.c=b.dataset.id;sTap();pickChar();};});
   host.querySelectorAll('.kg-car').forEach(function(b){b.onclick=function(){ var k=KCARS.find(function(x){return x.id===b.dataset.k;}); if(S.kart.cars.indexOf(k.id)>=0){ sel.c='car_'+k.id; sTap(); pickChar(); return; } carBuy(k); };});
   document.getElementById('kqNext').onclick=function(){S.kart.ch=sel.c;save();sTap();pickTrack();}; }
  function garageHTML(){ return '<h2 style="margin-top:6px">🏁 Garaje <small style="font-size:14px;color:var(--muted)">autos más rápidos</small></h2><div class="kg-have">Tenés <b>💎 '+(S.gems||0)+'</b></div><div class="kg-grid">'+KCARS.map(function(k,i){ var own=S.kart.cars.indexOf(k.id)>=0, on=sel.c==='car_'+k.id;
-   return '<button class="kg-car'+(own?' own':'')+(on?' on':'')+'" data-k="'+k.id+'" style="--c:'+k.c+'"><img src="img/kcar_'+k.id+'.png" alt=""><b>'+k.n+'</b><span class="kg-sp">'+'⚡'.repeat(i+1)+'</span>'+(own?'<em>'+(on?'Elegido ✓':'Usar')+'</em>':'<em class="pr">💎 '+k.g+'</em>')+'</button>'; }).join('')+'</div>'; }
+   return '<button class="kg-car'+(own?' own':'')+(on?' on':'')+'" data-k="'+k.id+'" style="--c:'+k.c+'"><img src="img/kcar_'+k.id+'.webp" alt=""><b>'+k.n+'</b><span class="kg-sp">'+'⚡'.repeat(i+1)+'</span>'+(own?'<em>'+(on?'Elegido ✓':'Usar')+'</em>':'<em class="pr">💎 '+k.g+'</em>')+'</button>'; }).join('')+'</div>'; }
  function carBuy(k){ sayBoth(k.n,'');
   var ov=document.createElement('div'); ov.className='pk-ov'; var okS=false, okG=(S.gems||0)>=k.g;
-  ov.innerHTML='<div class="pk-box"><img src="img/kcar_'+k.id+'.png" style="width:160px;display:block;margin:0 auto"><h2>'+k.n+'</h2><p>Más rápido: '+'⚡'.repeat(KCARS.indexOf(k)+1)+'</p><div class="kg-have">Tenés <b>💎 '+(S.gems||0)+'</b></div>'
+  ov.innerHTML='<div class="pk-box"><img src="img/kcar_'+k.id+'.webp" style="width:160px;display:block;margin:0 auto"><h2>'+k.n+'</h2><p>Más rápido: '+'⚡'.repeat(KCARS.indexOf(k)+1)+'</p><div class="kg-have">Tenés <b>💎 '+(S.gems||0)+'</b></div>'
    +'<button class="btn teal" id="kgG"'+(okG?'':' disabled')+'>Comprar con 💎 '+k.g+(okG?'':' · te faltan '+(k.g-(S.gems||0)))+'</button>'
    +(!okG?'<p class="sh-need">Te faltan 💎. ¡Hacé lecciones para juntar más!</p>':'')+'<button class="btn ghost" id="kgX">Cerrar</button></div>';
   document.body.appendChild(ov);
   function buy(){ if(S.gems<k.g)return; S.gems-=k.g; S.kart.cars.push(k.id); sel.c='car_'+k.id; S.kart.ch=sel.c; save(); ov.remove(); sWin(); burst(160); toast('🏎️ ¡'+k.n+' es tuyo!'); pickChar(); }
   document.getElementById('kgG').onclick=function(){buy(false);}; document.getElementById('kgX').onclick=function(){ov.remove();sTap();}; }
  function pickTrack(){ host.innerHTML='<div class="kq-sel"><h2 class="kq-sub">Elegí la pista</h2><div class="kq-tracks">'+KTRACKS.map(function(t,i){var lock=i>=S.kart.unl, cup=S.kart.cup[t.id];
-   return '<button class="kq-tr'+(lock?' lock':'')+'" data-i="'+i+'" style="background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.38)),url(img/kart_bg_'+t.id+'.jpg) center/cover,linear-gradient(160deg,'+t.sky[0]+','+t.g[0]+')"><b>'+(lock?'🔒':t.e)+'</b><span>'+t.n+'</span><small>'+(lock?'Salí 1° en la anterior':cup?['','🥇','🥈','🥉'][cup]||'🏁':'¡Nueva!')+'</small></button>';}).join('')
+   return '<button class="kq-tr'+(lock?' lock':'')+'" data-i="'+i+'" style="background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.38)),url(img/kart_bg_'+t.id+'_s.webp) center/cover,linear-gradient(160deg,'+t.sky[0]+','+t.g[0]+')"><b>'+(lock?'🔒':t.e)+'</b><span>'+t.n+'</span><small>'+(lock?'Salí 1° en la anterior':cup?['','🥇','🥈','🥉'][cup]||'🏁':'¡Nueva!')+'</small></button>';}).join('')
    +'</div><button class="btn ghost" id="kqBack">← Cambiar piloto</button></div>';
   host.querySelectorAll('.kq-tr').forEach(function(b){b.onclick=function(){var i=+b.dataset.i; if(i>=S.kart.unl){sBad();return;} sel.t=i; race();};});
   document.getElementById('kqBack').onclick=function(){sTap();pickChar();}; }
@@ -3497,7 +3497,7 @@ function startKart(){
   if((S.crys||0)<1){toast('Necesitás 🔮 para correr');return;}
   musicStop();
   S.crys--; save(); gScore('🔮'+S.crys);
-  var T=KTRACKS[sel.t], me=KCHARS.find(function(c){return c.id===sel.c;});
+  var T=KTRACKS[sel.t], _kb=kartBg(KTRACKS[sel.t].id), me=KCHARS.find(function(c){return c.id===sel.c;});
   host.innerHTML='<div class="kq-wrap"><canvas id="kqC"></canvas><div class="kq-hud"><span id="kqLap">Vuelta 1/3</span><span id="kqPos">6°</span></div>'
    +'<div class="kq-ask" id="kqAsk"></div><div class="kq-big" id="kqBig"></div>'
    +'<button class="kq-btn l" id="kqL">◀</button><button class="kq-btn r" id="kqR">▶</button><div class="kq-dash"><div class="kq-wd" id="kqWd">🏁 ¡Vamos!</div><div class="kq-spd"><i id="kqSpd"></i></div><small>velocidad</small></div></div>';
@@ -5098,8 +5098,7 @@ function startDance(){ ARCADE_RET=false;
 /* ===== ISLAND PLATFORMER ===== */
 var SPR_URL={run:'img/fox_run.png',jump:'img/fox_jump.png',ground:'img/ground.png',water:'img/water.png',palm:'img/palm.png',apple:'img/apple.png',platform:'img/platform.png',crab:'img/crab.png',cloud:'img/cloud.png',flag:'img/flag.png'};
 var SPR={};
-function loadSprites(){Object.keys(SPR_URL).forEach(function(k){var im=new Image();im.src=SPR_URL[k];SPR[k]=im;});}
-loadSprites();
+var SPR_OK=false; function loadSprites(){ if(SPR_OK)return; SPR_OK=true; Object.keys(SPR_URL).forEach(function(k){var im=new Image();im.src=SPR_URL[k];SPR[k]=im;});} /* ⚡ dueño 12/12: antes se cargaban al abrir la app; ahora al empezar el juego de la isla */
 function drawImg(c,im,x,y,w,h){ if(im&&im.complete&&im.naturalWidth){c.drawImage(im,x,y,w,h);} }
 
 /* 🏝️ paisajes de la Isla que rotan: fondo (pista del kart, ya repetible), piso, agua/líquido, decoración y el bichito para pisar */
@@ -5114,7 +5113,7 @@ var ISL_SCN=[
  {id:'dino',n:'Valle Dino',sky:'#8FD0F5',top:'#8FC24E',dirt:'#7A5A3A',liq:'#FF6A2A',deco:['🌋','🌴','🦕'],en:['dinosaur','dinosaurio','🦖']},
  {id:'music',n:'Ciudad Musical',sky:'#6FC8FF',top:'#FFFFFF',dirt:'#3B3B4A',liq:'#7E6BD6',deco:['🎸','🎹','🎺'],en:['mouse','ratón','🐭'],keys:1}
 ];
-function startIsland(unitIdx,lv){
+function startIsland(unitIdx,lv){ loadSprites();
  lv=lv||1;
  sTap();unlockSpeech();GAME.stop();show('s-game'); (function(){ var g=document.getElementById('s-game'); g.classList.remove('mg','mg-g'); g.style.backgroundImage=''; MG_ON=false; })();
  var CH=lv>=3; /* modo desafío: palabra en castellano → agarrar la manzana en inglés */
@@ -5299,12 +5298,12 @@ if('serviceWorker' in navigator){
 <script src="food.js?v=16"></script>
 <script src="toys.js?v=2"></script>
 <script src="petfx.js?v=1"></script>
-<script src="album.js?v=58"></script>
+<script src="album.js?v=59"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=5"></script>
 <script src="weekly.js?v=8"></script>
-<script src="maze.js?v=16"></script>
-<script src="lp.js?v=72"></script>
+<script src="maze.js?v=17"></script>
+<script src="lp.js?v=73"></script>
 <script src="cards.js?v=80"></script>
 <script src="isla.js?v=27"></script>
 <script src="i18n.js?v=5"></script>

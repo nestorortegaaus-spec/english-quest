@@ -40,7 +40,8 @@ var PCOL={star:'#FFD23F',moon:'#7FD8FF',ruby:'#FF3B5C',emerald:'#3FD86B',amethys
  book:'#B36BFF',potion2:'#E04FD8',cball:'#C86BFF',lantern:'#FFB020',hat:'#8A4FFF',staff:'#7FD8FF',bluestar:'#3FB5FF',moon2:'#9B5CF0',gemsq:'#3FA9F5',triangle:'#FF8A2A',rstar:'#FF7AD9',dice:'#C86BFF',brush:'#FF6FC2',
  pinwheel:'#3FE0D0',hourglass:'#FFC83D',magnet:'#FF3B3B',sunmoon:'#FFD23F',butterfly2:'#FF9AC8'};
 var CACHE={}; function im(n){ if(!CACHE[n]){ var i=new Image(); i.onerror=function(){ if(!i._r){ i._r=1; setTimeout(function(){ i.src=IMG+n+'.webp?r='+Date.now(); },300); } }; i.src=IMG+n+'.webp'; CACHE[n]=i; } return CACHE[n]; }
-[].concat.apply([],SETS).concat(EXTRA,['fx/card','fx/portal','orb','sp_bolt','sp_bomb','sp_stars','sp_rainbow','ob_ice','ob_ice2','ob_chain','ob_crate','ob_crate2','ob_stone','wheel','ob_vines','ob_coral','ob_snow','w/bubble','w/bubble_pop']).forEach(im);
+/* ⚡ dueño 12/12: estas ~50 imágenes se cargaban al abrir la app; ahora recién al entrar a la Sala o al juego */
+var LP_PRE=false; window.lpPreload=function(){ if(LP_PRE)return; LP_PRE=true; [].concat.apply([],SETS).concat(EXTRA,['fx/card','fx/portal','orb','sp_bolt','sp_bomb','sp_stars','sp_rainbow','ob_ice','ob_ice2','ob_chain','ob_crate','ob_crate2','ob_stone','wheel','ob_vines','ob_coral','ob_snow','w/bubble','w/bubble_pop']).forEach(im); };
 var N=7;
 function st(){ if(!S.lp)S.lp={lv:1,best:0}; return S.lp; }
 function art(en){ try{ return window.albArt?albArt(en):''; }catch(e){ return ''; } }
@@ -80,7 +81,7 @@ function lpDoor(){ var G=st(), lv=G.lv, pr=doorPrice(lv), g=S.gems||0, can=g>=pr
   var di=document.getElementById('lpDimg'); if(di)di.src=IMG+'w/door'+wk+'o.webp'; document.querySelector('.rs-door').classList.add('open'); setTimeout(function(){ startLP(); },1800); };
  document.getElementById('lpDr').onclick=function(){ startLP(lv-1); };
  document.getElementById('lpDx').onclick=function(){ openArcade(); }; }
-window.startLP=function(replay){ var G=st(); ARCADE_RET=true; GAME.stop(); show('s-game');
+window.startLP=function(replay){ lpPreload(); var G=st(); ARCADE_RET=true; GAME.stop(); show('s-game');
  var DOORS_PAID=false; /* dueño 2/12: todos los niveles son gratis, sin puertas con gemas */ if(DOORS_PAID&&!replay&&doorAt(G.lv)&&(G.doors||[]).indexOf(G.lv)<0){ lpDoor(); return; } if(!replay&&doorAt(G.lv)&&(G.doors||[]).indexOf(G.lv)<0){ if(!G.doors)G.doors=[]; G.doors.push(G.lv); save(); try{ toast('🚪 ¡Llegaste a un mundo nuevo!'); }catch(e){} }
  if((S.crys||0)<1){ try{sBad();}catch(e){} toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!'); openArcade(); return; }
  S.crys--; save();

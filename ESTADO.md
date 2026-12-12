@@ -105,6 +105,8 @@ le acepte la voz a la nena.
   Se leen en las Galaxias (mundo 5+). Para sumar más: agregar cuentos con sc a STORIES.
 
 ## Estado de features (funcionando)
+- ⚡ v499 (12/12, dueño "buscá más lentitudes"): medí cada pantalla y juego (descargas y tiempo). Arranque de la app 5,7 → 3,1 MB (Letter Pop, Maze y el juego de la isla ya no cargan sus imágenes al abrir la app: lpPreload/mzPreload al entrar a la Sala o al juego, loadSprites al empezar startIsland). Álbum 3,6 → 0,7 MB (loading="lazy" en los libros). Tienda de pistas del Runner 3,4 MB → 150 KB (miniaturas run/bg_*_s.webp). Kart Quest 5,2 → 0,7 MB (personajes y autos en .webp; fondos de pista con miniatura *_s.webp y el fondo grande solo de la pista elegida).
+- 🦁 EN COLA (dueño 12/12): en la Arena Mágica, al león le falta un pedazo de cola cuando pelea (revisar el corte del sprite "tail" en cards.js / RIG del león).
 - ⚡ v497 (12/12, dueño "la app está lenta, la isla también"): openHome() precargaba ~300 dibujos de TODAS las mascotas (12,5 MB) cada vez que se entraba a la Casa; ahora solo los de sus mascotas (1,2 MB). La fila de amigos usa miniaturas img/friend_*_s.webp (12 KB en vez de 250 KB). Isla: sin sombra drop-shadow en los personajes que caminan (se recalculaba en cada cuadro) y contain:layout paint. Álbum: imágenes con loading="lazy".
 - 🎁 v496 (12/12, dueño): regalo único de 3 🔮 (S.gift1212crys) porque los gastó probando juegos; aparece el aviso "🎁 ¡Regalo! Te damos 3 🔮".
 - 🗑️ v495 (12/12, dueño): se eliminaron de la app Portal Rush y Cristales del Caos: salen de la Sala de juegos, se borraron prush.js y chaos.js, y se sacan de los juegos comprados (S.carts) de quien los tenía. Las imágenes img/prush/ quedan porque Letter Pop las usa. FUNCIONAL.md actualizado.

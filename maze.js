@@ -9,8 +9,8 @@ var IMG='img/maze/', HEADS=['fox','kitty','puppy','bunny','panda','bear','unicor
 var CACHE={}, MZWANT=null;
 document.addEventListener('keydown',function(e){ var g=document.getElementById('s-game'); if(!MZWANT||!GAME.on||!g||!g.classList.contains('mz'))return; var m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key]; if(m){ MZWANT(m,'k'); e.preventDefault(); } });
 document.addEventListener('keyup',function(e){ if(!MZWANT)return; var m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key]; if(m)MZWANT(null,'k'); }); function im(n){ if(!CACHE[n]){ CACHE[n]=new Image(); CACHE[n].src=IMG+n+'.webp'; } return CACHE[n]; }
-BODY.forEach(function(b){ ['r','l','d','u'].forEach(function(d){ im(b+'_b_'+d); im(b+'_b_'+d+'o'); }); });
-['gem','power','coin','life','sh_grumpy','sh_sneaky','sh_sleepy','sh_scared','f_apple','f_grapes','f_banana','f_watermelon','tile','floor'].forEach(im);
+/* ⚡ dueño 12/12: se cargaban al abrir la app; ahora al entrar a la Sala o al juego */
+var MZ_PRE=false; window.mzPreload=function(){ if(MZ_PRE)return; MZ_PRE=true; BODY.forEach(function(b){ ['r','l','d','u'].forEach(function(d){ im(b+'_b_'+d); im(b+'_b_'+d+'o'); }); }); ['gem','power','coin','life','sh_grumpy','sh_sneaky','sh_sleepy','sh_scared','f_apple','f_grapes','f_banana','f_watermelon','tile','floor'].forEach(im); };
 var FRUIT=[['f_apple','apple','manzana'],['f_grapes','grapes','uvas'],['f_banana','banana','banana'],['f_watermelon','watermelon','sandía']];
 function st(){ if(!S.maze)S.maze={lv:1,best:0}; return S.maze; }
 function rnd(seed){ return function(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }; }
@@ -26,7 +26,7 @@ function makeMaze(seed){ var r=rnd(seed), W=5, H=7, g=[], x, y;
 function words(){ var out=[], seen={}; try{ UNITS.forEach(function(u){ if(u.isP)return; picW(u.w).forEach(function(w){ var e=String(w.en||''); if(w.np||!/^[a-z]{3,6}$/.test(e)||seen[e]||!w.e)return; seen[e]=1; out.push(w); }); }); }catch(e){} /* solo palabras con dibujo claro */
  try{ out=prioW(out); }catch(e){ out=shuffle(out); } return out.slice(0,40); }
 
-window.startMaze=function(){ var M=st(); ARCADE_RET=true; GAME.stop(); show('s-game');
+window.startMaze=function(){ mzPreload(); var M=st(); ARCADE_RET=true; GAME.stop(); show('s-game');
  if((S.crys||0)<1){ try{sBad();}catch(e){} toast('Necesitás 🔮. ¡Estudiá un poco para ganar cristales!'); openArcade(); return; }
  S.crys--; save();
  try{ mgSetup('🦊 Maze Quest'); }catch(e){} var sc=document.getElementById('s-game'); sc.classList.add('mz'); sc.classList.remove('bk');
