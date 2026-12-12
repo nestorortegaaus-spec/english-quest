@@ -647,7 +647,7 @@ body.mic-on .screen.on{box-shadow:inset 0 0 0 7px #2FBF5B;transition:box-shadow 
 .gr-ph:nth-child(even){transform:rotate(2deg);} .gr-ph img{width:100%;height:80px;object-fit:contain;background:#EAF5FF;border-radius:8px;} .gr-ph b{font-size:12px;} .gr-ph small{font-size:10px;font-weight:800;color:var(--muted);}
 .gr-img{width:150px;height:170px;object-fit:contain;margin:0 auto;display:block;}
 .pk-box.pc{background:#FFFBF0;border:3px dashed #E0A82E;position:relative;} .pc-stamp{position:absolute;top:10px;right:12px;font-size:34px;transform:rotate(12deg);}
-.pc-en{font-size:20px;font-weight:900;color:var(--ink);} .pc-es{font-size:14px;font-weight:800;color:var(--muted);} .pc-tr{border:0;background:none;color:#B07A10;font:800 14px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:2px;} .pc-tr[hidden],.pc-es[hidden]{display:none;}
+.pk-box.vh{max-width:420px;text-align:center;} .vh h2{margin:2px 0 4px;} .vh-sub{margin:0 0 8px;font-weight:700;color:var(--muted);font-size:14px;} .vh-ol{text-align:left;margin:0 0 10px;padding-left:22px;font-size:14.5px;font-weight:600;line-height:1.35;} .vh-ol li{margin-bottom:7px;} .vh-res{min-height:18px;font-weight:800;color:#C2410C;font-size:14px;margin-bottom:8px;} .pc-en{font-size:20px;font-weight:900;color:var(--ink);} .pc-es{font-size:14px;font-weight:800;color:var(--muted);} .pc-tr{border:0;background:none;color:#B07A10;font:800 14px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:2px;} .pc-tr[hidden],.pc-es[hidden]{display:none;}
 /* DESCANSO */
 .br-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;background:linear-gradient(180deg,#E6F7FF,#F3FFF0);}
 .br-body.sleep{background:linear-gradient(180deg,#2B2F6B,#5A4F9B);color:#fff;} .br-body.sleep .br-sub,.br-body.sleep .br-note{color:#DCD9FF;}
@@ -1958,7 +1958,30 @@ function say(t,rate,after){if(muted)return;LAST_SAY=Date.now();SAY_LAST_TXT=t;tr
  try{ speechSynthesis.cancel(); }catch(e){} try{ speechSynthesis.resume(); }catch(e){} try{ speechSynthesis.speak(u); }catch(e){}
  if(after)after();
  setTimeout(function(){ if(started||tok!==SAY_TOK)return; try{ speechSynthesis.cancel(); speechSynthesis.resume(); }catch(e){} var u2=mk(false); u2.onstart=function(){ started=true; }; SAY_KEEP.push(u2); try{ speechSynthesis.speak(u2); }catch(e){} },800);
+ u.onend=function(){ started=true; };
+ /* 🔇 dueño 12/12: si el teléfono no arranca a hablar 3 veces seguidas (Chrome con la voz trabada), la app avisa y explica cómo arreglarlo */
+ setTimeout(function(){ if(tok!==SAY_TOK&&!started)return; if(started){ SAY_FAIL=0; return; } if(!speechReady||document.visibilityState!=='visible')return; SAY_FAIL++; /* primero intenta arreglarse sola: limpia la cola y vuelve a la voz Original del teléfono */ if(SAY_FAIL===2){ vhReset(); if(VOICE.ch!=='orig'){ VOICE.ch='orig'; saveVoice(); } } if(SAY_FAIL>=3)voiceHelp(); },3500);
 }catch(e){}}
+var SAY_FAIL=0, VH_SHOWN=false;
+/* 🛡️ dueño 12/12 "que no vuelva a pasar": la voz de Chrome en Android se suele trabar cuando la app pasa a segundo plano
+   mientras habla (llamada, cambiar de app, apagar la pantalla). Al irse se corta la voz y al volver se limpia la cola. */
+function vhReset(){ try{ speechSynthesis.cancel(); speechSynthesis.resume(); speechSynthesis.getVoices(); }catch(e){} }
+document.addEventListener('visibilitychange',function(){ if(document.hidden){ try{ speechSynthesis.cancel(); }catch(e){} } else vhReset(); });
+window.addEventListener('pagehide',function(){ try{ speechSynthesis.cancel(); }catch(e){} });
+window.addEventListener('pageshow',vhReset);
+function vhOS(){ var ua=navigator.userAgent||''; return /android/i.test(ua)?'and':/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&'ontouchend' in document)?'ios':'pc'; }
+function vhSteps(){ var os=vhOS();
+ if(os==='and')return ['<b>Cerrá Chrome del todo:</b> Ajustes del teléfono → Aplicaciones → Chrome → <b>Forzar detención</b>. Después abrí Zokio de nuevo. <i>(Esto lo arregla casi siempre.)</i>','Subí el <b>volumen multimedia</b> (no el del timbre) y sacá el modo silencio o "No molestar".','Si sigue igual: Ajustes → buscá <b>"Texto a voz"</b> → motor de Google → instalá la voz <b>Inglés (Estados Unidos)</b>.'];
+ if(os==='ios')return ['Fijate que el iPhone <b>no esté en silencio</b> (la tecla del costado) y subí el volumen.','Cerrá Zokio del todo (deslizá hacia arriba desde abajo y sacala) y abrila de nuevo.','Si sigue igual: Ajustes → Accesibilidad → Contenido leído → Voces → <b>Inglés</b> → bajá una voz.'];
+ return ['Subí el volumen de la computadora y fijate que no esté silenciada.','Cerrá el navegador del todo y abrí Zokio de nuevo.','Usá Google Chrome o Microsoft Edge.']; }
+function voiceHelp(force){ if(VH_SHOWN&&!force)return; VH_SHOWN=true; if(document.getElementById('vhOv'))return;
+ var ov=document.createElement('div'); ov.className='pk-ov'; ov.id='vhOv';
+ ov.innerHTML='<div class="pk-box vh"><div style="font-size:44px">🔇</div><h2>¡No se escucha la voz!</h2><p class="vh-sub">Pedile ayuda a un adulto 👨‍👩‍👧. La voz de Zokio la pone el teléfono y a veces se traba. Se arregla así:</p><ol class="vh-ol">'+vhSteps().map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ol><div class="vh-res" id="vhRes"></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn teal" id="vhTry">🔊 Probar de nuevo</button><button class="btn ghost" id="vhNo">Seguir sin voz</button></div></div>';
+ document.body.appendChild(ov);
+ document.getElementById('vhNo').onclick=function(){ ov.remove(); };
+ document.getElementById('vhTry').onclick=function(){ var r=document.getElementById('vhRes'), ok=false; r.textContent='Probando…';
+  try{ speechSynthesis.cancel(); speechSynthesis.resume(); var u=new SpeechSynthesisUtterance('Hello! I can talk again!'); u.lang='en-US'; u.onstart=function(){ ok=true; }; SAY_KEEP.push(u); speechSynthesis.speak(u); }catch(e){}
+  setTimeout(function(){ if(ok){ SAY_FAIL=0; ov.remove(); toast('🔊 ¡Volvió la voz!'); } else r.textContent='Todavía no habla. Hacé el paso 1 y volvé a abrir Zokio.'; },2500); }; }
 /* 🔧 dueño 12/12 ("se quedó sin voz"): destraba la voz del teléfono, vuelve a la voz Original y muestra qué pasa */
 function voiceFix(){ var d=document.getElementById('vcDiag'); if(!d)return; var L=[];
  try{ if(!window.speechSynthesis){ d.textContent='❌ Este navegador no tiene voz. Abrí la app con Google Chrome.'; return; }
@@ -1971,8 +1994,8 @@ function voiceFix(){ var d=document.getElementById('vcDiag'); if(!d)return; var 
   u.onstart=function(){ ok=true; }; u.onerror=function(e){ L.push('Error: '+(e.error||'desconocido')); };
   SAY_KEEP.push(u); speechSynthesis.speak(u);
   setTimeout(function(){ L.push(ok?'✅ La app mandó a hablar a la voz. Si no escuchaste nada: subí el volumen MULTIMEDIA (no el del timbre) y sacá el modo silencio.'
-   :'❌ La voz del teléfono no arranca. Probá: 1) cerrá la app del todo y abrila de nuevo; 2) Ajustes del teléfono → buscá "Texto a voz" → motor de Google → instalá los datos de voz Inglés (Estados Unidos) y tocá "Escuchar un ejemplo"; 3) actualizá "Servicios de voz de Google" en Play Store.');
-   d.textContent=L.join('\n'); },2500);
+   :'❌ La voz del teléfono no arranca.');
+   d.textContent=L.join('\n'); if(!ok)voiceHelp(true); },2500);
  }catch(e){ d.textContent='Error: '+e.message; } }
 var VPREV='screen';
 function openVoice(){sTap();unlockSpeech();var on=document.querySelector('.screen.on');VPREV=on?on.id:'s-path';renderVoice();show('s-voice');}
@@ -3349,7 +3372,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v488';
+var APP_VER='12/12 · v489';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
