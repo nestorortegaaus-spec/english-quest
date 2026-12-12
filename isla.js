@@ -99,8 +99,12 @@ function mis(){ var L=ML(); return L[MS().i%L.length]; }
    así nunca pide "entrá al faro" si no hay faro. Cuando lo construya, la misión vuelve a aparecer en su turno. */
 var SEA_NEED={iceN:'ice',lightN:'blight',aquaN:'aqua',chestN:'chest'};
 function seaHas(bk){ var I=st(), o=isle()===2?{b:I.b}:(I.other||{b:{}}); return Object.keys(o.b||{}).some(function(k){ return o.b[k]===bk; }); }
-function skipSea(){ var I=st(); if(!I.bridge&&isle()!==2)return; var Q=I.m2||(I.m2={i:0,base:0}), n=0;
- while(SEA_NEED[MIS2[Q.i%MIS2.length].k]&&!seaHas(SEA_NEED[MIS2[Q.i%MIS2.length].k])&&n<MIS2.length){ Q.i++; Q.base=cnt(MIS2[Q.i%MIS2.length].k); n++; } if(n)sv(); }
+/* 🏗️ dueño 12/12: si la isla ya no tiene lugar libre, la misión "Construí algo" se saltea (antes quedaba trabada para siempre) */
+function isleFull(nI){ var I=st(), o=(isle()===nI?I.b:(I.other||{}).b)||{}, P=nI===2?PLOTS2:(PLOTS1||PLOTS); return Object.keys(P).every(function(k){ return !!o[k]; }); }
+function seaStuck(k){ return (SEA_NEED[k]&&!seaHas(SEA_NEED[k]))||(k==='build2'&&isleFull(2)); }
+function skipSea(){ var I=st(); skipMain(); if(!I.bridge&&isle()!==2)return; var Q=I.m2||(I.m2={i:0,base:0}), n=0;
+ while(seaStuck(MIS2[Q.i%MIS2.length].k)&&n<MIS2.length){ Q.i++; Q.base=cnt(MIS2[Q.i%MIS2.length].k); n++; } if(n)sv(); }
+function skipMain(){ var I=st(), Q=I.m, n=0; if(!Q)return; while(MIS[Q.i%MIS.length].k==='build'&&isleFull(1)&&n<MIS.length){ Q.i++; Q.base=cnt(MIS[Q.i%MIS.length].k); n++; } if(n)sv(); }
 function misProg(){ var M=mis(); return Math.max(0,Math.min(M.n,cnt(M.k)-MS().base)); }
 window.openIsland=function(){ try{sTap();}catch(e){} st(); if(OV)OV.remove(); OV=document.createElement('div'); OV.className='isl-ov'; document.body.appendChild(OV); MODE=null; PICK=null; draw(); clearInterval(TK); TK=setInterval(tick,1000); setTimeout(checkMis,900);
  try{ var k='islTip'; if(!localStorage.getItem(k)){ localStorage.setItem(k,1); setTimeout(function(){ bubble('🏝️ ¡Tu isla! Tocá la casita para ir con tu mascota. Con 🔨 construís con tus gemas',4200); },600); } }catch(e){} };
@@ -282,7 +286,7 @@ function harvest(k){ var I=st(), p=PLOTS[k]; I.h=Date.now(); I.car+=3; addXP(3);
 function checkMis(){ var I=st(), done=0;
  /* revisa las misiones de LAS DOS islas: un contador (decoraciones, pedidos…) puede subir estando en la otra isla */
  [1,2].forEach(function(n){ if(n===2&&!I.bridge)return; var L=n===2?MIS2:MIS, Q=n===2?(I.m2||(I.m2={i:0,base:0})):I.m; if(!Q)return;
-  if(n===2)skipSea(); var M=L[Q.i%L.length]; if(cnt(M.k)-Q.base>=M.n){ S.gems=(S.gems||0)+10; addXP(10); Q.i++; Q.base=cnt(L[Q.i%L.length].k); done++; } });
+  if(n===2)skipSea(); else skipMain(); var M=L[Q.i%L.length]; if(cnt(M.k)-Q.base>=M.n){ S.gems=(S.gems||0)+10; addXP(10); Q.i++; Q.base=cnt(L[Q.i%L.length].k); done++; } });
  if(done){ sv(); setTimeout(function(){ try{ sWin(); burst(60); }catch(e){} bubble('🎉 ¡Misión cumplida! +'+(10*done)+' 💎',2600); sayE('Mission complete!'); draw(); },400); }
  else { var M=mis(), e=document.querySelector('.isl-mis em'); if(e)e.textContent=misProg()+'/'+M.n; } }
 function walkTo(x,y){ var f=document.getElementById('islFox'); if(!f)return; x=Math.max(8,Math.min(92,x)); y=Math.max(40,Math.min(80,y)); var cx=parseFloat(f.style.left), cy=parseFloat(f.style.top), d=Math.hypot(x-cx,y-cy), ms=Math.max(300,d*45);

@@ -90,7 +90,8 @@ function server() {
 
   /* ---------- 5 · voz: rondas sin sayCut ---------- */
   const files = fs.readdirSync(ROOT).filter(f => /\.(js|html)$/.test(f));
-  files.forEach(f => { const s = fs.readFileSync(path.join(ROOT, f), 'utf8'); const re = /function (round|next)\(\)\{ if\(!GAME\.on\)return;(?! sayCut\(\);)/g; let m;
+  const VOICE_OK = ['chat.js']; /* en la Charla la mascota termina su respuesta antes de la pregunta siguiente: no se corta a propósito */
+  files.filter(f => VOICE_OK.indexOf(f) < 0).forEach(f => { const s = fs.readFileSync(path.join(ROOT, f), 'utf8'); const re = /function (round|next)\(\)\{ if\(!GAME\.on\)return;(?! sayCut\(\);)/g; let m;
     while ((m = re.exec(s))) R.voice.push(`${f}:${s.slice(0, m.index).split('\n').length} ${m[0]} → falta sayCut()`); });
 
   /* ---------- 6 · dibujos nuevos de las últimas 50 h ---------- */

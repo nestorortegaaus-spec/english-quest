@@ -51,7 +51,7 @@ window.startBuggy=function(){
  if(!S.bug)S.bug={best:0,wins:0}; if(!S.bug.unl)S.bug.unl=1; if(!S.bug.cup)S.bug.cup={}; if(S.bug.sel==null)S.bug.sel=0; gScore('🔮'+(S.crys||0));
  host.innerHTML='<div class="rn-start bg-start"><div class="gs-cover" style="background-image:url(img/ui/cover_buggy.webp)"><h2>Buggy Splash</h2></div>'
   +'<div class="bg-tracks">'+BTRK.map(function(tk,i){ var lock=!bugOwn(i), cup=S.bug.cup[tk.id];
-    return '<button class="bg-tr'+(lock?' lock':'')+(S.bug.sel===i?' on':'')+'" data-i="'+i+'" style="background-image:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.45)),url(img/run/'+tk.bg+')"><b>'+(lock?'🔒':tk.e)+'</b><span>'+tk.n+'</span><small>'+(lock?'🔒 '+TRK_PRICE+' 💎':cup?['','🥇','🥈','🥉'][cup]:'¡Nueva!')+'</small></button>'; }).join('')+'</div>'
+    return '<button class="bg-tr'+(lock?' lock':'')+(S.bug.sel===i?' on':'')+'" data-i="'+i+'" style="background-image:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.45)),url(img/run/'+tk.bg.replace(/\.(jpg|webp)$/,'_s.webp')+')"><b>'+(lock?'🔒':tk.e)+'</b><span>'+tk.n+'</span><small>'+(lock?'🔒 '+TRK_PRICE+' 💎':cup?['','🥇','🥈','🥉'][cup]:'¡Nueva!')+'</small></button>'; }).join('')+'</div>'
   +'<div class="bg-cars-h">🏎️ Buggys <small>Tenés 💎 '+(S.gems||0)+'</small></div><div class="bg-cars">'+BCARS.map(function(c){ var own=c.p===0||(S.bug.cars||[]).indexOf(c.id)>=0, on=bugCar().id===c.id;
     return '<button class="bg-car'+(on?' on':'')+(own?'':' lock')+'" data-c="'+c.id+'"><img src="img/bug/'+c.id+'.webp" alt=""><b>'+c.n+'</b><span>'+'⚡'.repeat(BCARS.indexOf(c)+1)+'</span><small>'+(on?'Elegido ✓':own?'Usar':'💎 '+c.p)+'</small></button>'; }).join('')+'</div>'
   +(S.bug.wins?'<div class="rn-best">🏆 Carreras ganadas: '+S.bug.wins+'</div>':'')
