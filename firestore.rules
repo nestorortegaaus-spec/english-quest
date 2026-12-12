@@ -11,6 +11,15 @@ service cloud.firestore {
       allow read: if me(uid);
       allow write: if false;
 
+      // Clave de padres de la familia: solo la huella SHA-256 (64 letras/números), nunca la clave.
+      match /cfg/{doc} {
+        allow read, delete: if me(uid);
+        allow create, update: if me(uid) && doc == 'pin'
+          && request.resource.data.keys().hasOnly(['ph'])
+          && request.resource.data.ph is string
+          && request.resource.data.ph.matches('^[0-9a-f]{64}$');
+      }
+
       // Perfil de cada chico: apodo, cuándo se guardó, versión de la app.
       match /kids/{kid} {
         allow read, delete: if me(uid);

@@ -19,6 +19,7 @@ var DOCN='projects/'+CFG.projectId+'/databases/(default)/documents';
 /* 🔑 Entrar con Google (Google Identity Services, sin SDK): el botón de Google devuelve un "id_token" y Firebase lo canjea por la sesión
    (accounts:signInWithIdp). GCID = "ID de cliente web" del proveedor Google en Firebase (público, no es secreto). Vacío = botón oculto. */
 var GCID=window.ZK_GCID||'693496394789-8ev1ipp1hu20mf4gh1l3r9ec1inh45es.apps.googleusercontent.com';
+var REAUTH=null; /* uid que tiene que coincidir al confirmar "me olvidé la clave" */
 var KEY='zkAcct', PREV='zkPrev', CHUNK=250000, EVERY=3*60000, busy=false, kidsCache=null, msg='';
 
 function st(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
@@ -36,27 +37,29 @@ function token(){ var c=st(); if(!c.rt)return Promise.reject(new Error('NO_SESSI
  if(c.id&&c.exp>Date.now()+60000)return Promise.resolve(c);
  return req('POST',TOK+'?key='+CFG.apiKey,'grant_type=refresh_token&refresh_token='+encodeURIComponent(c.rt),null,true).then(function(j){ return setSess(j); })
   .catch(function(e){ if(e.status===400){ var cc=st(); delete cc.rt; delete cc.id; put(cc); } throw e; }); }
-function signUp(email,pass){ return req('POST',AUTH+'accounts:signUp?key='+CFG.apiKey,{email:email,password:pass,returnSecureToken:true}).then(function(j){ return setSess(j,email); }); }
-function signIn(email,pass){ return req('POST',AUTH+'accounts:signInWithPassword?key='+CFG.apiKey,{email:email,password:pass,returnSecureToken:true}).then(function(j){ return setSess(j,email); }); }
+function login(j,email){ if(REAUTH&&j.localId!==REAUTH)throw new Error('OTRA_CUENTA'); var c=setSess(j,email); kidsCache=null; setTimeout(syncPin,0); return c; }
+function signUp(email,pass){ return req('POST',AUTH+'accounts:signUp?key='+CFG.apiKey,{email:email,password:pass,returnSecureToken:true}).then(function(j){ return login(j,email); }); }
+function signIn(email,pass){ return req('POST',AUTH+'accounts:signInWithPassword?key='+CFG.apiKey,{email:email,password:pass,returnSecureToken:true}).then(function(j){ return login(j,email); }); }
 function resetPass(email){ return req('POST',AUTH+'accounts:sendOobCode?key='+CFG.apiKey,{requestType:'PASSWORD_RESET',email:email}); }
 function gIdp(cred){ return req('POST',AUTH+'accounts:signInWithIdp?key='+CFG.apiKey,{postBody:'id_token='+encodeURIComponent(cred)+'&providerId=google.com',requestUri:location.origin+location.pathname,returnSecureToken:true,returnIdpCredential:true})
- .then(function(j){ if(j.needConfirmation||!j.idToken)throw new Error('NEED_CONFIRMATION'); return setSess(j,j.email||''); }); }
+ .then(function(j){ if(j.needConfirmation||!j.idToken)throw new Error('NEED_CONFIRMATION'); return login(j,j.email||''); }); }
 var gsiP=null;
 function gsi(){ if(window.google&&window.google.accounts&&window.google.accounts.id)return Promise.resolve(); if(gsiP)return gsiP;
  gsiP=new Promise(function(ok,ko){ var sc=document.createElement('script'); sc.src='https://accounts.google.com/gsi/client'; sc.async=true; sc.onload=ok; sc.onerror=function(){ gsiP=null; ko(new Error('Failed to fetch')); }; document.head.appendChild(sc); }); return gsiP; }
-function gButton(){ var box=document.getElementById('zkG'); if(!box||!GCID)return;
- gsi().then(function(){ var b2=document.getElementById('zkG'); if(!b2)return;
-  window.google.accounts.id.initialize({client_id:GCID,callback:function(r){ busyUI('Entrando con Google…'); gIdp(r.credential).then(function(){ kidsCache=null; say('✅ Entraste con Google.'); }).catch(function(e){ say(nice(e)); }); },ux_mode:'popup',auto_select:false,cancel_on_tap_outside:true,itp_support:true});
+function gButton(boxId,onCred){ boxId=boxId||'zkG'; var box=document.getElementById(boxId); if(!box||!GCID)return;
+ onCred=onCred||function(cred){ busyUI('Entrando con Google…'); gIdp(cred).then(function(){ say('✅ Entraste con Google.'); }).catch(function(e){ say(nice(e)); }); };
+ gsi().then(function(){ var b2=document.getElementById(boxId); if(!b2)return;
+  window.google.accounts.id.initialize({client_id:GCID,callback:function(r){ onCred(r.credential); },ux_mode:'popup',auto_select:false,cancel_on_tap_outside:true,itp_support:true});
   b2.innerHTML=''; window.google.accounts.id.renderButton(b2,{theme:'outline',size:'large',shape:'pill',text:'continue_with',locale:'es-419',width:Math.min(320,b2.clientWidth||300)}); })
- .catch(function(){ var b3=document.getElementById('zkG'); if(b3)b3.innerHTML='<div class="pa-note">No se pudo cargar el botón de Google (¿sin internet?). Podés entrar con email.</div>'; }); }
-function signOut(){ try{ if(window.google&&window.google.accounts&&window.google.accounts.id)window.google.accounts.id.disableAutoSelect(); }catch(e){}  put({}); kidsCache=null; }
+ .catch(function(){ var b3=document.getElementById(boxId); if(b3)b3.innerHTML='<div class="pa-note">No se pudo cargar el botón de Google (¿sin internet?). Podés entrar con email.</div>'; }); }
+function signOut(){ try{ localStorage.removeItem('zkKids'); }catch(e){}  try{ if(window.google&&window.google.accounts&&window.google.accounts.id)window.google.accounts.id.disableAutoSelect(); }catch(e){}  put({}); kidsCache=null; }
 
 /* ---------- Firestore (REST) ---------- */
 function val(v){ if(!v)return null; if('stringValue' in v)return v.stringValue; if('integerValue' in v)return +v.integerValue; if('timestampValue' in v)return v.timestampValue; if('booleanValue' in v)return v.booleanValue; return null; }
 function obj(doc){ var o={id:doc.name.split('/').pop(),_ut:doc.updateTime||''}; var f=doc.fields||{}; Object.keys(f).forEach(function(k){ o[k]=val(f[k]); }); return o; }
 function kidPath(c,kid){ return 'families/'+c.uid+'/kids/'+kid; }
 function listKids(){ return token().then(function(c){ return req('GET',FS+'/families/'+c.uid+'/kids?pageSize=50',null,c.id); })
- .then(function(j){ kidsCache=(j.documents||[]).map(obj).sort(function(a,b){ return (a.c||'')<(b.c||'')?-1:1; }); return kidsCache; }); }
+ .then(function(j){ kidsCache=(j.documents||[]).map(obj).sort(function(a,b){ return (a.c||'')<(b.c||'')?-1:1; }); try{ localStorage.setItem('zkKids',JSON.stringify(kidsCache.map(function(k){ return {id:k.id,n:k.n}; }))); }catch(e){} return kidsCache; }); }
 function getKid(kid){ return token().then(function(c){ return req('GET',FS+'/'+kidPath(c,kid),null,c.id).then(obj); }); }
 /* sube el progreso entero en una sola operación (todo o nada) */
 function upload(kid,name,data,isNew,prevUt){ return token().then(function(c){
@@ -76,8 +79,55 @@ function download(kid){ return token().then(function(c){ return Promise.all([req
   if(ps.length!==(k.parts||0))throw new Error('PARTIAL'); return {kid:k,data:ps.map(function(p){return p.d||'';}).join('')}; }); }); }
 function delKid(kid){ return token().then(function(c){ var base=DOCN+'/'+kidPath(c,kid), writes=[{'delete':base}];
  for(var k=0;k<20;k++)writes.push({'delete':base+'/p/p'+(k<10?'0':'')+k}); return req('POST',FS+':commit',{writes:writes},c.id); }); }
-function delAccount(){ return listKids().then(function(ks){ return Promise.all(ks.map(function(k){ return delKid(k.id); })); })
+function delAccount(){ return listKids().then(function(ks){ return Promise.all(ks.map(function(k){ return delKid(k.id); }).concat([token().then(function(c){ return req('DELETE',FS+'/families/'+c.uid+'/cfg/pin',null,c.id); })])); })
  .then(function(){ return token(); }).then(function(c){ return req('POST',AUTH+'accounts:delete?key='+CFG.apiKey,{idToken:c.id}); }).then(function(){ signOut(); }); }
+
+/* ---------- 🔒 clave de padres de la familia (families/{uid}/cfg/pin: solo la huella SHA-256, nunca la clave) ---------- */
+function lpin(){ try{ return localStorage.getItem('zkPin')||''; }catch(e){ return ''; } }
+function pushPin(h){ return token().then(function(c){ return req('PATCH',FS+'/families/'+c.uid+'/cfg/pin',{fields:{ph:{stringValue:h}}},c.id); }).catch(function(){}); }
+/* la de la nube manda (es la misma en todos los dispositivos de la familia); si la nube no tiene, sube la de acá */
+function syncPin(){ var c=st(); if(!c.rt)return Promise.resolve();
+ return token().then(function(c2){ return req('GET',FS+'/families/'+c2.uid+'/cfg/pin',null,c2.id); })
+  .then(function(j){ var ph=val(j.fields&&j.fields.ph); if(ph&&/^[0-9a-f]{64}$/.test(ph)){ try{ localStorage.setItem('zkPin',ph); }catch(e){} } })
+  .catch(function(e){ if(e.status===404||/NOT_FOUND/.test(e.code||'')){ var h=lpin(); if(h)return pushPin(h); } }); }
+window.zkSetPin=function(h){ if(st().rt)pushPin(h); };
+/* "Me olvidé la clave": hay que entrar con la cuenta de la familia (la de este dispositivo, si ya hay una) */
+window.zkForgot=function(cb){ var c=st(), ov=document.createElement('div'); ov.className='pk-ov pg-ov';
+ REAUTH=c.rt?c.uid:null;
+ ov.innerHTML='<div class="pg-box zk-fbox"><div class="pg-lock">🔑</div><h3>¿Olvidaste la clave?</h3><p>'+(c.rt?'Para elegir una nueva, entrá con la cuenta de la familia'+(c.email?' (<b>'+esc(c.email)+'</b>)':'')+'.':'Para elegir una nueva, entrá con la cuenta de la familia (o creala).')+'</p>'
+  +(GCID?'<div id="zkFG" class="zk-g"></div><div class="zk-or">o con email y contraseña</div>':'')
+  +'<input class="zk-in" id="zkFEm" type="email" autocomplete="username" placeholder="Email" value="'+esc(c.email||'')+'"><input class="zk-in" id="zkFPw" type="password" autocomplete="current-password" placeholder="Contraseña">'
+  +'<div class="zk-msg" id="zkFMsg" style="display:none"></div><div class="zk-row"><button class="pa-pin" id="zkFIn">Entrar</button>'+(c.rt?'':'<button class="pa-pin" id="zkFUp">Crear cuenta</button>')+'</div><button class="pg-x" id="zkFX">Cancelar</button></div>';
+ document.body.appendChild(ov);
+ function m(t){ var e=ov.querySelector('#zkFMsg'); e.style.display=t?'':'none'; e.textContent=t||''; }
+ function ok(){ REAUTH=null; ov.remove(); kidsCache=null; cb(); }
+ function fail(e){ m(String(e&&e.message)==='OTRA_CUENTA'?'Esa no es la cuenta de la familia de este dispositivo.':nice(e)); }
+ function go(up){ var em=ov.querySelector('#zkFEm').value.trim(), pw=ov.querySelector('#zkFPw').value; if(!/^\S+@\S+\.\S+$/.test(em)||pw.length<6)return m('Escribí el email y la contraseña (mínimo 6).'); m('Entrando…'); (up?signUp(em,pw):signIn(em,pw)).then(ok,fail); }
+ ov.querySelector('#zkFIn').onclick=function(){ go(false); }; var up=ov.querySelector('#zkFUp'); if(up)up.onclick=function(){ go(true); };
+ ov.querySelector('#zkFX').onclick=function(){ REAUTH=null; ov.remove(); };
+ if(GCID)gButton('zkFG',function(cred){ m('Entrando con Google…'); gIdp(cred).then(ok,fail); }); };
+
+/* ---------- 👧👦 ¿Quién juega? (al abrir la app, si la familia tiene 2 o más perfiles) ---------- */
+function kidsLocal(){ try{ return JSON.parse(localStorage.getItem('zkKids')||'[]'); }catch(e){ return []; } }
+var PCOL=['#FF8A65','#4FC3F7','#AED581','#BA68C8','#FFD54F','#4DB6AC'];
+function pickerOpen(){ return document.getElementById('zkPick'); }
+function picker(){ var c=st(); if(!c.rt||window.TEST_SNAP||pickerOpen())return;
+ if(!c.kid&&hasProgress(localData()))return; /* dispositivo sin perfil y con avance suelto: se arregla desde el panel de padres */
+ function openWith(ks){ if(!pickerOpen()){ var ov=document.createElement('div'); ov.id='zkPick'; ov.className='zk-pick'; document.body.appendChild(ov); } drawPick(ks); }
+ var t0=Date.now(), ks=kidsLocal(); if(ks.length>=2)openWith(ks); /* al instante con la lista guardada; después se actualiza */
+ if(navigator.onLine)listKids().then(function(k2){ if(k2.length>=2){ if(pickerOpen()||Date.now()-t0<6000)openWith(k2); } else if(pickerOpen())closePick(); }).catch(function(){}); }
+function drawPick(ks){ var ov=pickerOpen(); if(!ov)return; var c=st();
+ ov.innerHTML='<div class="zk-pbox"><h2>¿Quién juega?</h2><div class="zk-pkids">'+ks.map(function(k,i){ var me=k.id===c.kid;
+  return '<button class="zk-pk'+(me?' on':'')+'" data-id="'+esc(k.id)+'"><span class="zk-av" style="background:'+PCOL[i%PCOL.length]+'">'+esc((k.n||'?').charAt(0).toUpperCase())+'</span><b>'+esc(k.n)+'</b>'+(me?'<small>jugando acá</small>':'')+'</button>'; }).join('')+'</div><div class="zk-pmsg" id="zkPMsg"></div></div>';
+ ov.querySelectorAll('.zk-pk').forEach(function(b){ b.onclick=function(){ choose(b.dataset.id); }; }); }
+function closePick(){ var ov=pickerOpen(); if(ov)ov.remove(); try{ sessionStorage.setItem('zkPicked','1'); }catch(e){} }
+function choose(id){ try{ if(window.sTap)sTap(); }catch(e){} var c=st(), k=kidsLocal().filter(function(x){return x.id===id;})[0]; if(!k)return;
+ if(id===c.kid){ closePick(); return; }
+ var pm=document.getElementById('zkPMsg'); if(!navigator.onLine){ if(pm)pm.textContent='Sin internet: para cambiar de perfil hace falta conexión.'; return; }
+ if(pm)pm.textContent='Cargando a '+k.n+'…'; var ov=pickerOpen(); if(ov)ov.classList.add('busy');
+ (c.kid?sync(true):Promise.resolve()).then(function(){ return download(id); }).then(function(r){ var cc=st(); cc.kid=id; cc.kidN=k.n; put(cc); try{ sessionStorage.setItem('zkPicked','1'); }catch(e){} applyData(r.data,r.kid._ut,'¡Hola '+k.n+'! 👋'); })
+  .catch(function(e){ var o2=pickerOpen(); if(o2)o2.classList.remove('busy'); var p2=document.getElementById('zkPMsg'); if(p2)p2.textContent=nice(e); }); }
+var hiddenAt=0;
 
 /* ---------- este dispositivo ---------- */
 function devId(){ var c=st(); if(!c.dev){ c.dev=Math.random().toString(36).slice(2,10); put(c); } return c.dev; }
@@ -97,7 +147,7 @@ function pull(){ var c=st(); if(!c.kid)return Promise.resolve(false);
  return download(c.kid).then(function(r){ var loc=localData();
   if(hasProgress(loc)&&hash(loc)!==c.h){ try{ localStorage.setItem(PREV,JSON.stringify({t:new Date().toISOString(),d:loc})); }catch(e){} var cc=st(); cc.conf=new Date().toISOString(); put(cc); }
   applyData(r.data,r.kid._ut,'☁️ Se cargó el progreso de '+(r.kid.n||'tu perfil')+' guardado en otro dispositivo'); return true; }).catch(function(){ return false; }); }
-function applyData(data,u,note){ window.ZK_LOADING=1; var cc=st(); cc.h=hash(data); cc.u=u; put(cc);
+function applyData(data,u,note){ window.ZK_LOADING=1; try{ sessionStorage.setItem('zkPicked','1'); }catch(e){} var cc=st(); cc.h=hash(data); cc.u=u; put(cc);
  try{ localStorage.setItem('englishQuest',data); if(note)localStorage.setItem('zkNote',note); }catch(e){ alert('No hay lugar en este dispositivo para cargar el progreso.'); return; }
  window.TEST_SNAP='zk'; /* evita que la app vuelva a guardar el progreso viejo antes de recargar */ location.reload(); }
 
@@ -159,11 +209,13 @@ window.zkDo=function(a,arg){ try{ if(window.sTap)sTap(); }catch(e){} var c=st();
 window.zkRender=render;
 window.zkUnlinkKid=function(){ var c=st(); delete c.kid; delete c.kidN; delete c.h; delete c.u; put(c); };
 window.zkInfo=function(){ var c=st(); return {email:c.email||'',kid:c.kid||'',kidN:c.kidN||'',ok:c.ok||0,fail:c.fail||''}; };
-window.zkApi={google:gIdp,pull:pull,getKid:getKid,signUp:signUp,signIn:signIn,listKids:listKids,upload:upload,download:download,sync:sync,checkNewer:checkNewer,delKid:delKid,delAccount:delAccount,hash:hash};
+window.zkApi={syncPin:syncPin,picker:picker,google:gIdp,pull:pull,getKid:getKid,signUp:signUp,signIn:signIn,listKids:listKids,upload:upload,download:download,sync:sync,checkNewer:checkNewer,delKid:delKid,delAccount:delAccount,hash:hash};
 
 /* aviso después de cargar un progreso de la nube */
 try{ var note=localStorage.getItem('zkNote'); if(note){ localStorage.removeItem('zkNote'); setTimeout(function(){ if(window.toast)toast(note); },1200); } }catch(e){}
-setTimeout(function(){ checkNewer(); },4000);
+setTimeout(function(){ checkNewer(); syncPin(); },4000);
+/* ¿Quién juega? al abrir la app y al volver después de 20 minutos afuera */
+setTimeout(function(){ var dn=''; try{ dn=sessionStorage.getItem('zkPicked'); }catch(e){} if(!dn)picker(); },700);
 setInterval(function(){ if(document.visibilityState==='visible')sync(false); },EVERY);
-document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden')sync(false); else checkNewer(); });
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'){ hiddenAt=Date.now(); sync(false); } else { checkNewer(); if(hiddenAt&&Date.now()-hiddenAt>20*60000)picker(); hiddenAt=0; } });
 })();

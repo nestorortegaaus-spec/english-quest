@@ -174,6 +174,7 @@ body{background:linear-gradient(180deg,var(--sky),var(--meadow));color:var(--ink
 .pg-ov{align-items:center;justify-content:center;} .pg-box{background:#fff;border-radius:26px;padding:22px 20px;width:min(340px,92vw);text-align:center;box-shadow:0 20px 50px rgba(30,50,60,.25);}
 .pg-lock{font-size:38px;} .pg-box h3{font-size:22px;color:#2E3A45;margin:4px 0;} .pg-box p{color:#66737F;font-weight:700;font-size:16px;margin:0 0 10px;}
 .pg-dots{display:flex;gap:14px;justify-content:center;margin:6px 0 16px;} .pg-dots i{width:18px;height:18px;border-radius:50%;border:3px solid #9DC8B6;} .pg-dots i.on{background:#5FA88B;border-color:#5FA88B;} .pg-dots.no{animation:lsshake .35s;}
+.pg-forgot{display:block;margin:4px auto 0;font-size:13px;opacity:.8;}
 .pg-bio{display:block;width:100%;margin:10px 0 4px;border:none;border-radius:14px;padding:12px;font:900 17px inherit;font-family:inherit;background:linear-gradient(180deg,#7CF29A,#2EB85C);color:#fff;box-shadow:0 4px 0 #1E8A42;cursor:pointer;}
 .pa-pin{border:2px solid #CFE3DA;background:#fff;color:#3F7F67;border-radius:14px;padding:12px 16px;font-size:16px;font-weight:900;font-family:inherit;cursor:pointer;width:100%;}
 .pg-q{font-size:34px;font-weight:900;color:#2E3A45;margin-bottom:14px;} .pg-q span{color:#5FA88B;} .pg-q.no{animation:lsshake .35s;}
@@ -210,6 +211,13 @@ body{background:linear-gradient(180deg,var(--sky),var(--meadow));color:var(--ink
 .zk-in{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:12px;border:2px solid #E1E8E5;border-radius:14px;font:inherit;font-size:16px;}
 .zk-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px;} .zk-row .pa-pin{flex:1;}
 .zk-g{min-height:44px;display:flex;justify-content:center;margin:2px 0 10px;} .zk-or{text-align:center;font-size:13px;font-weight:800;color:#9AA6B2;margin:0 0 8px;}
+.zk-pick{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#BFE6FF,#E9F7FF);padding:16px;box-sizing:border-box;} .zk-pick.busy{pointer-events:none;} .zk-pick.busy .zk-pkids{opacity:.5;}
+.zk-pbox{width:min(460px,100%);text-align:center;} .zk-pbox h2{font-size:30px;font-weight:900;color:#2E3A45;margin:0 0 20px;}
+.zk-pkids{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;}
+.zk-pk{border:none;background:#fff;border-radius:24px;padding:18px 10px 14px;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(40,80,110,.15);display:flex;flex-direction:column;align-items:center;gap:8px;}
+.zk-pk b{font-size:20px;color:#2E3A45;} .zk-pk small{font-size:12px;font-weight:800;color:#3F7F67;} .zk-pk.on{outline:4px solid #7CD6A0;}
+.zk-av{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;color:#fff;}
+.zk-pmsg{margin-top:16px;font-weight:800;color:#4A5A68;min-height:20px;} .zk-fbox{max-height:92vh;overflow:auto;} .zk-fbox p{margin:0 0 12px;}
 .zk-msg{background:#FFF7E0;border-radius:12px;padding:9px 11px;margin:0 0 10px;font-weight:800;font-size:14px;color:#6B5A2A;}
 .zk-kid{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px;border-radius:14px;background:#F4F8F6;margin-bottom:6px;} .zk-kid.on{background:#E3F6EC;} .zk-kid span{display:flex;flex-direction:column;} .zk-kid small{font-size:12px;color:#7A8794;font-weight:700;} .zk-kid .pa-pin{width:auto;flex:none;}
 .pa-link{border:none;background:none;color:#a9b4c2;font-weight:800;font-size:12px;text-decoration:underline;cursor:pointer;font-family:inherit;}
@@ -3218,8 +3226,17 @@ function openPack(){ var pp=packPrice(); if(S.gems<pp)return; S.gems-=pp; if(!S.
 
 /* ===== PANEL PARA PADRES ===== */
 /* 🔒 Clave de padres: en el código solo está la huella (SHA-256) de la clave, nunca la clave.
-   Si la cambian desde el panel, la huella nueva se guarda solo en este teléfono (S.pinH). */
+   🔑 Zokio (dueño 12/12): CADA FAMILIA TIENE SU CLAVE. Se guarda en este dispositivo ('zkPin') y en la cuenta de la familia
+   (families/{uid}/cfg/pin, zokio.js), así es la misma en todos sus dispositivos. Una instalación nueva pide CREAR la clave la primera vez.
+   PIN_H0 (la clave de siempre del dueño) solo se usa para pasar a 'zkPin' en los dispositivos que ya venían usando la app.
+   "Me olvidé la clave" = entrar con la cuenta de la familia (Google o email) y elegir una nueva. */
 var PIN_H0='920a274eee618db4e8e55677bda4f2075aee067f77f44ae848511ff62e32cfee';
+function pinCur(){ try{ var z=localStorage.getItem('zkPin'); if(z)return z; }catch(e){} return ''; }
+function pinSave(hh){ try{ localStorage.setItem('zkPin',hh); }catch(e){} if(window.zkSetPin)zkSetPin(hh); }
+/* migración: dispositivos que ya tenían avance siguen con su clave de antes */
+(function(){ try{ if(!localStorage.getItem('zkPin')){ var r=JSON.parse(localStorage.getItem('englishQuest')||'null'); if(r&&(r.pinH||r.name))localStorage.setItem('zkPin',r.pinH||PIN_H0); } }catch(e){} })();
+function newPin(title,sub,done){ pinPad(title||'Creá la clave de padres',sub||'Elegí 4 números que tu hijo o hija no sepa',function(v1,done1){ done1(true);
+ setTimeout(function(){ pinPad('Repetí la clave','Escribila otra vez para confirmar',function(v2,done2){ if(v1!==v2){done2(false);return;} done2(true); pinHash(v1,function(hh){ if(hh){ pinSave(hh); toast('🔒 Clave guardada'); if(done)done(); } }); }); },250); }); }
 function pinHash(pin,cb){ try{ crypto.subtle.digest('SHA-256',new TextEncoder().encode('eq-pin:'+pin)).then(function(b){ cb(Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join('')); }); }catch(e){ cb(''); } }
 function pinPad(title,sub,onPin){ var val='';
  var ov=document.createElement('div'); ov.className='pk-ov pg-ov';
@@ -3249,7 +3266,10 @@ function bioOff(){ if(!confirm('¿Desactivar la huella en este celular? La clave
 function bioCheck(ok,fail){ var id=bioId(); if(!id||!navigator.credentials)return fail&&fail();
  navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:unb64u(id),transports:['internal']}],userVerification:'required',timeout:60000}})
   .then(function(){ ok(); },function(){ fail&&fail(); }); }
-function askPin(title,ok){ pinPad(title,'Escribí la clave de padres',function(v,done){ pinHash(v,function(hh){ var good=hh&&hh===(S.pinH||PIN_H0); done(good); if(good)ok(); }); });
+function askPin(title,ok){ if(!pinCur()){ newPin(null,null,ok); return; }
+ pinPad(title,'Escribí la clave de padres',function(v,done){ pinHash(v,function(hh){ var good=hh&&hh===pinCur(); done(good); if(good)ok(); }); });
+ (function(){ var ov0=document.querySelector('.pg-ov:last-of-type'), bx=ov0&&ov0.querySelector('.pg-box'); if(!bx)return; var fb=document.createElement('button'); fb.className='pg-x pg-forgot'; fb.textContent='Me olvidé la clave';
+  fb.onclick=function(){ ov0.remove(); if(!window.zkForgot){ toast('Sin conexión con la cuenta. Probá más tarde.'); return; } zkForgot(function(){ newPin('Clave nueva','Elegí 4 números nuevos',ok); }); }; bx.appendChild(fb); })();
  if(bioId()){ var ov=document.querySelector('.pg-ov:last-of-type'), box=ov&&ov.querySelector('.pg-box'); if(box){ var bb=document.createElement('button'); bb.className='pg-bio'; bb.innerHTML='👆 Entrar con huella'; box.insertBefore(bb,box.querySelector('.pg-x'));
    function go(){ bioCheck(function(){ ov.remove(); ok(); },function(){ toast('Usá la clave o probá otra vez la huella'); }); } bb.onclick=go; go(); } } }
 /* 🧪 MODO PRUEBA DE PADRES: jugar cualquier juego de la Sala sin tocar el avance de la nena.
@@ -3259,8 +3279,7 @@ function testGame(id,prep){ sTap(); TEST_SNAP=JSON.stringify(S); if(prep)try{ pr
  playCart(id); }
 function endTest(){ if(!TEST_SNAP)return; var snap=JSON.parse(TEST_SNAP); TEST_SNAP=null; Object.keys(S).forEach(function(k){ delete S[k]; }); Object.assign(S,snap); ARCADE_RET=false; try{ GAME.stop(); }catch(e){} save(); }
 function openParentsGate(){ sTap(); askPin('Panel para padres',function(){ renderParents(); show('s-parents'); }); }
-function changePin(){ pinPad('Clave nueva','Elegí una clave de 4 números',function(v1,done1){ done1(true);
- setTimeout(function(){ pinPad('Repetí la clave','Escribila otra vez para confirmar',function(v2,done2){ if(v1!==v2){done2(false);return;} done2(true); pinHash(v1,function(hh){ if(hh){S.pinH=hh;save();toast('🔒 Clave cambiada');} }); }); },250); }); }
+function changePin(){ newPin('Clave nueva','Elegí una clave de 4 números'); }
 function wordInfo(en){ for(var i=0;i<UNITS.length;i++){var w=UNITS[i].w.find(function(x){return x.en===en;});if(w)return {e:w.e,es:w.es,u:UNITS[i].n};} return {e:'🔤',es:'',u:''}; }
 function paRing(pct,col,size,txt,sub){ var r=(size/2)-8, c=2*Math.PI*r, d=Math.max(0,Math.min(1,pct))*c;
  return '<svg class="pa-ring" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="#E8EEEC" stroke-width="12"/>'
@@ -3392,7 +3411,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v512';
+var APP_VER='12/12 · v513';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
@@ -5311,7 +5330,7 @@ if('serviceWorker' in navigator){
 <script src="album.js?v=59"></script>
 <script src="petlove.js?v=1"></script>
 <script src="cloudsync.js?v=5"></script>
-<script src="zokio.js?v=2"></script>
+<script src="zokio.js?v=3"></script>
 <script src="weekly.js?v=8"></script>
 <script src="maze.js?v=17"></script>
 <script src="lp.js?v=73"></script>
