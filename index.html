@@ -1740,7 +1740,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 
   <!-- PADRES -->
   <section class="screen" id="s-parents">
-    <div class="hud"><button class="lx" onclick="sTap();show('s-start')">✕</button><div class="pill" style="color:#3F7F67;font-size:16px">👨‍👩‍👧 Panel para padres</div></div>
+    <div class="hud"><button class="lx" onclick="sTap();show('s-start')">✕</button><div class="pill" style="color:#3F7F67;font-size:16px">👨‍👩‍👧 Panel para padres</div><button class="pill" style="margin-left:auto;border:0;color:#8C7BD6;font-size:14px;cursor:pointer" onclick="openVoice()">🔊 Voz</button></div>
     <div class="pa-body" id="paBody"></div>
   </section>
 
@@ -3349,7 +3349,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v487';
+var APP_VER='12/12 · v488';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
