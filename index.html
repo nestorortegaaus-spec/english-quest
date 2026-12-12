@@ -1071,7 +1071,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 @keyframes apPulse{50%{opacity:.6;transform:translate(-50%,-50%) scale(1.06);}}
 #s-home .hm-friend.apg:not(.m-sick) img{filter:drop-shadow(0 0 8px rgba(255,214,90,.95)) drop-shadow(0 0 20px rgba(255,190,60,.6))!important;}
 .ap-egg{width:100%;height:100%;object-fit:contain;display:block;} .hm-friend.egg .ap-egg{width:150px;height:auto;margin:auto;filter:drop-shadow(0 0 14px rgba(255,214,90,.9));}
-#s-home .hm-fr.lock.ap .hm-mini{filter:none;opacity:1;} .hm-fr.lock.ap span{color:#9A6A12;} .hm-fr.ap{box-shadow:0 0 0 3px #FFC83D,0 0 12px rgba(255,190,60,.8)!important;} .hm-fr{position:relative;} .hm-apb{position:absolute;top:-6px;left:-6px;font-style:normal;font-size:18px;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));}
+#s-home .hm-fr.lock.ap .hm-mini{filter:none;opacity:1;} .hm-fr.lock.ap span{color:#9A6A12;} .hm-fr.ap .hm-bag{top:auto;bottom:-6px;} /* dueño 12/12: la mochila va a la izquierda para no tapar el ! rojo; en los de otro planeta (🪐 arriba a la izquierda) va abajo */ .hm-fr.ap{box-shadow:0 0 0 3px #FFC83D,0 0 12px rgba(255,190,60,.8)!important;} .hm-fr{position:relative;} .hm-apb{position:absolute;top:-6px;left:-6px;font-style:normal;font-size:18px;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));}
 .hm-apt{display:block;font-style:normal;font-size:13px;font-weight:900;color:#B7791F;background:linear-gradient(90deg,#FFF3C4,#FFE08A);border-radius:10px;padding:1px 8px;margin:3px auto 0;width:max-content;}
 
 /* ===================== 🏠 MENÚ DEL INICIO (referencia: design/ref_rediseno_inicio.webp) ===================== */
@@ -1312,7 +1312,7 @@ body:has(#s-lesson.on) .mute{top:10px;right:10px;width:44px;height:44px;border-r
 #s-home .hm-fr{flex:0 0 72px;border-radius:16px;box-shadow:0 3px 8px rgba(40,90,150,.14);padding:5px 2px 4px;}
 #s-home .hm-fr span{font-size:13px;} #s-home .hm-fr.on{border-color:#FFB21A;background:#FFF7E2;}
 #s-home .hm-fr.lock .hm-mini{filter:brightness(0);opacity:.18;} #s-home .hm-fr.lock span{color:#2E8FE6;}
-.hm-bag{position:absolute;top:-7px;right:-5px;z-index:3;font-style:normal;font-size:15px;background:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.15);}
+.hm-bag{position:absolute;top:-7px;left:-5px;z-index:3;font-style:normal;font-size:15px;background:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.15);}
 /* ---- Tienda ---- */
 .sh-ttl{padding-top:11px;margin-top:6px;font-size:27px;} .sh-awn{position:absolute;top:-8px;left:6px;right:6px;height:15px;border-radius:7px 7px 0 0;background:repeating-linear-gradient(90deg,#F2464E 0 16px,#fff 16px 30px);}
 #s-shop .sh-tabs{padding:6px 12px 8px;gap:8px;}
@@ -3332,7 +3332,7 @@ function renderParents(){ setTimeout(paReport,0);
  document.getElementById('paBody').innerHTML=out+'</div>';
 }
 /* 🔄 versión: cambiar APP_VER en cada publicación importante; forceUpdate baja todo de nuevo sin tocar el avance (localStorage) */
-var APP_VER='12/12 · v485';
+var APP_VER='12/12 · v486';
 function forceUpdate(){ try{toast('🔄 Buscando la versión nueva…');}catch(e){}
  var done=function(){ location.replace(location.pathname+'?u='+Date.now()); };
  var jobs=[]; try{ if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));})); }catch(e){}
